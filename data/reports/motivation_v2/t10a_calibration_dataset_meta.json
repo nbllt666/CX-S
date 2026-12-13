@@ -1,0 +1,6010 @@
+{
+  "generated_at": "2026-12-12T10:38:58.868059Z",
+  "design_doc": ".trae/specs/implement-motivation-affect-engine/contracts/design/t10a_vision_calibration.md",
+  "expansion_version": "v2",
+  "probe": {
+    "implementation": "build/motivation_v2/calib_build_dataset.py（沿用 vision_internal_probe.py 的加载口径）",
+    "model_class": "Qwen3_5MoeVisionModel",
+    "config": "data/models/motivation_v2/native-config.json",
+    "shards": [
+      "model-00001-of-00026.safetensors",
+      "model-00002-of-00026.safetensors"
+    ],
+    "visual_key_count": 333,
+    "processor": "data/models/motivation_v2/visual-processor",
+    "preprocessing_path": "hf_image_processor",
+    "device": "cuda",
+    "dtype": "torch.bfloat16",
+    "embeddings_cache": "data/reports/motivation_v2/t10a_calibration_embeddings.npz"
+  },
+  "image_count": 189,
+  "image_count_real": 81,
+  "image_count_synthetic": 108,
+  "images": [
+    {
+      "image_id": "pic_shapes",
+      "path": "vendor/strata/terminal/tools/qwen35/pictures/shapes.png",
+      "sha256": "8ce5152cfb9377dcbfa0591c4c9da4c5c18f02f4b6350fd5081b8b54291bfc6d",
+      "width": 640,
+      "height": 400,
+      "n_rows": 240,
+      "n_embd": 2048,
+      "family": "pictures",
+      "provenance": "internal_fixture",
+      "content_class": "test_picture",
+      "labeling_mode": "rule",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": null
+    },
+    {
+      "image_id": "pic_code4217",
+      "path": "vendor/strata/terminal/tools/qwen35/pictures/code4217.png",
+      "sha256": "6fb6841e9dd801cc61f463df579f5ab9c962e3e3020c4d1886c4cdc19cbb35d3",
+      "width": 800,
+      "height": 450,
+      "n_rows": 350,
+      "n_embd": 2048,
+      "family": "pictures",
+      "provenance": "internal_fixture",
+      "content_class": "test_picture",
+      "labeling_mode": "rule",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": null
+    },
+    {
+      "image_id": "pic_big1024",
+      "path": "vendor/strata/terminal/tools/qwen35/pictures/big1024.png",
+      "sha256": "e8b69d084e7b22fb46c5803d5f5d75668ce156bd3fd2a7ba1a8224182c9cf246",
+      "width": 1024,
+      "height": 1024,
+      "n_rows": 1024,
+      "n_embd": 2048,
+      "family": "pictures",
+      "provenance": "internal_fixture",
+      "content_class": "test_picture",
+      "labeling_mode": "rule",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": null
+    },
+    {
+      "image_id": "pre_requests80_detail",
+      "path": "vendor/strata/docs/terminal-previews/requests-80-detail.png",
+      "sha256": "e44ae0f993591cdcdad478cefd68e5d220114415c26058819fa79f5285f9901f",
+      "width": 1988,
+      "height": 1271,
+      "n_rows": 2480,
+      "n_embd": 2048,
+      "family": "terminal_previews",
+      "provenance": "internal_fixture",
+      "content_class": "screenshot",
+      "labeling_mode": "rule",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": null
+    },
+    {
+      "image_id": "pre_serving110_batch",
+      "path": "vendor/strata/docs/terminal-previews/serving-110-batch-sample.png",
+      "sha256": "5b867f9297760f2707f5c37c189edfc62c6a5b87ddff68585e01598414d4ed65",
+      "width": 2720,
+      "height": 1564,
+      "n_rows": 4165,
+      "n_embd": 2048,
+      "family": "terminal_previews",
+      "provenance": "internal_fixture",
+      "content_class": "screenshot",
+      "labeling_mode": "rule",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": null
+    },
+    {
+      "image_id": "pre_serving110_color",
+      "path": "vendor/strata/docs/terminal-previews/serving-110-color.png",
+      "sha256": "1c41ceabdf850a6ab118aa069909418c1a32bc6d25291f1b210102f5a2465753",
+      "width": 2040,
+      "height": 1173,
+      "n_rows": 2368,
+      "n_embd": 2048,
+      "family": "terminal_previews",
+      "provenance": "internal_fixture",
+      "content_class": "screenshot",
+      "labeling_mode": "rule",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": null
+    },
+    {
+      "image_id": "pre_serving110_inflight",
+      "path": "vendor/strata/docs/terminal-previews/serving-110-stage-inflight.png",
+      "sha256": "c1d77e664ea92b0eeeaad1f7c94ca26239d9562b6ef0902f3ab2bcec4fad96ed",
+      "width": 2048,
+      "height": 1146,
+      "n_rows": 2304,
+      "n_embd": 2048,
+      "family": "terminal_previews",
+      "provenance": "internal_fixture",
+      "content_class": "screenshot",
+      "labeling_mode": "rule",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": null
+    },
+    {
+      "image_id": "pre_serving110_stages",
+      "path": "vendor/strata/docs/terminal-previews/serving-110-stages.png",
+      "sha256": "ec12e73b566a7925d83175e022193d5ed4b58b5e157bd7179a98770f4dc73f5d",
+      "width": 2770,
+      "height": 1662,
+      "n_rows": 4524,
+      "n_embd": 2048,
+      "family": "terminal_previews",
+      "provenance": "internal_fixture",
+      "content_class": "screenshot",
+      "labeling_mode": "rule",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": null
+    },
+    {
+      "image_id": "pre_serving80_light",
+      "path": "vendor/strata/docs/terminal-previews/serving-80-light.png",
+      "sha256": "a87d4ce034cb7f14e388599b196702dcd5eb491cf443bc9596193fc21a56d4a9",
+      "width": 1491,
+      "height": 953,
+      "n_rows": 1410,
+      "n_embd": 2048,
+      "family": "terminal_previews",
+      "provenance": "internal_fixture",
+      "content_class": "screenshot",
+      "labeling_mode": "rule",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": null
+    },
+    {
+      "image_id": "pre_serving80_slot",
+      "path": "vendor/strata/docs/terminal-previews/serving-80-slot-detail.png",
+      "sha256": "947d6222510b2be46b7441b75d37c8076bb04b6e6f9609157663a64e44c3b36b",
+      "width": 2038,
+      "height": 1369,
+      "n_rows": 2752,
+      "n_embd": 2048,
+      "family": "terminal_previews",
+      "provenance": "internal_fixture",
+      "content_class": "screenshot",
+      "labeling_mode": "rule",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": null
+    },
+    {
+      "image_id": "media_app_chat",
+      "path": "vendor/strata/docs/media/app-chat.png",
+      "sha256": "ba777d1b064820059a30aee0e833da3755f9a00c69192df547ffa3e264a1e5c9",
+      "width": 3200,
+      "height": 1910,
+      "n_rows": 6000,
+      "n_embd": 2048,
+      "family": "media",
+      "provenance": "internal_fixture",
+      "content_class": "screenshot",
+      "labeling_mode": "rule",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": null
+    },
+    {
+      "image_id": "media_terminal_monitor",
+      "path": "vendor/strata/docs/media/terminal-monitor.png",
+      "sha256": "bd9d03b047338bb9d9d055090e7fc3e03d70d9f1a6f8d68876dc2baafb9103ef",
+      "width": 2964,
+      "height": 1418,
+      "n_rows": 4092,
+      "n_embd": 2048,
+      "family": "media",
+      "provenance": "internal_fixture",
+      "content_class": "screenshot",
+      "labeling_mode": "rule",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": null
+    },
+    {
+      "image_id": "media_runpagoda",
+      "path": "vendor/strata/docs/media/runpagoda.png",
+      "sha256": "226f29c07c0b9fb86f7cc84559d3a8c7eee359bcbb13b4834fce5a4a1d39bd68",
+      "width": 2560,
+      "height": 1440,
+      "n_rows": 3600,
+      "n_embd": 2048,
+      "family": "media",
+      "provenance": "internal_fixture",
+      "content_class": "screenshot",
+      "labeling_mode": "rule",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": null
+    },
+    {
+      "image_id": "media_pagoda_preview",
+      "path": "vendor/strata/docs/media/pagoda-preview.webp",
+      "sha256": "5122d0b906ed1ed2c414408645de2875c0fddd0507e6d2a2b0e59d404a3350d1",
+      "width": 720,
+      "height": 414,
+      "n_rows": 286,
+      "n_embd": 2048,
+      "family": "media",
+      "provenance": "internal_fixture",
+      "content_class": "screenshot",
+      "labeling_mode": "rule",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": null
+    },
+    {
+      "image_id": "bench_monitor_decode",
+      "path": "vendor/strata/docs/bench-results/2026-10-08-community-2x-rtx3080-20gb-ud-q4-k-xl-512k-pool/images/monitor-decode-109.png",
+      "sha256": "5d0d0d3696d38f8a6f3a743286f75b29efe3ebc32975ed444473366d82133618",
+      "width": 1200,
+      "height": 398,
+      "n_rows": 456,
+      "n_embd": 2048,
+      "family": "bench",
+      "provenance": "internal_fixture",
+      "content_class": "chart",
+      "labeling_mode": "rule",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": null
+    },
+    {
+      "image_id": "bench_monitor_prefill",
+      "path": "vendor/strata/docs/bench-results/2026-10-08-community-2x-rtx3080-20gb-ud-q4-k-xl-512k-pool/images/monitor-prefill-3124.png",
+      "sha256": "45800ea78089fdad8210ecd55c2a8239072067e259c50758ad16d29251d69cd5",
+      "width": 1200,
+      "height": 409,
+      "n_rows": 494,
+      "n_embd": 2048,
+      "family": "bench",
+      "provenance": "internal_fixture",
+      "content_class": "chart",
+      "labeling_mode": "rule",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": null
+    },
+    {
+      "image_id": "bench_p4_roofline",
+      "path": "vendor/strata/docs/bench-results/2026-10-09-community-p4-prefill-roofline/p4-prefill-roofline.png",
+      "sha256": "5e08f9663d7c8d060039ecff082be9540f14a952aeb6d49715e7b0f85c159a10",
+      "width": 2520,
+      "height": 1080,
+      "n_rows": 2686,
+      "n_embd": 2048,
+      "family": "bench",
+      "provenance": "internal_fixture",
+      "content_class": "chart",
+      "labeling_mode": "rule",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": null
+    },
+    {
+      "image_id": "bench_overview",
+      "path": "vendor/strata/docs/bench-results/2026-10-09-rope-yarn-long-context/overview.png",
+      "sha256": "99a895d137573377f0891e66e191a61ca87d80865dc3065eb7ebecfd671d9af1",
+      "width": 2520,
+      "height": 1620,
+      "n_rows": 4029,
+      "n_embd": 2048,
+      "family": "bench",
+      "provenance": "internal_fixture",
+      "content_class": "chart",
+      "labeling_mode": "rule",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": null
+    },
+    {
+      "image_id": "engine_pic448",
+      "path": "vendor/strata/engine/tests/qwen4/data/pic_448.png",
+      "sha256": "447d56b80af573bb8b43a9a771651e8e6d79cebe8bc50048707aae73c324fb02",
+      "width": 448,
+      "height": 448,
+      "n_rows": 196,
+      "n_embd": 2048,
+      "family": "engine_tests",
+      "provenance": "internal_fixture",
+      "content_class": "test_picture",
+      "labeling_mode": "rule",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": null
+    },
+    {
+      "image_id": "host_poster",
+      "path": "vendor/strata/app/host/public/examples/fieldnotes-motion-poster.png",
+      "sha256": "2c1985bd26e3e3d64000634e30d063d809b590dbac7006a511669323ce69f806",
+      "width": 768,
+      "height": 432,
+      "n_rows": 336,
+      "n_embd": 2048,
+      "family": "host_poster",
+      "provenance": "internal_fixture",
+      "content_class": "poster",
+      "labeling_mode": "rule",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": null
+    },
+    {
+      "image_id": "fav_l16",
+      "path": "vendor/strata/app/host/public/favicon-16.png",
+      "sha256": "aa6c809a8ae3f1621e8169ee45295f17078d6b7bac068611d41a23c7db253782",
+      "width": 16,
+      "height": 16,
+      "n_rows": 64,
+      "n_embd": 2048,
+      "family": "favicon_light",
+      "provenance": "internal_fixture",
+      "content_class": "app_asset",
+      "labeling_mode": "rule",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": null
+    },
+    {
+      "image_id": "fav_l32",
+      "path": "vendor/strata/app/host/public/favicon-32.png",
+      "sha256": "cb26b9d4f6d851609293589ca1b6b765bb916a7956204f0f9dc55b3582259939",
+      "width": 32,
+      "height": 32,
+      "n_rows": 64,
+      "n_embd": 2048,
+      "family": "favicon_light",
+      "provenance": "internal_fixture",
+      "content_class": "app_asset",
+      "labeling_mode": "rule",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": null
+    },
+    {
+      "image_id": "fav_l48",
+      "path": "vendor/strata/app/host/public/favicon-48.png",
+      "sha256": "12860ea6c97260de7398cc2fb1f2ebd6fad32e4efa1124eba6afe82a0981c07f",
+      "width": 48,
+      "height": 48,
+      "n_rows": 64,
+      "n_embd": 2048,
+      "family": "favicon_light",
+      "provenance": "internal_fixture",
+      "content_class": "app_asset",
+      "labeling_mode": "rule",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": null
+    },
+    {
+      "image_id": "apple_touch_icon",
+      "path": "vendor/strata/app/host/public/apple-touch-icon.png",
+      "sha256": "641a0bf18f44794f000ca368bd3f2ba5e5ee514f35a5ae243c77a35789f0347d",
+      "width": 180,
+      "height": 180,
+      "n_rows": 64,
+      "n_embd": 2048,
+      "family": "favicon_light",
+      "provenance": "internal_fixture",
+      "content_class": "app_asset",
+      "labeling_mode": "rule",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": null
+    },
+    {
+      "image_id": "fav_d16",
+      "path": "vendor/strata/app/host/public/favicon-dark-16.png",
+      "sha256": "192c35ceec5152a2517618b0669201d6ed51c09ea679ec0105dd22c96897d8bc",
+      "width": 16,
+      "height": 16,
+      "n_rows": 64,
+      "n_embd": 2048,
+      "family": "favicon_dark",
+      "provenance": "internal_fixture",
+      "content_class": "app_asset",
+      "labeling_mode": "rule",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": null
+    },
+    {
+      "image_id": "fav_d32",
+      "path": "vendor/strata/app/host/public/favicon-dark-32.png",
+      "sha256": "3f16a0a6444af19b3a854b594c34a5b638717213a1b93af9bf9c61b6f9e74174",
+      "width": 32,
+      "height": 32,
+      "n_rows": 64,
+      "n_embd": 2048,
+      "family": "favicon_dark",
+      "provenance": "internal_fixture",
+      "content_class": "app_asset",
+      "labeling_mode": "rule",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": null
+    },
+    {
+      "image_id": "fav_d48",
+      "path": "vendor/strata/app/host/public/favicon-dark-48.png",
+      "sha256": "c7c34cf1da8ef3658302ae2630f2eb651463048990d73da45d3c0d6052a45a04",
+      "width": 48,
+      "height": 48,
+      "n_rows": 64,
+      "n_embd": 2048,
+      "family": "favicon_dark",
+      "provenance": "internal_fixture",
+      "content_class": "app_asset",
+      "labeling_mode": "rule",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": null
+    },
+    {
+      "image_id": "brand_tm",
+      "path": "vendor/strata/docs/media/models/thinking-machines.png",
+      "sha256": "f4d4f2738b523627693e1e035a600aefbacd1817f634cd26abadb97958f92ad4",
+      "width": 237,
+      "height": 88,
+      "n_rows": 70,
+      "n_embd": 2048,
+      "family": "brand_logo",
+      "provenance": "internal_fixture",
+      "content_class": "logo",
+      "labeling_mode": "rule",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": null
+    },
+    {
+      "image_id": "brand_tm_white",
+      "path": "vendor/strata/docs/media/models/thinking-machines-white.png",
+      "sha256": "9477a6cf0ec86e870c0e6b8fe265269bc5cdfe906548cefa47ed008821faec11",
+      "width": 237,
+      "height": 88,
+      "n_rows": 70,
+      "n_embd": 2048,
+      "family": "brand_logo",
+      "provenance": "internal_fixture",
+      "content_class": "logo",
+      "labeling_mode": "rule",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": null
+    },
+    {
+      "image_id": "nsis_sidebar",
+      "path": "vendor/strata/app/desktop/src-tauri/nsis/sidebar.bmp",
+      "sha256": "41104b214774927867140619093b94e1416cc129975d042865d19ef3b2cd5a55",
+      "width": 164,
+      "height": 314,
+      "n_rows": 72,
+      "n_embd": 2048,
+      "family": "installer_art",
+      "provenance": "internal_fixture",
+      "content_class": "app_asset",
+      "labeling_mode": "rule",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": null
+    },
+    {
+      "image_id": "nsis_header",
+      "path": "vendor/strata/app/desktop/src-tauri/nsis/header.bmp",
+      "sha256": "a85590abea2e0ce77065b1aa0fdfe5d4af0dc1cee1134b98ce30beefe0e23f28",
+      "width": 150,
+      "height": 57,
+      "n_rows": 65,
+      "n_embd": 2048,
+      "family": "installer_art",
+      "provenance": "internal_fixture",
+      "content_class": "app_asset",
+      "labeling_mode": "rule",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": null
+    },
+    {
+      "image_id": "ico_desktop_32",
+      "path": "vendor/strata/app/desktop/src-tauri/icons/32x32.png",
+      "sha256": "e7edc66503365c51ca3a7c31b9ddb90a801bebd92ef6f77b841c2755125dd402",
+      "width": 32,
+      "height": 32,
+      "n_rows": 64,
+      "n_embd": 2048,
+      "family": "app_icon_scale",
+      "provenance": "internal_fixture",
+      "content_class": "app_asset",
+      "labeling_mode": "rule",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": null
+    },
+    {
+      "image_id": "ico_desktop_64",
+      "path": "vendor/strata/app/desktop/src-tauri/icons/64x64.png",
+      "sha256": "b17f1923d87cf8548bd88c3dc70e2eef33dccdf0417ad032b06fb99ca46b58c6",
+      "width": 64,
+      "height": 64,
+      "n_rows": 64,
+      "n_embd": 2048,
+      "family": "app_icon_scale",
+      "provenance": "internal_fixture",
+      "content_class": "app_asset",
+      "labeling_mode": "rule",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": null
+    },
+    {
+      "image_id": "ico_desktop_128",
+      "path": "vendor/strata/app/desktop/src-tauri/icons/128x128.png",
+      "sha256": "2fc13bafcff999e7247b4f52fcdbeb319573a3c84e005602d0753cd3b2bd2ba8",
+      "width": 128,
+      "height": 128,
+      "n_rows": 64,
+      "n_embd": 2048,
+      "family": "app_icon_scale",
+      "provenance": "internal_fixture",
+      "content_class": "app_asset",
+      "labeling_mode": "rule",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": null
+    },
+    {
+      "image_id": "ico_desktop_128_2x",
+      "path": "vendor/strata/app/desktop/src-tauri/icons/128x128@2x.png",
+      "sha256": "c9caaddfd1a4555bd7e9159a9b6bdc8064536d8717294255041e115eadabd827",
+      "width": 256,
+      "height": 256,
+      "n_rows": 64,
+      "n_embd": 2048,
+      "family": "app_icon_scale",
+      "provenance": "internal_fixture",
+      "content_class": "app_asset",
+      "labeling_mode": "rule",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": null
+    },
+    {
+      "image_id": "ico_desktop_main",
+      "path": "vendor/strata/app/desktop/src-tauri/icons/icon.png",
+      "sha256": "3b26050bea645356aa3fad98cc4f42dc35ac09ffbc57b9485639fc031b6b97b1",
+      "width": 512,
+      "height": 512,
+      "n_rows": 256,
+      "n_embd": 2048,
+      "family": "app_icon_scale",
+      "provenance": "internal_fixture",
+      "content_class": "app_asset",
+      "labeling_mode": "rule",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": null
+    },
+    {
+      "image_id": "ico_host_192",
+      "path": "vendor/strata/app/host/public/icon-192.png",
+      "sha256": "ed154c3b1146e6a5109bcbc111e6e6fb43c82d4c0e76170655b3a6192b71b92f",
+      "width": 192,
+      "height": 192,
+      "n_rows": 64,
+      "n_embd": 2048,
+      "family": "app_icon_scale",
+      "provenance": "internal_fixture",
+      "content_class": "app_asset",
+      "labeling_mode": "rule",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": null
+    },
+    {
+      "image_id": "ico_host_512",
+      "path": "vendor/strata/app/host/public/icon-512.png",
+      "sha256": "422a207febfe25727512d807d4dd5ec7894da66c0c7a1ae345f4835c1cf7f8d4",
+      "width": 512,
+      "height": 512,
+      "n_rows": 256,
+      "n_embd": 2048,
+      "family": "app_icon_scale",
+      "provenance": "internal_fixture",
+      "content_class": "app_asset",
+      "labeling_mode": "rule",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": null
+    },
+    {
+      "image_id": "sq_logo_30",
+      "path": "vendor/strata/app/desktop/src-tauri/icons/Square30x30Logo.png",
+      "sha256": "bf56429c9d196f6f28af33161c6106bba98d1e23c1be46ea751fd74e1e7abd67",
+      "width": 30,
+      "height": 30,
+      "n_rows": 64,
+      "n_embd": 2048,
+      "family": "desktop_square_logo",
+      "provenance": "internal_fixture",
+      "content_class": "app_asset",
+      "labeling_mode": "rule",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": null
+    },
+    {
+      "image_id": "sq_logo_44",
+      "path": "vendor/strata/app/desktop/src-tauri/icons/Square44x44Logo.png",
+      "sha256": "8e4fd542807d02039342e86eaee75a62f54013d0c1b6477aa74a46a4b0fcbf4d",
+      "width": 44,
+      "height": 44,
+      "n_rows": 64,
+      "n_embd": 2048,
+      "family": "desktop_square_logo",
+      "provenance": "internal_fixture",
+      "content_class": "app_asset",
+      "labeling_mode": "rule",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": null
+    },
+    {
+      "image_id": "sq_logo_71",
+      "path": "vendor/strata/app/desktop/src-tauri/icons/Square71x71Logo.png",
+      "sha256": "dccebb5ebbe11b44623f14374f162388033a525e28c3f880f60130941b9ae4b1",
+      "width": 71,
+      "height": 71,
+      "n_rows": 64,
+      "n_embd": 2048,
+      "family": "desktop_square_logo",
+      "provenance": "internal_fixture",
+      "content_class": "app_asset",
+      "labeling_mode": "rule",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": null
+    },
+    {
+      "image_id": "sq_logo_89",
+      "path": "vendor/strata/app/desktop/src-tauri/icons/Square89x89Logo.png",
+      "sha256": "fac092927a059b8dbc368796d28016da3f29c822e6f42aa47b3bb1613c16baa8",
+      "width": 89,
+      "height": 89,
+      "n_rows": 64,
+      "n_embd": 2048,
+      "family": "desktop_square_logo",
+      "provenance": "internal_fixture",
+      "content_class": "app_asset",
+      "labeling_mode": "rule",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": null
+    },
+    {
+      "image_id": "sq_logo_107",
+      "path": "vendor/strata/app/desktop/src-tauri/icons/Square107x107Logo.png",
+      "sha256": "b3f3c1072b4b7da1546086473e9d36a94860678cd9831c05de8bf94298fe9c72",
+      "width": 107,
+      "height": 107,
+      "n_rows": 64,
+      "n_embd": 2048,
+      "family": "desktop_square_logo",
+      "provenance": "internal_fixture",
+      "content_class": "app_asset",
+      "labeling_mode": "rule",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": null
+    },
+    {
+      "image_id": "sq_logo_142",
+      "path": "vendor/strata/app/desktop/src-tauri/icons/Square142x142Logo.png",
+      "sha256": "0578f3658a308bc66517fdbdb07b1fefe50d618865bb8b8421e7ab9444d97d63",
+      "width": 142,
+      "height": 142,
+      "n_rows": 64,
+      "n_embd": 2048,
+      "family": "desktop_square_logo",
+      "provenance": "internal_fixture",
+      "content_class": "app_asset",
+      "labeling_mode": "rule",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": null
+    },
+    {
+      "image_id": "sq_logo_150",
+      "path": "vendor/strata/app/desktop/src-tauri/icons/Square150x150Logo.png",
+      "sha256": "c99fd843575473a48546909bd122e116ef92d29c785c1ba03153ef240272b5b4",
+      "width": 150,
+      "height": 150,
+      "n_rows": 64,
+      "n_embd": 2048,
+      "family": "desktop_square_logo",
+      "provenance": "internal_fixture",
+      "content_class": "app_asset",
+      "labeling_mode": "rule",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": null
+    },
+    {
+      "image_id": "sq_logo_284",
+      "path": "vendor/strata/app/desktop/src-tauri/icons/Square284x284Logo.png",
+      "sha256": "6a31f59a5e8c6ddb0171b51d9e2b42e7d0320f57919139835ed612fcb166a31c",
+      "width": 284,
+      "height": 284,
+      "n_rows": 81,
+      "n_embd": 2048,
+      "family": "desktop_square_logo",
+      "provenance": "internal_fixture",
+      "content_class": "app_asset",
+      "labeling_mode": "rule",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": null
+    },
+    {
+      "image_id": "sq_logo_310",
+      "path": "vendor/strata/app/desktop/src-tauri/icons/Square310x310Logo.png",
+      "sha256": "7f8009df1f766b63bc78c5e48f6c2de0ab372e2486b4cbe176022ae45cf1ee8a",
+      "width": 310,
+      "height": 310,
+      "n_rows": 100,
+      "n_embd": 2048,
+      "family": "desktop_square_logo",
+      "provenance": "internal_fixture",
+      "content_class": "app_asset",
+      "labeling_mode": "rule",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": null
+    },
+    {
+      "image_id": "and_l_mdpi",
+      "path": "vendor/strata/app/desktop/src-tauri/icons/android/mipmap-mdpi/ic_launcher.png",
+      "sha256": "11e4b95b6ce8ed6d18580a5d54866e9e54d9ba02cf9e046f8c075a66c5e039e1",
+      "width": 48,
+      "height": 48,
+      "n_rows": 64,
+      "n_embd": 2048,
+      "family": "android_launcher",
+      "provenance": "internal_fixture",
+      "content_class": "app_asset",
+      "labeling_mode": "rule",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": null
+    },
+    {
+      "image_id": "and_l_hdpi",
+      "path": "vendor/strata/app/desktop/src-tauri/icons/android/mipmap-hdpi/ic_launcher.png",
+      "sha256": "68274a0e30bfb66f38ebc501128257976ede44b55f2b05f3478574cfc1f7c865",
+      "width": 72,
+      "height": 72,
+      "n_rows": 64,
+      "n_embd": 2048,
+      "family": "android_launcher",
+      "provenance": "internal_fixture",
+      "content_class": "app_asset",
+      "labeling_mode": "rule",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": null
+    },
+    {
+      "image_id": "and_l_xhdpi",
+      "path": "vendor/strata/app/desktop/src-tauri/icons/android/mipmap-xhdpi/ic_launcher.png",
+      "sha256": "d55af19163f5e522ae495e9b0faa78b1399081119de19519231faf2fe5cb034b",
+      "width": 96,
+      "height": 96,
+      "n_rows": 64,
+      "n_embd": 2048,
+      "family": "android_launcher",
+      "provenance": "internal_fixture",
+      "content_class": "app_asset",
+      "labeling_mode": "rule",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": null
+    },
+    {
+      "image_id": "and_l_xxhdpi",
+      "path": "vendor/strata/app/desktop/src-tauri/icons/android/mipmap-xxhdpi/ic_launcher.png",
+      "sha256": "af6fc4a57479a6dc5dd7741be8eb9cb5cd2de902e96bc29b70918609b8919e5e",
+      "width": 144,
+      "height": 144,
+      "n_rows": 64,
+      "n_embd": 2048,
+      "family": "android_launcher",
+      "provenance": "internal_fixture",
+      "content_class": "app_asset",
+      "labeling_mode": "rule",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": null
+    },
+    {
+      "image_id": "and_l_xxxhdpi",
+      "path": "vendor/strata/app/desktop/src-tauri/icons/android/mipmap-xxxhdpi/ic_launcher.png",
+      "sha256": "505fa30aeb41d47f339826dbf53ab45b9bdcbd77a881d78844854734fc9cdb84",
+      "width": 192,
+      "height": 192,
+      "n_rows": 64,
+      "n_embd": 2048,
+      "family": "android_launcher",
+      "provenance": "internal_fixture",
+      "content_class": "app_asset",
+      "labeling_mode": "rule",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": null
+    },
+    {
+      "image_id": "and_f_mdpi",
+      "path": "vendor/strata/app/desktop/src-tauri/icons/android/mipmap-mdpi/ic_launcher_foreground.png",
+      "sha256": "6108fa8dacaf01c89d8d051467c9041311a9ffd2d10df4065fb582aa35515086",
+      "width": 108,
+      "height": 108,
+      "n_rows": 64,
+      "n_embd": 2048,
+      "family": "android_foreground",
+      "provenance": "internal_fixture",
+      "content_class": "app_asset",
+      "labeling_mode": "rule",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": null
+    },
+    {
+      "image_id": "and_f_hdpi",
+      "path": "vendor/strata/app/desktop/src-tauri/icons/android/mipmap-hdpi/ic_launcher_foreground.png",
+      "sha256": "f3aa9780b2d6b9fa6e00eca31503a1548da3177ce0e29190c12adcf6c695589d",
+      "width": 162,
+      "height": 162,
+      "n_rows": 64,
+      "n_embd": 2048,
+      "family": "android_foreground",
+      "provenance": "internal_fixture",
+      "content_class": "app_asset",
+      "labeling_mode": "rule",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": null
+    },
+    {
+      "image_id": "and_f_xhdpi",
+      "path": "vendor/strata/app/desktop/src-tauri/icons/android/mipmap-xhdpi/ic_launcher_foreground.png",
+      "sha256": "346a24f172a7e25b829a84c8170877d1f8faf17d4e4e6951fdb73874adde7875",
+      "width": 216,
+      "height": 216,
+      "n_rows": 64,
+      "n_embd": 2048,
+      "family": "android_foreground",
+      "provenance": "internal_fixture",
+      "content_class": "app_asset",
+      "labeling_mode": "rule",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": null
+    },
+    {
+      "image_id": "and_f_xxhdpi",
+      "path": "vendor/strata/app/desktop/src-tauri/icons/android/mipmap-xxhdpi/ic_launcher_foreground.png",
+      "sha256": "4c168b6177e6dee5971f11457211af0ae4c01edc3f5b0b62c811c4c8dfc807de",
+      "width": 324,
+      "height": 324,
+      "n_rows": 100,
+      "n_embd": 2048,
+      "family": "android_foreground",
+      "provenance": "internal_fixture",
+      "content_class": "app_asset",
+      "labeling_mode": "rule",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": null
+    },
+    {
+      "image_id": "and_f_xxxhdpi",
+      "path": "vendor/strata/app/desktop/src-tauri/icons/android/mipmap-xxxhdpi/ic_launcher_foreground.png",
+      "sha256": "2779e82e16ed279c968fd789249ca6fcd48f2e985f1044eba74237ae42ea00de",
+      "width": 432,
+      "height": 432,
+      "n_rows": 196,
+      "n_embd": 2048,
+      "family": "android_foreground",
+      "provenance": "internal_fixture",
+      "content_class": "app_asset",
+      "labeling_mode": "rule",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": null
+    },
+    {
+      "image_id": "and_r_mdpi",
+      "path": "vendor/strata/app/desktop/src-tauri/icons/android/mipmap-mdpi/ic_launcher_round.png",
+      "sha256": "6e39be30ef2229a4f28fbbef31e9e90f7d67134a30b66c2b96a5d6079bf04dae",
+      "width": 48,
+      "height": 48,
+      "n_rows": 64,
+      "n_embd": 2048,
+      "family": "android_launcher_round",
+      "provenance": "internal_fixture",
+      "content_class": "app_asset",
+      "labeling_mode": "rule",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": null
+    },
+    {
+      "image_id": "and_r_hdpi",
+      "path": "vendor/strata/app/desktop/src-tauri/icons/android/mipmap-hdpi/ic_launcher_round.png",
+      "sha256": "75b973f44cd410a29a96a83cad1abf77ebbb61732366fc4ee6e6d1f84d02e3cd",
+      "width": 72,
+      "height": 72,
+      "n_rows": 64,
+      "n_embd": 2048,
+      "family": "android_launcher_round",
+      "provenance": "internal_fixture",
+      "content_class": "app_asset",
+      "labeling_mode": "rule",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": null
+    },
+    {
+      "image_id": "and_r_xhdpi",
+      "path": "vendor/strata/app/desktop/src-tauri/icons/android/mipmap-xhdpi/ic_launcher_round.png",
+      "sha256": "c19689a355cb52a58993758526b756ff4cc1771258d37f329bf697b5675f1bd5",
+      "width": 96,
+      "height": 96,
+      "n_rows": 64,
+      "n_embd": 2048,
+      "family": "android_launcher_round",
+      "provenance": "internal_fixture",
+      "content_class": "app_asset",
+      "labeling_mode": "rule",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": null
+    },
+    {
+      "image_id": "and_r_xxhdpi",
+      "path": "vendor/strata/app/desktop/src-tauri/icons/android/mipmap-xxhdpi/ic_launcher_round.png",
+      "sha256": "36b9fc3650543b6600274c19e7102e446c944506e28d6f82dc78ed300f0fd76d",
+      "width": 144,
+      "height": 144,
+      "n_rows": 64,
+      "n_embd": 2048,
+      "family": "android_launcher_round",
+      "provenance": "internal_fixture",
+      "content_class": "app_asset",
+      "labeling_mode": "rule",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": null
+    },
+    {
+      "image_id": "and_r_xxxhdpi",
+      "path": "vendor/strata/app/desktop/src-tauri/icons/android/mipmap-xxxhdpi/ic_launcher_round.png",
+      "sha256": "5e57f03bff4f892675d4982239c1e705d727cfc1de7b0fb75ca31c3fc9e66081",
+      "width": 192,
+      "height": 192,
+      "n_rows": 64,
+      "n_embd": 2048,
+      "family": "android_launcher_round",
+      "provenance": "internal_fixture",
+      "content_class": "app_asset",
+      "labeling_mode": "rule",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": null
+    },
+    {
+      "image_id": "ios_20_1x",
+      "path": "vendor/strata/app/desktop/src-tauri/icons/ios/AppIcon-20x20@1x.png",
+      "sha256": "87b05059b7370039ef2465ca178b254aa6906a6310bae62a6b0b33b7673b7d91",
+      "width": 20,
+      "height": 20,
+      "n_rows": 64,
+      "n_embd": 2048,
+      "family": "ios_appicon",
+      "provenance": "internal_fixture",
+      "content_class": "app_asset",
+      "labeling_mode": "rule",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": null
+    },
+    {
+      "image_id": "ios_20_2x",
+      "path": "vendor/strata/app/desktop/src-tauri/icons/ios/AppIcon-20x20@2x.png",
+      "sha256": "672d518ba42f043507ab6148d2e7e175d100a46f3eadb711a3b1f2d21e8a90d8",
+      "width": 40,
+      "height": 40,
+      "n_rows": 64,
+      "n_embd": 2048,
+      "family": "ios_appicon",
+      "provenance": "internal_fixture",
+      "content_class": "app_asset",
+      "labeling_mode": "rule",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": null
+    },
+    {
+      "image_id": "ios_20_3x",
+      "path": "vendor/strata/app/desktop/src-tauri/icons/ios/AppIcon-20x20@3x.png",
+      "sha256": "3dcfe7ad9187015a7f1d22e84aea0e272f8211f6d40daaaee758a87676eb35a6",
+      "width": 60,
+      "height": 60,
+      "n_rows": 64,
+      "n_embd": 2048,
+      "family": "ios_appicon",
+      "provenance": "internal_fixture",
+      "content_class": "app_asset",
+      "labeling_mode": "rule",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": null
+    },
+    {
+      "image_id": "ios_29_1x",
+      "path": "vendor/strata/app/desktop/src-tauri/icons/ios/AppIcon-29x29@1x.png",
+      "sha256": "60d7b7210deecdf393e9c0d6d60e770ab6522b5532309c7a890e69f163fa7e1c",
+      "width": 29,
+      "height": 29,
+      "n_rows": 64,
+      "n_embd": 2048,
+      "family": "ios_appicon",
+      "provenance": "internal_fixture",
+      "content_class": "app_asset",
+      "labeling_mode": "rule",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": null
+    },
+    {
+      "image_id": "ios_29_2x",
+      "path": "vendor/strata/app/desktop/src-tauri/icons/ios/AppIcon-29x29@2x.png",
+      "sha256": "c23f0441c287887fac280de623230b4b88bbe9775f8cde3698a57962409c8370",
+      "width": 58,
+      "height": 58,
+      "n_rows": 64,
+      "n_embd": 2048,
+      "family": "ios_appicon",
+      "provenance": "internal_fixture",
+      "content_class": "app_asset",
+      "labeling_mode": "rule",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": null
+    },
+    {
+      "image_id": "ios_29_3x",
+      "path": "vendor/strata/app/desktop/src-tauri/icons/ios/AppIcon-29x29@3x.png",
+      "sha256": "5aecd8d4de218a082ee58e75d7fb38fdaf64b15de1af02f2ef0f109da1a981e4",
+      "width": 87,
+      "height": 87,
+      "n_rows": 64,
+      "n_embd": 2048,
+      "family": "ios_appicon",
+      "provenance": "internal_fixture",
+      "content_class": "app_asset",
+      "labeling_mode": "rule",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": null
+    },
+    {
+      "image_id": "ios_40_2x",
+      "path": "vendor/strata/app/desktop/src-tauri/icons/ios/AppIcon-40x40@2x.png",
+      "sha256": "d1105f1b0312b187294904247c3ed6877493deedaef4e36340bff130d5a07d59",
+      "width": 80,
+      "height": 80,
+      "n_rows": 64,
+      "n_embd": 2048,
+      "family": "ios_appicon",
+      "provenance": "internal_fixture",
+      "content_class": "app_asset",
+      "labeling_mode": "rule",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": null
+    },
+    {
+      "image_id": "ios_40_3x",
+      "path": "vendor/strata/app/desktop/src-tauri/icons/ios/AppIcon-40x40@3x.png",
+      "sha256": "49cc1c747484432176d25655688b7c93b9e6be325aa8ea67455b6bd24c67beef",
+      "width": 120,
+      "height": 120,
+      "n_rows": 64,
+      "n_embd": 2048,
+      "family": "ios_appicon",
+      "provenance": "internal_fixture",
+      "content_class": "app_asset",
+      "labeling_mode": "rule",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": null
+    },
+    {
+      "image_id": "ios_60_3x",
+      "path": "vendor/strata/app/desktop/src-tauri/icons/ios/AppIcon-60x60@3x.png",
+      "sha256": "9da3dd3791f53e4d826ead57377239b8f8b1c6c3b5f687aa43e178345a181024",
+      "width": 180,
+      "height": 180,
+      "n_rows": 64,
+      "n_embd": 2048,
+      "family": "ios_appicon",
+      "provenance": "internal_fixture",
+      "content_class": "app_asset",
+      "labeling_mode": "rule",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": null
+    },
+    {
+      "image_id": "ios_76_1x",
+      "path": "vendor/strata/app/desktop/src-tauri/icons/ios/AppIcon-76x76@1x.png",
+      "sha256": "a40db8c07480b5657e7c3a55db4f6cbea5095d458fc824b7a40bd8f9b63ee012",
+      "width": 76,
+      "height": 76,
+      "n_rows": 64,
+      "n_embd": 2048,
+      "family": "ios_appicon",
+      "provenance": "internal_fixture",
+      "content_class": "app_asset",
+      "labeling_mode": "rule",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": null
+    },
+    {
+      "image_id": "ios_76_2x",
+      "path": "vendor/strata/app/desktop/src-tauri/icons/ios/AppIcon-76x76@2x.png",
+      "sha256": "736ee30f93f087868575e71658af61d1a5a51983113c3c0420434887551b5985",
+      "width": 152,
+      "height": 152,
+      "n_rows": 64,
+      "n_embd": 2048,
+      "family": "ios_appicon",
+      "provenance": "internal_fixture",
+      "content_class": "app_asset",
+      "labeling_mode": "rule",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": null
+    },
+    {
+      "image_id": "ios_835_2x",
+      "path": "vendor/strata/app/desktop/src-tauri/icons/ios/AppIcon-83.5x83.5@2x.png",
+      "sha256": "8be9c0776403384424cb4bdb750ef89540fd4ca4766aecfb7e0e8d7a369932d7",
+      "width": 167,
+      "height": 167,
+      "n_rows": 64,
+      "n_embd": 2048,
+      "family": "ios_appicon",
+      "provenance": "internal_fixture",
+      "content_class": "app_asset",
+      "labeling_mode": "rule",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": null
+    },
+    {
+      "image_id": "ios_512_2x",
+      "path": "vendor/strata/app/desktop/src-tauri/icons/ios/AppIcon-512@2x.png",
+      "sha256": "d7ad17e9fe249fbe55ccd406b29d333f6b564186ef1092f7ea2afee138e552d4",
+      "width": 1024,
+      "height": 1024,
+      "n_rows": 1024,
+      "n_embd": 2048,
+      "family": "ios_appicon",
+      "provenance": "internal_fixture",
+      "content_class": "app_asset",
+      "labeling_mode": "rule",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": null
+    },
+    {
+      "image_id": "gif_frame_00",
+      "path": "build/motivation_v2/real_derived/gif_frame_00.png",
+      "sha256": "65ca1e61903b14b38ab0b42f549dbc4eb79b632baa7dc14c45a2c5bb82af28c1",
+      "width": 576,
+      "height": 324,
+      "n_rows": 180,
+      "n_embd": 2048,
+      "family": "motion_graphic_frames",
+      "provenance": "internal_fixture",
+      "content_class": "motion_graphic_frame",
+      "labeling_mode": null,
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": {
+        "path": "vendor/strata/app/host/public/examples/fieldnotes-ideas.gif",
+        "gif_frame_index": 0,
+        "gif_total_frames": 36
+      },
+      "constructed": null
+    },
+    {
+      "image_id": "gif_frame_06",
+      "path": "build/motivation_v2/real_derived/gif_frame_06.png",
+      "sha256": "4e12e81bd771019d51c37c2f09066074cdd82d86749dec83eedd39c87e71b9c6",
+      "width": 576,
+      "height": 324,
+      "n_rows": 180,
+      "n_embd": 2048,
+      "family": "motion_graphic_frames",
+      "provenance": "internal_fixture",
+      "content_class": "motion_graphic_frame",
+      "labeling_mode": null,
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": {
+        "path": "vendor/strata/app/host/public/examples/fieldnotes-ideas.gif",
+        "gif_frame_index": 6,
+        "gif_total_frames": 36
+      },
+      "constructed": null
+    },
+    {
+      "image_id": "gif_frame_12",
+      "path": "build/motivation_v2/real_derived/gif_frame_12.png",
+      "sha256": "197c751a543a692d51bd4dc534acbc0e2e8c4c8f108183766aeaaff30ee7f5f3",
+      "width": 576,
+      "height": 324,
+      "n_rows": 180,
+      "n_embd": 2048,
+      "family": "motion_graphic_frames",
+      "provenance": "internal_fixture",
+      "content_class": "motion_graphic_frame",
+      "labeling_mode": null,
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": {
+        "path": "vendor/strata/app/host/public/examples/fieldnotes-ideas.gif",
+        "gif_frame_index": 12,
+        "gif_total_frames": 36
+      },
+      "constructed": null
+    },
+    {
+      "image_id": "gif_frame_18",
+      "path": "build/motivation_v2/real_derived/gif_frame_18.png",
+      "sha256": "011e67e5049582c19a423c04ac1bec5f60d77a6867c84ebce977b9dfa3882fb7",
+      "width": 576,
+      "height": 324,
+      "n_rows": 180,
+      "n_embd": 2048,
+      "family": "motion_graphic_frames",
+      "provenance": "internal_fixture",
+      "content_class": "motion_graphic_frame",
+      "labeling_mode": null,
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": {
+        "path": "vendor/strata/app/host/public/examples/fieldnotes-ideas.gif",
+        "gif_frame_index": 18,
+        "gif_total_frames": 36
+      },
+      "constructed": null
+    },
+    {
+      "image_id": "gif_frame_24",
+      "path": "build/motivation_v2/real_derived/gif_frame_24.png",
+      "sha256": "557106b1cfa856a19f3c67bf605e4d8a347d4daec26b6775e910f76e4f0e7e88",
+      "width": 576,
+      "height": 324,
+      "n_rows": 180,
+      "n_embd": 2048,
+      "family": "motion_graphic_frames",
+      "provenance": "internal_fixture",
+      "content_class": "motion_graphic_frame",
+      "labeling_mode": null,
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": {
+        "path": "vendor/strata/app/host/public/examples/fieldnotes-ideas.gif",
+        "gif_frame_index": 24,
+        "gif_total_frames": 36
+      },
+      "constructed": null
+    },
+    {
+      "image_id": "gif_frame_30",
+      "path": "build/motivation_v2/real_derived/gif_frame_30.png",
+      "sha256": "a5ed1d7eebe4754d760588f8175e664e934849e0992cc9f4b8a0a572e760a361",
+      "width": 576,
+      "height": 324,
+      "n_rows": 180,
+      "n_embd": 2048,
+      "family": "motion_graphic_frames",
+      "provenance": "internal_fixture",
+      "content_class": "motion_graphic_frame",
+      "labeling_mode": null,
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": {
+        "path": "vendor/strata/app/host/public/examples/fieldnotes-ideas.gif",
+        "gif_frame_index": 30,
+        "gif_total_frames": 36
+      },
+      "constructed": null
+    },
+    {
+      "image_id": "syn_n0_warm_a_f0",
+      "path": "build/motivation_v2/synthetic_v2/syn_n0_warm_a_f0.png",
+      "sha256": "940c8f1ebcaa2ee07fd4299481c74a1ffa7fd4b58809abaf46fe67079a5607be",
+      "width": 320,
+      "height": 256,
+      "n_rows": 80,
+      "n_embd": 2048,
+      "family": "syn_n0_warm_a",
+      "provenance": "synthetic_rendered",
+      "content_class": "synthetic_constructed_scene",
+      "labeling_mode": "synthetic_constructed",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": {
+        "hue": "warm",
+        "hue_rgb": [
+          215,
+          95,
+          25
+        ],
+        "delta": 0.0,
+        "amp": 0.0,
+        "alien_block": 2,
+        "valence": 1,
+        "seed": 3101,
+        "frame_offsets": [
+          -0.0,
+          0.0,
+          -0.0
+        ]
+      }
+    },
+    {
+      "image_id": "syn_n0_warm_a_f1",
+      "path": "build/motivation_v2/synthetic_v2/syn_n0_warm_a_f1.png",
+      "sha256": "1c3f808dae3bd96e5744220f96d1a748c4373665bd13084fec0481b35f1822d2",
+      "width": 320,
+      "height": 256,
+      "n_rows": 80,
+      "n_embd": 2048,
+      "family": "syn_n0_warm_a",
+      "provenance": "synthetic_rendered",
+      "content_class": "synthetic_constructed_scene",
+      "labeling_mode": "synthetic_constructed",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": {
+        "hue": "warm",
+        "hue_rgb": [
+          215,
+          95,
+          25
+        ],
+        "delta": 0.0,
+        "amp": 0.0,
+        "alien_block": 2,
+        "valence": 1,
+        "seed": 3101,
+        "frame_offsets": [
+          -0.0,
+          0.0,
+          -0.0
+        ]
+      }
+    },
+    {
+      "image_id": "syn_n0_warm_a_f2",
+      "path": "build/motivation_v2/synthetic_v2/syn_n0_warm_a_f2.png",
+      "sha256": "8455eab89ecff91c2d8687c3e86f982c44afe32da9c6d607ffb8a1e8b906162a",
+      "width": 320,
+      "height": 256,
+      "n_rows": 80,
+      "n_embd": 2048,
+      "family": "syn_n0_warm_a",
+      "provenance": "synthetic_rendered",
+      "content_class": "synthetic_constructed_scene",
+      "labeling_mode": "synthetic_constructed",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": {
+        "hue": "warm",
+        "hue_rgb": [
+          215,
+          95,
+          25
+        ],
+        "delta": 0.0,
+        "amp": 0.0,
+        "alien_block": 2,
+        "valence": 1,
+        "seed": 3101,
+        "frame_offsets": [
+          -0.0,
+          0.0,
+          -0.0
+        ]
+      }
+    },
+    {
+      "image_id": "syn_n0_warm_b_f0",
+      "path": "build/motivation_v2/synthetic_v2/syn_n0_warm_b_f0.png",
+      "sha256": "60602e72888bdf248f7bc0fab77c70f7b3b5ff218b9d65a9b80771c7833a05c2",
+      "width": 320,
+      "height": 256,
+      "n_rows": 80,
+      "n_embd": 2048,
+      "family": "syn_n0_warm_b",
+      "provenance": "synthetic_rendered",
+      "content_class": "synthetic_constructed_scene",
+      "labeling_mode": "synthetic_constructed",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": {
+        "hue": "warm",
+        "hue_rgb": [
+          215,
+          95,
+          25
+        ],
+        "delta": 0.0,
+        "amp": 45.0,
+        "alien_block": 2,
+        "valence": 1,
+        "seed": 3102,
+        "frame_offsets": [
+          -22.5,
+          22.5,
+          -22.5
+        ]
+      }
+    },
+    {
+      "image_id": "syn_n0_warm_b_f1",
+      "path": "build/motivation_v2/synthetic_v2/syn_n0_warm_b_f1.png",
+      "sha256": "dbeca25a6bbff9b6861177e1c3af1330e24472af243f0612c3c528b79710c05c",
+      "width": 320,
+      "height": 256,
+      "n_rows": 80,
+      "n_embd": 2048,
+      "family": "syn_n0_warm_b",
+      "provenance": "synthetic_rendered",
+      "content_class": "synthetic_constructed_scene",
+      "labeling_mode": "synthetic_constructed",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": {
+        "hue": "warm",
+        "hue_rgb": [
+          215,
+          95,
+          25
+        ],
+        "delta": 0.0,
+        "amp": 45.0,
+        "alien_block": 2,
+        "valence": 1,
+        "seed": 3102,
+        "frame_offsets": [
+          -22.5,
+          22.5,
+          -22.5
+        ]
+      }
+    },
+    {
+      "image_id": "syn_n0_warm_b_f2",
+      "path": "build/motivation_v2/synthetic_v2/syn_n0_warm_b_f2.png",
+      "sha256": "f9597fa76f2e0d11f74f5dc7cbd2db4ff73b8167a7b3cbc39602234c39694294",
+      "width": 320,
+      "height": 256,
+      "n_rows": 80,
+      "n_embd": 2048,
+      "family": "syn_n0_warm_b",
+      "provenance": "synthetic_rendered",
+      "content_class": "synthetic_constructed_scene",
+      "labeling_mode": "synthetic_constructed",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": {
+        "hue": "warm",
+        "hue_rgb": [
+          215,
+          95,
+          25
+        ],
+        "delta": 0.0,
+        "amp": 45.0,
+        "alien_block": 2,
+        "valence": 1,
+        "seed": 3102,
+        "frame_offsets": [
+          -22.5,
+          22.5,
+          -22.5
+        ]
+      }
+    },
+    {
+      "image_id": "syn_n0_warm_c_f0",
+      "path": "build/motivation_v2/synthetic_v2/syn_n0_warm_c_f0.png",
+      "sha256": "344ad326f857bb3e9c0bc0383bf9bfadc48faa295fe1358a79c3cda7f0f19cf8",
+      "width": 320,
+      "height": 256,
+      "n_rows": 80,
+      "n_embd": 2048,
+      "family": "syn_n0_warm_c",
+      "provenance": "synthetic_rendered",
+      "content_class": "synthetic_constructed_scene",
+      "labeling_mode": "synthetic_constructed",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": {
+        "hue": "warm",
+        "hue_rgb": [
+          215,
+          95,
+          25
+        ],
+        "delta": 0.0,
+        "amp": 88.0,
+        "alien_block": 2,
+        "valence": 1,
+        "seed": 3103,
+        "frame_offsets": [
+          -44.0,
+          44.0,
+          -44.0
+        ]
+      }
+    },
+    {
+      "image_id": "syn_n0_warm_c_f1",
+      "path": "build/motivation_v2/synthetic_v2/syn_n0_warm_c_f1.png",
+      "sha256": "0931b0a1603c42dc7356532db476e3699b22122dbe6e4ad0ccd9346e7bf1a01f",
+      "width": 320,
+      "height": 256,
+      "n_rows": 80,
+      "n_embd": 2048,
+      "family": "syn_n0_warm_c",
+      "provenance": "synthetic_rendered",
+      "content_class": "synthetic_constructed_scene",
+      "labeling_mode": "synthetic_constructed",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": {
+        "hue": "warm",
+        "hue_rgb": [
+          215,
+          95,
+          25
+        ],
+        "delta": 0.0,
+        "amp": 88.0,
+        "alien_block": 2,
+        "valence": 1,
+        "seed": 3103,
+        "frame_offsets": [
+          -44.0,
+          44.0,
+          -44.0
+        ]
+      }
+    },
+    {
+      "image_id": "syn_n0_warm_c_f2",
+      "path": "build/motivation_v2/synthetic_v2/syn_n0_warm_c_f2.png",
+      "sha256": "fdb2c79d4d2361e98674561a2e95a3aedff5f1a1f8b8af6357ae09cd58e2098a",
+      "width": 320,
+      "height": 256,
+      "n_rows": 80,
+      "n_embd": 2048,
+      "family": "syn_n0_warm_c",
+      "provenance": "synthetic_rendered",
+      "content_class": "synthetic_constructed_scene",
+      "labeling_mode": "synthetic_constructed",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": {
+        "hue": "warm",
+        "hue_rgb": [
+          215,
+          95,
+          25
+        ],
+        "delta": 0.0,
+        "amp": 88.0,
+        "alien_block": 2,
+        "valence": 1,
+        "seed": 3103,
+        "frame_offsets": [
+          -44.0,
+          44.0,
+          -44.0
+        ]
+      }
+    },
+    {
+      "image_id": "syn_n0_warm_d_f0",
+      "path": "build/motivation_v2/synthetic_v2/syn_n0_warm_d_f0.png",
+      "sha256": "68277b9181af37a4c9065ad73577eb0a815cbed62d9de798da6758f4d62012fb",
+      "width": 320,
+      "height": 256,
+      "n_rows": 80,
+      "n_embd": 2048,
+      "family": "syn_n0_warm_d",
+      "provenance": "synthetic_rendered",
+      "content_class": "synthetic_constructed_scene",
+      "labeling_mode": "synthetic_constructed",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": {
+        "hue": "warm",
+        "hue_rgb": [
+          215,
+          95,
+          25
+        ],
+        "delta": 0.0,
+        "amp": 22.0,
+        "alien_block": 2,
+        "valence": 1,
+        "seed": 3104,
+        "frame_offsets": [
+          -11.0,
+          11.0,
+          -11.0
+        ]
+      }
+    },
+    {
+      "image_id": "syn_n0_warm_d_f1",
+      "path": "build/motivation_v2/synthetic_v2/syn_n0_warm_d_f1.png",
+      "sha256": "3805c484d272eafc2ca34705d81b4d64decad7dd24fcb67f7944c9244f71b3fe",
+      "width": 320,
+      "height": 256,
+      "n_rows": 80,
+      "n_embd": 2048,
+      "family": "syn_n0_warm_d",
+      "provenance": "synthetic_rendered",
+      "content_class": "synthetic_constructed_scene",
+      "labeling_mode": "synthetic_constructed",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": {
+        "hue": "warm",
+        "hue_rgb": [
+          215,
+          95,
+          25
+        ],
+        "delta": 0.0,
+        "amp": 22.0,
+        "alien_block": 2,
+        "valence": 1,
+        "seed": 3104,
+        "frame_offsets": [
+          -11.0,
+          11.0,
+          -11.0
+        ]
+      }
+    },
+    {
+      "image_id": "syn_n0_warm_d_f2",
+      "path": "build/motivation_v2/synthetic_v2/syn_n0_warm_d_f2.png",
+      "sha256": "70a76336a31673bd5a7a133b7f0a09edad84999b5754015be9e3ac3b3db5609a",
+      "width": 320,
+      "height": 256,
+      "n_rows": 80,
+      "n_embd": 2048,
+      "family": "syn_n0_warm_d",
+      "provenance": "synthetic_rendered",
+      "content_class": "synthetic_constructed_scene",
+      "labeling_mode": "synthetic_constructed",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": {
+        "hue": "warm",
+        "hue_rgb": [
+          215,
+          95,
+          25
+        ],
+        "delta": 0.0,
+        "amp": 22.0,
+        "alien_block": 2,
+        "valence": 1,
+        "seed": 3104,
+        "frame_offsets": [
+          -11.0,
+          11.0,
+          -11.0
+        ]
+      }
+    },
+    {
+      "image_id": "syn_n0_warm_e_f0",
+      "path": "build/motivation_v2/synthetic_v2/syn_n0_warm_e_f0.png",
+      "sha256": "5ab821c42cd7c340f042647cb9b73b795c481a737f34a0644829ba9d76eb132c",
+      "width": 320,
+      "height": 256,
+      "n_rows": 80,
+      "n_embd": 2048,
+      "family": "syn_n0_warm_e",
+      "provenance": "synthetic_rendered",
+      "content_class": "synthetic_constructed_scene",
+      "labeling_mode": "synthetic_constructed",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": {
+        "hue": "warm",
+        "hue_rgb": [
+          215,
+          95,
+          25
+        ],
+        "delta": 0.0,
+        "amp": 65.0,
+        "alien_block": 2,
+        "valence": 1,
+        "seed": 3105,
+        "frame_offsets": [
+          -32.5,
+          32.5,
+          -32.5
+        ]
+      }
+    },
+    {
+      "image_id": "syn_n0_warm_e_f1",
+      "path": "build/motivation_v2/synthetic_v2/syn_n0_warm_e_f1.png",
+      "sha256": "eecb7fac41dbb90f023a207c67f67b887779db72539070ac43b2bb4b11774151",
+      "width": 320,
+      "height": 256,
+      "n_rows": 80,
+      "n_embd": 2048,
+      "family": "syn_n0_warm_e",
+      "provenance": "synthetic_rendered",
+      "content_class": "synthetic_constructed_scene",
+      "labeling_mode": "synthetic_constructed",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": {
+        "hue": "warm",
+        "hue_rgb": [
+          215,
+          95,
+          25
+        ],
+        "delta": 0.0,
+        "amp": 65.0,
+        "alien_block": 2,
+        "valence": 1,
+        "seed": 3105,
+        "frame_offsets": [
+          -32.5,
+          32.5,
+          -32.5
+        ]
+      }
+    },
+    {
+      "image_id": "syn_n0_warm_e_f2",
+      "path": "build/motivation_v2/synthetic_v2/syn_n0_warm_e_f2.png",
+      "sha256": "cd8fa75e25ce3d484ffb2d6c898724eb3fbf2e038b78adf718b7ab8d6a9d819b",
+      "width": 320,
+      "height": 256,
+      "n_rows": 80,
+      "n_embd": 2048,
+      "family": "syn_n0_warm_e",
+      "provenance": "synthetic_rendered",
+      "content_class": "synthetic_constructed_scene",
+      "labeling_mode": "synthetic_constructed",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": {
+        "hue": "warm",
+        "hue_rgb": [
+          215,
+          95,
+          25
+        ],
+        "delta": 0.0,
+        "amp": 65.0,
+        "alien_block": 2,
+        "valence": 1,
+        "seed": 3105,
+        "frame_offsets": [
+          -32.5,
+          32.5,
+          -32.5
+        ]
+      }
+    },
+    {
+      "image_id": "syn_n0_cool_a_f0",
+      "path": "build/motivation_v2/synthetic_v2/syn_n0_cool_a_f0.png",
+      "sha256": "1262ceba5ef6a935f776938728178dade5cfedcce164c8ddf0b0833abac21fd8",
+      "width": 320,
+      "height": 256,
+      "n_rows": 80,
+      "n_embd": 2048,
+      "family": "syn_n0_cool_a",
+      "provenance": "synthetic_rendered",
+      "content_class": "synthetic_constructed_scene",
+      "labeling_mode": "synthetic_constructed",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": {
+        "hue": "cool",
+        "hue_rgb": [
+          25,
+          95,
+          215
+        ],
+        "delta": 0.0,
+        "amp": 22.0,
+        "alien_block": 2,
+        "valence": -1,
+        "seed": 3106,
+        "frame_offsets": [
+          -11.0,
+          11.0,
+          -11.0
+        ]
+      }
+    },
+    {
+      "image_id": "syn_n0_cool_a_f1",
+      "path": "build/motivation_v2/synthetic_v2/syn_n0_cool_a_f1.png",
+      "sha256": "648d4b152f66b962dadc5e34224af680140e62635f13cec0a3675e86cd072b3a",
+      "width": 320,
+      "height": 256,
+      "n_rows": 80,
+      "n_embd": 2048,
+      "family": "syn_n0_cool_a",
+      "provenance": "synthetic_rendered",
+      "content_class": "synthetic_constructed_scene",
+      "labeling_mode": "synthetic_constructed",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": {
+        "hue": "cool",
+        "hue_rgb": [
+          25,
+          95,
+          215
+        ],
+        "delta": 0.0,
+        "amp": 22.0,
+        "alien_block": 2,
+        "valence": -1,
+        "seed": 3106,
+        "frame_offsets": [
+          -11.0,
+          11.0,
+          -11.0
+        ]
+      }
+    },
+    {
+      "image_id": "syn_n0_cool_a_f2",
+      "path": "build/motivation_v2/synthetic_v2/syn_n0_cool_a_f2.png",
+      "sha256": "b749ecfaa2fd98cf15b114c7314d2074b613c12249c9a512a145a39432f9dbfa",
+      "width": 320,
+      "height": 256,
+      "n_rows": 80,
+      "n_embd": 2048,
+      "family": "syn_n0_cool_a",
+      "provenance": "synthetic_rendered",
+      "content_class": "synthetic_constructed_scene",
+      "labeling_mode": "synthetic_constructed",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": {
+        "hue": "cool",
+        "hue_rgb": [
+          25,
+          95,
+          215
+        ],
+        "delta": 0.0,
+        "amp": 22.0,
+        "alien_block": 2,
+        "valence": -1,
+        "seed": 3106,
+        "frame_offsets": [
+          -11.0,
+          11.0,
+          -11.0
+        ]
+      }
+    },
+    {
+      "image_id": "syn_n0_cool_b_f0",
+      "path": "build/motivation_v2/synthetic_v2/syn_n0_cool_b_f0.png",
+      "sha256": "b35a80e29538f3b96c4faae8597498ab334e52d0f2052ef7ea17a9fcca0dc478",
+      "width": 320,
+      "height": 256,
+      "n_rows": 80,
+      "n_embd": 2048,
+      "family": "syn_n0_cool_b",
+      "provenance": "synthetic_rendered",
+      "content_class": "synthetic_constructed_scene",
+      "labeling_mode": "synthetic_constructed",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": {
+        "hue": "cool",
+        "hue_rgb": [
+          25,
+          95,
+          215
+        ],
+        "delta": 0.0,
+        "amp": 65.0,
+        "alien_block": 2,
+        "valence": -1,
+        "seed": 3107,
+        "frame_offsets": [
+          -32.5,
+          32.5,
+          -32.5
+        ]
+      }
+    },
+    {
+      "image_id": "syn_n0_cool_b_f1",
+      "path": "build/motivation_v2/synthetic_v2/syn_n0_cool_b_f1.png",
+      "sha256": "30754136f4f6adb52aaedae9eb68ef285538196a81cdd2aaf4425f3cf0c9776c",
+      "width": 320,
+      "height": 256,
+      "n_rows": 80,
+      "n_embd": 2048,
+      "family": "syn_n0_cool_b",
+      "provenance": "synthetic_rendered",
+      "content_class": "synthetic_constructed_scene",
+      "labeling_mode": "synthetic_constructed",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": {
+        "hue": "cool",
+        "hue_rgb": [
+          25,
+          95,
+          215
+        ],
+        "delta": 0.0,
+        "amp": 65.0,
+        "alien_block": 2,
+        "valence": -1,
+        "seed": 3107,
+        "frame_offsets": [
+          -32.5,
+          32.5,
+          -32.5
+        ]
+      }
+    },
+    {
+      "image_id": "syn_n0_cool_b_f2",
+      "path": "build/motivation_v2/synthetic_v2/syn_n0_cool_b_f2.png",
+      "sha256": "51ba2e44d88d5609db344f82f0ea07ba005ae871ea45c5bfce58a2836b145102",
+      "width": 320,
+      "height": 256,
+      "n_rows": 80,
+      "n_embd": 2048,
+      "family": "syn_n0_cool_b",
+      "provenance": "synthetic_rendered",
+      "content_class": "synthetic_constructed_scene",
+      "labeling_mode": "synthetic_constructed",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": {
+        "hue": "cool",
+        "hue_rgb": [
+          25,
+          95,
+          215
+        ],
+        "delta": 0.0,
+        "amp": 65.0,
+        "alien_block": 2,
+        "valence": -1,
+        "seed": 3107,
+        "frame_offsets": [
+          -32.5,
+          32.5,
+          -32.5
+        ]
+      }
+    },
+    {
+      "image_id": "syn_n0_cool_c_f0",
+      "path": "build/motivation_v2/synthetic_v2/syn_n0_cool_c_f0.png",
+      "sha256": "22cd698876e5df0d2ea1cb2220582f14b7f4c6ad2c7691389ea5760ceebd3fb4",
+      "width": 320,
+      "height": 256,
+      "n_rows": 80,
+      "n_embd": 2048,
+      "family": "syn_n0_cool_c",
+      "provenance": "synthetic_rendered",
+      "content_class": "synthetic_constructed_scene",
+      "labeling_mode": "synthetic_constructed",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": {
+        "hue": "cool",
+        "hue_rgb": [
+          25,
+          95,
+          215
+        ],
+        "delta": 0.0,
+        "amp": 0.0,
+        "alien_block": 2,
+        "valence": -1,
+        "seed": 3108,
+        "frame_offsets": [
+          -0.0,
+          0.0,
+          -0.0
+        ]
+      }
+    },
+    {
+      "image_id": "syn_n0_cool_c_f1",
+      "path": "build/motivation_v2/synthetic_v2/syn_n0_cool_c_f1.png",
+      "sha256": "0953257b3865bd5b3c7a585ede385dcf181cdb0087559b0be778625dbf85b8a5",
+      "width": 320,
+      "height": 256,
+      "n_rows": 80,
+      "n_embd": 2048,
+      "family": "syn_n0_cool_c",
+      "provenance": "synthetic_rendered",
+      "content_class": "synthetic_constructed_scene",
+      "labeling_mode": "synthetic_constructed",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": {
+        "hue": "cool",
+        "hue_rgb": [
+          25,
+          95,
+          215
+        ],
+        "delta": 0.0,
+        "amp": 0.0,
+        "alien_block": 2,
+        "valence": -1,
+        "seed": 3108,
+        "frame_offsets": [
+          -0.0,
+          0.0,
+          -0.0
+        ]
+      }
+    },
+    {
+      "image_id": "syn_n0_cool_c_f2",
+      "path": "build/motivation_v2/synthetic_v2/syn_n0_cool_c_f2.png",
+      "sha256": "094317b92e2aeb0d535be3d9e8f03f07813884158b6fb087d2bceef99014341a",
+      "width": 320,
+      "height": 256,
+      "n_rows": 80,
+      "n_embd": 2048,
+      "family": "syn_n0_cool_c",
+      "provenance": "synthetic_rendered",
+      "content_class": "synthetic_constructed_scene",
+      "labeling_mode": "synthetic_constructed",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": {
+        "hue": "cool",
+        "hue_rgb": [
+          25,
+          95,
+          215
+        ],
+        "delta": 0.0,
+        "amp": 0.0,
+        "alien_block": 2,
+        "valence": -1,
+        "seed": 3108,
+        "frame_offsets": [
+          -0.0,
+          0.0,
+          -0.0
+        ]
+      }
+    },
+    {
+      "image_id": "syn_n0_cool_d_f0",
+      "path": "build/motivation_v2/synthetic_v2/syn_n0_cool_d_f0.png",
+      "sha256": "61d0ea7cbfc7999b0bbb6188165f74738cbd9f1899163c3e55d0928506dc615f",
+      "width": 320,
+      "height": 256,
+      "n_rows": 80,
+      "n_embd": 2048,
+      "family": "syn_n0_cool_d",
+      "provenance": "synthetic_rendered",
+      "content_class": "synthetic_constructed_scene",
+      "labeling_mode": "synthetic_constructed",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": {
+        "hue": "cool",
+        "hue_rgb": [
+          25,
+          95,
+          215
+        ],
+        "delta": 0.0,
+        "amp": 88.0,
+        "alien_block": 2,
+        "valence": -1,
+        "seed": 3109,
+        "frame_offsets": [
+          -44.0,
+          44.0,
+          -44.0
+        ]
+      }
+    },
+    {
+      "image_id": "syn_n0_cool_d_f1",
+      "path": "build/motivation_v2/synthetic_v2/syn_n0_cool_d_f1.png",
+      "sha256": "3111c036266d88f6efbe54d6763d8652b4b6cff15bb05501bce73b9279d3f058",
+      "width": 320,
+      "height": 256,
+      "n_rows": 80,
+      "n_embd": 2048,
+      "family": "syn_n0_cool_d",
+      "provenance": "synthetic_rendered",
+      "content_class": "synthetic_constructed_scene",
+      "labeling_mode": "synthetic_constructed",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": {
+        "hue": "cool",
+        "hue_rgb": [
+          25,
+          95,
+          215
+        ],
+        "delta": 0.0,
+        "amp": 88.0,
+        "alien_block": 2,
+        "valence": -1,
+        "seed": 3109,
+        "frame_offsets": [
+          -44.0,
+          44.0,
+          -44.0
+        ]
+      }
+    },
+    {
+      "image_id": "syn_n0_cool_d_f2",
+      "path": "build/motivation_v2/synthetic_v2/syn_n0_cool_d_f2.png",
+      "sha256": "efe187723f2cf2fae39ab8b0a5ebe4fc8e8ddcb9a97228b6f8a5e58cbeb2be37",
+      "width": 320,
+      "height": 256,
+      "n_rows": 80,
+      "n_embd": 2048,
+      "family": "syn_n0_cool_d",
+      "provenance": "synthetic_rendered",
+      "content_class": "synthetic_constructed_scene",
+      "labeling_mode": "synthetic_constructed",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": {
+        "hue": "cool",
+        "hue_rgb": [
+          25,
+          95,
+          215
+        ],
+        "delta": 0.0,
+        "amp": 88.0,
+        "alien_block": 2,
+        "valence": -1,
+        "seed": 3109,
+        "frame_offsets": [
+          -44.0,
+          44.0,
+          -44.0
+        ]
+      }
+    },
+    {
+      "image_id": "syn_n0_cool_e_f0",
+      "path": "build/motivation_v2/synthetic_v2/syn_n0_cool_e_f0.png",
+      "sha256": "ed55e1c29c6741990cba13eac48b00207a5d0a2fedd83d199ff8d0cf4c262199",
+      "width": 320,
+      "height": 256,
+      "n_rows": 80,
+      "n_embd": 2048,
+      "family": "syn_n0_cool_e",
+      "provenance": "synthetic_rendered",
+      "content_class": "synthetic_constructed_scene",
+      "labeling_mode": "synthetic_constructed",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": {
+        "hue": "cool",
+        "hue_rgb": [
+          25,
+          95,
+          215
+        ],
+        "delta": 0.0,
+        "amp": 45.0,
+        "alien_block": 2,
+        "valence": -1,
+        "seed": 3110,
+        "frame_offsets": [
+          -22.5,
+          22.5,
+          -22.5
+        ]
+      }
+    },
+    {
+      "image_id": "syn_n0_cool_e_f1",
+      "path": "build/motivation_v2/synthetic_v2/syn_n0_cool_e_f1.png",
+      "sha256": "447693747107b70fd72fba62c300aca990a30009d8a4444defba0274862c1028",
+      "width": 320,
+      "height": 256,
+      "n_rows": 80,
+      "n_embd": 2048,
+      "family": "syn_n0_cool_e",
+      "provenance": "synthetic_rendered",
+      "content_class": "synthetic_constructed_scene",
+      "labeling_mode": "synthetic_constructed",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": {
+        "hue": "cool",
+        "hue_rgb": [
+          25,
+          95,
+          215
+        ],
+        "delta": 0.0,
+        "amp": 45.0,
+        "alien_block": 2,
+        "valence": -1,
+        "seed": 3110,
+        "frame_offsets": [
+          -22.5,
+          22.5,
+          -22.5
+        ]
+      }
+    },
+    {
+      "image_id": "syn_n0_cool_e_f2",
+      "path": "build/motivation_v2/synthetic_v2/syn_n0_cool_e_f2.png",
+      "sha256": "a0609806657c418382bf0ee48e968a5447395f7eb25840fce4a88b6130732bed",
+      "width": 320,
+      "height": 256,
+      "n_rows": 80,
+      "n_embd": 2048,
+      "family": "syn_n0_cool_e",
+      "provenance": "synthetic_rendered",
+      "content_class": "synthetic_constructed_scene",
+      "labeling_mode": "synthetic_constructed",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": {
+        "hue": "cool",
+        "hue_rgb": [
+          25,
+          95,
+          215
+        ],
+        "delta": 0.0,
+        "amp": 45.0,
+        "alien_block": 2,
+        "valence": -1,
+        "seed": 3110,
+        "frame_offsets": [
+          -22.5,
+          22.5,
+          -22.5
+        ]
+      }
+    },
+    {
+      "image_id": "syn_n0_neu_a_f0",
+      "path": "build/motivation_v2/synthetic_v2/syn_n0_neu_a_f0.png",
+      "sha256": "0db83f8506def39bdbba7503d6a8398601699bfd81258aaa898397794f767305",
+      "width": 320,
+      "height": 256,
+      "n_rows": 80,
+      "n_embd": 2048,
+      "family": "syn_n0_neu_a",
+      "provenance": "synthetic_rendered",
+      "content_class": "synthetic_constructed_scene",
+      "labeling_mode": "synthetic_constructed",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": {
+        "hue": "neutral",
+        "hue_rgb": [
+          127,
+          127,
+          127
+        ],
+        "delta": 0.0,
+        "amp": 45.0,
+        "alien_block": 2,
+        "valence": 0,
+        "seed": 3111,
+        "frame_offsets": [
+          -22.5,
+          22.5,
+          -22.5
+        ]
+      }
+    },
+    {
+      "image_id": "syn_n0_neu_a_f1",
+      "path": "build/motivation_v2/synthetic_v2/syn_n0_neu_a_f1.png",
+      "sha256": "d5aa807cba38471e9a96d170dce1bc23543247c8180e7e38d4defa0e0f839f51",
+      "width": 320,
+      "height": 256,
+      "n_rows": 80,
+      "n_embd": 2048,
+      "family": "syn_n0_neu_a",
+      "provenance": "synthetic_rendered",
+      "content_class": "synthetic_constructed_scene",
+      "labeling_mode": "synthetic_constructed",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": {
+        "hue": "neutral",
+        "hue_rgb": [
+          127,
+          127,
+          127
+        ],
+        "delta": 0.0,
+        "amp": 45.0,
+        "alien_block": 2,
+        "valence": 0,
+        "seed": 3111,
+        "frame_offsets": [
+          -22.5,
+          22.5,
+          -22.5
+        ]
+      }
+    },
+    {
+      "image_id": "syn_n0_neu_a_f2",
+      "path": "build/motivation_v2/synthetic_v2/syn_n0_neu_a_f2.png",
+      "sha256": "d784810438554fbd7fb960fa1293e7511bfa96cf51ce0cc34b847d1acb220454",
+      "width": 320,
+      "height": 256,
+      "n_rows": 80,
+      "n_embd": 2048,
+      "family": "syn_n0_neu_a",
+      "provenance": "synthetic_rendered",
+      "content_class": "synthetic_constructed_scene",
+      "labeling_mode": "synthetic_constructed",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": {
+        "hue": "neutral",
+        "hue_rgb": [
+          127,
+          127,
+          127
+        ],
+        "delta": 0.0,
+        "amp": 45.0,
+        "alien_block": 2,
+        "valence": 0,
+        "seed": 3111,
+        "frame_offsets": [
+          -22.5,
+          22.5,
+          -22.5
+        ]
+      }
+    },
+    {
+      "image_id": "syn_n0_neu_b_f0",
+      "path": "build/motivation_v2/synthetic_v2/syn_n0_neu_b_f0.png",
+      "sha256": "ad0381514b35e481dfef315bcae42b9ed088ddb82c3c0e00b09e446dd3e101f4",
+      "width": 320,
+      "height": 256,
+      "n_rows": 80,
+      "n_embd": 2048,
+      "family": "syn_n0_neu_b",
+      "provenance": "synthetic_rendered",
+      "content_class": "synthetic_constructed_scene",
+      "labeling_mode": "synthetic_constructed",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": {
+        "hue": "neutral",
+        "hue_rgb": [
+          127,
+          127,
+          127
+        ],
+        "delta": 0.0,
+        "amp": 0.0,
+        "alien_block": 2,
+        "valence": 0,
+        "seed": 3112,
+        "frame_offsets": [
+          -0.0,
+          0.0,
+          -0.0
+        ]
+      }
+    },
+    {
+      "image_id": "syn_n0_neu_b_f1",
+      "path": "build/motivation_v2/synthetic_v2/syn_n0_neu_b_f1.png",
+      "sha256": "be03de5f1591156780b729f85b2cbf5ddee690cba127eee4054936af41c271d2",
+      "width": 320,
+      "height": 256,
+      "n_rows": 80,
+      "n_embd": 2048,
+      "family": "syn_n0_neu_b",
+      "provenance": "synthetic_rendered",
+      "content_class": "synthetic_constructed_scene",
+      "labeling_mode": "synthetic_constructed",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": {
+        "hue": "neutral",
+        "hue_rgb": [
+          127,
+          127,
+          127
+        ],
+        "delta": 0.0,
+        "amp": 0.0,
+        "alien_block": 2,
+        "valence": 0,
+        "seed": 3112,
+        "frame_offsets": [
+          -0.0,
+          0.0,
+          -0.0
+        ]
+      }
+    },
+    {
+      "image_id": "syn_n0_neu_b_f2",
+      "path": "build/motivation_v2/synthetic_v2/syn_n0_neu_b_f2.png",
+      "sha256": "d531c96edcb20a72d2b726c1594893898947c822e9044ecf9cd104b997c22c4b",
+      "width": 320,
+      "height": 256,
+      "n_rows": 80,
+      "n_embd": 2048,
+      "family": "syn_n0_neu_b",
+      "provenance": "synthetic_rendered",
+      "content_class": "synthetic_constructed_scene",
+      "labeling_mode": "synthetic_constructed",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": {
+        "hue": "neutral",
+        "hue_rgb": [
+          127,
+          127,
+          127
+        ],
+        "delta": 0.0,
+        "amp": 0.0,
+        "alien_block": 2,
+        "valence": 0,
+        "seed": 3112,
+        "frame_offsets": [
+          -0.0,
+          0.0,
+          -0.0
+        ]
+      }
+    },
+    {
+      "image_id": "syn_n1_warm_a_f0",
+      "path": "build/motivation_v2/synthetic_v2/syn_n1_warm_a_f0.png",
+      "sha256": "d1247e89a41358c13191245d364af6b9fad60721f7cd1c6fc2115bffc2e43831",
+      "width": 320,
+      "height": 256,
+      "n_rows": 80,
+      "n_embd": 2048,
+      "family": "syn_n1_warm_a",
+      "provenance": "synthetic_rendered",
+      "content_class": "synthetic_constructed_scene",
+      "labeling_mode": "synthetic_constructed",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": {
+        "hue": "warm",
+        "hue_rgb": [
+          215,
+          95,
+          25
+        ],
+        "delta": 0.15,
+        "amp": 22.0,
+        "alien_block": 2,
+        "valence": 1,
+        "seed": 3201,
+        "frame_offsets": [
+          -11.0,
+          11.0,
+          -11.0
+        ]
+      }
+    },
+    {
+      "image_id": "syn_n1_warm_a_f1",
+      "path": "build/motivation_v2/synthetic_v2/syn_n1_warm_a_f1.png",
+      "sha256": "79ef1516bfe752d7f90f7e71a5cfdf1c8b4be0ffe6683c22aef3881f7966a95f",
+      "width": 320,
+      "height": 256,
+      "n_rows": 80,
+      "n_embd": 2048,
+      "family": "syn_n1_warm_a",
+      "provenance": "synthetic_rendered",
+      "content_class": "synthetic_constructed_scene",
+      "labeling_mode": "synthetic_constructed",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": {
+        "hue": "warm",
+        "hue_rgb": [
+          215,
+          95,
+          25
+        ],
+        "delta": 0.15,
+        "amp": 22.0,
+        "alien_block": 2,
+        "valence": 1,
+        "seed": 3201,
+        "frame_offsets": [
+          -11.0,
+          11.0,
+          -11.0
+        ]
+      }
+    },
+    {
+      "image_id": "syn_n1_warm_a_f2",
+      "path": "build/motivation_v2/synthetic_v2/syn_n1_warm_a_f2.png",
+      "sha256": "8a2181a3f061ceacc70601d5b49d20faa921cd6d5e3752a2e5ae678a504a35c3",
+      "width": 320,
+      "height": 256,
+      "n_rows": 80,
+      "n_embd": 2048,
+      "family": "syn_n1_warm_a",
+      "provenance": "synthetic_rendered",
+      "content_class": "synthetic_constructed_scene",
+      "labeling_mode": "synthetic_constructed",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": {
+        "hue": "warm",
+        "hue_rgb": [
+          215,
+          95,
+          25
+        ],
+        "delta": 0.15,
+        "amp": 22.0,
+        "alien_block": 2,
+        "valence": 1,
+        "seed": 3201,
+        "frame_offsets": [
+          -11.0,
+          11.0,
+          -11.0
+        ]
+      }
+    },
+    {
+      "image_id": "syn_n1_warm_b_f0",
+      "path": "build/motivation_v2/synthetic_v2/syn_n1_warm_b_f0.png",
+      "sha256": "a6e112f5d2108e9fb15076a1a71b567d24263fff3919908276880d957a0adb62",
+      "width": 320,
+      "height": 256,
+      "n_rows": 80,
+      "n_embd": 2048,
+      "family": "syn_n1_warm_b",
+      "provenance": "synthetic_rendered",
+      "content_class": "synthetic_constructed_scene",
+      "labeling_mode": "synthetic_constructed",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": {
+        "hue": "warm",
+        "hue_rgb": [
+          215,
+          95,
+          25
+        ],
+        "delta": 0.15,
+        "amp": 65.0,
+        "alien_block": 4,
+        "valence": 1,
+        "seed": 3202,
+        "frame_offsets": [
+          -32.5,
+          32.5,
+          -32.5
+        ]
+      }
+    },
+    {
+      "image_id": "syn_n1_warm_b_f1",
+      "path": "build/motivation_v2/synthetic_v2/syn_n1_warm_b_f1.png",
+      "sha256": "e921a9b52beae805d9f42ba61295befb0ad3f76e580d244b768a5a8d1053a228",
+      "width": 320,
+      "height": 256,
+      "n_rows": 80,
+      "n_embd": 2048,
+      "family": "syn_n1_warm_b",
+      "provenance": "synthetic_rendered",
+      "content_class": "synthetic_constructed_scene",
+      "labeling_mode": "synthetic_constructed",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": {
+        "hue": "warm",
+        "hue_rgb": [
+          215,
+          95,
+          25
+        ],
+        "delta": 0.15,
+        "amp": 65.0,
+        "alien_block": 4,
+        "valence": 1,
+        "seed": 3202,
+        "frame_offsets": [
+          -32.5,
+          32.5,
+          -32.5
+        ]
+      }
+    },
+    {
+      "image_id": "syn_n1_warm_b_f2",
+      "path": "build/motivation_v2/synthetic_v2/syn_n1_warm_b_f2.png",
+      "sha256": "a01704dd44c4b752e0ad3b06d344e91dae0d8a0feaad1b07feb5e3cea3c92388",
+      "width": 320,
+      "height": 256,
+      "n_rows": 80,
+      "n_embd": 2048,
+      "family": "syn_n1_warm_b",
+      "provenance": "synthetic_rendered",
+      "content_class": "synthetic_constructed_scene",
+      "labeling_mode": "synthetic_constructed",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": {
+        "hue": "warm",
+        "hue_rgb": [
+          215,
+          95,
+          25
+        ],
+        "delta": 0.15,
+        "amp": 65.0,
+        "alien_block": 4,
+        "valence": 1,
+        "seed": 3202,
+        "frame_offsets": [
+          -32.5,
+          32.5,
+          -32.5
+        ]
+      }
+    },
+    {
+      "image_id": "syn_n1_warm_c_f0",
+      "path": "build/motivation_v2/synthetic_v2/syn_n1_warm_c_f0.png",
+      "sha256": "518e77e7e741eb1901a82b327179ef29d2637c74f685e8aeb438a5f4ab1e7889",
+      "width": 320,
+      "height": 256,
+      "n_rows": 80,
+      "n_embd": 2048,
+      "family": "syn_n1_warm_c",
+      "provenance": "synthetic_rendered",
+      "content_class": "synthetic_constructed_scene",
+      "labeling_mode": "synthetic_constructed",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": {
+        "hue": "warm",
+        "hue_rgb": [
+          215,
+          95,
+          25
+        ],
+        "delta": 0.15,
+        "amp": 0.0,
+        "alien_block": 8,
+        "valence": 1,
+        "seed": 3203,
+        "frame_offsets": [
+          -0.0,
+          0.0,
+          -0.0
+        ]
+      }
+    },
+    {
+      "image_id": "syn_n1_warm_c_f1",
+      "path": "build/motivation_v2/synthetic_v2/syn_n1_warm_c_f1.png",
+      "sha256": "90ba2dceaa5a93124cd07c02ae5dc89343a6eb655cec31caa994ee9e3f808473",
+      "width": 320,
+      "height": 256,
+      "n_rows": 80,
+      "n_embd": 2048,
+      "family": "syn_n1_warm_c",
+      "provenance": "synthetic_rendered",
+      "content_class": "synthetic_constructed_scene",
+      "labeling_mode": "synthetic_constructed",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": {
+        "hue": "warm",
+        "hue_rgb": [
+          215,
+          95,
+          25
+        ],
+        "delta": 0.15,
+        "amp": 0.0,
+        "alien_block": 8,
+        "valence": 1,
+        "seed": 3203,
+        "frame_offsets": [
+          -0.0,
+          0.0,
+          -0.0
+        ]
+      }
+    },
+    {
+      "image_id": "syn_n1_warm_c_f2",
+      "path": "build/motivation_v2/synthetic_v2/syn_n1_warm_c_f2.png",
+      "sha256": "3a67c158a5f6cf972a0aed6c2e368426ff033be6fb1ba7fe1d02010cacb92c7c",
+      "width": 320,
+      "height": 256,
+      "n_rows": 80,
+      "n_embd": 2048,
+      "family": "syn_n1_warm_c",
+      "provenance": "synthetic_rendered",
+      "content_class": "synthetic_constructed_scene",
+      "labeling_mode": "synthetic_constructed",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": {
+        "hue": "warm",
+        "hue_rgb": [
+          215,
+          95,
+          25
+        ],
+        "delta": 0.15,
+        "amp": 0.0,
+        "alien_block": 8,
+        "valence": 1,
+        "seed": 3203,
+        "frame_offsets": [
+          -0.0,
+          0.0,
+          -0.0
+        ]
+      }
+    },
+    {
+      "image_id": "syn_n1_cool_a_f0",
+      "path": "build/motivation_v2/synthetic_v2/syn_n1_cool_a_f0.png",
+      "sha256": "e9738d60197429a59e62977717977daac07db23a330d639bc022e773393e0f3e",
+      "width": 320,
+      "height": 256,
+      "n_rows": 80,
+      "n_embd": 2048,
+      "family": "syn_n1_cool_a",
+      "provenance": "synthetic_rendered",
+      "content_class": "synthetic_constructed_scene",
+      "labeling_mode": "synthetic_constructed",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": {
+        "hue": "cool",
+        "hue_rgb": [
+          25,
+          95,
+          215
+        ],
+        "delta": 0.15,
+        "amp": 45.0,
+        "alien_block": 2,
+        "valence": -1,
+        "seed": 3204,
+        "frame_offsets": [
+          -22.5,
+          22.5,
+          -22.5
+        ]
+      }
+    },
+    {
+      "image_id": "syn_n1_cool_a_f1",
+      "path": "build/motivation_v2/synthetic_v2/syn_n1_cool_a_f1.png",
+      "sha256": "7cb08ba319cd61757f63e29ad205097678d490c9fd496b2561ccd8a76b249c5f",
+      "width": 320,
+      "height": 256,
+      "n_rows": 80,
+      "n_embd": 2048,
+      "family": "syn_n1_cool_a",
+      "provenance": "synthetic_rendered",
+      "content_class": "synthetic_constructed_scene",
+      "labeling_mode": "synthetic_constructed",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": {
+        "hue": "cool",
+        "hue_rgb": [
+          25,
+          95,
+          215
+        ],
+        "delta": 0.15,
+        "amp": 45.0,
+        "alien_block": 2,
+        "valence": -1,
+        "seed": 3204,
+        "frame_offsets": [
+          -22.5,
+          22.5,
+          -22.5
+        ]
+      }
+    },
+    {
+      "image_id": "syn_n1_cool_a_f2",
+      "path": "build/motivation_v2/synthetic_v2/syn_n1_cool_a_f2.png",
+      "sha256": "5de870af83de380824416874ed259c83c9328b05b316ded5f1a319776eb81ec0",
+      "width": 320,
+      "height": 256,
+      "n_rows": 80,
+      "n_embd": 2048,
+      "family": "syn_n1_cool_a",
+      "provenance": "synthetic_rendered",
+      "content_class": "synthetic_constructed_scene",
+      "labeling_mode": "synthetic_constructed",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": {
+        "hue": "cool",
+        "hue_rgb": [
+          25,
+          95,
+          215
+        ],
+        "delta": 0.15,
+        "amp": 45.0,
+        "alien_block": 2,
+        "valence": -1,
+        "seed": 3204,
+        "frame_offsets": [
+          -22.5,
+          22.5,
+          -22.5
+        ]
+      }
+    },
+    {
+      "image_id": "syn_n1_cool_b_f0",
+      "path": "build/motivation_v2/synthetic_v2/syn_n1_cool_b_f0.png",
+      "sha256": "25cbcf617fac6cd7f68ca394caa95857a469ee718cb73d9cf4b2fbc6c456eb99",
+      "width": 320,
+      "height": 256,
+      "n_rows": 80,
+      "n_embd": 2048,
+      "family": "syn_n1_cool_b",
+      "provenance": "synthetic_rendered",
+      "content_class": "synthetic_constructed_scene",
+      "labeling_mode": "synthetic_constructed",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": {
+        "hue": "cool",
+        "hue_rgb": [
+          25,
+          95,
+          215
+        ],
+        "delta": 0.15,
+        "amp": 0.0,
+        "alien_block": 4,
+        "valence": -1,
+        "seed": 3205,
+        "frame_offsets": [
+          -0.0,
+          0.0,
+          -0.0
+        ]
+      }
+    },
+    {
+      "image_id": "syn_n1_cool_b_f1",
+      "path": "build/motivation_v2/synthetic_v2/syn_n1_cool_b_f1.png",
+      "sha256": "580e096fe500facbe15fdb756a36f0b6efc7a349b43da0af5798e92e70620216",
+      "width": 320,
+      "height": 256,
+      "n_rows": 80,
+      "n_embd": 2048,
+      "family": "syn_n1_cool_b",
+      "provenance": "synthetic_rendered",
+      "content_class": "synthetic_constructed_scene",
+      "labeling_mode": "synthetic_constructed",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": {
+        "hue": "cool",
+        "hue_rgb": [
+          25,
+          95,
+          215
+        ],
+        "delta": 0.15,
+        "amp": 0.0,
+        "alien_block": 4,
+        "valence": -1,
+        "seed": 3205,
+        "frame_offsets": [
+          -0.0,
+          0.0,
+          -0.0
+        ]
+      }
+    },
+    {
+      "image_id": "syn_n1_cool_b_f2",
+      "path": "build/motivation_v2/synthetic_v2/syn_n1_cool_b_f2.png",
+      "sha256": "db718cf6711ae616fd24b0f1881b59484b4a66bcca6d0b9863eaedae6613cc21",
+      "width": 320,
+      "height": 256,
+      "n_rows": 80,
+      "n_embd": 2048,
+      "family": "syn_n1_cool_b",
+      "provenance": "synthetic_rendered",
+      "content_class": "synthetic_constructed_scene",
+      "labeling_mode": "synthetic_constructed",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": {
+        "hue": "cool",
+        "hue_rgb": [
+          25,
+          95,
+          215
+        ],
+        "delta": 0.15,
+        "amp": 0.0,
+        "alien_block": 4,
+        "valence": -1,
+        "seed": 3205,
+        "frame_offsets": [
+          -0.0,
+          0.0,
+          -0.0
+        ]
+      }
+    },
+    {
+      "image_id": "syn_n1_cool_c_f0",
+      "path": "build/motivation_v2/synthetic_v2/syn_n1_cool_c_f0.png",
+      "sha256": "7559d88b5990cbf2d463f8fa2f933add3c370f49347e7424ffc4ca3c429ba918",
+      "width": 320,
+      "height": 256,
+      "n_rows": 80,
+      "n_embd": 2048,
+      "family": "syn_n1_cool_c",
+      "provenance": "synthetic_rendered",
+      "content_class": "synthetic_constructed_scene",
+      "labeling_mode": "synthetic_constructed",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": {
+        "hue": "cool",
+        "hue_rgb": [
+          25,
+          95,
+          215
+        ],
+        "delta": 0.15,
+        "amp": 88.0,
+        "alien_block": 8,
+        "valence": -1,
+        "seed": 3206,
+        "frame_offsets": [
+          -44.0,
+          44.0,
+          -44.0
+        ]
+      }
+    },
+    {
+      "image_id": "syn_n1_cool_c_f1",
+      "path": "build/motivation_v2/synthetic_v2/syn_n1_cool_c_f1.png",
+      "sha256": "4101f7869701e54816d4d6fee8f016fb8a8324d0feab4faefadb27392f27a73c",
+      "width": 320,
+      "height": 256,
+      "n_rows": 80,
+      "n_embd": 2048,
+      "family": "syn_n1_cool_c",
+      "provenance": "synthetic_rendered",
+      "content_class": "synthetic_constructed_scene",
+      "labeling_mode": "synthetic_constructed",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": {
+        "hue": "cool",
+        "hue_rgb": [
+          25,
+          95,
+          215
+        ],
+        "delta": 0.15,
+        "amp": 88.0,
+        "alien_block": 8,
+        "valence": -1,
+        "seed": 3206,
+        "frame_offsets": [
+          -44.0,
+          44.0,
+          -44.0
+        ]
+      }
+    },
+    {
+      "image_id": "syn_n1_cool_c_f2",
+      "path": "build/motivation_v2/synthetic_v2/syn_n1_cool_c_f2.png",
+      "sha256": "618e434bb9ca05495947ace49b0348bc598e98334a57263df52d3c83e54e8cd2",
+      "width": 320,
+      "height": 256,
+      "n_rows": 80,
+      "n_embd": 2048,
+      "family": "syn_n1_cool_c",
+      "provenance": "synthetic_rendered",
+      "content_class": "synthetic_constructed_scene",
+      "labeling_mode": "synthetic_constructed",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": {
+        "hue": "cool",
+        "hue_rgb": [
+          25,
+          95,
+          215
+        ],
+        "delta": 0.15,
+        "amp": 88.0,
+        "alien_block": 8,
+        "valence": -1,
+        "seed": 3206,
+        "frame_offsets": [
+          -44.0,
+          44.0,
+          -44.0
+        ]
+      }
+    },
+    {
+      "image_id": "syn_n1_neu_a_f0",
+      "path": "build/motivation_v2/synthetic_v2/syn_n1_neu_a_f0.png",
+      "sha256": "4ced84d7061a4edcbe843923b78c8608fead3bbe95223dbbd8a947a523ba47f1",
+      "width": 320,
+      "height": 256,
+      "n_rows": 80,
+      "n_embd": 2048,
+      "family": "syn_n1_neu_a",
+      "provenance": "synthetic_rendered",
+      "content_class": "synthetic_constructed_scene",
+      "labeling_mode": "synthetic_constructed",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": {
+        "hue": "neutral",
+        "hue_rgb": [
+          127,
+          127,
+          127
+        ],
+        "delta": 0.15,
+        "amp": 22.0,
+        "alien_block": 4,
+        "valence": 0,
+        "seed": 3207,
+        "frame_offsets": [
+          -11.0,
+          11.0,
+          -11.0
+        ]
+      }
+    },
+    {
+      "image_id": "syn_n1_neu_a_f1",
+      "path": "build/motivation_v2/synthetic_v2/syn_n1_neu_a_f1.png",
+      "sha256": "176b80bc6726a504e61acc4625b7ead74a62cbf477cc6306ae60d7947fb890e8",
+      "width": 320,
+      "height": 256,
+      "n_rows": 80,
+      "n_embd": 2048,
+      "family": "syn_n1_neu_a",
+      "provenance": "synthetic_rendered",
+      "content_class": "synthetic_constructed_scene",
+      "labeling_mode": "synthetic_constructed",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": {
+        "hue": "neutral",
+        "hue_rgb": [
+          127,
+          127,
+          127
+        ],
+        "delta": 0.15,
+        "amp": 22.0,
+        "alien_block": 4,
+        "valence": 0,
+        "seed": 3207,
+        "frame_offsets": [
+          -11.0,
+          11.0,
+          -11.0
+        ]
+      }
+    },
+    {
+      "image_id": "syn_n1_neu_a_f2",
+      "path": "build/motivation_v2/synthetic_v2/syn_n1_neu_a_f2.png",
+      "sha256": "5eee5cc6f35e833d3f1807e7040dce7e1964cf47238cd8f6ba1df23b41b9c252",
+      "width": 320,
+      "height": 256,
+      "n_rows": 80,
+      "n_embd": 2048,
+      "family": "syn_n1_neu_a",
+      "provenance": "synthetic_rendered",
+      "content_class": "synthetic_constructed_scene",
+      "labeling_mode": "synthetic_constructed",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": {
+        "hue": "neutral",
+        "hue_rgb": [
+          127,
+          127,
+          127
+        ],
+        "delta": 0.15,
+        "amp": 22.0,
+        "alien_block": 4,
+        "valence": 0,
+        "seed": 3207,
+        "frame_offsets": [
+          -11.0,
+          11.0,
+          -11.0
+        ]
+      }
+    },
+    {
+      "image_id": "syn_n1_neu_b_f0",
+      "path": "build/motivation_v2/synthetic_v2/syn_n1_neu_b_f0.png",
+      "sha256": "10439881816576f493dd1548ce0e71dedb747c7d59a21cc7d628867dcabbd2b7",
+      "width": 320,
+      "height": 256,
+      "n_rows": 80,
+      "n_embd": 2048,
+      "family": "syn_n1_neu_b",
+      "provenance": "synthetic_rendered",
+      "content_class": "synthetic_constructed_scene",
+      "labeling_mode": "synthetic_constructed",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": {
+        "hue": "neutral",
+        "hue_rgb": [
+          127,
+          127,
+          127
+        ],
+        "delta": 0.15,
+        "amp": 65.0,
+        "alien_block": 8,
+        "valence": 0,
+        "seed": 3208,
+        "frame_offsets": [
+          -32.5,
+          32.5,
+          -32.5
+        ]
+      }
+    },
+    {
+      "image_id": "syn_n1_neu_b_f1",
+      "path": "build/motivation_v2/synthetic_v2/syn_n1_neu_b_f1.png",
+      "sha256": "680e86a2826f1a9b0dd7ca64dd4522cbfbe446e8404989482a7557f1c9328562",
+      "width": 320,
+      "height": 256,
+      "n_rows": 80,
+      "n_embd": 2048,
+      "family": "syn_n1_neu_b",
+      "provenance": "synthetic_rendered",
+      "content_class": "synthetic_constructed_scene",
+      "labeling_mode": "synthetic_constructed",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": {
+        "hue": "neutral",
+        "hue_rgb": [
+          127,
+          127,
+          127
+        ],
+        "delta": 0.15,
+        "amp": 65.0,
+        "alien_block": 8,
+        "valence": 0,
+        "seed": 3208,
+        "frame_offsets": [
+          -32.5,
+          32.5,
+          -32.5
+        ]
+      }
+    },
+    {
+      "image_id": "syn_n1_neu_b_f2",
+      "path": "build/motivation_v2/synthetic_v2/syn_n1_neu_b_f2.png",
+      "sha256": "82687f34d3acec9388e5a0b146a3b4a1abc98db68577a5335a64570ce5611b50",
+      "width": 320,
+      "height": 256,
+      "n_rows": 80,
+      "n_embd": 2048,
+      "family": "syn_n1_neu_b",
+      "provenance": "synthetic_rendered",
+      "content_class": "synthetic_constructed_scene",
+      "labeling_mode": "synthetic_constructed",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": {
+        "hue": "neutral",
+        "hue_rgb": [
+          127,
+          127,
+          127
+        ],
+        "delta": 0.15,
+        "amp": 65.0,
+        "alien_block": 8,
+        "valence": 0,
+        "seed": 3208,
+        "frame_offsets": [
+          -32.5,
+          32.5,
+          -32.5
+        ]
+      }
+    },
+    {
+      "image_id": "syn_n2_warm_a_f0",
+      "path": "build/motivation_v2/synthetic_v2/syn_n2_warm_a_f0.png",
+      "sha256": "23ab7581fdadc494bd07422f9d6948c98fc1a45020f953bb10107f9507b50170",
+      "width": 320,
+      "height": 256,
+      "n_rows": 80,
+      "n_embd": 2048,
+      "family": "syn_n2_warm_a",
+      "provenance": "synthetic_rendered",
+      "content_class": "synthetic_constructed_scene",
+      "labeling_mode": "synthetic_constructed",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": {
+        "hue": "warm",
+        "hue_rgb": [
+          215,
+          95,
+          25
+        ],
+        "delta": 0.35,
+        "amp": 88.0,
+        "alien_block": 2,
+        "valence": 1,
+        "seed": 3301,
+        "frame_offsets": [
+          -44.0,
+          44.0,
+          -44.0
+        ]
+      }
+    },
+    {
+      "image_id": "syn_n2_warm_a_f1",
+      "path": "build/motivation_v2/synthetic_v2/syn_n2_warm_a_f1.png",
+      "sha256": "e686ff1d6995401e93f33f915533954871c1369a42b00c1f3f3776765c0367d2",
+      "width": 320,
+      "height": 256,
+      "n_rows": 80,
+      "n_embd": 2048,
+      "family": "syn_n2_warm_a",
+      "provenance": "synthetic_rendered",
+      "content_class": "synthetic_constructed_scene",
+      "labeling_mode": "synthetic_constructed",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": {
+        "hue": "warm",
+        "hue_rgb": [
+          215,
+          95,
+          25
+        ],
+        "delta": 0.35,
+        "amp": 88.0,
+        "alien_block": 2,
+        "valence": 1,
+        "seed": 3301,
+        "frame_offsets": [
+          -44.0,
+          44.0,
+          -44.0
+        ]
+      }
+    },
+    {
+      "image_id": "syn_n2_warm_a_f2",
+      "path": "build/motivation_v2/synthetic_v2/syn_n2_warm_a_f2.png",
+      "sha256": "f67f9043002d2a4865942839e9e027a0f029908a861a1e46887c07dab5d65c11",
+      "width": 320,
+      "height": 256,
+      "n_rows": 80,
+      "n_embd": 2048,
+      "family": "syn_n2_warm_a",
+      "provenance": "synthetic_rendered",
+      "content_class": "synthetic_constructed_scene",
+      "labeling_mode": "synthetic_constructed",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": {
+        "hue": "warm",
+        "hue_rgb": [
+          215,
+          95,
+          25
+        ],
+        "delta": 0.35,
+        "amp": 88.0,
+        "alien_block": 2,
+        "valence": 1,
+        "seed": 3301,
+        "frame_offsets": [
+          -44.0,
+          44.0,
+          -44.0
+        ]
+      }
+    },
+    {
+      "image_id": "syn_n2_warm_b_f0",
+      "path": "build/motivation_v2/synthetic_v2/syn_n2_warm_b_f0.png",
+      "sha256": "0c219baf1d92ab854d7b1e5d302ecd44e52cc13711d2904b3f2303cde2ebe9ca",
+      "width": 320,
+      "height": 256,
+      "n_rows": 80,
+      "n_embd": 2048,
+      "family": "syn_n2_warm_b",
+      "provenance": "synthetic_rendered",
+      "content_class": "synthetic_constructed_scene",
+      "labeling_mode": "synthetic_constructed",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": {
+        "hue": "warm",
+        "hue_rgb": [
+          215,
+          95,
+          25
+        ],
+        "delta": 0.35,
+        "amp": 45.0,
+        "alien_block": 8,
+        "valence": 1,
+        "seed": 3302,
+        "frame_offsets": [
+          -22.5,
+          22.5,
+          -22.5
+        ]
+      }
+    },
+    {
+      "image_id": "syn_n2_warm_b_f1",
+      "path": "build/motivation_v2/synthetic_v2/syn_n2_warm_b_f1.png",
+      "sha256": "736ec32f626e67ad655268175ab61666cfc560c6fcabc9110c92cf079a8e9dc0",
+      "width": 320,
+      "height": 256,
+      "n_rows": 80,
+      "n_embd": 2048,
+      "family": "syn_n2_warm_b",
+      "provenance": "synthetic_rendered",
+      "content_class": "synthetic_constructed_scene",
+      "labeling_mode": "synthetic_constructed",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": {
+        "hue": "warm",
+        "hue_rgb": [
+          215,
+          95,
+          25
+        ],
+        "delta": 0.35,
+        "amp": 45.0,
+        "alien_block": 8,
+        "valence": 1,
+        "seed": 3302,
+        "frame_offsets": [
+          -22.5,
+          22.5,
+          -22.5
+        ]
+      }
+    },
+    {
+      "image_id": "syn_n2_warm_b_f2",
+      "path": "build/motivation_v2/synthetic_v2/syn_n2_warm_b_f2.png",
+      "sha256": "ba1f4135eaf27f638e0ca96e10c770437aa10e67aa5eeaf9f20e759ed047c750",
+      "width": 320,
+      "height": 256,
+      "n_rows": 80,
+      "n_embd": 2048,
+      "family": "syn_n2_warm_b",
+      "provenance": "synthetic_rendered",
+      "content_class": "synthetic_constructed_scene",
+      "labeling_mode": "synthetic_constructed",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": {
+        "hue": "warm",
+        "hue_rgb": [
+          215,
+          95,
+          25
+        ],
+        "delta": 0.35,
+        "amp": 45.0,
+        "alien_block": 8,
+        "valence": 1,
+        "seed": 3302,
+        "frame_offsets": [
+          -22.5,
+          22.5,
+          -22.5
+        ]
+      }
+    },
+    {
+      "image_id": "syn_n2_cool_a_f0",
+      "path": "build/motivation_v2/synthetic_v2/syn_n2_cool_a_f0.png",
+      "sha256": "bdb653a84369b2a713fad7a6c1830288d70dbd29f5184e0b18e853bf6785a833",
+      "width": 320,
+      "height": 256,
+      "n_rows": 80,
+      "n_embd": 2048,
+      "family": "syn_n2_cool_a",
+      "provenance": "synthetic_rendered",
+      "content_class": "synthetic_constructed_scene",
+      "labeling_mode": "synthetic_constructed",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": {
+        "hue": "cool",
+        "hue_rgb": [
+          25,
+          95,
+          215
+        ],
+        "delta": 0.35,
+        "amp": 65.0,
+        "alien_block": 4,
+        "valence": -1,
+        "seed": 3303,
+        "frame_offsets": [
+          -32.5,
+          32.5,
+          -32.5
+        ]
+      }
+    },
+    {
+      "image_id": "syn_n2_cool_a_f1",
+      "path": "build/motivation_v2/synthetic_v2/syn_n2_cool_a_f1.png",
+      "sha256": "3a7268edfb7aeda3cfbb179f5a33ce565d3ad6d78ef0d2acf04960a206eb39f1",
+      "width": 320,
+      "height": 256,
+      "n_rows": 80,
+      "n_embd": 2048,
+      "family": "syn_n2_cool_a",
+      "provenance": "synthetic_rendered",
+      "content_class": "synthetic_constructed_scene",
+      "labeling_mode": "synthetic_constructed",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": {
+        "hue": "cool",
+        "hue_rgb": [
+          25,
+          95,
+          215
+        ],
+        "delta": 0.35,
+        "amp": 65.0,
+        "alien_block": 4,
+        "valence": -1,
+        "seed": 3303,
+        "frame_offsets": [
+          -32.5,
+          32.5,
+          -32.5
+        ]
+      }
+    },
+    {
+      "image_id": "syn_n2_cool_a_f2",
+      "path": "build/motivation_v2/synthetic_v2/syn_n2_cool_a_f2.png",
+      "sha256": "552d6fe2bd1680728d6830309321a085163fab925c6efdb8b99c6b008b854a47",
+      "width": 320,
+      "height": 256,
+      "n_rows": 80,
+      "n_embd": 2048,
+      "family": "syn_n2_cool_a",
+      "provenance": "synthetic_rendered",
+      "content_class": "synthetic_constructed_scene",
+      "labeling_mode": "synthetic_constructed",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": {
+        "hue": "cool",
+        "hue_rgb": [
+          25,
+          95,
+          215
+        ],
+        "delta": 0.35,
+        "amp": 65.0,
+        "alien_block": 4,
+        "valence": -1,
+        "seed": 3303,
+        "frame_offsets": [
+          -32.5,
+          32.5,
+          -32.5
+        ]
+      }
+    },
+    {
+      "image_id": "syn_n2_cool_b_f0",
+      "path": "build/motivation_v2/synthetic_v2/syn_n2_cool_b_f0.png",
+      "sha256": "ff2ff9e5ecaf00ad5ff4ee1ba74896980eed02ceaa3b56491ce2acee4fc9cf5f",
+      "width": 320,
+      "height": 256,
+      "n_rows": 80,
+      "n_embd": 2048,
+      "family": "syn_n2_cool_b",
+      "provenance": "synthetic_rendered",
+      "content_class": "synthetic_constructed_scene",
+      "labeling_mode": "synthetic_constructed",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": {
+        "hue": "cool",
+        "hue_rgb": [
+          25,
+          95,
+          215
+        ],
+        "delta": 0.35,
+        "amp": 22.0,
+        "alien_block": 8,
+        "valence": -1,
+        "seed": 3304,
+        "frame_offsets": [
+          -11.0,
+          11.0,
+          -11.0
+        ]
+      }
+    },
+    {
+      "image_id": "syn_n2_cool_b_f1",
+      "path": "build/motivation_v2/synthetic_v2/syn_n2_cool_b_f1.png",
+      "sha256": "bca4879f17a9c2d2e52807f83a2265d56c101e2753d17e807a06f4cce0a429e5",
+      "width": 320,
+      "height": 256,
+      "n_rows": 80,
+      "n_embd": 2048,
+      "family": "syn_n2_cool_b",
+      "provenance": "synthetic_rendered",
+      "content_class": "synthetic_constructed_scene",
+      "labeling_mode": "synthetic_constructed",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": {
+        "hue": "cool",
+        "hue_rgb": [
+          25,
+          95,
+          215
+        ],
+        "delta": 0.35,
+        "amp": 22.0,
+        "alien_block": 8,
+        "valence": -1,
+        "seed": 3304,
+        "frame_offsets": [
+          -11.0,
+          11.0,
+          -11.0
+        ]
+      }
+    },
+    {
+      "image_id": "syn_n2_cool_b_f2",
+      "path": "build/motivation_v2/synthetic_v2/syn_n2_cool_b_f2.png",
+      "sha256": "5c15f151c02102267aa2e86ce790cd76b1d78a10db039e3e4524cb9f6752517c",
+      "width": 320,
+      "height": 256,
+      "n_rows": 80,
+      "n_embd": 2048,
+      "family": "syn_n2_cool_b",
+      "provenance": "synthetic_rendered",
+      "content_class": "synthetic_constructed_scene",
+      "labeling_mode": "synthetic_constructed",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": {
+        "hue": "cool",
+        "hue_rgb": [
+          25,
+          95,
+          215
+        ],
+        "delta": 0.35,
+        "amp": 22.0,
+        "alien_block": 8,
+        "valence": -1,
+        "seed": 3304,
+        "frame_offsets": [
+          -11.0,
+          11.0,
+          -11.0
+        ]
+      }
+    },
+    {
+      "image_id": "syn_n2_cool_c_f0",
+      "path": "build/motivation_v2/synthetic_v2/syn_n2_cool_c_f0.png",
+      "sha256": "a9da72f847cdb7be57860a30e14bb518e12b4af6f9df2b73dc578f9180483521",
+      "width": 320,
+      "height": 256,
+      "n_rows": 80,
+      "n_embd": 2048,
+      "family": "syn_n2_cool_c",
+      "provenance": "synthetic_rendered",
+      "content_class": "synthetic_constructed_scene",
+      "labeling_mode": "synthetic_constructed",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": {
+        "hue": "cool",
+        "hue_rgb": [
+          25,
+          95,
+          215
+        ],
+        "delta": 0.35,
+        "amp": 0.0,
+        "alien_block": 2,
+        "valence": -1,
+        "seed": 3305,
+        "frame_offsets": [
+          -0.0,
+          0.0,
+          -0.0
+        ]
+      }
+    },
+    {
+      "image_id": "syn_n2_cool_c_f1",
+      "path": "build/motivation_v2/synthetic_v2/syn_n2_cool_c_f1.png",
+      "sha256": "298ab31d7cf910a1be7cdbe67651ca8421ff79324ffbdc8de4b4c6bbef827391",
+      "width": 320,
+      "height": 256,
+      "n_rows": 80,
+      "n_embd": 2048,
+      "family": "syn_n2_cool_c",
+      "provenance": "synthetic_rendered",
+      "content_class": "synthetic_constructed_scene",
+      "labeling_mode": "synthetic_constructed",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": {
+        "hue": "cool",
+        "hue_rgb": [
+          25,
+          95,
+          215
+        ],
+        "delta": 0.35,
+        "amp": 0.0,
+        "alien_block": 2,
+        "valence": -1,
+        "seed": 3305,
+        "frame_offsets": [
+          -0.0,
+          0.0,
+          -0.0
+        ]
+      }
+    },
+    {
+      "image_id": "syn_n2_cool_c_f2",
+      "path": "build/motivation_v2/synthetic_v2/syn_n2_cool_c_f2.png",
+      "sha256": "1582d809932ba3bd05bfde7cc3462baf5490ce753f941f39345988cc39cb030e",
+      "width": 320,
+      "height": 256,
+      "n_rows": 80,
+      "n_embd": 2048,
+      "family": "syn_n2_cool_c",
+      "provenance": "synthetic_rendered",
+      "content_class": "synthetic_constructed_scene",
+      "labeling_mode": "synthetic_constructed",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": {
+        "hue": "cool",
+        "hue_rgb": [
+          25,
+          95,
+          215
+        ],
+        "delta": 0.35,
+        "amp": 0.0,
+        "alien_block": 2,
+        "valence": -1,
+        "seed": 3305,
+        "frame_offsets": [
+          -0.0,
+          0.0,
+          -0.0
+        ]
+      }
+    },
+    {
+      "image_id": "syn_n2_neu_a_f0",
+      "path": "build/motivation_v2/synthetic_v2/syn_n2_neu_a_f0.png",
+      "sha256": "f15a8889a95cf3e4037f33f7fe41f15c3095b9ba19c02417c8b187b13e307402",
+      "width": 320,
+      "height": 256,
+      "n_rows": 80,
+      "n_embd": 2048,
+      "family": "syn_n2_neu_a",
+      "provenance": "synthetic_rendered",
+      "content_class": "synthetic_constructed_scene",
+      "labeling_mode": "synthetic_constructed",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": {
+        "hue": "neutral",
+        "hue_rgb": [
+          127,
+          127,
+          127
+        ],
+        "delta": 0.35,
+        "amp": 88.0,
+        "alien_block": 8,
+        "valence": 0,
+        "seed": 3306,
+        "frame_offsets": [
+          -44.0,
+          44.0,
+          -44.0
+        ]
+      }
+    },
+    {
+      "image_id": "syn_n2_neu_a_f1",
+      "path": "build/motivation_v2/synthetic_v2/syn_n2_neu_a_f1.png",
+      "sha256": "9c5501085ad9debe20e7eb76ef85b005ec21ee9fa43e03e30e532b1213a17038",
+      "width": 320,
+      "height": 256,
+      "n_rows": 80,
+      "n_embd": 2048,
+      "family": "syn_n2_neu_a",
+      "provenance": "synthetic_rendered",
+      "content_class": "synthetic_constructed_scene",
+      "labeling_mode": "synthetic_constructed",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": {
+        "hue": "neutral",
+        "hue_rgb": [
+          127,
+          127,
+          127
+        ],
+        "delta": 0.35,
+        "amp": 88.0,
+        "alien_block": 8,
+        "valence": 0,
+        "seed": 3306,
+        "frame_offsets": [
+          -44.0,
+          44.0,
+          -44.0
+        ]
+      }
+    },
+    {
+      "image_id": "syn_n2_neu_a_f2",
+      "path": "build/motivation_v2/synthetic_v2/syn_n2_neu_a_f2.png",
+      "sha256": "1410fd97a77dec3b6f110a10ba4e9e1347b9d47b3f62bfc1f57fb148a624ea42",
+      "width": 320,
+      "height": 256,
+      "n_rows": 80,
+      "n_embd": 2048,
+      "family": "syn_n2_neu_a",
+      "provenance": "synthetic_rendered",
+      "content_class": "synthetic_constructed_scene",
+      "labeling_mode": "synthetic_constructed",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": {
+        "hue": "neutral",
+        "hue_rgb": [
+          127,
+          127,
+          127
+        ],
+        "delta": 0.35,
+        "amp": 88.0,
+        "alien_block": 8,
+        "valence": 0,
+        "seed": 3306,
+        "frame_offsets": [
+          -44.0,
+          44.0,
+          -44.0
+        ]
+      }
+    },
+    {
+      "image_id": "syn_n3_warm_a_f0",
+      "path": "build/motivation_v2/synthetic_v2/syn_n3_warm_a_f0.png",
+      "sha256": "c0532891cbaad110de15c9970da9f8e48c06bbcb6e389f3ddc0121306b0fa965",
+      "width": 320,
+      "height": 256,
+      "n_rows": 80,
+      "n_embd": 2048,
+      "family": "syn_n3_warm_a",
+      "provenance": "synthetic_rendered",
+      "content_class": "synthetic_constructed_scene",
+      "labeling_mode": "synthetic_constructed",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": {
+        "hue": "warm",
+        "hue_rgb": [
+          215,
+          95,
+          25
+        ],
+        "delta": 0.65,
+        "amp": 65.0,
+        "alien_block": 4,
+        "valence": 1,
+        "seed": 3401,
+        "frame_offsets": [
+          -32.5,
+          32.5,
+          -32.5
+        ]
+      }
+    },
+    {
+      "image_id": "syn_n3_warm_a_f1",
+      "path": "build/motivation_v2/synthetic_v2/syn_n3_warm_a_f1.png",
+      "sha256": "5548f2ee65d6ecc22addcba1223249dddd11da51699c786fe1b17f4fe77cb19c",
+      "width": 320,
+      "height": 256,
+      "n_rows": 80,
+      "n_embd": 2048,
+      "family": "syn_n3_warm_a",
+      "provenance": "synthetic_rendered",
+      "content_class": "synthetic_constructed_scene",
+      "labeling_mode": "synthetic_constructed",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": {
+        "hue": "warm",
+        "hue_rgb": [
+          215,
+          95,
+          25
+        ],
+        "delta": 0.65,
+        "amp": 65.0,
+        "alien_block": 4,
+        "valence": 1,
+        "seed": 3401,
+        "frame_offsets": [
+          -32.5,
+          32.5,
+          -32.5
+        ]
+      }
+    },
+    {
+      "image_id": "syn_n3_warm_a_f2",
+      "path": "build/motivation_v2/synthetic_v2/syn_n3_warm_a_f2.png",
+      "sha256": "40dce37cf2837444b8b0d271191e5e1a0ccf5f382cf774284d9836043fc36f86",
+      "width": 320,
+      "height": 256,
+      "n_rows": 80,
+      "n_embd": 2048,
+      "family": "syn_n3_warm_a",
+      "provenance": "synthetic_rendered",
+      "content_class": "synthetic_constructed_scene",
+      "labeling_mode": "synthetic_constructed",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": {
+        "hue": "warm",
+        "hue_rgb": [
+          215,
+          95,
+          25
+        ],
+        "delta": 0.65,
+        "amp": 65.0,
+        "alien_block": 4,
+        "valence": 1,
+        "seed": 3401,
+        "frame_offsets": [
+          -32.5,
+          32.5,
+          -32.5
+        ]
+      }
+    },
+    {
+      "image_id": "syn_n3_warm_b_f0",
+      "path": "build/motivation_v2/synthetic_v2/syn_n3_warm_b_f0.png",
+      "sha256": "e6e32b471a7534cc2d3e2df8a65cf4a35c0d27dc6b69f1fe62afbf53baaf2c66",
+      "width": 320,
+      "height": 256,
+      "n_rows": 80,
+      "n_embd": 2048,
+      "family": "syn_n3_warm_b",
+      "provenance": "synthetic_rendered",
+      "content_class": "synthetic_constructed_scene",
+      "labeling_mode": "synthetic_constructed",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": {
+        "hue": "warm",
+        "hue_rgb": [
+          215,
+          95,
+          25
+        ],
+        "delta": 0.65,
+        "amp": 0.0,
+        "alien_block": 16,
+        "valence": 1,
+        "seed": 3402,
+        "frame_offsets": [
+          -0.0,
+          0.0,
+          -0.0
+        ]
+      }
+    },
+    {
+      "image_id": "syn_n3_warm_b_f1",
+      "path": "build/motivation_v2/synthetic_v2/syn_n3_warm_b_f1.png",
+      "sha256": "90f79ddedc01c7e337026925496ded6f95ffc7e2a93f1111a0922687c0405c8c",
+      "width": 320,
+      "height": 256,
+      "n_rows": 80,
+      "n_embd": 2048,
+      "family": "syn_n3_warm_b",
+      "provenance": "synthetic_rendered",
+      "content_class": "synthetic_constructed_scene",
+      "labeling_mode": "synthetic_constructed",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": {
+        "hue": "warm",
+        "hue_rgb": [
+          215,
+          95,
+          25
+        ],
+        "delta": 0.65,
+        "amp": 0.0,
+        "alien_block": 16,
+        "valence": 1,
+        "seed": 3402,
+        "frame_offsets": [
+          -0.0,
+          0.0,
+          -0.0
+        ]
+      }
+    },
+    {
+      "image_id": "syn_n3_warm_b_f2",
+      "path": "build/motivation_v2/synthetic_v2/syn_n3_warm_b_f2.png",
+      "sha256": "7667c816efcd5129c8cf6f564e6e3ded0a7addbf0ead075b9e277767b552a40f",
+      "width": 320,
+      "height": 256,
+      "n_rows": 80,
+      "n_embd": 2048,
+      "family": "syn_n3_warm_b",
+      "provenance": "synthetic_rendered",
+      "content_class": "synthetic_constructed_scene",
+      "labeling_mode": "synthetic_constructed",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": {
+        "hue": "warm",
+        "hue_rgb": [
+          215,
+          95,
+          25
+        ],
+        "delta": 0.65,
+        "amp": 0.0,
+        "alien_block": 16,
+        "valence": 1,
+        "seed": 3402,
+        "frame_offsets": [
+          -0.0,
+          0.0,
+          -0.0
+        ]
+      }
+    },
+    {
+      "image_id": "syn_n3_warm_c_f0",
+      "path": "build/motivation_v2/synthetic_v2/syn_n3_warm_c_f0.png",
+      "sha256": "392ae5887b3cbb083c9ae4c65ad56cc456b27e05b84d1ddc1b7a6a6bd6592b7e",
+      "width": 320,
+      "height": 256,
+      "n_rows": 80,
+      "n_embd": 2048,
+      "family": "syn_n3_warm_c",
+      "provenance": "synthetic_rendered",
+      "content_class": "synthetic_constructed_scene",
+      "labeling_mode": "synthetic_constructed",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": {
+        "hue": "warm",
+        "hue_rgb": [
+          215,
+          95,
+          25
+        ],
+        "delta": 0.65,
+        "amp": 22.0,
+        "alien_block": 12,
+        "valence": 1,
+        "seed": 3403,
+        "frame_offsets": [
+          -11.0,
+          11.0,
+          -11.0
+        ]
+      }
+    },
+    {
+      "image_id": "syn_n3_warm_c_f1",
+      "path": "build/motivation_v2/synthetic_v2/syn_n3_warm_c_f1.png",
+      "sha256": "ec91769d0e2eb294f654f4dc67acf70d069e030ab95ba2266215998328a06e26",
+      "width": 320,
+      "height": 256,
+      "n_rows": 80,
+      "n_embd": 2048,
+      "family": "syn_n3_warm_c",
+      "provenance": "synthetic_rendered",
+      "content_class": "synthetic_constructed_scene",
+      "labeling_mode": "synthetic_constructed",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": {
+        "hue": "warm",
+        "hue_rgb": [
+          215,
+          95,
+          25
+        ],
+        "delta": 0.65,
+        "amp": 22.0,
+        "alien_block": 12,
+        "valence": 1,
+        "seed": 3403,
+        "frame_offsets": [
+          -11.0,
+          11.0,
+          -11.0
+        ]
+      }
+    },
+    {
+      "image_id": "syn_n3_warm_c_f2",
+      "path": "build/motivation_v2/synthetic_v2/syn_n3_warm_c_f2.png",
+      "sha256": "012fd5df73f8c62af5ef694cdd3de3bea56e2a2e823a94490836cbc96cff5ef8",
+      "width": 320,
+      "height": 256,
+      "n_rows": 80,
+      "n_embd": 2048,
+      "family": "syn_n3_warm_c",
+      "provenance": "synthetic_rendered",
+      "content_class": "synthetic_constructed_scene",
+      "labeling_mode": "synthetic_constructed",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": {
+        "hue": "warm",
+        "hue_rgb": [
+          215,
+          95,
+          25
+        ],
+        "delta": 0.65,
+        "amp": 22.0,
+        "alien_block": 12,
+        "valence": 1,
+        "seed": 3403,
+        "frame_offsets": [
+          -11.0,
+          11.0,
+          -11.0
+        ]
+      }
+    },
+    {
+      "image_id": "syn_n3_cool_a_f0",
+      "path": "build/motivation_v2/synthetic_v2/syn_n3_cool_a_f0.png",
+      "sha256": "9fc0defaf85ba97d05219dcc6ba8a0d9d50187b9305a8c39cef77832448a31bf",
+      "width": 320,
+      "height": 256,
+      "n_rows": 80,
+      "n_embd": 2048,
+      "family": "syn_n3_cool_a",
+      "provenance": "synthetic_rendered",
+      "content_class": "synthetic_constructed_scene",
+      "labeling_mode": "synthetic_constructed",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": {
+        "hue": "cool",
+        "hue_rgb": [
+          25,
+          95,
+          215
+        ],
+        "delta": 0.65,
+        "amp": 45.0,
+        "alien_block": 8,
+        "valence": -1,
+        "seed": 3404,
+        "frame_offsets": [
+          -22.5,
+          22.5,
+          -22.5
+        ]
+      }
+    },
+    {
+      "image_id": "syn_n3_cool_a_f1",
+      "path": "build/motivation_v2/synthetic_v2/syn_n3_cool_a_f1.png",
+      "sha256": "8a3a6473d3d49bb9c21c8432d87bfaee2ef304638a0c2a616575dfae7349d41f",
+      "width": 320,
+      "height": 256,
+      "n_rows": 80,
+      "n_embd": 2048,
+      "family": "syn_n3_cool_a",
+      "provenance": "synthetic_rendered",
+      "content_class": "synthetic_constructed_scene",
+      "labeling_mode": "synthetic_constructed",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": {
+        "hue": "cool",
+        "hue_rgb": [
+          25,
+          95,
+          215
+        ],
+        "delta": 0.65,
+        "amp": 45.0,
+        "alien_block": 8,
+        "valence": -1,
+        "seed": 3404,
+        "frame_offsets": [
+          -22.5,
+          22.5,
+          -22.5
+        ]
+      }
+    },
+    {
+      "image_id": "syn_n3_cool_a_f2",
+      "path": "build/motivation_v2/synthetic_v2/syn_n3_cool_a_f2.png",
+      "sha256": "317df56d17849a2bb64b2a464cb4894c987432f42689733fde1d23cb3365b96d",
+      "width": 320,
+      "height": 256,
+      "n_rows": 80,
+      "n_embd": 2048,
+      "family": "syn_n3_cool_a",
+      "provenance": "synthetic_rendered",
+      "content_class": "synthetic_constructed_scene",
+      "labeling_mode": "synthetic_constructed",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": {
+        "hue": "cool",
+        "hue_rgb": [
+          25,
+          95,
+          215
+        ],
+        "delta": 0.65,
+        "amp": 45.0,
+        "alien_block": 8,
+        "valence": -1,
+        "seed": 3404,
+        "frame_offsets": [
+          -22.5,
+          22.5,
+          -22.5
+        ]
+      }
+    },
+    {
+      "image_id": "syn_n3_cool_b_f0",
+      "path": "build/motivation_v2/synthetic_v2/syn_n3_cool_b_f0.png",
+      "sha256": "332e249e3696e69521a4f661aacf2858cb9baea0c0dcf82b258e186367c9101f",
+      "width": 320,
+      "height": 256,
+      "n_rows": 80,
+      "n_embd": 2048,
+      "family": "syn_n3_cool_b",
+      "provenance": "synthetic_rendered",
+      "content_class": "synthetic_constructed_scene",
+      "labeling_mode": "synthetic_constructed",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": {
+        "hue": "cool",
+        "hue_rgb": [
+          25,
+          95,
+          215
+        ],
+        "delta": 0.65,
+        "amp": 88.0,
+        "alien_block": 16,
+        "valence": -1,
+        "seed": 3405,
+        "frame_offsets": [
+          -44.0,
+          44.0,
+          -44.0
+        ]
+      }
+    },
+    {
+      "image_id": "syn_n3_cool_b_f1",
+      "path": "build/motivation_v2/synthetic_v2/syn_n3_cool_b_f1.png",
+      "sha256": "596f6f81b978d478fe1ef9bdd10359bf9a4cf0784b364c34604729814665d2cf",
+      "width": 320,
+      "height": 256,
+      "n_rows": 80,
+      "n_embd": 2048,
+      "family": "syn_n3_cool_b",
+      "provenance": "synthetic_rendered",
+      "content_class": "synthetic_constructed_scene",
+      "labeling_mode": "synthetic_constructed",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": {
+        "hue": "cool",
+        "hue_rgb": [
+          25,
+          95,
+          215
+        ],
+        "delta": 0.65,
+        "amp": 88.0,
+        "alien_block": 16,
+        "valence": -1,
+        "seed": 3405,
+        "frame_offsets": [
+          -44.0,
+          44.0,
+          -44.0
+        ]
+      }
+    },
+    {
+      "image_id": "syn_n3_cool_b_f2",
+      "path": "build/motivation_v2/synthetic_v2/syn_n3_cool_b_f2.png",
+      "sha256": "37a3fe1f94b6b11ceedfa488e197563728642a243efaf35a5637ebd77ed72c53",
+      "width": 320,
+      "height": 256,
+      "n_rows": 80,
+      "n_embd": 2048,
+      "family": "syn_n3_cool_b",
+      "provenance": "synthetic_rendered",
+      "content_class": "synthetic_constructed_scene",
+      "labeling_mode": "synthetic_constructed",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": {
+        "hue": "cool",
+        "hue_rgb": [
+          25,
+          95,
+          215
+        ],
+        "delta": 0.65,
+        "amp": 88.0,
+        "alien_block": 16,
+        "valence": -1,
+        "seed": 3405,
+        "frame_offsets": [
+          -44.0,
+          44.0,
+          -44.0
+        ]
+      }
+    },
+    {
+      "image_id": "syn_n3_neu_a_f0",
+      "path": "build/motivation_v2/synthetic_v2/syn_n3_neu_a_f0.png",
+      "sha256": "54cc7ad51b4a408a408cc37c90a1e9284d460430777738ca3c6d3e786b6b7944",
+      "width": 320,
+      "height": 256,
+      "n_rows": 80,
+      "n_embd": 2048,
+      "family": "syn_n3_neu_a",
+      "provenance": "synthetic_rendered",
+      "content_class": "synthetic_constructed_scene",
+      "labeling_mode": "synthetic_constructed",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": {
+        "hue": "neutral",
+        "hue_rgb": [
+          127,
+          127,
+          127
+        ],
+        "delta": 0.65,
+        "amp": 22.0,
+        "alien_block": 4,
+        "valence": 0,
+        "seed": 3406,
+        "frame_offsets": [
+          -11.0,
+          11.0,
+          -11.0
+        ]
+      }
+    },
+    {
+      "image_id": "syn_n3_neu_a_f1",
+      "path": "build/motivation_v2/synthetic_v2/syn_n3_neu_a_f1.png",
+      "sha256": "045e5a26763652898109a6c95098718206438d133442c581e5fd22a8c0db53de",
+      "width": 320,
+      "height": 256,
+      "n_rows": 80,
+      "n_embd": 2048,
+      "family": "syn_n3_neu_a",
+      "provenance": "synthetic_rendered",
+      "content_class": "synthetic_constructed_scene",
+      "labeling_mode": "synthetic_constructed",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": {
+        "hue": "neutral",
+        "hue_rgb": [
+          127,
+          127,
+          127
+        ],
+        "delta": 0.65,
+        "amp": 22.0,
+        "alien_block": 4,
+        "valence": 0,
+        "seed": 3406,
+        "frame_offsets": [
+          -11.0,
+          11.0,
+          -11.0
+        ]
+      }
+    },
+    {
+      "image_id": "syn_n3_neu_a_f2",
+      "path": "build/motivation_v2/synthetic_v2/syn_n3_neu_a_f2.png",
+      "sha256": "ece45cd919a0eb1341be05de1abb4607154c5a2769ddbc5902a7199ff5d9db41",
+      "width": 320,
+      "height": 256,
+      "n_rows": 80,
+      "n_embd": 2048,
+      "family": "syn_n3_neu_a",
+      "provenance": "synthetic_rendered",
+      "content_class": "synthetic_constructed_scene",
+      "labeling_mode": "synthetic_constructed",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": {
+        "hue": "neutral",
+        "hue_rgb": [
+          127,
+          127,
+          127
+        ],
+        "delta": 0.65,
+        "amp": 22.0,
+        "alien_block": 4,
+        "valence": 0,
+        "seed": 3406,
+        "frame_offsets": [
+          -11.0,
+          11.0,
+          -11.0
+        ]
+      }
+    },
+    {
+      "image_id": "syn_n4_warm_a_f0",
+      "path": "build/motivation_v2/synthetic_v2/syn_n4_warm_a_f0.png",
+      "sha256": "5e45c91405d54be836ad879aa506b3aa628986a2196f3e4c40bcc1210e14d35d",
+      "width": 320,
+      "height": 256,
+      "n_rows": 80,
+      "n_embd": 2048,
+      "family": "syn_n4_warm_a",
+      "provenance": "synthetic_rendered",
+      "content_class": "synthetic_constructed_scene",
+      "labeling_mode": "synthetic_constructed",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": {
+        "hue": "warm",
+        "hue_rgb": [
+          215,
+          95,
+          25
+        ],
+        "delta": 1.0,
+        "amp": 22.0,
+        "alien_block": 2,
+        "valence": 1,
+        "seed": 3501,
+        "frame_offsets": [
+          -11.0,
+          11.0,
+          -11.0
+        ]
+      }
+    },
+    {
+      "image_id": "syn_n4_warm_a_f1",
+      "path": "build/motivation_v2/synthetic_v2/syn_n4_warm_a_f1.png",
+      "sha256": "5161be000a9ddcc9986eb5d471a7b7bc12831754fdc19e0af8c6b761035af837",
+      "width": 320,
+      "height": 256,
+      "n_rows": 80,
+      "n_embd": 2048,
+      "family": "syn_n4_warm_a",
+      "provenance": "synthetic_rendered",
+      "content_class": "synthetic_constructed_scene",
+      "labeling_mode": "synthetic_constructed",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": {
+        "hue": "warm",
+        "hue_rgb": [
+          215,
+          95,
+          25
+        ],
+        "delta": 1.0,
+        "amp": 22.0,
+        "alien_block": 2,
+        "valence": 1,
+        "seed": 3501,
+        "frame_offsets": [
+          -11.0,
+          11.0,
+          -11.0
+        ]
+      }
+    },
+    {
+      "image_id": "syn_n4_warm_a_f2",
+      "path": "build/motivation_v2/synthetic_v2/syn_n4_warm_a_f2.png",
+      "sha256": "b616e6e4c5c4461e0e279f052854a892f58deec41f7fca0deba5637b2c5e81d4",
+      "width": 320,
+      "height": 256,
+      "n_rows": 80,
+      "n_embd": 2048,
+      "family": "syn_n4_warm_a",
+      "provenance": "synthetic_rendered",
+      "content_class": "synthetic_constructed_scene",
+      "labeling_mode": "synthetic_constructed",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": {
+        "hue": "warm",
+        "hue_rgb": [
+          215,
+          95,
+          25
+        ],
+        "delta": 1.0,
+        "amp": 22.0,
+        "alien_block": 2,
+        "valence": 1,
+        "seed": 3501,
+        "frame_offsets": [
+          -11.0,
+          11.0,
+          -11.0
+        ]
+      }
+    },
+    {
+      "image_id": "syn_n4_warm_b_f0",
+      "path": "build/motivation_v2/synthetic_v2/syn_n4_warm_b_f0.png",
+      "sha256": "8bc1f8fe3914e16786b65828de807070d5711fbe1c2a720a06e4fc579a289fd1",
+      "width": 320,
+      "height": 256,
+      "n_rows": 80,
+      "n_embd": 2048,
+      "family": "syn_n4_warm_b",
+      "provenance": "synthetic_rendered",
+      "content_class": "synthetic_constructed_scene",
+      "labeling_mode": "synthetic_constructed",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": {
+        "hue": "warm",
+        "hue_rgb": [
+          215,
+          95,
+          25
+        ],
+        "delta": 1.0,
+        "amp": 0.0,
+        "alien_block": 12,
+        "valence": 1,
+        "seed": 3502,
+        "frame_offsets": [
+          -0.0,
+          0.0,
+          -0.0
+        ]
+      }
+    },
+    {
+      "image_id": "syn_n4_warm_b_f1",
+      "path": "build/motivation_v2/synthetic_v2/syn_n4_warm_b_f1.png",
+      "sha256": "96ff0ac80d06981274b08e638d958537cc4cb995c5b0bc88fefd1b2ca0f6ee42",
+      "width": 320,
+      "height": 256,
+      "n_rows": 80,
+      "n_embd": 2048,
+      "family": "syn_n4_warm_b",
+      "provenance": "synthetic_rendered",
+      "content_class": "synthetic_constructed_scene",
+      "labeling_mode": "synthetic_constructed",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": {
+        "hue": "warm",
+        "hue_rgb": [
+          215,
+          95,
+          25
+        ],
+        "delta": 1.0,
+        "amp": 0.0,
+        "alien_block": 12,
+        "valence": 1,
+        "seed": 3502,
+        "frame_offsets": [
+          -0.0,
+          0.0,
+          -0.0
+        ]
+      }
+    },
+    {
+      "image_id": "syn_n4_warm_b_f2",
+      "path": "build/motivation_v2/synthetic_v2/syn_n4_warm_b_f2.png",
+      "sha256": "4134d6a5fc13e6d5a4fce1802ef67ca84e9de957128e2a87458f32015903b229",
+      "width": 320,
+      "height": 256,
+      "n_rows": 80,
+      "n_embd": 2048,
+      "family": "syn_n4_warm_b",
+      "provenance": "synthetic_rendered",
+      "content_class": "synthetic_constructed_scene",
+      "labeling_mode": "synthetic_constructed",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": {
+        "hue": "warm",
+        "hue_rgb": [
+          215,
+          95,
+          25
+        ],
+        "delta": 1.0,
+        "amp": 0.0,
+        "alien_block": 12,
+        "valence": 1,
+        "seed": 3502,
+        "frame_offsets": [
+          -0.0,
+          0.0,
+          -0.0
+        ]
+      }
+    },
+    {
+      "image_id": "syn_n4_cool_a_f0",
+      "path": "build/motivation_v2/synthetic_v2/syn_n4_cool_a_f0.png",
+      "sha256": "2adcf4f80c33263a5925e2c9007a33575acc9a880b312e4027e357c4d9624517",
+      "width": 320,
+      "height": 256,
+      "n_rows": 80,
+      "n_embd": 2048,
+      "family": "syn_n4_cool_a",
+      "provenance": "synthetic_rendered",
+      "content_class": "synthetic_constructed_scene",
+      "labeling_mode": "synthetic_constructed",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": {
+        "hue": "cool",
+        "hue_rgb": [
+          25,
+          95,
+          215
+        ],
+        "delta": 1.0,
+        "amp": 65.0,
+        "alien_block": 6,
+        "valence": -1,
+        "seed": 3503,
+        "frame_offsets": [
+          -32.5,
+          32.5,
+          -32.5
+        ]
+      }
+    },
+    {
+      "image_id": "syn_n4_cool_a_f1",
+      "path": "build/motivation_v2/synthetic_v2/syn_n4_cool_a_f1.png",
+      "sha256": "f32062338310f39e10c0934cad621596c6f323718f0154fad2352a8aa76a5d89",
+      "width": 320,
+      "height": 256,
+      "n_rows": 80,
+      "n_embd": 2048,
+      "family": "syn_n4_cool_a",
+      "provenance": "synthetic_rendered",
+      "content_class": "synthetic_constructed_scene",
+      "labeling_mode": "synthetic_constructed",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": {
+        "hue": "cool",
+        "hue_rgb": [
+          25,
+          95,
+          215
+        ],
+        "delta": 1.0,
+        "amp": 65.0,
+        "alien_block": 6,
+        "valence": -1,
+        "seed": 3503,
+        "frame_offsets": [
+          -32.5,
+          32.5,
+          -32.5
+        ]
+      }
+    },
+    {
+      "image_id": "syn_n4_cool_a_f2",
+      "path": "build/motivation_v2/synthetic_v2/syn_n4_cool_a_f2.png",
+      "sha256": "9a4a0b796f7480eef8b42156b7c9404b26359a019bb3f5e1987d3a9498c6e9df",
+      "width": 320,
+      "height": 256,
+      "n_rows": 80,
+      "n_embd": 2048,
+      "family": "syn_n4_cool_a",
+      "provenance": "synthetic_rendered",
+      "content_class": "synthetic_constructed_scene",
+      "labeling_mode": "synthetic_constructed",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": {
+        "hue": "cool",
+        "hue_rgb": [
+          25,
+          95,
+          215
+        ],
+        "delta": 1.0,
+        "amp": 65.0,
+        "alien_block": 6,
+        "valence": -1,
+        "seed": 3503,
+        "frame_offsets": [
+          -32.5,
+          32.5,
+          -32.5
+        ]
+      }
+    },
+    {
+      "image_id": "syn_n4_cool_b_f0",
+      "path": "build/motivation_v2/synthetic_v2/syn_n4_cool_b_f0.png",
+      "sha256": "3b04134bc0f4080c2c8128f653deccb3b9269b9644a34160799412c56447b164",
+      "width": 320,
+      "height": 256,
+      "n_rows": 80,
+      "n_embd": 2048,
+      "family": "syn_n4_cool_b",
+      "provenance": "synthetic_rendered",
+      "content_class": "synthetic_constructed_scene",
+      "labeling_mode": "synthetic_constructed",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": {
+        "hue": "cool",
+        "hue_rgb": [
+          25,
+          95,
+          215
+        ],
+        "delta": 1.0,
+        "amp": 88.0,
+        "alien_block": 24,
+        "valence": -1,
+        "seed": 3504,
+        "frame_offsets": [
+          -44.0,
+          44.0,
+          -44.0
+        ]
+      }
+    },
+    {
+      "image_id": "syn_n4_cool_b_f1",
+      "path": "build/motivation_v2/synthetic_v2/syn_n4_cool_b_f1.png",
+      "sha256": "e512004c0e3046081325f5c1f2b007aed356c26230490bf87f03e09fba403cbf",
+      "width": 320,
+      "height": 256,
+      "n_rows": 80,
+      "n_embd": 2048,
+      "family": "syn_n4_cool_b",
+      "provenance": "synthetic_rendered",
+      "content_class": "synthetic_constructed_scene",
+      "labeling_mode": "synthetic_constructed",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": {
+        "hue": "cool",
+        "hue_rgb": [
+          25,
+          95,
+          215
+        ],
+        "delta": 1.0,
+        "amp": 88.0,
+        "alien_block": 24,
+        "valence": -1,
+        "seed": 3504,
+        "frame_offsets": [
+          -44.0,
+          44.0,
+          -44.0
+        ]
+      }
+    },
+    {
+      "image_id": "syn_n4_cool_b_f2",
+      "path": "build/motivation_v2/synthetic_v2/syn_n4_cool_b_f2.png",
+      "sha256": "17cd22be1efddb929916d2a98c6ac13213b5b83e76605cd9203979ac6f2578cd",
+      "width": 320,
+      "height": 256,
+      "n_rows": 80,
+      "n_embd": 2048,
+      "family": "syn_n4_cool_b",
+      "provenance": "synthetic_rendered",
+      "content_class": "synthetic_constructed_scene",
+      "labeling_mode": "synthetic_constructed",
+      "license_status": "internal_fixture（仓内 vendor 素材，非第三方数据集；未取得对外再分发许可，仅仓内冒烟）",
+      "derived_from": null,
+      "constructed": {
+        "hue": "cool",
+        "hue_rgb": [
+          25,
+          95,
+          215
+        ],
+        "delta": 1.0,
+        "amp": 88.0,
+        "alien_block": 24,
+        "valence": -1,
+        "seed": 3504,
+        "frame_offsets": [
+          -44.0,
+          44.0,
+          -44.0
+        ]
+      }
+    }
+  ],
+  "missing_images": [],
+  "source_audit": {
+    "real_declared": 77,
+    "real_files_found": 77,
+    "real_gif_frames_derived": 6,
+    "real_images_before_dedupe": 83,
+    "real_images_after_dedupe": 189,
+    "synthetic_generated": 108,
+    "duplicates_removed": 2,
+    "duplicate_detail": [
+      {
+        "image_id": "ios_40_1x",
+        "path": "vendor/strata/app/desktop/src-tauri/icons/ios/AppIcon-40x40@1x.png",
+        "duplicate_of": "ios_20_2x",
+        "sha256": "672d518ba42f043507ab6148d2e7e175d100a46f3eadb711a3b1f2d21e8a90d8"
+      },
+      {
+        "image_id": "ios_60_2x",
+        "path": "vendor/strata/app/desktop/src-tauri/icons/ios/AppIcon-60x60@2x.png",
+        "duplicate_of": "ios_40_3x",
+        "sha256": "49cc1c747484432176d25655688b7c93b9e6be325aa8ea67455b6bd24c67beef"
+      }
+    ],
+    "synthetic_spec_count": 36
+  },
+  "synthetic_generation": {
+    "generator": "build/motivation_v2/calib_synthetic.py",
+    "output_dir": "build/motivation_v2/synthetic_v2",
+    "family_count": 36,
+    "frames_per_family": 3,
+    "frame_size": [
+      320,
+      256
+    ],
+    "labeling_mode": "synthetic_constructed",
+    "generalization_claim": false,
+    "label_mapping": {
+      "arousal_level": "clip(round(amp/20), 0, 4)，amp=构造的相邻帧亮度偏移幅度 (0/22/45/65/88)",
+      "novelty_level": "显式档位表 delta→{0:0,0.16:1,0.36:2,0.62:3,1.0:4}，delta=(1-δ)·规范底板+δ·固定异质纹理 的混合权重",
+      "valence_direction": "构造调色板色温 (+1 暖 mean(R-B)≈+90 / 0 中性 ≈0 / -1 冷 ≈-88)"
+    },
+    "design_vs_measured": [
+      {
+        "family": "syn_n0_cool_a",
+        "designed_amp": 22.0,
+        "measured_mean_abs_luminance_delta": 22.001426696777344,
+        "abs_error": 0.00142669677734375,
+        "designed_labels": {
+          "arousal_level": 1,
+          "novelty_level": 0,
+          "valence_direction": -1
+        },
+        "hue": "cool",
+        "delta": 0.0,
+        "alien_block": 2
+      },
+      {
+        "family": "syn_n0_cool_b",
+        "designed_amp": 65.0,
+        "measured_mean_abs_luminance_delta": 62.75823211669922,
+        "abs_error": 2.2417678833007812,
+        "designed_labels": {
+          "arousal_level": 3,
+          "novelty_level": 0,
+          "valence_direction": -1
+        },
+        "hue": "cool",
+        "delta": 0.0,
+        "alien_block": 2
+      },
+      {
+        "family": "syn_n0_cool_c",
+        "designed_amp": 0.0,
+        "measured_mean_abs_luminance_delta": 0.003124237060546875,
+        "abs_error": 0.003124237060546875,
+        "designed_labels": {
+          "arousal_level": 0,
+          "novelty_level": 0,
+          "valence_direction": -1
+        },
+        "hue": "cool",
+        "delta": 0.0,
+        "alien_block": 2
+      },
+      {
+        "family": "syn_n0_cool_d",
+        "designed_amp": 88.0,
+        "measured_mean_abs_luminance_delta": 81.85954475402832,
+        "abs_error": 6.14045524597168,
+        "designed_labels": {
+          "arousal_level": 4,
+          "novelty_level": 0,
+          "valence_direction": -1
+        },
+        "hue": "cool",
+        "delta": 0.0,
+        "alien_block": 2
+      },
+      {
+        "family": "syn_n0_cool_e",
+        "designed_amp": 45.0,
+        "measured_mean_abs_luminance_delta": 45.00010681152344,
+        "abs_error": 0.0001068115234375,
+        "designed_labels": {
+          "arousal_level": 2,
+          "novelty_level": 0,
+          "valence_direction": -1
+        },
+        "hue": "cool",
+        "delta": 0.0,
+        "alien_block": 2
+      },
+      {
+        "family": "syn_n0_neu_a",
+        "designed_amp": 45.0,
+        "measured_mean_abs_luminance_delta": 44.99943542480469,
+        "abs_error": 0.0005645751953125,
+        "designed_labels": {
+          "arousal_level": 2,
+          "novelty_level": 0,
+          "valence_direction": 0
+        },
+        "hue": "neutral",
+        "delta": 0.0,
+        "alien_block": 2
+      },
+      {
+        "family": "syn_n0_neu_b",
+        "designed_amp": 0.0,
+        "measured_mean_abs_luminance_delta": 0.00164794921875,
+        "abs_error": 0.00164794921875,
+        "designed_labels": {
+          "arousal_level": 0,
+          "novelty_level": 0,
+          "valence_direction": 0
+        },
+        "hue": "neutral",
+        "delta": 0.0,
+        "alien_block": 2
+      },
+      {
+        "family": "syn_n0_warm_a",
+        "designed_amp": 0.0,
+        "measured_mean_abs_luminance_delta": 0.00330352783203125,
+        "abs_error": 0.00330352783203125,
+        "designed_labels": {
+          "arousal_level": 0,
+          "novelty_level": 0,
+          "valence_direction": 1
+        },
+        "hue": "warm",
+        "delta": 0.0,
+        "alien_block": 2
+      },
+      {
+        "family": "syn_n0_warm_b",
+        "designed_amp": 45.0,
+        "measured_mean_abs_luminance_delta": 45.00236511230469,
+        "abs_error": 0.0023651123046875,
+        "designed_labels": {
+          "arousal_level": 2,
+          "novelty_level": 0,
+          "valence_direction": 1
+        },
+        "hue": "warm",
+        "delta": 0.0,
+        "alien_block": 2
+      },
+      {
+        "family": "syn_n0_warm_c",
+        "designed_amp": 88.0,
+        "measured_mean_abs_luminance_delta": 84.63812255859375,
+        "abs_error": 3.36187744140625,
+        "designed_labels": {
+          "arousal_level": 4,
+          "novelty_level": 0,
+          "valence_direction": 1
+        },
+        "hue": "warm",
+        "delta": 0.0,
+        "alien_block": 2
+      },
+      {
+        "family": "syn_n0_warm_d",
+        "designed_amp": 22.0,
+        "measured_mean_abs_luminance_delta": 21.99953842163086,
+        "abs_error": 0.000461578369140625,
+        "designed_labels": {
+          "arousal_level": 1,
+          "novelty_level": 0,
+          "valence_direction": 1
+        },
+        "hue": "warm",
+        "delta": 0.0,
+        "alien_block": 2
+      },
+      {
+        "family": "syn_n0_warm_e",
+        "designed_amp": 65.0,
+        "measured_mean_abs_luminance_delta": 64.1485595703125,
+        "abs_error": 0.8514404296875,
+        "designed_labels": {
+          "arousal_level": 3,
+          "novelty_level": 0,
+          "valence_direction": 1
+        },
+        "hue": "warm",
+        "delta": 0.0,
+        "alien_block": 2
+      },
+      {
+        "family": "syn_n1_cool_a",
+        "designed_amp": 45.0,
+        "measured_mean_abs_luminance_delta": 44.99183654785156,
+        "abs_error": 0.0081634521484375,
+        "designed_labels": {
+          "arousal_level": 2,
+          "novelty_level": 1,
+          "valence_direction": -1
+        },
+        "hue": "cool",
+        "delta": 0.15,
+        "alien_block": 2
+      },
+      {
+        "family": "syn_n1_cool_b",
+        "designed_amp": 0.0,
+        "measured_mean_abs_luminance_delta": 0.003559112548828125,
+        "abs_error": 0.003559112548828125,
+        "designed_labels": {
+          "arousal_level": 0,
+          "novelty_level": 1,
+          "valence_direction": -1
+        },
+        "hue": "cool",
+        "delta": 0.15,
+        "alien_block": 4
+      },
+      {
+        "family": "syn_n1_cool_c",
+        "designed_amp": 88.0,
+        "measured_mean_abs_luminance_delta": 82.53205871582031,
+        "abs_error": 5.4679412841796875,
+        "designed_labels": {
+          "arousal_level": 4,
+          "novelty_level": 1,
+          "valence_direction": -1
+        },
+        "hue": "cool",
+        "delta": 0.15,
+        "alien_block": 8
+      },
+      {
+        "family": "syn_n1_neu_a",
+        "designed_amp": 22.0,
+        "measured_mean_abs_luminance_delta": 21.99609375,
+        "abs_error": 0.00390625,
+        "designed_labels": {
+          "arousal_level": 1,
+          "novelty_level": 1,
+          "valence_direction": 0
+        },
+        "hue": "neutral",
+        "delta": 0.15,
+        "alien_block": 4
+      },
+      {
+        "family": "syn_n1_neu_b",
+        "designed_amp": 65.0,
+        "measured_mean_abs_luminance_delta": 63.70652770996094,
+        "abs_error": 1.2934722900390625,
+        "designed_labels": {
+          "arousal_level": 3,
+          "novelty_level": 1,
+          "valence_direction": 0
+        },
+        "hue": "neutral",
+        "delta": 0.15,
+        "alien_block": 8
+      },
+      {
+        "family": "syn_n1_warm_a",
+        "designed_amp": 22.0,
+        "measured_mean_abs_luminance_delta": 22.002155303955078,
+        "abs_error": 0.002155303955078125,
+        "designed_labels": {
+          "arousal_level": 1,
+          "novelty_level": 1,
+          "valence_direction": 1
+        },
+        "hue": "warm",
+        "delta": 0.15,
+        "alien_block": 2
+      },
+      {
+        "family": "syn_n1_warm_b",
+        "designed_amp": 65.0,
+        "measured_mean_abs_luminance_delta": 64.35344696044922,
+        "abs_error": 0.6465530395507812,
+        "designed_labels": {
+          "arousal_level": 3,
+          "novelty_level": 1,
+          "valence_direction": 1
+        },
+        "hue": "warm",
+        "delta": 0.15,
+        "alien_block": 4
+      },
+      {
+        "family": "syn_n1_warm_c",
+        "designed_amp": 0.0,
+        "measured_mean_abs_luminance_delta": 0.001689910888671875,
+        "abs_error": 0.001689910888671875,
+        "designed_labels": {
+          "arousal_level": 0,
+          "novelty_level": 1,
+          "valence_direction": 1
+        },
+        "hue": "warm",
+        "delta": 0.15,
+        "alien_block": 8
+      },
+      {
+        "family": "syn_n2_cool_a",
+        "designed_amp": 65.0,
+        "measured_mean_abs_luminance_delta": 63.55436897277832,
+        "abs_error": 1.4456310272216797,
+        "designed_labels": {
+          "arousal_level": 3,
+          "novelty_level": 2,
+          "valence_direction": -1
+        },
+        "hue": "cool",
+        "delta": 0.35,
+        "alien_block": 4
+      },
+      {
+        "family": "syn_n2_cool_b",
+        "designed_amp": 22.0,
+        "measured_mean_abs_luminance_delta": 22.002227783203125,
+        "abs_error": 0.002227783203125,
+        "designed_labels": {
+          "arousal_level": 1,
+          "novelty_level": 2,
+          "valence_direction": -1
+        },
+        "hue": "cool",
+        "delta": 0.35,
+        "alien_block": 8
+      },
+      {
+        "family": "syn_n2_cool_c",
+        "designed_amp": 0.0,
+        "measured_mean_abs_luminance_delta": 0.00205230712890625,
+        "abs_error": 0.00205230712890625,
+        "designed_labels": {
+          "arousal_level": 0,
+          "novelty_level": 2,
+          "valence_direction": -1
+        },
+        "hue": "cool",
+        "delta": 0.35,
+        "alien_block": 2
+      },
+      {
+        "family": "syn_n2_neu_a",
+        "designed_amp": 88.0,
+        "measured_mean_abs_luminance_delta": 84.57634735107422,
+        "abs_error": 3.4236526489257812,
+        "designed_labels": {
+          "arousal_level": 4,
+          "novelty_level": 2,
+          "valence_direction": 0
+        },
+        "hue": "neutral",
+        "delta": 0.35,
+        "alien_block": 8
+      },
+      {
+        "family": "syn_n2_warm_a",
+        "designed_amp": 88.0,
+        "measured_mean_abs_luminance_delta": 86.00197219848633,
+        "abs_error": 1.9980278015136719,
+        "designed_labels": {
+          "arousal_level": 4,
+          "novelty_level": 2,
+          "valence_direction": 1
+        },
+        "hue": "warm",
+        "delta": 0.35,
+        "alien_block": 2
+      },
+      {
+        "family": "syn_n2_warm_b",
+        "designed_amp": 45.0,
+        "measured_mean_abs_luminance_delta": 44.97125244140625,
+        "abs_error": 0.02874755859375,
+        "designed_labels": {
+          "arousal_level": 2,
+          "novelty_level": 2,
+          "valence_direction": 1
+        },
+        "hue": "warm",
+        "delta": 0.35,
+        "alien_block": 8
+      },
+      {
+        "family": "syn_n3_cool_a",
+        "designed_amp": 45.0,
+        "measured_mean_abs_luminance_delta": 44.79044723510742,
+        "abs_error": 0.20955276489257812,
+        "designed_labels": {
+          "arousal_level": 2,
+          "novelty_level": 3,
+          "valence_direction": -1
+        },
+        "hue": "cool",
+        "delta": 0.65,
+        "alien_block": 8
+      },
+      {
+        "family": "syn_n3_cool_b",
+        "designed_amp": 88.0,
+        "measured_mean_abs_luminance_delta": 83.37430953979492,
+        "abs_error": 4.625690460205078,
+        "designed_labels": {
+          "arousal_level": 4,
+          "novelty_level": 3,
+          "valence_direction": -1
+        },
+        "hue": "cool",
+        "delta": 0.65,
+        "alien_block": 16
+      },
+      {
+        "family": "syn_n3_neu_a",
+        "designed_amp": 22.0,
+        "measured_mean_abs_luminance_delta": 21.993850708007812,
+        "abs_error": 0.0061492919921875,
+        "designed_labels": {
+          "arousal_level": 1,
+          "novelty_level": 3,
+          "valence_direction": 0
+        },
+        "hue": "neutral",
+        "delta": 0.65,
+        "alien_block": 4
+      },
+      {
+        "family": "syn_n3_warm_a",
+        "designed_amp": 65.0,
+        "measured_mean_abs_luminance_delta": 64.36809539794922,
+        "abs_error": 0.6319046020507812,
+        "designed_labels": {
+          "arousal_level": 3,
+          "novelty_level": 3,
+          "valence_direction": 1
+        },
+        "hue": "warm",
+        "delta": 0.65,
+        "alien_block": 4
+      },
+      {
+        "family": "syn_n3_warm_b",
+        "designed_amp": 0.0,
+        "measured_mean_abs_luminance_delta": 0.004383087158203125,
+        "abs_error": 0.004383087158203125,
+        "designed_labels": {
+          "arousal_level": 0,
+          "novelty_level": 3,
+          "valence_direction": 1
+        },
+        "hue": "warm",
+        "delta": 0.65,
+        "alien_block": 16
+      },
+      {
+        "family": "syn_n3_warm_c",
+        "designed_amp": 22.0,
+        "measured_mean_abs_luminance_delta": 21.99524688720703,
+        "abs_error": 0.00475311279296875,
+        "designed_labels": {
+          "arousal_level": 1,
+          "novelty_level": 3,
+          "valence_direction": 1
+        },
+        "hue": "warm",
+        "delta": 0.65,
+        "alien_block": 12
+      },
+      {
+        "family": "syn_n4_cool_a",
+        "designed_amp": 65.0,
+        "measured_mean_abs_luminance_delta": 63.752676010131836,
+        "abs_error": 1.247323989868164,
+        "designed_labels": {
+          "arousal_level": 3,
+          "novelty_level": 4,
+          "valence_direction": -1
+        },
+        "hue": "cool",
+        "delta": 1.0,
+        "alien_block": 6
+      },
+      {
+        "family": "syn_n4_cool_b",
+        "designed_amp": 88.0,
+        "measured_mean_abs_luminance_delta": 83.32159614562988,
+        "abs_error": 4.678403854370117,
+        "designed_labels": {
+          "arousal_level": 4,
+          "novelty_level": 4,
+          "valence_direction": -1
+        },
+        "hue": "cool",
+        "delta": 1.0,
+        "alien_block": 24
+      },
+      {
+        "family": "syn_n4_warm_a",
+        "designed_amp": 22.0,
+        "measured_mean_abs_luminance_delta": 21.979488372802734,
+        "abs_error": 0.020511627197265625,
+        "designed_labels": {
+          "arousal_level": 1,
+          "novelty_level": 4,
+          "valence_direction": 1
+        },
+        "hue": "warm",
+        "delta": 1.0,
+        "alien_block": 2
+      },
+      {
+        "family": "syn_n4_warm_b",
+        "designed_amp": 0.0,
+        "measured_mean_abs_luminance_delta": 0.001071929931640625,
+        "abs_error": 0.001071929931640625,
+        "designed_labels": {
+          "arousal_level": 0,
+          "novelty_level": 4,
+          "valence_direction": 1
+        },
+        "hue": "warm",
+        "delta": 1.0,
+        "alien_block": 12
+      }
+    ],
+    "scope_note": "合成图不是真实照片；其上标签由构造参数给出，不是人工标注，不得外推到真实照片或宣称真实场景覆盖。"
+  },
+  "gif_frame_derivation": {
+    "source": "vendor/strata/app/host/public/examples/fieldnotes-ideas.gif",
+    "indices": [
+      0,
+      6,
+      12,
+      18,
+      24,
+      30
+    ],
+    "family": "motion_graphic_frames",
+    "output_dir": "build/motivation_v2/real_derived",
+    "note": "仓内唯一带真实时间推进的素材；抽帧为派生副本，原文件未改动。"
+  },
+  "scene_count": 36,
+  "scene_count_real": 0,
+  "scene_count_synthetic": 36,
+  "scene_count_real_inventory": 32,
+  "real_scene_inventory": [
+    {
+      "scene_id": "android_foreground-00",
+      "family": "android_foreground",
+      "content_class": "app_asset",
+      "frame_image_ids": [
+        "and_f_mdpi",
+        "and_f_hdpi",
+        "and_f_xhdpi"
+      ],
+      "frame_paths": [
+        "vendor/strata/app/desktop/src-tauri/icons/android/mipmap-mdpi/ic_launcher_foreground.png",
+        "vendor/strata/app/desktop/src-tauri/icons/android/mipmap-hdpi/ic_launcher_foreground.png",
+        "vendor/strata/app/desktop/src-tauri/icons/android/mipmap-xhdpi/ic_launcher_foreground.png"
+      ],
+      "exclude_reason": "real_rule_label_illegal（设计 §2.3：rule/构造标签只对 synthetic_rendered 合法）"
+    },
+    {
+      "scene_id": "android_foreground-01",
+      "family": "android_foreground",
+      "content_class": "app_asset",
+      "frame_image_ids": [
+        "and_f_xxhdpi",
+        "and_f_xxxhdpi"
+      ],
+      "frame_paths": [
+        "vendor/strata/app/desktop/src-tauri/icons/android/mipmap-xxhdpi/ic_launcher_foreground.png",
+        "vendor/strata/app/desktop/src-tauri/icons/android/mipmap-xxxhdpi/ic_launcher_foreground.png"
+      ],
+      "exclude_reason": "real_rule_label_illegal（设计 §2.3：rule/构造标签只对 synthetic_rendered 合法）"
+    },
+    {
+      "scene_id": "android_launcher-00",
+      "family": "android_launcher",
+      "content_class": "app_asset",
+      "frame_image_ids": [
+        "and_l_mdpi",
+        "and_l_hdpi",
+        "and_l_xhdpi"
+      ],
+      "frame_paths": [
+        "vendor/strata/app/desktop/src-tauri/icons/android/mipmap-mdpi/ic_launcher.png",
+        "vendor/strata/app/desktop/src-tauri/icons/android/mipmap-hdpi/ic_launcher.png",
+        "vendor/strata/app/desktop/src-tauri/icons/android/mipmap-xhdpi/ic_launcher.png"
+      ],
+      "exclude_reason": "real_rule_label_illegal（设计 §2.3：rule/构造标签只对 synthetic_rendered 合法）"
+    },
+    {
+      "scene_id": "android_launcher-01",
+      "family": "android_launcher",
+      "content_class": "app_asset",
+      "frame_image_ids": [
+        "and_l_xxhdpi",
+        "and_l_xxxhdpi"
+      ],
+      "frame_paths": [
+        "vendor/strata/app/desktop/src-tauri/icons/android/mipmap-xxhdpi/ic_launcher.png",
+        "vendor/strata/app/desktop/src-tauri/icons/android/mipmap-xxxhdpi/ic_launcher.png"
+      ],
+      "exclude_reason": "real_rule_label_illegal（设计 §2.3：rule/构造标签只对 synthetic_rendered 合法）"
+    },
+    {
+      "scene_id": "android_launcher_round-00",
+      "family": "android_launcher_round",
+      "content_class": "app_asset",
+      "frame_image_ids": [
+        "and_r_mdpi",
+        "and_r_hdpi",
+        "and_r_xhdpi"
+      ],
+      "frame_paths": [
+        "vendor/strata/app/desktop/src-tauri/icons/android/mipmap-mdpi/ic_launcher_round.png",
+        "vendor/strata/app/desktop/src-tauri/icons/android/mipmap-hdpi/ic_launcher_round.png",
+        "vendor/strata/app/desktop/src-tauri/icons/android/mipmap-xhdpi/ic_launcher_round.png"
+      ],
+      "exclude_reason": "real_rule_label_illegal（设计 §2.3：rule/构造标签只对 synthetic_rendered 合法）"
+    },
+    {
+      "scene_id": "android_launcher_round-01",
+      "family": "android_launcher_round",
+      "content_class": "app_asset",
+      "frame_image_ids": [
+        "and_r_xxhdpi",
+        "and_r_xxxhdpi"
+      ],
+      "frame_paths": [
+        "vendor/strata/app/desktop/src-tauri/icons/android/mipmap-xxhdpi/ic_launcher_round.png",
+        "vendor/strata/app/desktop/src-tauri/icons/android/mipmap-xxxhdpi/ic_launcher_round.png"
+      ],
+      "exclude_reason": "real_rule_label_illegal（设计 §2.3：rule/构造标签只对 synthetic_rendered 合法）"
+    },
+    {
+      "scene_id": "app_icon_scale-00",
+      "family": "app_icon_scale",
+      "content_class": "app_asset",
+      "frame_image_ids": [
+        "ico_desktop_32",
+        "ico_desktop_64",
+        "ico_desktop_128"
+      ],
+      "frame_paths": [
+        "vendor/strata/app/desktop/src-tauri/icons/32x32.png",
+        "vendor/strata/app/desktop/src-tauri/icons/64x64.png",
+        "vendor/strata/app/desktop/src-tauri/icons/128x128.png"
+      ],
+      "exclude_reason": "real_rule_label_illegal（设计 §2.3：rule/构造标签只对 synthetic_rendered 合法）"
+    },
+    {
+      "scene_id": "app_icon_scale-01",
+      "family": "app_icon_scale",
+      "content_class": "app_asset",
+      "frame_image_ids": [
+        "ico_desktop_128_2x",
+        "ico_desktop_main"
+      ],
+      "frame_paths": [
+        "vendor/strata/app/desktop/src-tauri/icons/128x128@2x.png",
+        "vendor/strata/app/desktop/src-tauri/icons/icon.png"
+      ],
+      "exclude_reason": "real_rule_label_illegal（设计 §2.3：rule/构造标签只对 synthetic_rendered 合法）"
+    },
+    {
+      "scene_id": "app_icon_scale-02",
+      "family": "app_icon_scale",
+      "content_class": "app_asset",
+      "frame_image_ids": [
+        "ico_host_192",
+        "ico_host_512"
+      ],
+      "frame_paths": [
+        "vendor/strata/app/host/public/icon-192.png",
+        "vendor/strata/app/host/public/icon-512.png"
+      ],
+      "exclude_reason": "real_rule_label_illegal（设计 §2.3：rule/构造标签只对 synthetic_rendered 合法）"
+    },
+    {
+      "scene_id": "bench-00",
+      "family": "bench",
+      "content_class": "chart",
+      "frame_image_ids": [
+        "bench_monitor_decode",
+        "bench_monitor_prefill"
+      ],
+      "frame_paths": [
+        "vendor/strata/docs/bench-results/2026-10-08-community-2x-rtx3080-20gb-ud-q4-k-xl-512k-pool/images/monitor-decode-109.png",
+        "vendor/strata/docs/bench-results/2026-10-08-community-2x-rtx3080-20gb-ud-q4-k-xl-512k-pool/images/monitor-prefill-3124.png"
+      ],
+      "exclude_reason": "real_rule_label_illegal（设计 §2.3：rule/构造标签只对 synthetic_rendered 合法）"
+    },
+    {
+      "scene_id": "bench-01",
+      "family": "bench",
+      "content_class": "chart",
+      "frame_image_ids": [
+        "bench_p4_roofline",
+        "bench_overview"
+      ],
+      "frame_paths": [
+        "vendor/strata/docs/bench-results/2026-10-09-community-p4-prefill-roofline/p4-prefill-roofline.png",
+        "vendor/strata/docs/bench-results/2026-10-09-rope-yarn-long-context/overview.png"
+      ],
+      "exclude_reason": "real_rule_label_illegal（设计 §2.3：rule/构造标签只对 synthetic_rendered 合法）"
+    },
+    {
+      "scene_id": "brand_logo-00",
+      "family": "brand_logo",
+      "content_class": "logo",
+      "frame_image_ids": [
+        "brand_tm",
+        "brand_tm_white"
+      ],
+      "frame_paths": [
+        "vendor/strata/docs/media/models/thinking-machines.png",
+        "vendor/strata/docs/media/models/thinking-machines-white.png"
+      ],
+      "exclude_reason": "real_rule_label_illegal（设计 §2.3：rule/构造标签只对 synthetic_rendered 合法）"
+    },
+    {
+      "scene_id": "desktop_square_logo-00",
+      "family": "desktop_square_logo",
+      "content_class": "app_asset",
+      "frame_image_ids": [
+        "sq_logo_30",
+        "sq_logo_44",
+        "sq_logo_71"
+      ],
+      "frame_paths": [
+        "vendor/strata/app/desktop/src-tauri/icons/Square30x30Logo.png",
+        "vendor/strata/app/desktop/src-tauri/icons/Square44x44Logo.png",
+        "vendor/strata/app/desktop/src-tauri/icons/Square71x71Logo.png"
+      ],
+      "exclude_reason": "real_rule_label_illegal（设计 §2.3：rule/构造标签只对 synthetic_rendered 合法）"
+    },
+    {
+      "scene_id": "desktop_square_logo-01",
+      "family": "desktop_square_logo",
+      "content_class": "app_asset",
+      "frame_image_ids": [
+        "sq_logo_89",
+        "sq_logo_107",
+        "sq_logo_142"
+      ],
+      "frame_paths": [
+        "vendor/strata/app/desktop/src-tauri/icons/Square89x89Logo.png",
+        "vendor/strata/app/desktop/src-tauri/icons/Square107x107Logo.png",
+        "vendor/strata/app/desktop/src-tauri/icons/Square142x142Logo.png"
+      ],
+      "exclude_reason": "real_rule_label_illegal（设计 §2.3：rule/构造标签只对 synthetic_rendered 合法）"
+    },
+    {
+      "scene_id": "desktop_square_logo-02",
+      "family": "desktop_square_logo",
+      "content_class": "app_asset",
+      "frame_image_ids": [
+        "sq_logo_150",
+        "sq_logo_284",
+        "sq_logo_310"
+      ],
+      "frame_paths": [
+        "vendor/strata/app/desktop/src-tauri/icons/Square150x150Logo.png",
+        "vendor/strata/app/desktop/src-tauri/icons/Square284x284Logo.png",
+        "vendor/strata/app/desktop/src-tauri/icons/Square310x310Logo.png"
+      ],
+      "exclude_reason": "real_rule_label_illegal（设计 §2.3：rule/构造标签只对 synthetic_rendered 合法）"
+    },
+    {
+      "scene_id": "favicon_dark-00",
+      "family": "favicon_dark",
+      "content_class": "app_asset",
+      "frame_image_ids": [
+        "fav_d16",
+        "fav_d32",
+        "fav_d48"
+      ],
+      "frame_paths": [
+        "vendor/strata/app/host/public/favicon-dark-16.png",
+        "vendor/strata/app/host/public/favicon-dark-32.png",
+        "vendor/strata/app/host/public/favicon-dark-48.png"
+      ],
+      "exclude_reason": "real_rule_label_illegal（设计 §2.3：rule/构造标签只对 synthetic_rendered 合法）"
+    },
+    {
+      "scene_id": "favicon_light-00",
+      "family": "favicon_light",
+      "content_class": "app_asset",
+      "frame_image_ids": [
+        "fav_l16",
+        "fav_l32"
+      ],
+      "frame_paths": [
+        "vendor/strata/app/host/public/favicon-16.png",
+        "vendor/strata/app/host/public/favicon-32.png"
+      ],
+      "exclude_reason": "real_rule_label_illegal（设计 §2.3：rule/构造标签只对 synthetic_rendered 合法）"
+    },
+    {
+      "scene_id": "favicon_light-01",
+      "family": "favicon_light",
+      "content_class": "app_asset",
+      "frame_image_ids": [
+        "fav_l48",
+        "apple_touch_icon"
+      ],
+      "frame_paths": [
+        "vendor/strata/app/host/public/favicon-48.png",
+        "vendor/strata/app/host/public/apple-touch-icon.png"
+      ],
+      "exclude_reason": "real_rule_label_illegal（设计 §2.3：rule/构造标签只对 synthetic_rendered 合法）"
+    },
+    {
+      "scene_id": "installer_art-00",
+      "family": "installer_art",
+      "content_class": "app_asset",
+      "frame_image_ids": [
+        "nsis_sidebar",
+        "nsis_header"
+      ],
+      "frame_paths": [
+        "vendor/strata/app/desktop/src-tauri/nsis/sidebar.bmp",
+        "vendor/strata/app/desktop/src-tauri/nsis/header.bmp"
+      ],
+      "exclude_reason": "real_rule_label_illegal（设计 §2.3：rule/构造标签只对 synthetic_rendered 合法）"
+    },
+    {
+      "scene_id": "ios_appicon-00",
+      "family": "ios_appicon",
+      "content_class": "app_asset",
+      "frame_image_ids": [
+        "ios_20_1x",
+        "ios_20_2x",
+        "ios_20_3x"
+      ],
+      "frame_paths": [
+        "vendor/strata/app/desktop/src-tauri/icons/ios/AppIcon-20x20@1x.png",
+        "vendor/strata/app/desktop/src-tauri/icons/ios/AppIcon-20x20@2x.png",
+        "vendor/strata/app/desktop/src-tauri/icons/ios/AppIcon-20x20@3x.png"
+      ],
+      "exclude_reason": "real_rule_label_illegal（设计 §2.3：rule/构造标签只对 synthetic_rendered 合法）"
+    },
+    {
+      "scene_id": "ios_appicon-01",
+      "family": "ios_appicon",
+      "content_class": "app_asset",
+      "frame_image_ids": [
+        "ios_29_1x",
+        "ios_29_2x",
+        "ios_29_3x"
+      ],
+      "frame_paths": [
+        "vendor/strata/app/desktop/src-tauri/icons/ios/AppIcon-29x29@1x.png",
+        "vendor/strata/app/desktop/src-tauri/icons/ios/AppIcon-29x29@2x.png",
+        "vendor/strata/app/desktop/src-tauri/icons/ios/AppIcon-29x29@3x.png"
+      ],
+      "exclude_reason": "real_rule_label_illegal（设计 §2.3：rule/构造标签只对 synthetic_rendered 合法）"
+    },
+    {
+      "scene_id": "ios_appicon-02",
+      "family": "ios_appicon",
+      "content_class": "app_asset",
+      "frame_image_ids": [
+        "ios_40_2x",
+        "ios_40_3x",
+        "ios_60_3x"
+      ],
+      "frame_paths": [
+        "vendor/strata/app/desktop/src-tauri/icons/ios/AppIcon-40x40@2x.png",
+        "vendor/strata/app/desktop/src-tauri/icons/ios/AppIcon-40x40@3x.png",
+        "vendor/strata/app/desktop/src-tauri/icons/ios/AppIcon-60x60@3x.png"
+      ],
+      "exclude_reason": "real_rule_label_illegal（设计 §2.3：rule/构造标签只对 synthetic_rendered 合法）"
+    },
+    {
+      "scene_id": "ios_appicon-03",
+      "family": "ios_appicon",
+      "content_class": "app_asset",
+      "frame_image_ids": [
+        "ios_76_1x",
+        "ios_76_2x"
+      ],
+      "frame_paths": [
+        "vendor/strata/app/desktop/src-tauri/icons/ios/AppIcon-76x76@1x.png",
+        "vendor/strata/app/desktop/src-tauri/icons/ios/AppIcon-76x76@2x.png"
+      ],
+      "exclude_reason": "real_rule_label_illegal（设计 §2.3：rule/构造标签只对 synthetic_rendered 合法）"
+    },
+    {
+      "scene_id": "ios_appicon-04",
+      "family": "ios_appicon",
+      "content_class": "app_asset",
+      "frame_image_ids": [
+        "ios_835_2x",
+        "ios_512_2x"
+      ],
+      "frame_paths": [
+        "vendor/strata/app/desktop/src-tauri/icons/ios/AppIcon-83.5x83.5@2x.png",
+        "vendor/strata/app/desktop/src-tauri/icons/ios/AppIcon-512@2x.png"
+      ],
+      "exclude_reason": "real_rule_label_illegal（设计 §2.3：rule/构造标签只对 synthetic_rendered 合法）"
+    },
+    {
+      "scene_id": "media-00",
+      "family": "media",
+      "content_class": "screenshot",
+      "frame_image_ids": [
+        "media_app_chat",
+        "media_terminal_monitor"
+      ],
+      "frame_paths": [
+        "vendor/strata/docs/media/app-chat.png",
+        "vendor/strata/docs/media/terminal-monitor.png"
+      ],
+      "exclude_reason": "real_rule_label_illegal（设计 §2.3：rule/构造标签只对 synthetic_rendered 合法）"
+    },
+    {
+      "scene_id": "media-01",
+      "family": "media",
+      "content_class": "screenshot",
+      "frame_image_ids": [
+        "media_runpagoda",
+        "media_pagoda_preview"
+      ],
+      "frame_paths": [
+        "vendor/strata/docs/media/runpagoda.png",
+        "vendor/strata/docs/media/pagoda-preview.webp"
+      ],
+      "exclude_reason": "real_rule_label_illegal（设计 §2.3：rule/构造标签只对 synthetic_rendered 合法）"
+    },
+    {
+      "scene_id": "motion_graphic_frames-00",
+      "family": "motion_graphic_frames",
+      "content_class": "motion_graphic_frame",
+      "frame_image_ids": [
+        "gif_frame_00",
+        "gif_frame_06",
+        "gif_frame_12"
+      ],
+      "frame_paths": [
+        "build/motivation_v2/real_derived/gif_frame_00.png",
+        "build/motivation_v2/real_derived/gif_frame_06.png",
+        "build/motivation_v2/real_derived/gif_frame_12.png"
+      ],
+      "exclude_reason": "real_rule_label_illegal（设计 §2.3：rule/构造标签只对 synthetic_rendered 合法）"
+    },
+    {
+      "scene_id": "motion_graphic_frames-01",
+      "family": "motion_graphic_frames",
+      "content_class": "motion_graphic_frame",
+      "frame_image_ids": [
+        "gif_frame_18",
+        "gif_frame_24",
+        "gif_frame_30"
+      ],
+      "frame_paths": [
+        "build/motivation_v2/real_derived/gif_frame_18.png",
+        "build/motivation_v2/real_derived/gif_frame_24.png",
+        "build/motivation_v2/real_derived/gif_frame_30.png"
+      ],
+      "exclude_reason": "real_rule_label_illegal（设计 §2.3：rule/构造标签只对 synthetic_rendered 合法）"
+    },
+    {
+      "scene_id": "pictures-00",
+      "family": "pictures",
+      "content_class": "test_picture",
+      "frame_image_ids": [
+        "pic_shapes",
+        "pic_code4217",
+        "pic_big1024"
+      ],
+      "frame_paths": [
+        "vendor/strata/terminal/tools/qwen35/pictures/shapes.png",
+        "vendor/strata/terminal/tools/qwen35/pictures/code4217.png",
+        "vendor/strata/terminal/tools/qwen35/pictures/big1024.png"
+      ],
+      "exclude_reason": "real_rule_label_illegal（设计 §2.3：rule/构造标签只对 synthetic_rendered 合法）"
+    },
+    {
+      "scene_id": "terminal_previews-00",
+      "family": "terminal_previews",
+      "content_class": "screenshot",
+      "frame_image_ids": [
+        "pre_requests80_detail",
+        "pre_serving110_batch",
+        "pre_serving110_color"
+      ],
+      "frame_paths": [
+        "vendor/strata/docs/terminal-previews/requests-80-detail.png",
+        "vendor/strata/docs/terminal-previews/serving-110-batch-sample.png",
+        "vendor/strata/docs/terminal-previews/serving-110-color.png"
+      ],
+      "exclude_reason": "real_rule_label_illegal（设计 §2.3：rule/构造标签只对 synthetic_rendered 合法）"
+    },
+    {
+      "scene_id": "terminal_previews-01",
+      "family": "terminal_previews",
+      "content_class": "screenshot",
+      "frame_image_ids": [
+        "pre_serving110_inflight",
+        "pre_serving110_stages"
+      ],
+      "frame_paths": [
+        "vendor/strata/docs/terminal-previews/serving-110-stage-inflight.png",
+        "vendor/strata/docs/terminal-previews/serving-110-stages.png"
+      ],
+      "exclude_reason": "real_rule_label_illegal（设计 §2.3：rule/构造标签只对 synthetic_rendered 合法）"
+    },
+    {
+      "scene_id": "terminal_previews-02",
+      "family": "terminal_previews",
+      "content_class": "screenshot",
+      "frame_image_ids": [
+        "pre_serving80_light",
+        "pre_serving80_slot"
+      ],
+      "frame_paths": [
+        "vendor/strata/docs/terminal-previews/serving-80-light.png",
+        "vendor/strata/docs/terminal-previews/serving-80-slot-detail.png"
+      ],
+      "exclude_reason": "real_rule_label_illegal（设计 §2.3：rule/构造标签只对 synthetic_rendered 合法）"
+    }
+  ],
+  "train_scene_count": 24,
+  "holdout_scene_count": 12,
+  "exclude_reasons": {
+    "real_no_rule_ground_truth": 32
+  },
+  "split_mode": "group_by_scene",
+  "split_grouping": "family（同族全部场景整组落同一侧，防同族泄漏）",
+  "split_seed": 20261212,
+  "frames_per_scene": [
+    3
+  ],
+  "half_life_s": 12.0,
+  "frame_dt_s": 1.0,
+  "frame_dt_note": "场景内无采集时间戳，Δt 统一取 1.0 s（合成口径，非实测；不构成时间连续性结论）",
+  "provenance_mix": [
+    "synthetic_rendered"
+  ],
+  "labeling_mode": "rule",
+  "labeling_mode_detail": {
+    "manifest_enum": "rule",
+    "real_scenes": "无（真实图按设计 §2.3 不得使用 rule/构造标签，只进 inventory，不进带标签评估集）",
+    "synthetic_scenes": "synthetic_constructed（构造参数直接给定，非像素统计）",
+    "note": "manifest schema 的 labeling_mode 枚举只有 human/rule/human_corrected_weak；合成场景的 synthetic_constructed 是 rule 的子口径，逐条记录在 dataset.jsonl 的 labeling_mode 字段。"
+  },
+  "hyperparams": {
+    "k_level": 5,
+    "k_polarity": 3,
+    "kmeans_max_iter": 20,
+    "kmeans_tol": 0.0001,
+    "q_low": 5.0,
+    "q_high": 95.0,
+    "change_q05": 0.0004402756690979004,
+    "change_q95": 0.0705940455198288,
+    "novelty_q05": 0.10583475447112631,
+    "novelty_q95": 0.3575990419214388,
+    "cluster_level_labels": [
+      0,
+      4,
+      2,
+      3,
+      2
+    ],
+    "cluster_polarity_labels": [
+      -1,
+      -1,
+      1
+    ]
+  },
+  "source_note": "真实图：仓内 vendor/ 下全部可用 png/jpg/webp/bmp/gif（按 sha256 去重），provenance=internal_fixture，授权状态=仅仓内使用（非第三方数据集，无对外再分发许可）；其中应用图标为同一美术的多尺寸变体，已在 content_class=app_asset 标注。真实场景只进 real_scene_inventory 清点，**不进带标签评估集**（设计 §2.3：rule/构造标签只对 synthetic_rendered 合法；真实图无人工标注即无真值）。合成图：synthetic_rendered，标签由构造参数给出，generalization_claim=false。",
+  "outputs": {
+    "dataset_jsonl": "data/reports/motivation_v2/t10a_calibration_dataset.jsonl",
+    "meta_json": "data/reports/motivation_v2/t10a_calibration_dataset_meta.json",
+    "embeddings_npz": "data/reports/motivation_v2/t10a_calibration_embeddings.npz"
+  }
+}

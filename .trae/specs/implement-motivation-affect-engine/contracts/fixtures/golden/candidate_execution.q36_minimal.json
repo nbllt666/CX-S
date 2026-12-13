@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "agent_id": 1,
+  "kappa": 1.0,
+  "preset_version": "preset-q36-v1",
+  "rules_version": "rules-v1",
+  "prepared_at": "2026-12-12T12:00:00Z",
+  "sent_at": "2026-12-12T12:00:01Z",
+  "audit_created_at": "2026-12-12T12:00:02Z",
+  "non_semantic_reason": "golden 夹具：展示用非语义字段，不参与 hash",
+  "evidence_display": {
+    "summary": "q36 minimal / 1 unit",
+    "units_label": "valence_pos"
+  },
+  "model": {
+    "tag": "qwen3.6:35a3b",
+    "engine": "strata_q36",
+    "engine_patch_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+    "main_weights_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+    "vision_weights_sha256": null,
+    "compat_sha256": "3333333333333333333333333333333333333333333333333333333333333333"
+  },
+  "sources": {
+    "dir_registry_sha256": "4444444444444444444444444444444444444444444444444444444444444444",
+    "calib_sha256": "5555555555555555555555555555555555555555555555555555555555555555",
+    "preset_sha256": "6666666666666666666666666666666666666666666666666666666666666666",
+    "mapping_ga_sha256": "7777777777777777777777777777777777777777777777777777777777777777",
+    "a10_probe_set_sha256": "8888888888888888888888888888888888888888888888888888888888888888"
+  },
+  "steer": {
+    "v": 1,
+    "enabled": true,
+    "request_id": 1024,
+    "n_streams": 1,
+    "hidden": 2048,
+    "epsilon": [
+      0.0,
+      0.0
+    ],
+    "omega_tilde_layer": [
+      0.5
+    ],
+    "tau_layer": [
+      0.25
+    ],
+    "units": [
+      {
+        "layer": 31,
+        "dir_slot": 3,
+        "layer_group": 0,
+        "alpha_abs": 0.25,
+        "g": 0.5,
+        "g_raw": null,
+        "p_bar": 0.75,
+        "inv_sigma": 2.0,
+        "clamp_lo": null,
+        "clamp_hi": null,
+        "write_weight": [
+          1.0
+        ],
+        "unit_role": 0,
+        "flags": 0,
+        "pair_mode": 0,
+        "opp_unit_index": -1
+      }
+    ]
+  },
+  "directions": [
+    {
+      "dir_id": "valence_pos",
+      "dir_slot": 3,
+      "vector_table_sha256": "9999999999999999999999999999999999999999999999999999999999999999"
+    }
+  ]
+}

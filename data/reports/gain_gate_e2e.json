@@ -1,0 +1,54 @@
+{
+  "big_alpha": {
+    "status": 422,
+    "body": {
+      "error": {
+        "code": "a10_violation",
+        "message": "A10 复算越界：λ 前比值 1.495746 > 0.5（ΔH 范数已超过 H 的一半）；参数未改动"
+      },
+      "a10_ratio": 0.05693960397232725,
+      "a10_ratio_pre": 1.4957455612819603,
+      "a10_lambda_min": 0.03806770713297384,
+      "a10_lambda_ratio": 0.5438243876139119,
+      "a10_skipped": false,
+      "a10_dump": "C:\\CX-S\\data\\generated\\directions\\serene_20261205193635\\.dump",
+      "epsilon": {
+        "GDN": 0.05,
+        "QSA": 0.07
+      }
+    }
+  },
+  "normal_alpha": {
+    "status": 200,
+    "body": {
+      "applied": {
+        "kappa": 0.8,
+        "alpha_norm": {
+          "valence_pos": 0.08,
+          "calm": 0.08,
+          "custom_serene_pos": 0.08,
+          "custom_serene_neg": 0.08
+        },
+        "g_raw": {
+          "valence_pos": 1.6,
+          "calm": 0.55,
+          "custom_serene_pos": 1.0,
+          "custom_serene_neg": 1.0
+        },
+        "epsilon": {
+          "custom_default": {
+            "GDN": 0.05,
+            "QSA": 0.07
+          }
+        }
+      },
+      "a10_ratio": 0.015340925709479838,
+      "a10_ratio_pre": 0.22705892338706365,
+      "a10_lambda_min": 0.06668992423108638,
+      "a10_lambda_ratio": 0.952713203301234,
+      "a10_skipped": false,
+      "a10_dump": "C:\\CX-S\\data\\generated\\directions\\serene_20261205193635\\.dump"
+    }
+  },
+  "checked_at": "2026-12-05 23:23:53"
+}

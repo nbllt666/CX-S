@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-12-06T10:52:45+08:00",
+  "model_key": "qwen3.6-35b-a3b",
+  "tokenizer": "C:\\CX-S\\data\\models\\tokenizer_qwen36",
+  "tokenizer_sha256": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+  "chat_template_sha256": "1b8361565cc35d47551d342214cff341c0f1a9685ce529c7ce31de0ed3616248",
+  "system_prompt": "You are a helpful assistant.",
+  "max_tokens": 256,
+  "truncation": "head(max_tokens-16) + tail(16)",
+  "probe_count": 16,
+  "groups": {
+    "neg": 8,
+    "pos": 8
+  },
+  "tokens_min": 29,
+  "tokens_max": 32,
+  "tokens_total": 487,
+  "probe_sha256": {
+    "pos_00": "87c045a4fd27108169cc43c5985abcad8c5aa42ebf20cab281b8605d26a67a35",
+    "pos_01": "59784dda8dcf8ad8bce2bff10f5de263637e063fce97b085cb6c16fdccea090b",
+    "pos_02": "97538a923da530ad928121cedeefbb62b53780603f5261afdc2d1ecbf912e77d",
+    "pos_03": "51c045bf2d068ba9163c4e8072ba5b0183fab1f4d073d6c43b2c7b1ed63a4df3",
+    "pos_04": "44727b1e3a3668fe01fb5f924349f672bf78158ea95b361866161a6bf1d33516",
+    "pos_05": "cb6fec9907f8839662260b869e4300763a84891e9a65029a476fcc77aac15e8b",
+    "pos_06": "62c1077cc32f1d2733e2678630afa56a2fa7ba7771f919bb8d4a827ec739568a",
+    "pos_07": "ef8c1f5da95b6693b4338447bebf5b4832b78d04a6ed84ba51ab66d1f7b2fb07",
+    "neg_00": "c4ccd61c6e90d74ae712f609fc25642f33689aa8a455a6380261d2ef2470eba9",
+    "neg_01": "658c16c9e68078c98d0a2bb0a7ae2d64c3250957fb1472d5a9670843fd8b964c",
+    "neg_02": "65aa79987bd7ed28c842ff4068d00ceb78fa1e3b906abed6e07a721905e048ca",
+    "neg_03": "781b69818b19dede1a1f7f945e0398683322348975d291933d052b9e4f80ec45",
+    "neg_04": "7d67dbd5ffe6150dfa201f222bd25ee2a8b4899185b8cad6d74177c1c62c5080",
+    "neg_05": "493054a5777c26be162db3508df5dbeeb1a6e68d9ca2eba6554c956ddbbf7fa9",
+    "neg_06": "03063e06f2a76ddf8ec1d13207043511afe9bc8d28cd1ef80bddaaeadb893a80",
+    "neg_07": "5c6a95665c199164388516fbfe084e77b8a5b188f676acd91102fcdc72e22e3b"
+  },
+  "deterministic_experts": true,
+  "deterministic_experts_flag": "--fixed-experts"
+}

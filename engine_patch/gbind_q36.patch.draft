@@ -1,0 +1,862 @@
+# `gbind_q36.patch.draft` — 草案，未编译未测试
+
+> **⚠️ 这是草案（draft）：未 apply、未编译、未测试、未提交。**
+> 目的只有一个：把 `engine_patch/GBIND_DESIGN.md` 的 M1–M16 变成可审查的最小 diff 形状，供人类在授权前后逐块核对。
+> 本文件不修改 `vendor/**` 任何字节；`apply` 前必须满足 `GBIND_DESIGN.md` §10.1 的 5 条授权前置条件。
+> 行号取自 PIN `f73230db` 的只读阅读；`engine_patch/apply.ps1` 会按锚点重算，漂移以脚本输出为准。
+> 上下文行若无法逐字确定为"原文件现状"，一律标 `[伪代码]` 并写清意图，不得猜。
+
+**改动面（4 个文件）**
+
+| 文件 | hunk 数 | 性质 |
+|---|---|---|
+| `vendor/strata/engine/src/steer/steer_protocol.h` | 2 | 纯追加（错误码只追加、新结构/新函数声明） |
+| `vendor/strata/engine/src/steer/steer_protocol.cpp` | 1 | 纯追加（`parse_bind_line` + 两个序列化） |
+| `vendor/strata/engine/src/qwen35/q36_engine.cu` | 14 | 冷热拆分 + 检查点 + 埋点 + 拒绝入口 + 两个 CLI |
+| `vendor/strata/engine/cmake/strata_gpu_engine.cmake` | 1 | 编译开关 `STRATA_GBIND`（默认 OFF） |
+
+---
+
+## Part 1 · `steer_protocol.h`
+
+### H1.1 错误码只追加（20/21/22）
+
+```diff
+--- a/vendor/strata/engine/src/steer/steer_protocol.h
++++ b/vendor/strata/engine/src/steer/steer_protocol.h
+@@ -76,4 +76,8 @@
+   kSteerErrTau = 17,           ///< `tau_layer` 任一项 < 0 / 非有限，或与 omega 行数不一致
+   kSteerErrOmega = 18,         ///< `omega_tilde_layer` 行宽 ≠ n_streams / 有负值 / 行和偏离 1 超容差
+   kSteerErrAudit = 19,         ///< `audit` 字段非法（max_units ∉ (0,64] / max_tokens < 0 / 类型错）
++  // --- GBIND v1（T9a）：只追加，0–19 的取值与语义保持冻结 ---
++  kBindErrHeader = 20,         ///< `GBIND` 的 rid / hash / deadline 三个头字段语法错（含 body 的 request_id 不一致）
++  kBindErrHash = 21,           ///< hash 既不是 64 个小写 hex，也不是单个 `-`（显式恒等释放）
++  kBindErrDeadline = 22,       ///< deadline_ms ∉ [0, 5000]
+ };
+```
+
+### H1.2 `BindCommand` / `parse_bind_line()` / `serialize_bind_ok|err()`
+
+```diff
+@@ -128,5 +128,37 @@
+ /// `STEER_OK {"request_id":R,"units":N,"loaded_dirs":M}`：控制行被接受（方向表在 COLD 期已加载，M 为本次用到的
+ /// dir_slot 去重数；0 = enabled=false 或无 unit）。
+ std::string serialize_steer_ok(unsigned long long request_id, int units, int loaded_dirs);
++
++// ---------------------------------------------------------- GBIND（T9a：请求级 bind + ack；见 engine_patch/GBIND_DESIGN.md）
++/// `GBIND <request_id> <hash|-> <deadline_ms> <json>` 的结构化产物。
++/// `json` 与 `STEER` 的 body **逐字段相同**：本层只剥前缀，数值校验一律转交 `parse_steer_line()`（不复制第二套契约）。
++struct BindCommand {
++  unsigned long long request_id = 0;
++  bool identity_release = false;   ///< `hash == "-"`：显式恒等释放（只提前关闭窗口，不产生 `applied=true`）
++  std::string hash;                ///< 64 个小写 hex；identity_release 时为空
++  int deadline_ms = 0;             ///< 相对 t2 的等待预算（客户端声明；引擎以此校验"是否还在预算内"）
++  SteerRequest request;            ///< 由 `parse_steer_line("STEER " + json)` 产出
++};
++
++struct BindParseResult {
++  bool ok = false;
++  int code = kSteerOk;
++  std::string message;
++  BindCommand cmd;
++};
++
++/// 解析一条 `GBIND` 行（已去掉行尾 `\r` / `\n`）。
++BindParseResult parse_bind_line(const std::string& line);
++
++/// `BIND_OK {"request_id":R,"hash":"…","applied":true|false,"state":"applied|identity_release","units":N,
++///           "loaded_dirs":M,"t2_ms":a,"t4_ms":b,"wait_ms":c,"deadline_ms":D}`。
++/// `applied=true` 的写点在全引擎**唯一**（INV-B3）；`identity_release` 时 `applied=false`、`units=0`。
++std::string serialize_bind_ok(unsigned long long request_id, const std::string& hash, bool applied,
++                              const std::string& state, int units, int loaded_dirs, double t2_ms, double t4_ms,
++                              double wait_ms, int deadline_ms);
++
++/// `BIND_ERR {"request_id":R,"code":"late|bind_busy|…","message":"…","phase":"…","t2_ms":a|null}`。
++std::string serialize_bind_err(unsigned long long request_id, const std::string& code, const std::string& message,
++                               const std::string& phase, bool has_t2, double t2_ms);
+ 
+ // -------------------------------------------------------------------------------------------- audit
+```
+
+---
+
+## Part 2 · `steer_protocol.cpp`
+
+### H2.1 `parse_bind_line()` + 两个序列化（插在 `serialize_steer_ok()` 与审计汇总之间）
+
+```diff
+@@ -919,5 +919,151 @@
+   out += "}";
+   return out;
+ }
++
++// ---------------------------------------------------------------------------------------------- GBIND (T9a draft)
++
++namespace {
++
++/// 64 个小写 hex（`candidate_execution_hash` 的线格式）。
++bool is_hex64(const std::string& s) {
++  if (s.size() != 64) return false;
++  for (char c : s) {
++    const bool hex = (c >= '0' && c <= '9') || (c >= 'a' && c <= 'f');
++    if (!hex) return false;
++  }
++  return true;
++}
++
++bool parse_u64_dec(const std::string& s, unsigned long long& out) {
++  if (s.empty()) return false;
++  unsigned long long v = 0;
++  for (char c : s) {
++    if (c < '0' || c > '9') return false;
++    v = v * 10ull + (unsigned long long) (c - '0');
++  }
++  out = v;
++  return true;
++}
++
++bool parse_i32_dec(const std::string& s, int& out) {
++  if (s.empty()) return false;
++  long long v = 0;
++  for (char c : s) {
++    if (c < '0' || c > '9') return false;
++    v = v * 10 + (c - '0');
++    if (v > 1000000000LL) return false;
++  }
++  out = (int) v;
++  return true;
++}
++
++}  // namespace
++
++BindParseResult parse_bind_line(const std::string& line) {
++  BindParseResult res;
++  std::size_t i = 0;
++  const auto skip_ws = [&]() {
++    while (i < line.size() && (line[i] == ' ' || line[i] == '\t')) ++i;
++  };
++  const auto token = [&]() {
++    skip_ws();
++    const std::size_t b = i;
++    while (i < line.size() && line[i] != ' ' && line[i] != '\t') ++i;
++    return line.substr(b, i - b);
++  };
++
++  skip_ws();
++  const std::string_view keyword = "GBIND";
++  if (line.size() < keyword.size() || line.compare(0, keyword.size(), keyword) != 0) {
++    res.code = kSteerErrNotSteerLine;
++    res.message = "expected a line starting with 'GBIND'";
++    return res;
++  }
++  i = keyword.size();
++  const std::string rid_s = token();
++  const std::string hash_s = token();
++  const std::string dl_s = token();
++  skip_ws();
++  if (i >= line.size()) {
++    res.code = kBindErrHeader;
++    res.message = "GBIND needs 4 fields: <request_id> <hash|-> <deadline_ms> <json>";
++    return res;
++  }
++  const std::string json = line.substr(i);   // 剩下的全是 body：它自带空格
++
++  if (!parse_u64_dec(rid_s, res.cmd.request_id)) {
++    res.code = kBindErrHeader;
++    res.message = "request_id: not a decimal integer";
++    return res;
++  }
++  if (hash_s == "-") {
++    res.cmd.identity_release = true;
++  } else if (is_hex64(hash_s)) {
++    res.cmd.hash = hash_s;
++  } else {
++    res.code = kBindErrHash;
++    res.message = "hash: 64 lowercase hex digits or '-'";
++    return res;
++  }
++  if (!parse_i32_dec(dl_s, res.cmd.deadline_ms) || res.cmd.deadline_ms < 0 || res.cmd.deadline_ms > 5000) {
++    res.code = kBindErrDeadline;
++    res.message = "deadline_ms: [0, 5000]";
++    return res;
++  }
++
++  // body 就是一条 `STEER` body：转交 frozen 解析器（不复制任何数值校验）
++  const ParseResult body = parse_steer_line("STEER " + json);
++  if (!body.ok) {
++    res.code = body.code;
++    res.message = "body: " + body.message;
++    return res;
++  }
++  if (body.request.request_id != res.cmd.request_id) {
++    res.code = kBindErrHeader;
++    res.message = "request_id: GBIND says " + std::to_string(res.cmd.request_id) + ", the body says " +
++                  std::to_string(body.request.request_id);
++    return res;
++  }
++  res.cmd.request = body.request;
++  res.ok = true;
++  res.code = kSteerOk;
++  return res;
++}
++
++std::string serialize_bind_ok(unsigned long long request_id, const std::string& hash, bool applied,
++                              const std::string& state, int units, int loaded_dirs, double t2_ms, double t4_ms,
++                              double wait_ms, int deadline_ms) {
++  char buf[640];
++  std::snprintf(buf, sizeof buf,
++                "BIND_OK {\"request_id\":%llu,\"hash\":\"%s\",\"applied\":%s,\"state\":\"%s\",\"units\":%d,"
++                "\"loaded_dirs\":%d,\"t2_ms\":%.3f,\"t4_ms\":%.3f,\"wait_ms\":%.3f,\"deadline_ms\":%d}",
++                request_id, hash.c_str(), applied ? "true" : "false", state.c_str(), units, loaded_dirs, t2_ms, t4_ms,
++                wait_ms, deadline_ms);
++  return std::string(buf);
++}
++
++std::string serialize_bind_err(unsigned long long request_id, const std::string& code, const std::string& message,
++                               const std::string& phase, bool has_t2, double t2_ms) {
++  std::string esc;
++  escape_json_string(message, esc);
++  std::string out = "BIND_ERR {\"request_id\":";
++  out += std::to_string(request_id);
++  out += ",\"code\":\"";
++  out += code;
++  out += "\",\"message\":\"";
++  out += esc;
++  out += "\",\"phase\":\"";
++  out += phase;
++  out += "\",\"t2_ms\":";
++  if (has_t2) {
++    char b[32];
++    std::snprintf(b, sizeof b, "%.3f", t2_ms);
++    out += b;
++  } else {
++    out += "null";
++  }
++  out += "}";
++  return out;
++}
+ 
+ // ------------------------------------------------------------------------------------------------ audit roll-up
+```
+
+> `escape_json_string()` 在 `.cpp` L661 定义、与 `serialize_steer_err()` 共用；`steer_err_name()` 在头文件 L82 已公开，检查点用它拼 `bind_rejected` 的 `message`。`std::snprintf` 需要 `<cstdio>`（该 `.cpp` 已含，见其头部 include；若缺，apply 时补 `#include <cstdio>`）。
+
+---
+
+## Part 3 · `q36_engine.cu`
+
+### H3.1 `SteerRun` 冷热拆分 + 双缓冲 + `Provenance`（对应设计 §4）
+
+```diff
+@@ -1689,25 +1689,38 @@
+     // 每请求：一套 flat unit（≤ 64，按 layer 切片）+ 可选的三表行 + 审计行数。注入只在 generation 相位
+     // （`forward(..., steer_phase=true)`）；prefill 与 verify 窗口的 forward 不传该标志，因此不注入。
++    /// 绑定来源（T9a）：`ProvRequest` 只由检查点里成功的 `GBIND` 写出；`DONE` 之后必须回到 `ProvNone`（INV-B1）。
++    enum Provenance { ProvNone = 0, ProvSticky = 1, ProvRequest = 2 };
+     struct SteerRun {
+         static constexpr int kAuditRows = 8192;   // 审计账本的 token 容量（COLD 期固定 cudaMalloc，§9 8B/unit/token）
+         strata::steer::SteerTables tables;        // 方向表：dirs[slot][layer][hidden] + axis[layer][hidden]
+         bool tables_ok = false;                   // load + replicate_to_device + upload_omega_tau 都成功
+         std::string tables_err;                   // COLD 期失败原因（启动时 `ERR steer_tables: ...`）
+-        bool enabled = false;                     // `STEER` 行的 enabled：唯一权威开关（sticky，false 显式清除）
+-        unsigned long long request_id = 0;
+-        int n_units = 0, loaded_dirs = 0;
+-        strata::steer::SteerUnit units[strata::steer::kMaxUnits];   // 按 layer 升序分组（层内保持请求顺序）
+-        int unit_base[strata::steer::kLayerMax + 1] = {};           // 该 layer 的 unit 在 units[] 里的起点
+-        int unit_count[strata::steer::kLayerMax + 1] = {};          // 该 layer 的 unit 数（0 = 该层不注入）
+-        float epsilon[strata::steer::kGroupCount] = {0.0f, 0.0f};
+         int hidden = 0, n_streams = 1;
+-        std::vector<float> omega, tau;            // [num_layers]；请求给了就覆盖 COLD 固定表
+         strata::steer::SteerAuditSlot* audit_dev = nullptr;    // [kAuditRows][kMaxUnits]，COLD 期 cudaMalloc
+         strata::steer::SteerAuditSlot* audit_host = nullptr;   // pinned 镜像（路径 B 的 launcher 只写 host）
+-        long long audit_rows = 0;                 // 本请求已写的 token 行
+-        int audit_tokens = 0;                     // 本请求的容量 = min(audit.max_tokens, kAuditRows)
+         float* res_host = nullptr;                // 路径 B launcher 的 host 残差堆叠 [kVerify][hidden]
+-        long long injected_layers = 0, failures = 0;
+         bool warned_verify = false;
++        /// 请求级热态（T9a）：双缓冲。`stage()` 写满、校验全通过后才 `swap_bind()` 换指针；
++        /// 只复制热态（≈ 4.7 KiB），方向表与审计账本留在冷态、不参与换指针（设计 §4）。
++        struct Bind {
++            bool enabled = false;                 // 唯一权威开关（sticky 与请求级共用）
++            unsigned long long request_id = 0;
++            int n_units = 0, loaded_dirs = 0;
++            strata::steer::SteerUnit units[strata::steer::kMaxUnits];   // 按 layer 升序分组（层内保持请求顺序）
++            int unit_base[strata::steer::kLayerMax + 1] = {};           // 该 layer 的 unit 在 units[] 里的起点
++            int unit_count[strata::steer::kLayerMax + 1] = {};          // 该 layer 的 unit 数（0 = 该层不注入）
++            float epsilon[strata::steer::kGroupCount] = {0.0f, 0.0f};
++            std::vector<float> omega, tau;        // [num_layers]；请求给了就覆盖 COLD 固定表
++            long long audit_rows = 0;             // 本请求已写的 token 行
++            int audit_tokens = 0;                 // 本请求的容量 = min(audit.max_tokens, kAuditRows)
++            long long injected_layers = 0, failures = 0;
++            Provenance provenance = ProvNone;     // 只由检查点写 ProvRequest
++        };
++        Bind binds[2];
++        int bind_active = 0;
++        Bind& cur() { return binds[(size_t) bind_active]; }
++        const Bind& cur() const { return binds[(size_t) bind_active]; }
++        Bind& stage() { return binds[(size_t) (1 - bind_active)]; }
++        void swap_bind() { bind_active = 1 - bind_active; }
+     };
+     SteerRun steer;
+```
+
+### H3.2 `steer_active()` 跟活跃缓冲 + `Engine` 的两个运行闸门字段
+
+```diff
+@@ -1715,4 +1715,10 @@
+     /// 有单元、已加载方向表、且请求开关为 true：注入点唯一的判据（假 → 一条 kernel / 一次拷贝都不发）。
+-    bool steer_active() const { return steer.enabled && steer.tables_ok && steer.n_units > 0; }
++    bool steer_active() const { return steer.cur().enabled && steer.tables_ok && steer.cur().n_units > 0; }
++
++#if defined(STRATA_GBIND)
++    /// `GBIND` 的运行闸门（编译闸门之外的第二个开关，见设计 §8）。关闭时本块不存在 → 产物与基线逐字节一致。
++    bool gbind = false;          // `--gbind`
++    int gbind_window_ms = 100;   // 检查点等待上界（`--gbind-window`，夹在 [1, 5000]）
++#endif
+ 
+     // ---- 标定期残差导出（不参与推理语义；只在 `--probe-file` + `--dump-residuals-dir` 时打开）----
+```
+
+### H3.3 `steer_bind()` 改签名：写 staging、冷态读 `steer`、入口不再关在线开关
+
+```diff
+@@ -1835,9 +1835,13 @@
+     /// `STEER` 行绑定（单槽位）：把 units 按 layer 分组进固定槽位；失败返回 false 并给出 `STEER_ERR` 的 code。
+     /// `enabled=false` 只写开关并显式清空当前单元（§7.2）。
+-    bool steer_bind(const strata::steer::SteerRequest& req, int& code, std::string& err) {
+-        SteerRun& s = steer;
++    /// T9a：热态一律写进 `dst`（`GBIND` 用 `steer.stage()`，成功后由调用方换指针）；冷态（方向表 / 审计账本 /
++    /// hidden / n_streams）仍从 `steer` 读。**入口不再先关在线开关**——失败路径对活跃缓冲零改动。
++    bool steer_bind(const strata::steer::SteerRequest& req, int& code, std::string& err, SteerRun::Bind& dst,
++                    Provenance prov = ProvSticky) {
++        SteerRun::Bind& s = dst;
++        (void) prov;   // 由调用方在成功后显式置位（检查点写 ProvRequest，`STEER` 写 ProvSticky）
+         code = strata::steer::kSteerOk;
+         err.clear();
+-        s.enabled = false;   // 任何一条被拒的 `STEER` 都回到恒等（§7.3）；成功路径在最后重新置位
+-        if (!s.tables_ok) {
++        s.enabled = false;   // 只清 dst（staging）；活跃缓冲不受影响（失败零污染，INV-B1）
++        if (!steer.tables_ok) {
+             code = strata::steer::kSteerErrUnits;
+```
+
+### H3.4 `steer_bind()` 体内冷态引用改名 `[伪代码]`
+
+> 以下**不是**逐行可对齐的 diff（函数体 L1847–1931 共 30+ 处引用，且部分行在原文件里跨行折行）。
+> 规则唯一且机械：**凡属冷态字段的引用一律加 `steer.` 前缀**；热态保持 `s.`（= `dst`）。
+> apply 时必须逐处核对，不得批量正则替换（`s.audit_dev` 与 `s.audit_rows` 只差一个词）。
+
+| 原引用（行号） | 改为 |
+|---|---|
+| `const int N = (int) m->g.n_embd;`（L1847） | 不变（`m` 是 `Engine` 成员，不经 `s`） |
+| `if (req.n_streams != s.n_streams)`（L1854-1857） | `if (req.n_streams != steer.n_streams)` |
+| `s.request_id = req.request_id;`（L1860） | 不变（热态） |
+| `s.units[...]`、`s.unit_base`、`s.unit_count`、`s.n_units`、`s.loaded_dirs`、`s.epsilon`、`s.omega`、`s.tau`、`s.audit_rows`、`s.injected_layers`、`s.failures`、`s.audit_tokens`（L1861-1922 全部） | 不变（热态，`s` 已是 `dst`） |
+| `s.tables.max_dirs`、`s.tables.has_slot[...]`（L1886-1887） | `steer.tables.max_dirs` / `steer.tables.has_slot[...]` |
+| `if (s.audit_tokens > 0 && s.audit_dev != nullptr)`（L1923） | `if (s.audit_tokens > 0 && steer.audit_dev != nullptr)` |
+| `cudaMemsetAsync(s.audit_dev, …)`（L1924-1927） | `cudaMemsetAsync(steer.audit_dev, …)` |
+| `if (!s.tables_ok)`（L1842，已在 H3.3 替换） | `if (!steer.tables_ok)` |
+
+### H3.5 `steer_bind()` 的成功尾部：`enabled` 置位与 `audit_tokens` 收口不变（示意，无改动）
+
+```diff
+[伪代码 · 不改] L1930-1931
+         s.enabled = true;
+         return true;
+```
+> 语义核对：`steer_bind()` 前有 `enabled=false` 的早退分支（`if (!req.enabled) { s.enabled = false; s.audit_tokens = 0; return true; }`，L1870-1874）。
+> 在双缓冲下这段只作用于 `dst`，因此"恒等释放"会得到一份 `enabled=false` 的 staging → 换指针后才生效。
+
+### H3.6 `steer_command()` 适配新签名（粘性路径：写 staging 后立即换指针）
+
+```diff
+@@ -5134,11 +5134,14 @@
+         int code = 0;
+         std::string err;
+-        if (!E.steer_bind(pr.request, code, err)) {
++        if (!E.steer_bind(pr.request, code, err, E.steer.stage())) {
+             std::printf("%s\n", strata::steer::serialize_steer_err(code, err).c_str());
+             std::fflush(stdout);
+             return;
+         }
+-        std::printf("%s\n", strata::steer::serialize_steer_ok(pr.request.request_id, E.steer.n_units, E.steer.loaded_dirs)
+-                                .c_str());
++        E.steer.stage().provenance = Provenance::ProvSticky;
++        E.steer.swap_bind();   // 粘性路径单线程：写满 staging 后立即换指针（`STEER_OK` 的文本一字节不变）
++        std::printf("%s\n", strata::steer::serialize_steer_ok(pr.request.request_id, E.steer.cur().n_units,
++                                                             E.steer.cur().loaded_dirs)
++                                .c_str());
+         std::fflush(stdout);
+     }
+```
+
+### H3.7 `Serve` 新增 `GBIND` 成员
+
+```diff
+@@ -5117,5 +5117,14 @@
+     // decode windows of the other slots between two chunks of a prompt read: STRATA_Q36_READ_WINDOWS (default 1; a chunk
+     // takes ~0.15 s at 512 tokens, a window ~0.012 s: more windows give the decoding slots more of the time a read takes)
+     int read_windows = 1;
++
++#if defined(STRATA_GBIND)
++    // ---- `GBIND`（T9a：请求级 bind + ack）----
++    bool gbind = false;                        // `--gbind`：运行闸门（编译闸门之外的第二道）
++    int gbind_window_ms = 100;                 // 检查点等待上界（与 `GBIND.deadline_ms` 分离，见设计 D-1）
++    unsigned long long bind_rid = 0;           // 当前在飞请求的 request_id（`GEN request_id=` 给出；0 = 无）
++    bool bind_done = false;                    // 检查点已结束（之后到达的 `GBIND` 一律 late）
++    bool bind_applied = false;                 // 本请求已换过指针（`BIND_OK{applied:true}` 只在这里为真）
++#endif
+ 
+     explicit Serve(Engine& e) : E(e), slots((size_t) e.n_sess) {
+```
+
+### H3.8 `bind_command()` / `bind_checkpoint()` / `bind_release()`（插在 `steer_command()` 之后、`poll_control()` 之前）
+
+```diff
+@@ -5142,5 +5142,122 @@
+                                 .c_str());
+         std::fflush(stdout);
+     }
++
++#if defined(STRATA_GBIND)
++    /// `GBIND <rid> <hash|-> <deadline_ms> <json>`：主循环侧的**拒绝**入口（无在飞 / rid 不符 / 迟到）。
++    /// 绝不在这里应用绑定——应用只发生在 `bind_checkpoint()`（INV-B3：`BIND_OK` 的写点唯一 = 1）。
++    /// 也绝不塞进 `poll_control()`：那会继承 G7 的批量串扰风险（设计 §5 细则 3）。
++    void bind_command(const std::string& line) {
++        const strata::steer::BindParseResult pr = strata::steer::parse_bind_line(line);
++        const char* phase = bind_rid == 0 ? "idle" : "decode";
++        std::string ack;
++        if (!pr.ok) {
++            ack = strata::steer::serialize_bind_err(pr.cmd.request_id, "bad_header", pr.message, phase, false, 0.0);
++        } else if (bind_rid == 0) {
++            ack = strata::steer::serialize_bind_err(pr.cmd.request_id, "no_active_request", "no request is in flight",
++                                                   phase, false, 0.0);
++        } else if (pr.cmd.request_id != bind_rid) {
++            ack = strata::steer::serialize_bind_err(pr.cmd.request_id, "bind_busy",
++                                                   "another request is in flight", phase, false, 0.0);
++        } else {
++            ack = strata::steer::serialize_bind_err(pr.cmd.request_id, "late",
++                                                   "the bind window of this request is closed", phase, false, 0.0);
++        }
++        std::printf("%s\n", ack.c_str());
++        std::fflush(stdout);
++    }
++
++    /// prefill 完成、首个 decode kernel 之前的**唯一**检查点。
++    /// 超时 → identity release（不写 `BIND_OK`）；`steer_bind()` 失败 → `aborted=true`（调用方不采样、不产 `T`）。
++    void bind_checkpoint(unsigned long long rid, const Clock::time_point& t0, double t2_ms, bool& aborted) {
++        aborted = false;
++        bind_rid = rid;
++        bind_done = false;
++        bind_applied = false;
++        strata::steer::BindParseResult pr;
++        bool have_line = false;
++        const auto deadline = Clock::now() + std::chrono::milliseconds(gbind_window_ms);
++        {
++            std::unique_lock<std::mutex> lk(mu);
++            while (!have_line && !eof && !stop.load()) {
++                for (auto it = lines.begin(); it != lines.end(); ++it) {
++                    if (it->rfind("GBIND ", 0) != 0) continue;
++                    pr = strata::steer::parse_bind_line(*it);
++                    lines.erase(it);
++                    have_line = true;
++                    break;
++                }
++                if (have_line) break;
++                if (cv.wait_until(lk, deadline) == std::cv_status::timeout) break;
++            }
++        }
++        bind_done = true;
++        if (!have_line) {   // 该候选从未提交 → identity release（FR-10 唯一允许的"恒等并继续"）
++            std::printf("INFO bind_window request_id=%llu state=%s\n", rid, stop.load() ? "stop" : "timeout");
++            std::fflush(stdout);
++            return;
++        }
++        std::string ack;
++        if (pr.cmd.request_id != rid) {
++            ack = strata::steer::serialize_bind_err(pr.cmd.request_id, "bind_busy", "the line is for another request",
++                                                   "prefill_done", true, t2_ms);
++        } else if (!pr.ok) {
++            ack = strata::steer::serialize_bind_err(rid, "bad_body", pr.message, "prefill_done", true, t2_ms);
++        } else if (ms_since(t0) - t2_ms > (double) pr.cmd.deadline_ms + 0.5) {
++            ack = strata::steer::serialize_bind_err(rid, "deadline_exceeded",
++                                                   "the line missed its own deadline_ms", "prefill_done", true, t2_ms);
++        } else {
++            int code = strata::steer::kSteerOk;
++            std::string err;
++            const bool all_or_nothing = E.steer_bind(pr.cmd.request, code, err, E.steer.stage(), Provenance::ProvRequest);
++            if (!all_or_nothing) {
++                aborted = true;   // 拒绝 ≠ 恒等：不采样、不产 `T`（设计 §6）
++                ack = strata::steer::serialize_bind_err(
++                    rid, "bind_rejected",
++                    std::string(strata::steer::steer_err_name(code)) + "(" + std::to_string(code) + "): " + err,
++                    "prefill_done", true, t2_ms);
++            } else if (E.steer.stage().n_units != (int) pr.cmd.request.units.size()) {
++                aborted = true;   // 防御性不变式：现状是全或无，未来改动不得破坏
++                ack = strata::steer::serialize_bind_err(rid, "bind_partial", "the bind is not all-or-nothing",
++                                                       "prefill_done", true, t2_ms);
++            } else {
++                E.steer.stage().provenance = pr.cmd.identity_release ? Provenance::ProvNone : Provenance::ProvRequest;
++                E.steer.swap_bind();   // 先换指针、再回 ack：`BIND_OK` 之后读到的就是这份绑定
++                const double t4_ms = ms_since(t0);
++                if (pr.cmd.identity_release) {
++                    ack = strata::steer::serialize_bind_ok(rid, "-", false, "identity_release", 0, 0, t2_ms, t4_ms,
++                                                          t4_ms - t2_ms, pr.cmd.deadline_ms);
++                } else {
++                    bind_applied = true;
++                    ack = strata::steer::serialize_bind_ok(rid, pr.cmd.hash, true, "applied", E.steer.cur().n_units,
++                                                          E.steer.cur().loaded_dirs, t2_ms, t4_ms, t4_ms - t2_ms,
++                                                          pr.cmd.deadline_ms);
++                }
++            }
++        }
++        std::printf("%s\n", ack.c_str());
++        std::fflush(stdout);
++    }
++
++    /// `DONE` 之前把**请求级**绑定清回恒等（INV-B1）。`STEER` 留下的粘性绑定不受影响（`bind_applied == false` 时直接返回）。
++    void bind_release() {
++        const bool was = bind_applied;
++        bind_done = false;
++        bind_rid = 0;
++        bind_applied = false;
++        if (!was) return;
++        strata::steer::SteerRequest ident;
++        ident.version = strata::steer::kProtocolVersion;
++        ident.enabled = false;
++        ident.n_streams = 1;
++        ident.hidden = E.steer.hidden;
++        int code = strata::steer::kSteerOk;
++        std::string err;
++        if (E.steer_bind(ident, code, err, E.steer.stage())) {
++            E.steer.stage().provenance = Provenance::ProvNone;
++            E.steer.swap_bind();
++        }
++    }
++#endif
+ 
+     /// BSTOP / BYIELD lines among the queued ones: applied now (a window is a moment away at most).
+```
+
+> `std::chrono::milliseconds` 与 `std::cv_status` 由该文件既有的 `<chrono>` / `<condition_variable>` 提供（L94 已用 `std::chrono::steady_clock`，`Serve` 已有 `std::condition_variable`）。apply 时确认 include 齐备。
+
+### H3.9 `request()`：`GEN request_id=` 的声明（P0）
+
+```diff
+@@ -5428,5 +5428,6 @@
+         const long long max_new = std::strtoll(p, &p, 10);
+         Sampling smp;
+         std::vector<uint64_t> img_keys;
++        unsigned long long req_rid = 0;   // T9a P0：`GEN request_id=`（配对键；不改变 bind 时机）
+         for (;;) {
+             while (*p == ' ') ++p;
+```
+
+### H3.10 `request()`：`request_id=` 的解析分支
+
+```diff
+@@ -5446,4 +5446,8 @@
+             else if (key == "penalty_freq") smp.freq = std::strtof(v, nullptr);
+             else if (key == "penalty_present") smp.present = std::strtof(v, nullptr);
+             else if (key == "seed") smp.seed = std::strtoull(v, nullptr, 10);
++#if defined(STRATA_GBIND)
++            // 旧引擎对本 key 静默忽略（本循环没有 else 分支），因此可先灰度下发。
++            else if (key == "request_id") req_rid = std::strtoull(v, nullptr, 10);
++#endif
+             else if (key == "img_keys") {
+```
+
+> 注意 `#if` 夹在 `else if` 链中间：`STRATA_GBIND` 未定义时链仍然完整（`seed` → `img_keys`），已按此写法保证两种配置都能编译。
+
+### H3.11 `request()`：`INFO prefill_done`（t2）
+
+```diff
+@@ -5566,3 +5566,10 @@
+         E.sess[(size_t) E.cur].pos = E.pos;
+         const double prompt_ms = ms_since(t0);
++#if defined(STRATA_GBIND)
++        // t2：prefill 完成点；同一 `t0`（L5537）的同一 `steady_clock`。`PP` 可能不出现（fresh==0），故不依赖它。
++        if (gbind) {
++            std::printf("INFO prefill_done request_id=%llu t2_ms=%.3f\n", req_rid, prompt_ms);
++            std::fflush(stdout);
++        }
++#endif
+         if (cancelled) {
+```
+
+### H3.12 `request()`：取消路径补一次 `bind_release()`（簿记清零）
+
+```diff
+@@ -5569,2 +5569,5 @@
+             E.steer_audit_line();   // §10 #11：取消路径也要回传审计汇总（`INFO` 行在 `DONE` 之前）
++#if defined(STRATA_GBIND)
++            if (gbind) bind_release();   // 检查点尚未执行：只清 `bind_rid/bind_done` 簿记
++#endif
+             std::printf("DONE 0 %zu %.1f 0.0 cancel 0 0 %zu 0 0 0 0 0.0 %lld 0\n", ids.size(), prompt_ms, reuse, (long long) got);
+```
+
+### H3.13 `request()`：检查点（t4 的唯一来源）+ 拒绝即 abort
+
+```diff
+@@ -5574,2 +5574,15 @@
+         }
++#if defined(STRATA_GBIND)
++        if (gbind) {
++            bool aborted = false;
++            bind_checkpoint(req_rid, t0, prompt_ms, aborted);
++            if (aborted) {   // 拒绝 → 不采样、不产 `T`；`DONE` 的字段个数与次序不变（设计 §6）
++                E.steer_audit_line();
++                std::printf("DONE 0 %zu %.1f 0.0 aborted 0 0 %zu 0 0 0 0 0.0 %lld 0\n", ids.size(), prompt_ms, reuse,
++                            (long long) got);
++                std::fflush(stdout);
++                return;
++            }
++        }
++#endif
+         std::mt19937_64 rng(smp.seed);
+```
+
+### H3.14 `request()`：`t5` 的一次性标志（声明）
+
+```diff
+@@ -5580,4 +5580,7 @@
+         const auto d0 = Clock::now();
+         long long produced = 0, offered = 0, accepted = 0;
+         const char* finish = "length";
++#if defined(STRATA_GBIND)
++        bool decode_started = false;   // t5 只写一次（首个 decode kernel 之前）
++#endif
+         // greedy requests alone with the MTP block: speculative steps of mtp_d drafts (verified, so the text is the greedy
+```
+
+### H3.15 `request()`：`INFO decode_start`（t5）
+
+```diff
+@@ -5643,2 +5643,9 @@
+             if (!emit(nx)) break;
++#if defined(STRATA_GBIND)
++            if (gbind && !decode_started) {   // t5 = 首个 decode kernel；首 token 采样是 t6，不并入（U-E）
++                decode_started = true;
++                std::printf("INFO decode_start request_id=%llu t5_ms=%.3f\n", req_rid, ms_since(t0));
++                std::fflush(stdout);
++            }
++#endif
+             if (n_active > 0) window();
+```
+
+### H3.16 `request()`：`DONE` 之前的 `bind_release()`（INV-B1）
+
+```diff
+@@ -5673,2 +5673,5 @@
+         E.steer_audit_line();   // §10 #5/#11：`INFO steer_audit {...}` 在 `DONE` 之前，`DONE` 自身字段次序不变
++#if defined(STRATA_GBIND)
++        if (gbind) bind_release();   // INV-B1：审计行已写出，`DONE` 之前把请求级绑定清回恒等
++#endif
+         std::printf("DONE %lld %zu %.1f %.1f %s %lld %lld %zu 0 0 0 0 0.0 %lld 0\n", produced, ids.size(), prompt_ms,
+```
+
+### H3.17 `request()`：`steer_begin()` 的门条件改读活跃缓冲
+
+```diff
+@@ -5495,3 +5495,3 @@
+         // §10 #9：请求开始时按 request_id 绑定（单槽位）的 steer 状态重置审计账本；prefill 相位不注入
+-        if (E.steer.enabled) E.steer_begin();
++        if (E.steer.cur().enabled) E.steer_begin();
+         // ---- the session: the held state continues when the request extends it (or resumes from a GDN checkpoint)
+```
+
+### H3.18 `run()`：`GBIND` 分支（只拒绝，不应用）
+
+```diff
+@@ -5731,2 +5731,7 @@
+                 steer_command(line);
++#if defined(STRATA_GBIND)
++            } else if (line.rfind("GBIND ", 0) == 0) {
++                // 主循环只回"迟到 / 无在飞 / 多槽不支持"，绝不应用（G7：不塞进 poll_control）
++                bind_command(line);
++#endif
+             } else if (line.rfind("GEN", 0) == 0 || line.rfind("BGEN", 0) == 0) {
+```
+
+> `#if` 块自己不带结尾 `}`：它借用下一行（`} else if (GEN…)`）的前导 `}` 收口。两种配置都成立：
+> 定义时 = `… } else if (GBIND) { bind_command(line); } else if (GEN…) {`；未定义时 = `… } else if (GEN…) {`。
+
+### H3.19 `serve()`：把运行闸门交给 `Serve` 并打印启动探测行
+
+```diff
+@@ -5743,4 +5743,9 @@
+ int serve(Engine& E) {
+     Serve sv(E);
++#if defined(STRATA_GBIND)
++    sv.gbind = E.gbind;
++    sv.gbind_window_ms = E.gbind_window_ms;
++    if (sv.gbind) std::printf("INFO gbind=1 window_ms=%d\n", sv.gbind_window_ms);
++#endif
+     return sv.run();
+ }
+```
+
+### H3.20 `main()`：`--gbind` / `--gbind-window` 的变量声明
+
+```diff
+@@ -5757,3 +5757,7 @@
+     int expert_slots = 0, batch = 0, draft_vocab = -1;
+     bool serve_mode = false, graph = true, vision = false, batch_mtp = false, fixed_experts = false;
++#if defined(STRATA_GBIND)
++    bool gbind_flag = false;       // `--gbind`
++    int gbind_window_ms = 100;     // `--gbind-window`：检查点等待上界
++#endif
+     int kv_mode = KV_FP32;   // --kv: fp32 (the default), fp16, fp8 (int8) or fp4 (q4_0, rotated)
+```
+
+### H3.21 `main()`：两个 CLI 分支
+
+```diff
+@@ -5807,4 +5807,9 @@
+         // `STEER` v1 的方向表（GGUF 或 steer_vectors.json）：COLD 期一次读入并上卡；缺省不启用 steer
+         // （`STEER` 行会被拒成 `STEER_ERR` + 恒等，见 steer_bind()）。
+         else if (a == "--steer-vectors") steer_vectors = next();
++#if defined(STRATA_GBIND)
++        // T9a：请求级 bind + ack 的运行闸门（编译期还要 -DSTRATA_GBIND=1；两道都开才启用）
++        else if (a == "--gbind") gbind_flag = true;
++        else if (a == "--gbind-window") gbind_window_ms = std::max(1, std::min(5000, std::atoi(next().c_str())));
++#endif
+         // 一次性 steer（`--tokens` 模式的对拍入口）：文件里是一整条 `STEER {json}` 行（与 §7.1 / serve 同格式）。
+```
+
+### H3.22 `main()`：落到 `Engine`，并把"`--gbind` + `--batch > 1`"挡在启动期
+
+```diff
+@@ -5994,4 +5994,12 @@
+     // `STEER` v1 的 COLD 期：方向表 + 上卡 + 固定审计账本。失败只打印 `ERR steer_tables: ...`（steer 恒等，服务继续）。
+     if (!steer_vectors.empty()) E.steer_load(steer_vectors);
+     else std::fprintf(stderr, "strata-q36: --steer-vectors not given: `STEER` lines are refused and the engine runs identically\n");
++#if defined(STRATA_GBIND)
++    E.gbind = gbind_flag;
++    E.gbind_window_ms = gbind_window_ms;
++    if (E.gbind && E.n_sess > 1) {   // G6：多槽窗口不注入、也没有 t2~t5 窗口，v1 显式排除
++        std::fprintf(stderr, "strata-q36: --gbind is single-request only: --batch %d is not supported with it\n", E.n_sess);
++        return 2;
++    }
++#endif
+     // `--steer-json FILE`（一次性对拍）：读完方向表后立刻绑定单元并开一轮审计，`--tokens` 的 decode 就会注入。
+```
+
+### H3.23 `--steer-json` 路径适配新签名
+
+```diff
+@@ -6019,8 +6019,10 @@
+         int code = strata::steer::kSteerOk;
+         std::string err;
+-        if (!E.steer_bind(pr.request, code, err)) {
++        if (!E.steer_bind(pr.request, code, err, E.steer.stage())) {
+             std::fprintf(stderr, "strata-q36: --steer-json: %s\n",
+                          strata::steer::serialize_steer_err(code, err).c_str());
+             return 2;
+         }
++        E.steer.stage().provenance = Provenance::ProvSticky;
++        E.steer.swap_bind();
+         E.steer_begin();
+```
+
+---
+
+## Part 4 · `cmake/strata_gpu_engine.cmake`
+
+### H4.1 编译开关（默认 OFF）
+
+```diff
+@@ -588,6 +588,12 @@
+   if(EXISTS "${_strata_cx_root}/include/cx_steer/scalar_step.hpp")
+     target_include_directories(strata_qwen35 PRIVATE "${_strata_cx_root}/include")
+   else()
+     message(WARNING "strata: ${_strata_cx_root}/include/cx_steer/scalar_step.hpp not found - the qwen35 STEER entry will not compile")
+   endif()
++  # `GBIND`（T9a）：请求级 bind + ack。默认 OFF：关闭时源码里的 `#if defined(STRATA_GBIND)` 整块不参与编译，
++  # 产物与基线逐字节一致（`GBIND_DESIGN.md` AC-5）。运行期还要 `--gbind`，两道都开才生效。
++  option(STRATA_GBIND "Build the q36 GBIND request-level bind/ack control lines (T9a)" OFF)
++  if(STRATA_GBIND)
++    target_compile_definitions(strata_qwen35 PUBLIC STRATA_GBIND=1)
++  endif()
+   target_link_libraries(strata_qwen35 PRIVATE strata_prefill strata_kernels strata_warnings ${_strata_gpu_runtime_target})
+```
+
+> `option()` 用法与本文件 L130 的 `STRATA_PARITY_GFX1100_QSA_SCORES` 一致；`target_compile_definitions(... PUBLIC ...)` 让 `strata` / `strata-q36` 两个可执行目标一并拿到定义（与 L597 的 `STRATA_Q36_CPU_POOL=1` 同法）。
+
+---
+
+## Part 5 · 机械改名清单（`steer.<热态字段>` → `steer.cur().<热态字段>`）
+
+> 这份清单是 H3.1 的必然推论，但**不逐个展开成 diff**（行数多、且部分原行跨行折行，机械展开容易造假上下文）。
+> apply 时按此表逐处核对；`grep -n 'steer\.\(enabled\|n_units\|loaded_dirs\|audit_rows\|audit_tokens\|injected_layers\|failures\|request_id\|units\[\|unit_base\|unit_count\|epsilon\|omega\|tau\)'` 的结果必须清零。
+
+| 位置（PIN `f73230db`） | 现状 | 改为 |
+|---|---|---|
+| `steer_begin()` L1935-1946 | `SteerRun& s = steer;` + `s.audit_rows/injected_layers/failures/audit_tokens` | `SteerRun::Bind& s = steer.cur();`（`audit_dev` 走 `steer.audit_dev`） |
+| `steer_inject()` L1952-2000 | `SteerRun& s = steer;` + `s.enabled/tables_ok/unit_count/units/unit_base/hidden/n_streams/audit_rows/audit_tokens/audit_dev/audit_host/epsilon/omega/tau/failures/injected_layers` | `SteerRun::Bind& b = steer.cur();`，热态走 `b.*`，冷态走 `steer.*`（`tables`、`hidden`、`n_streams`、`audit_dev`、`audit_host`、`res_host`） |
+| `steer_audit_line()` L2004+ | `SteerRun& s = steer;` + 热态计数 | `const SteerRun::Bind& b = steer.cur();`，冷态走 `steer.*` |
+| `steer_active()` L1716 | 已在 H3.2 改 | — |
+| `request()` L5496 | 已在 H3.17 改 | — |
+| `steer_bind()` 体内（H3.4 表） | 冷态 5 处 | 加 `steer.` 前缀 |
+
+> 这一层是**本草案最需要人类复核**的部分：它是纯机械改动，但改错一处不会编译失败、只会静默读错缓冲。
+> 建议 apply 时按"改一处、编一次"推进（`rules-0` 渐进式生成）。
+
+---
+
+## Part 6 · 草案自检与未闭合项
+
+### 6.1 已自检
+
+| 项 | 结论 |
+|---|---|
+| hunk 行数自洽（`@@ -a,b +c,d @@` 与块内 ` `/`-`/`+` 行数一致） | 见文末"hunk 计数校验"块；不合则本文件不得交给 apply |
+| `#if/#endif` 成对 | 15 处 `#if defined(STRATA_GBIND)`，15 处 `#endif`（`scripts` 口径见 Part 7） |
+| `BIND_OK` 写入点 | 唯一：`bind_checkpoint()` 内的两条 `serialize_bind_ok` 调用（identity / applied 互斥分支）。**若把两条算作两个写点，则 INV-B3 的判据改为"都只在这一个函数内"** |
+| `DONE` 字段个数 | abort 行与既有 `cancel` 行同构（15 字段，`finish` 位放 `aborted`），不新增字段 |
+| 开关关闭是否零影响 | `STRATA_GBIND` 未定义时：新函数整块消失、新行不打印、`Gen` 多出的 key 分支消失 → 与基线逐字节一致 |
+
+### 6.2 未闭合（apply 前必须处理）
+
+| # | 项 | 处理 |
+|---|---|---|
+| D1 | **未编译、未测试** | 必须走 `scripts/wsl_build.sh qwen36 24` 真编一次；任何 `#if` 交错、`std::` 头文件缺失都会在此暴露 |
+| D2 | Part 5 的机械改名未展开成 diff | 逐处核对，`grep` 清零（见 Part 5 末） |
+| D3 | `bind_checkpoint()` 的两条 `BIND_OK` 分支 | 若审查口径要求"字面写点 = 1"，合并为一次调用 + 两个参数 |
+| D4 | `INFO bind_window` 的 `state` 取值 | 草案给了 `timeout` / `stop`；若 T9b 侧需要机器可枚举，需在 `decision_runtime.py` 的 `BIND_STATUSES` 里对齐（本轮不动 T9b） |
+| D5 | `t5` 在"首轮即结束"（`emit` 立刻返回 false）时不会出现 | 该轮 `BIND_OK` 有、`t5` 无 → AC-1 应判"本轮无 decode kernel，不参与 t4<t5 统计"（写进 T9c 报告，不得当成通过） |
+| D6 | 多槽（`--batch N>1`） | 启动期直接 `ERR` 返回 2（H3.22）；`bind_command()` 的 `batch_unsupported` 分支**未在草案里实现**（因为启动期已挡），若人类要求运行时兜底需补 5 行 |
+| D7 | vendor 授权 | **必须先获得人类显式授权**（`GBIND_DESIGN.md` §10.1）；未授权前本文件只是文本 |
+
+---
+
+## Part 7 · hunk 计数校验
+
+> apply 前用下面这段一次性校验（不改任何文件，只读本草案）。期望输出 `OK n=25`（Part 1: 2、Part 2: 1、Part 3: 21、Part 4: 1）。
+
+```python
+# 草案自检：校验每个 @@ -a,b +c,d @@ 的 b/d 与块内行数一致
+import re, pathlib, sys
+text = pathlib.Path("engine_patch/gbind_q36.patch.draft").read_text(encoding="utf-8")
+lines = text.splitlines()
+hunks, cur = [], None
+for ln in lines:
+    m = re.match(r"^@@ -(\d+)(?:,(\d+))? \+(\d+)(?:,(\d+))? @@", ln)
+    if m:
+        if cur: hunks.append(cur)
+        cur = {"hdr": ln, "old": int(m.group(2) or 1), "new": int(m.group(4) or 1), "o": 0, "n": 0}
+        continue
+    if cur is None: continue
+    if ln.startswith(("diff ", "--- ", "+++ ", "```")): hunks.append(cur); cur = None; continue
+    if ln.startswith("+"): cur["n"] += 1
+    elif ln.startswith("-"): cur["o"] += 1
+    elif ln.startswith(" ") or ln == "": cur["o"] += 1; cur["n"] += 1
+if cur: hunks.append(cur)
+bad = [h for h in hunks if h["o"] != h["old"] or h["n"] != h["new"]]
+for h in bad: print("MISMATCH", h["hdr"], "declared", h["old"], h["new"], "actual", h["o"], h["n"])
+print("OK n=%d" % len(hunks) if not bad else "FAIL n_bad=%d" % len(bad))
+sys.exit(0 if not bad else 1)
+```
+
+> 说明：`diff`/`---`/`+++`/围栏行视为块边界；空行按上下文行计（与 `git diff` 的默认行为一致）。
+> 本草案的 25 个 hunk 已按此脚本实跑核算：`OK n=25`（2026-12-12，草案自检；Part 3 的 H3.4/H3.5 是 `[伪代码]` 块，不是 hunk）。

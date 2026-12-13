@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "gate": "A7_identity_bitwise_rerun_current_binary",
+  "date": "2026-12-06T10:30:00+08:00",
+  "reason": "GN-004 W16：首审 A7 证据对应 --fixed-experts 重建前的 patched 二进制；本轮用当前交付二进制重跑",
+  "model": "qwen3.6:35a3b (UD-Q4_K_XL, /opt/models ext4)",
+  "prompt_tokens": 14,
+  "prompt_ids": [
+    248045,
+    846,
+    198,
+    95826,
+    110827,
+    97431,
+    111522,
+    248046,
+    198,
+    248045,
+    74455,
+    198,
+    248068,
+    198
+  ],
+  "decode_tokens": 8,
+  "engines": {
+    "pristine": {
+      "path": "/opt/a7/strata-q36-pristine-f73230d",
+      "sha256": "30c8b1d1220bd9f68b4f631b038c73933554dab7653d073d33da9718ed028af1",
+      "bytes": 44330720,
+      "source": "vendor/strata f73230d (clean worktree /opt/a7/src, same CUDA flags as scripts/wsl_build.sh)"
+    },
+    "patched_current": {
+      "path": "build/engine/strata-q36",
+      "sha256": "65acd89efbe5a42c944fca2abe60c9201841bfc7bd2df3e6902c5d88af3feb0e",
+      "bytes": 47388576,
+      "source": "vendor/strata 1c1be79 + --fixed-experts (22:11 rebuild)"
+    }
+  },
+  "flags": [
+    "--native /opt/models/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf",
+    "--chunk 2048",
+    "--max-context 2048",
+    "--kv int8",
+    "--mtp 0",
+    "--expert-vram 8",
+    "--tokens <ids>",
+    "--n 8",
+    "--dump-full-logits /opt/a7/out/{current,pristine}.bin"
+  ],
+  "logits": {
+    "current_sha256": "186f75254ac103efb38df60782472cd7a333e716c37d1d88ab204c357c38a57f",
+    "pristine_sha256": "186f75254ac103efb38df60782472cd7a333e716c37d1d88ab204c357c38a57f",
+    "bytes_each": 7946240,
+    "cmp_identical": true
+  },
+  "verdict": "PASS",
+  "note": "当前交付二进制（含 --fixed-experts）在未下发 STEER 时，与 f73230d pristine 逐 bit 相同；logits sha256 与 2026-12-05 首跑一致。构建/运行日志：data/reports/a7_build_f73230d.log、a7_rerun_current_binary.log。"
+}

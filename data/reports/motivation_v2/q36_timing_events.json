@@ -1,0 +1,159 @@
+{
+  "cmd": [
+    "/mnt/c/CX-S/build/engine/strata-q36",
+    "--native",
+    "/opt/models/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf",
+    "--gpu",
+    "1",
+    "--chunk",
+    "512",
+    "--max-context",
+    "512",
+    "--kv",
+    "int8",
+    "--mtp",
+    "0",
+    "--expert-vram",
+    "8",
+    "--steer-vectors",
+    "/mnt/c/CX-S/data/generated/calib_qwen36/steer_vectors.json",
+    "--serve"
+  ],
+  "pid": 375,
+  "started_monotonic": 955.393035899,
+  "ready_s": 58.064292,
+  "first_T_s": 58.420688,
+  "second_T_s": 58.464393,
+  "first_to_second_T_ms": 43.705,
+  "done_s": 58.538726,
+  "steer_ok_times": [
+    58.065787,
+    58.539151
+  ],
+  "post_gen_steer_ok_after_done": true,
+  "tokens": [
+    "T 248068",
+    "T 198",
+    "T 8160",
+    "T 579"
+  ],
+  "classification": "command-measured line order; sample occurs before first T in source, second T requires one decode forward",
+  "exit_code": -15,
+  "events": [
+    {
+      "t_s": 7.293381,
+      "kind": "stderr",
+      "line": "strata-q36: /opt/models/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf: 753 tensors (layout checked), 4.40 GiB on the GPU in 6.3 s (the routed experts are placed after the engine's buffers)"
+    },
+    {
+      "t_s": 8.752599,
+      "kind": "stderr",
+      "line": "strata-q36: prompt experts on the fused int8 kernels"
+    },
+    {
+      "t_s": 8.781733,
+      "kind": "stderr",
+      "line": "strata-q36: GDN checkpoints: 4 per session x 62.82 MiB pinned host (251.28 MiB in all for 1) every 4096 tokens; 30 GDN layers, conv 98304 B + S 2097152 B + hlast 8192 B each"
+    },
+    {
+      "t_s": 8.781834,
+      "kind": "stderr",
+      "line": "strata-q36: context 512 cells, prompt chunk 512, MTP block loaded, K / V cache --kv fp8 (int8) (1.02 KiB per token, per attention layer), 12.96 GiB of VRAM free"
+    },
+    {
+      "t_s": 55.491783,
+      "kind": "stderr",
+      "line": "strata-q36: hybrid experts: 94 of 256 per layer in VRAM (6.88 GiB), all 18.75 GiB in pinned host memory, the rest of a batch of <= 128 rows on 16 CPU threads, bigger prompt chunks streamed (1.10 GiB staging); 46.7 s"
+    },
+    {
+      "t_s": 56.291578,
+      "kind": "stderr",
+      "line": "strata-q36: steer tables /mnt/c/CX-S/data/generated/calib_qwen36/steer_vectors.json (json): 16 dirs x 40 layers x 2048 hidden; audit 8192 x 64 slots"
+    },
+    {
+      "t_s": 58.063903,
+      "kind": "stderr",
+      "line": "strata-q36: warmed up in 1.8 s (one prompt chunk, a decode step)"
+    },
+    {
+      "t_s": 58.064052,
+      "kind": "stdout",
+      "line": "INFO expert_slots=3760 experts=10240 expert_cache_mib=6877"
+    },
+    {
+      "t_s": 58.064292,
+      "kind": "stdout",
+      "line": "READY 512 stop"
+    },
+    {
+      "t_s": 58.064497,
+      "kind": "send",
+      "line": "STEER {\"v\":1,\"request_id\":9001,\"enabled\":false,\"n_streams\":1,\"hidden\":2048,\"epsilon\":[0.05,0.07],\"units\":[]}"
+    },
+    {
+      "t_s": 58.065787,
+      "kind": "stdout",
+      "line": "STEER_OK {\"request_id\":9001,\"units\":0,\"loaded_dirs\":0}"
+    },
+    {
+      "t_s": 58.065947,
+      "kind": "send",
+      "line": "GEN 4 temperature=1.0 top_k=8 248045,846,198,14556,248046,198,248045,74455,198"
+    },
+    {
+      "t_s": 58.116269,
+      "kind": "send",
+      "line": "STEER {\"v\":1,\"request_id\":9002,\"enabled\":false,\"n_streams\":1,\"hidden\":2048,\"epsilon\":[0.05,0.07],\"units\":[]}"
+    },
+    {
+      "t_s": 58.260581,
+      "kind": "stdout",
+      "line": "PP 9 9 193 46.8"
+    },
+    {
+      "t_s": 58.420688,
+      "kind": "stdout",
+      "line": "T 248068"
+    },
+    {
+      "t_s": 58.464393,
+      "kind": "stdout",
+      "line": "T 198"
+    },
+    {
+      "t_s": 58.503633,
+      "kind": "stdout",
+      "line": "T 8160"
+    },
+    {
+      "t_s": 58.53838,
+      "kind": "stdout",
+      "line": "T 579"
+    },
+    {
+      "t_s": 58.538532,
+      "kind": "stderr",
+      "line": "strata serve: session 0: prompt 9 tokens = 0 reused + 9 read in 341 ms (26.4 tok/s), 4 generated in 129 ms (30.9 tok/s), drafts accepted 0 of 0 (length), 1 ckpt"
+    },
+    {
+      "t_s": 58.538726,
+      "kind": "stdout",
+      "line": "DONE 4 9 341.1 129.3 length 0 0 0 0 0 0 0 0.0 9 0"
+    },
+    {
+      "t_s": 58.539151,
+      "kind": "stdout",
+      "line": "STEER_OK {\"request_id\":9002,\"units\":0,\"loaded_dirs\":0}"
+    },
+    {
+      "t_s": 59.0394,
+      "kind": "send",
+      "line": "QUIT"
+    },
+    {
+      "t_s": 59.039756,
+      "kind": "stdout",
+      "line": "ERR expected: GEN <max_new> [key=value ...] <id,id,...>"
+    }
+  ]
+}

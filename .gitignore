@@ -1,0 +1,81 @@
+# ============================================================
+# CX-S 仓库忽略规则
+# 首次快照口径：源码 / 契约 / 工具 / 测试 / 文档入库；
+# 模型权重、构建产物、运行数据、密钥一律不入库。
+# ============================================================
+
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+build-lib/
+dist-packages/
+
+# ---------- 模型与权重（data/models 约 121 GB，绝不入库） ----------
+data/models/
+*.gguf
+*.safetensors
+*.npz
+# 契约 golden 例外：允许保留 contracts/ 与 public/ 下的 npz 夹具
+!contracts/**/*.npz
+!public/**/*.npz
+
+# 实验产物中的二进制张量转储
+*.bin
+*.f32
+*.sve
+
+# ---------- 构建产物 ----------
+build/engine/
+build/cuda/
+build/steer/
+build/engine_patch/
+build/smoke/
+*.o
+*.a
+*.so
+*.exe
+*.bak
+dist/*.zip
+
+# ---------- 大数据 / 运行数据 ----------
+# data/generated 整体为运行产物（约 4.26 GB，含 3.4 GB *.bin 与 0.8 GB *.npz），不纳入快照。
+# 以下子路径即使将来放宽 data/generated 的忽略范围，也必须保持忽略。
+data/generated/
+data/generated/emotion171/token_level/
+build/motivation_v2/**/stories/
+build/motivation_v2/**/stories_smoke/
+build/motivation_v2/**/pointer_cache/
+build/motivation_v2/**/__pycache__/
+data/vision_cache/
+data/reports/**/*.log
+data/reports/**/*.err
+data/reports/**/*.out
+
+# ---------- 密钥 / 本地配置 ----------
+config.json
+*.env
+.env.*
+*.key
+*.pem
+secrets*
+# 模板与样例必须保留
+!config.example.json
+!public/config_template/
+
+# ---------- 日志 / 临时 / IDE ----------
+*.log
+*.tmp
+*.temp
+.trae-cn/
+.screenshots/
+
+# ---------- 嵌套仓库（vendor/strata 自带 .git，不纳入本仓库索引） ----------
+vendor/strata/
+
+# ---------- 备份目录（保留 engine_patch/*.patch 与 *.md） ----------
+engine_patch/backup_*/

@@ -1,0 +1,108 @@
+diff --git a/engine/src/q4lite/q4_engine.cu b/engine/src/q4lite/q4_engine.cu
+index 17ccf7e8a..480f40c91 100644
+--- a/engine/src/q4lite/q4_engine.cu
++++ b/engine/src/q4lite/q4_engine.cu
+@@ -412,6 +412,14 @@ void Q4Engine::steer_load(const std::string& path) {
+     };
+     std::string err;
+     int rc = s.tables.load(path, N, n_layers, strata::steer::kMaxDirs, err);
++    if (rc == strata::steer::kSteerTableErrDirs) {
++        // 旧产物兼容（max_dirs=16）：加载器要求文件声明值 == 期望值，这里按 v1 冻结的 16 槽上界重读一次。
++        std::string legacy_err;
++        rc = s.tables.load(path, N, n_layers, strata::steer::kLegacyMaxDirs, legacy_err);
++        if (rc != strata::steer::kSteerTableOk) {
++            err = legacy_err;
++        }
++    }
+     if (rc != strata::steer::kSteerTableOk) { fail(err); return; }
+     rc = s.tables.replicate_to_device(1, err);   // 单卡引擎：一份完整副本（§13.4）
+     if (rc != strata::steer::kSteerTableOk) { fail(err); return; }
+diff --git a/engine/src/qwen35/q36_engine.cu b/engine/src/qwen35/q36_engine.cu
+index 590d7dc0a..d53e9915b 100644
+--- a/engine/src/qwen35/q36_engine.cu
++++ b/engine/src/qwen35/q36_engine.cu
+@@ -1779,6 +1798,15 @@ struct Engine {
+         s.hidden = N;
+         s.n_streams = 1;   // qwen3.6：单残差流（qwen4 的四流由 q4lite 引擎承担）
+         int rc = s.tables.load(path, N, n_layers, strata::steer::kMaxDirs, err);
++        if (rc == strata::steer::kSteerTableErrDirs) {
++            // 旧产物兼容（max_dirs=16）：加载器要求文件声明值 == 期望值，这里按 v1 冻结的 16 槽上界重读一次；
++            // 仍失败则报告第二次的错误（旧产物路径的行为与改造前逐字相同）。
++            std::string legacy_err;
++            rc = s.tables.load(path, N, n_layers, strata::steer::kLegacyMaxDirs, legacy_err);
++            if (rc != strata::steer::kSteerTableOk) {
++                err = legacy_err;
++            }
++        }
+         if (rc != strata::steer::kSteerTableOk) {
+             s.tables_err = err;
+             std::fprintf(stderr, "ERR steer_tables: %s\n", err.c_str());
+@@ -1873,7 +1905,7 @@ struct Engine {
+             return true;
+         }
+         std::vector<int> per_layer((size_t) n_layers, 0);
+-        bool slot_seen[strata::steer::kMaxDirs] = {};
++        bool slot_seen[strata::steer::kMaxDirs] = {};   // dir_slot ∈ [0,256)：已在上面按 loaded max_dirs 校验过
+         int used_slots = 0;
+         for (size_t j = 0; j < req.units.size(); ++j) {
+             const strata::steer::SteerUnit& u = req.units[j];
+@@ -1883,11 +1915,12 @@ struct Engine {
+                       std::to_string(strata::steer::kLayerMin) + "," + std::to_string(n_layers) + ")";
+                 return false;
+             }
+-            if (u.dir_slot < 0 || u.dir_slot >= s.tables.max_dirs ||
+-                (size_t) u.dir_slot >= s.tables.has_slot.size() || s.tables.has_slot[(size_t) u.dir_slot] == 0) {
++            if (u.dir_slot < 0 || u.dir_slot >= steer.tables.max_dirs ||
++                (size_t) u.dir_slot >= steer.tables.has_slot.size() || steer.tables.has_slot[(size_t) u.dir_slot] == 0) {
+                 code = strata::steer::kSteerErrDirSlot;
+                 err = "units[" + std::to_string(j) + "].dir_slot: slot " + std::to_string(u.dir_slot) +
+-                      " is empty in the loaded direction table";
++                      " is empty in the loaded direction table (loaded max_dirs=" +
++                      std::to_string(steer.tables.max_dirs) + ")";
+                 return false;
+             }
+             if (!slot_seen[u.dir_slot]) {
+diff --git a/engine/src/steer/steer_protocol.h b/engine/src/steer/steer_protocol.h
+index a6116fbf8..575435cbb 100644
+--- a/engine/src/steer/steer_protocol.h
++++ b/engine/src/steer/steer_protocol.h
+@@ -25,7 +25,8 @@ namespace strata::steer {
+ inline constexpr int kProtocolVersion = 1;
+ inline constexpr int kMaxStreams = 4;    ///< qwen4 (4 hc streams) / qwen3.6 (1) - the template's upper bound
+ inline constexpr int kMaxUnits = 64;     ///< §7.1 `audit.max_units` upper bound and the flat unit array's capacity
+-inline constexpr int kMaxDirs = 16;      ///< `direction.<slot>.<l>`, dir_slot ∈ [0, 16)
++inline constexpr int kMaxDirs = 256;     ///< `direction.<slot>.<l>`, dir_slot ∈ [0, 256)
++inline constexpr int kLegacyMaxDirs = 16;///< v1 冻结的 16 槽上界：旧 `steer_vectors.json`（max_dirs=16）与 q4-lite 沿用
+ inline constexpr int kLayerMin = 1;      ///< layer 0 has no direction (§7.2)
+ inline constexpr int kLayerMax = 39;
+ inline constexpr int kGroupCount = 2;    ///< epsilon[0] = GDN / epsilon[1] = QSA
+@@ -65,7 +66,7 @@ enum SteerErrCode : int {
+   kSteerErrEpsilon = 6,        ///< `epsilon` 不是两项、或任一项非有限 / ≤ 0
+   kSteerErrUnits = 7,          ///< `units` 非数组 / 长度 > 64 / `enabled=true` 但为空
+   kSteerErrLayer = 8,          ///< `layer` ∉ [1,39]
+-  kSteerErrDirSlot = 9,        ///< `dir_slot` ∉ [0,16)
++  kSteerErrDirSlot = 9,        ///< `dir_slot` ∉ [0,kMaxDirs)（256）
+   kSteerErrLayerGroup = 10,    ///< `layer_group` ∉ {0,1}
+   kSteerErrUnitValue = 11,     ///< alpha_abs / g / g_raw / p_bar 非有限，或 inv_sigma 非正 / 非有限
+   kSteerErrClampSide = 12,     ///< clamp_lo / clamp_hi 为 NaN，或两侧同为 ±INF（`none` 档非法）
+diff --git a/engine/src/steer/steer_protocol_test.cpp b/engine/src/steer/steer_protocol_test.cpp
+index f139d63fb..4f7b1ac5b 100644
+--- a/engine/src/steer/steer_protocol_test.cpp
++++ b/engine/src/steer/steer_protocol_test.cpp
+@@ -130,6 +130,7 @@ std::vector<ParseCase> build_cases() {
+                                                                   "1.5", "-3.4e38", "1.6") + "]"),
+                true, 0});
+   c.push_back({"dir_slot_15", make_line("4", "[" + make_unit("39", "15") + "]"), true, 0});
++  c.push_back({"dir_slot_255", make_line("4", "[" + make_unit("39", "255") + "]"), true, 0});   // kMaxDirs=256 的上界内
+   c.push_back({"omega_tau_present", make_line("4", "[" + u4 + "]", omega_tau_extra(2, 4)), true, 0});
+   c.push_back({"audit_block", make_line("4", "[" + u4 + "]",
+                                        ",\"audit\":{\"enabled\":true,\"max_units\":64,\"max_tokens\":4096}"),
+@@ -162,7 +163,7 @@ std::vector<ParseCase> build_cases() {
+                strata::steer::kSteerErrLayer});
+   c.push_back({"layer_40", make_line("4", "[" + make_unit("40") + "]"), false,
+                strata::steer::kSteerErrLayer});
+-  c.push_back({"dir_slot_16", make_line("4", "[" + make_unit("31", "16") + "]"), false,
++  c.push_back({"dir_slot_256", make_line("4", "[" + make_unit("31", "256") + "]"), false,
+                strata::steer::kSteerErrDirSlot});
+   c.push_back({"layer_group_2", make_line("4", "[" + make_unit("31", "3", "2") + "]"), false,
+                strata::steer::kSteerErrLayerGroup});

@@ -1,0 +1,1615 @@
+{
+  "task": "T4c CPU 改进分析（方差分解 / 去主题均值 / 扩样模拟 / 离线变体搜索）",
+  "script": "C:\\CX-S\\build\\motivation_v2\\emotion171\\t4c_improvement_analysis.py",
+  "command": "python t4c_improvement_analysis.py",
+  "generated_at": "2026-12-13T14:07:01+0800",
+  "inputs": {
+    "npz": "C:\\CX-S\\data\\generated\\emotion171\\directions_12.npz",
+    "stories_dir": "C:\\CX-S\\build\\motivation_v2\\emotion171\\stories",
+    "n_story_vectors": 120,
+    "dim": 2048,
+    "n_words": 12,
+    "n_topics_with_vectors": 5,
+    "stories_per_word": 10,
+    "stories_per_cell": 2,
+    "layer": 20,
+    "token_start": 50,
+    "topics_present": [
+      "修好的旧钟",
+      "停电的夜晚",
+      "凌晨的厨房",
+      "医院走廊",
+      "台风过境",
+      "图书馆闭馆前",
+      "婚礼现场",
+      "屋顶天台",
+      "山顶日出",
+      "搬家那天",
+      "旧照片",
+      "末班地铁",
+      "毕业典礼",
+      "海边黄昏",
+      "深夜便利店",
+      "火车站台",
+      "第一次上班",
+      "老式理发店",
+      "菜市场清晨",
+      "雨天公交站"
+    ],
+    "n_topics_in_metadata": 20,
+    "n_stories_in_metadata": 480
+  },
+  "protocol": {
+    "cv": "leave-one-topic-out，5 折（holdout = 单个主题，24 篇）",
+    "classifier": "12 选 1 argmax 余弦（除变体注明者）",
+    "baseline_random": 0.08333333333333333,
+    "no_test_labels": true
+  },
+  "V_variance_decomposition": {
+    "raw_space": {
+      "ss_total_mean": 0.03212646224305655,
+      "eta2_topic_mean": 0.1956407804059977,
+      "eta2_topic_median": 0.17278659239441657,
+      "eta2_word_mean": 0.1411438094292788,
+      "eta2_word_median": 0.13245323206614182,
+      "eta2_interaction_mean": 0.29788881980973503,
+      "eta2_error_mean": 0.3653265903549885,
+      "eta2_topic_trace": 0.2144483416792803,
+      "eta2_word_trace": 0.14673219962033468,
+      "eta2_interaction_trace": 0.2869086369627692,
+      "eta2_error_trace": 0.3519108217376158,
+      "frac_dims_topic_gt_word": 0.6015625,
+      "ratio_topic_over_word_mean": 1.8889057233695903
+    },
+    "zscored_space": {
+      "ss_total_mean": 119.0,
+      "eta2_topic_mean": 0.19564078040599772,
+      "eta2_topic_median": 0.17278659239441668,
+      "eta2_word_mean": 0.1411438094292788,
+      "eta2_word_median": 0.1324532320661418,
+      "eta2_interaction_mean": 0.29788881980973503,
+      "eta2_error_mean": 0.3653265903549885,
+      "eta2_topic_trace": 0.19564078040599772,
+      "eta2_word_trace": 0.1411438094292788,
+      "eta2_interaction_trace": 0.2978888198097351,
+      "eta2_error_trace": 0.3653265903549885,
+      "frac_dims_topic_gt_word": 0.6015625,
+      "ratio_topic_over_word_mean": 1.888905723907466
+    },
+    "whitened_space": {
+      "ss_total_mean": 119.0,
+      "eta2_topic_mean": 0.033613445378151266,
+      "eta2_topic_median": 0.004269762723174871,
+      "eta2_word_mean": 0.09243697478991598,
+      "eta2_word_median": 0.06639792627255518,
+      "eta2_interaction_mean": 0.36974789915966394,
+      "eta2_error_mean": 0.5042016806722689,
+      "eta2_topic_trace": 0.03361344537815124,
+      "eta2_word_trace": 0.09243697478991597,
+      "eta2_interaction_trace": 0.36974789915966394,
+      "eta2_error_trace": 0.504201680672269,
+      "frac_dims_topic_gt_word": 0.04201680672268908,
+      "ratio_topic_over_word_mean": 0.36507124402512625
+    },
+    "principal_subspace": {
+      "pc5": {
+        "ss_total_mean": 119.0,
+        "eta2_topic_mean": 0.5437107911203618,
+        "eta2_topic_median": 0.5013325978035434,
+        "eta2_word_mean": 0.20564348894790893,
+        "eta2_word_median": 0.188844734080127,
+        "eta2_interaction_mean": 0.1268063351560983,
+        "eta2_error_mean": 0.12383938477563092,
+        "eta2_topic_trace": 0.543710791120362,
+        "eta2_word_trace": 0.20564348894790896,
+        "eta2_interaction_trace": 0.12680633515609832,
+        "eta2_error_trace": 0.12383938477563093,
+        "frac_dims_topic_gt_word": 0.8,
+        "ratio_topic_over_word_mean": 6.217205106493783
+      },
+      "pc10": {
+        "ss_total_mean": 119.0,
+        "eta2_topic_mean": 0.33845850360206586,
+        "eta2_topic_median": 0.3698827554308265,
+        "eta2_word_mean": 0.2450505530154683,
+        "eta2_word_median": 0.1937782720888384,
+        "eta2_interaction_mean": 0.2045332846981532,
+        "eta2_error_mean": 0.21195765868431266,
+        "eta2_topic_trace": 0.3384585036020659,
+        "eta2_word_trace": 0.24505055301546824,
+        "eta2_interaction_trace": 0.20453328469815316,
+        "eta2_error_trace": 0.21195765868431263,
+        "frac_dims_topic_gt_word": 0.5,
+        "ratio_topic_over_word_mean": 3.487807514611758
+      },
+      "pc20": {
+        "ss_total_mean": 119.0,
+        "eta2_topic_mean": 0.17714939628521625,
+        "eta2_topic_median": 0.02838942793821924,
+        "eta2_word_mean": 0.20306678647638088,
+        "eta2_word_median": 0.18551099592956455,
+        "eta2_interaction_mean": 0.3003663942239766,
+        "eta2_error_mean": 0.31941742301442627,
+        "eta2_topic_trace": 0.17714939628521628,
+        "eta2_word_trace": 0.20306678647638088,
+        "eta2_interaction_trace": 0.30036639422397654,
+        "eta2_error_trace": 0.31941742301442627,
+        "frac_dims_topic_gt_word": 0.25,
+        "ratio_topic_over_word_mean": 1.7996641832683327
+      },
+      "pc40": {
+        "ss_total_mean": 119.0,
+        "eta2_topic_mean": 0.09264975696766964,
+        "eta2_topic_median": 0.010717834540321134,
+        "eta2_word_mean": 0.1523087162111152,
+        "eta2_word_median": 0.13164267137477084,
+        "eta2_interaction_mean": 0.3418848210409452,
+        "eta2_error_mean": 0.4131567057802699,
+        "eta2_topic_trace": 0.09264975696766967,
+        "eta2_word_trace": 0.1523087162111152,
+        "eta2_interaction_trace": 0.34188482104094514,
+        "eta2_error_trace": 0.41315670578026986,
+        "frac_dims_topic_gt_word": 0.125,
+        "ratio_topic_over_word_mean": 0.9479303442747259
+      },
+      "pc80": {
+        "ss_total_mean": 119.0,
+        "eta2_topic_mean": 0.048871180582623526,
+        "eta2_topic_median": 0.006761941739751856,
+        "eta2_word_mean": 0.10787524918547162,
+        "eta2_word_median": 0.07798827308478037,
+        "eta2_interaction_mean": 0.37180021861557744,
+        "eta2_error_mean": 0.4714533516163275,
+        "eta2_topic_trace": 0.04887118058262353,
+        "eta2_word_trace": 0.1078752491854716,
+        "eta2_interaction_trace": 0.3718002186155774,
+        "eta2_error_trace": 0.4714533516163274,
+        "frac_dims_topic_gt_word": 0.0625,
+        "ratio_topic_over_word_mean": 0.5187386668402001
+      }
+    },
+    "loo_centroid": {
+      "raw": {
+        "mean_cos_to_own_topic_centroid": 0.9641,
+        "mean_cos_to_own_word_centroid": 0.9557,
+        "fraction_topic_more_similar": 0.8417,
+        "var_explained_by_topic_centroid": 0.1447,
+        "var_explained_by_word_centroid": -0.0534
+      },
+      "global_centered": {
+        "mean_cos_to_own_topic_centroid": 0.3911,
+        "mean_cos_to_own_word_centroid": 0.1179,
+        "fraction_topic_more_similar": 0.8583,
+        "var_explained_by_topic_centroid": 0.1447,
+        "var_explained_by_word_centroid": -0.0534
+      },
+      "note": "留一自身后比较，两者都含泄漏，仅作相对比较；方差解释率=1-SSE/SS_total。raw 空间被共享大分量支配，global_centered 才是可比口径（与 T4 报告 §4.3 一致）"
+    }
+  },
+  "D_decentering": {
+    "grid": {
+      "global|raw": {
+        "direction_mode": "global",
+        "test_transform": "raw",
+        "deployable": true,
+        "accuracy": 0.1417,
+        "correct": 17,
+        "n": 120,
+        "wilson95": [
+          0.0904,
+          0.2152
+        ],
+        "per_fold": [
+          {
+            "holdout_topic": 0,
+            "topic": "深夜便利店",
+            "n": 24,
+            "accuracy": 0.0833
+          },
+          {
+            "holdout_topic": 1,
+            "topic": "末班地铁",
+            "n": 24,
+            "accuracy": 0.1667
+          },
+          {
+            "holdout_topic": 2,
+            "topic": "旧照片",
+            "n": 24,
+            "accuracy": 0.1667
+          },
+          {
+            "holdout_topic": 3,
+            "topic": "雨天公交站",
+            "n": 24,
+            "accuracy": 0.2083
+          },
+          {
+            "holdout_topic": 4,
+            "topic": "搬家那天",
+            "n": 24,
+            "accuracy": 0.0833
+          }
+        ]
+      },
+      "global|center_train_global": {
+        "direction_mode": "global",
+        "test_transform": "center_train_global",
+        "deployable": true,
+        "accuracy": 0.4583,
+        "correct": 55,
+        "n": 120,
+        "wilson95": [
+          0.3719,
+          0.5474
+        ],
+        "per_fold": [
+          {
+            "holdout_topic": 0,
+            "topic": "深夜便利店",
+            "n": 24,
+            "accuracy": 0.5833
+          },
+          {
+            "holdout_topic": 1,
+            "topic": "末班地铁",
+            "n": 24,
+            "accuracy": 0.5
+          },
+          {
+            "holdout_topic": 2,
+            "topic": "旧照片",
+            "n": 24,
+            "accuracy": 0.375
+          },
+          {
+            "holdout_topic": 3,
+            "topic": "雨天公交站",
+            "n": 24,
+            "accuracy": 0.4583
+          },
+          {
+            "holdout_topic": 4,
+            "topic": "搬家那天",
+            "n": 24,
+            "accuracy": 0.375
+          }
+        ]
+      },
+      "global|topic_center_loo": {
+        "direction_mode": "global",
+        "test_transform": "topic_center_loo",
+        "deployable": false,
+        "accuracy": 0.5333,
+        "correct": 64,
+        "n": 120,
+        "wilson95": [
+          0.4444,
+          0.6202
+        ],
+        "per_fold": [
+          {
+            "holdout_topic": 0,
+            "topic": "深夜便利店",
+            "n": 24,
+            "accuracy": 0.5833
+          },
+          {
+            "holdout_topic": 1,
+            "topic": "末班地铁",
+            "n": 24,
+            "accuracy": 0.6667
+          },
+          {
+            "holdout_topic": 2,
+            "topic": "旧照片",
+            "n": 24,
+            "accuracy": 0.4167
+          },
+          {
+            "holdout_topic": 3,
+            "topic": "雨天公交站",
+            "n": 24,
+            "accuracy": 0.5417
+          },
+          {
+            "holdout_topic": 4,
+            "topic": "搬家那天",
+            "n": 24,
+            "accuracy": 0.4583
+          }
+        ]
+      },
+      "global|topic_center_all": {
+        "direction_mode": "global",
+        "test_transform": "topic_center_all",
+        "deployable": false,
+        "accuracy": 0.5333,
+        "correct": 64,
+        "n": 120,
+        "wilson95": [
+          0.4444,
+          0.6202
+        ],
+        "per_fold": [
+          {
+            "holdout_topic": 0,
+            "topic": "深夜便利店",
+            "n": 24,
+            "accuracy": 0.5833
+          },
+          {
+            "holdout_topic": 1,
+            "topic": "末班地铁",
+            "n": 24,
+            "accuracy": 0.6667
+          },
+          {
+            "holdout_topic": 2,
+            "topic": "旧照片",
+            "n": 24,
+            "accuracy": 0.4167
+          },
+          {
+            "holdout_topic": 3,
+            "topic": "雨天公交站",
+            "n": 24,
+            "accuracy": 0.5417
+          },
+          {
+            "holdout_topic": 4,
+            "topic": "搬家那天",
+            "n": 24,
+            "accuracy": 0.4583
+          }
+        ]
+      },
+      "within_topic|raw": {
+        "direction_mode": "within_topic",
+        "test_transform": "raw",
+        "deployable": true,
+        "accuracy": 0.1417,
+        "correct": 17,
+        "n": 120,
+        "wilson95": [
+          0.0904,
+          0.2152
+        ],
+        "per_fold": [
+          {
+            "holdout_topic": 0,
+            "topic": "深夜便利店",
+            "n": 24,
+            "accuracy": 0.0833
+          },
+          {
+            "holdout_topic": 1,
+            "topic": "末班地铁",
+            "n": 24,
+            "accuracy": 0.1667
+          },
+          {
+            "holdout_topic": 2,
+            "topic": "旧照片",
+            "n": 24,
+            "accuracy": 0.1667
+          },
+          {
+            "holdout_topic": 3,
+            "topic": "雨天公交站",
+            "n": 24,
+            "accuracy": 0.2083
+          },
+          {
+            "holdout_topic": 4,
+            "topic": "搬家那天",
+            "n": 24,
+            "accuracy": 0.0833
+          }
+        ]
+      },
+      "within_topic|center_train_global": {
+        "direction_mode": "within_topic",
+        "test_transform": "center_train_global",
+        "deployable": true,
+        "accuracy": 0.4583,
+        "correct": 55,
+        "n": 120,
+        "wilson95": [
+          0.3719,
+          0.5474
+        ],
+        "per_fold": [
+          {
+            "holdout_topic": 0,
+            "topic": "深夜便利店",
+            "n": 24,
+            "accuracy": 0.5833
+          },
+          {
+            "holdout_topic": 1,
+            "topic": "末班地铁",
+            "n": 24,
+            "accuracy": 0.5
+          },
+          {
+            "holdout_topic": 2,
+            "topic": "旧照片",
+            "n": 24,
+            "accuracy": 0.375
+          },
+          {
+            "holdout_topic": 3,
+            "topic": "雨天公交站",
+            "n": 24,
+            "accuracy": 0.4583
+          },
+          {
+            "holdout_topic": 4,
+            "topic": "搬家那天",
+            "n": 24,
+            "accuracy": 0.375
+          }
+        ]
+      },
+      "within_topic|topic_center_loo": {
+        "direction_mode": "within_topic",
+        "test_transform": "topic_center_loo",
+        "deployable": false,
+        "accuracy": 0.5333,
+        "correct": 64,
+        "n": 120,
+        "wilson95": [
+          0.4444,
+          0.6202
+        ],
+        "per_fold": [
+          {
+            "holdout_topic": 0,
+            "topic": "深夜便利店",
+            "n": 24,
+            "accuracy": 0.5833
+          },
+          {
+            "holdout_topic": 1,
+            "topic": "末班地铁",
+            "n": 24,
+            "accuracy": 0.6667
+          },
+          {
+            "holdout_topic": 2,
+            "topic": "旧照片",
+            "n": 24,
+            "accuracy": 0.4167
+          },
+          {
+            "holdout_topic": 3,
+            "topic": "雨天公交站",
+            "n": 24,
+            "accuracy": 0.5417
+          },
+          {
+            "holdout_topic": 4,
+            "topic": "搬家那天",
+            "n": 24,
+            "accuracy": 0.4583
+          }
+        ]
+      },
+      "within_topic|topic_center_all": {
+        "direction_mode": "within_topic",
+        "test_transform": "topic_center_all",
+        "deployable": false,
+        "accuracy": 0.5333,
+        "correct": 64,
+        "n": 120,
+        "wilson95": [
+          0.4444,
+          0.6202
+        ],
+        "per_fold": [
+          {
+            "holdout_topic": 0,
+            "topic": "深夜便利店",
+            "n": 24,
+            "accuracy": 0.5833
+          },
+          {
+            "holdout_topic": 1,
+            "topic": "末班地铁",
+            "n": 24,
+            "accuracy": 0.6667
+          },
+          {
+            "holdout_topic": 2,
+            "topic": "旧照片",
+            "n": 24,
+            "accuracy": 0.4167
+          },
+          {
+            "holdout_topic": 3,
+            "topic": "雨天公交站",
+            "n": 24,
+            "accuracy": 0.5417
+          },
+          {
+            "holdout_topic": 4,
+            "topic": "搬家那天",
+            "n": 24,
+            "accuracy": 0.4583
+          }
+        ]
+      }
+    },
+    "best_inductive": "global|center_train_global",
+    "best_inductive_accuracy": 0.4583,
+    "best_transductive": "global|topic_center_loo",
+    "best_transductive_accuracy": 0.5333,
+    "note": "inductive(raw/center_train_global)=不使用留出折任何向量，可部署；transductive(topic_center_*)=用留出折无标签向量估主题均值，仅诊断，不可作为交付口径。注意：剔除主题均值 v=story-topic_mean 在「未见过的新主题」上只能 transductive 实现。"
+  },
+  "L_sample_size": {
+    "topics_x_cells": {
+      "per_fold_rows": [
+        {
+          "holdout_topic": 0,
+          "n_train_topics": 1,
+          "stories_per_cell": 2,
+          "stories_per_word": 2,
+          "reps": 4,
+          "accuracy_mean": 0.3333,
+          "accuracy_sd": 0.1521
+        },
+        {
+          "holdout_topic": 0,
+          "n_train_topics": 2,
+          "stories_per_cell": 1,
+          "stories_per_word": 2,
+          "reps": 48,
+          "accuracy_mean": 0.3663,
+          "accuracy_sd": 0.1006
+        },
+        {
+          "holdout_topic": 0,
+          "n_train_topics": 2,
+          "stories_per_cell": 2,
+          "stories_per_word": 4,
+          "reps": 6,
+          "accuracy_mean": 0.4792,
+          "accuracy_sd": 0.0864
+        },
+        {
+          "holdout_topic": 0,
+          "n_train_topics": 3,
+          "stories_per_cell": 1,
+          "stories_per_word": 3,
+          "reps": 32,
+          "accuracy_mean": 0.4115,
+          "accuracy_sd": 0.1046
+        },
+        {
+          "holdout_topic": 0,
+          "n_train_topics": 3,
+          "stories_per_cell": 2,
+          "stories_per_word": 6,
+          "reps": 4,
+          "accuracy_mean": 0.5417,
+          "accuracy_sd": 0.1021
+        },
+        {
+          "holdout_topic": 0,
+          "n_train_topics": 4,
+          "stories_per_cell": 1,
+          "stories_per_word": 4,
+          "reps": 16,
+          "accuracy_mean": 0.4271,
+          "accuracy_sd": 0.0738
+        },
+        {
+          "holdout_topic": 0,
+          "n_train_topics": 4,
+          "stories_per_cell": 2,
+          "stories_per_word": 8,
+          "reps": 1,
+          "accuracy_mean": 0.5833,
+          "accuracy_sd": 0.0
+        },
+        {
+          "holdout_topic": 1,
+          "n_train_topics": 1,
+          "stories_per_cell": 2,
+          "stories_per_word": 2,
+          "reps": 4,
+          "accuracy_mean": 0.3542,
+          "accuracy_sd": 0.2394
+        },
+        {
+          "holdout_topic": 1,
+          "n_train_topics": 2,
+          "stories_per_cell": 1,
+          "stories_per_word": 2,
+          "reps": 48,
+          "accuracy_mean": 0.3776,
+          "accuracy_sd": 0.1308
+        },
+        {
+          "holdout_topic": 1,
+          "n_train_topics": 2,
+          "stories_per_cell": 2,
+          "stories_per_word": 4,
+          "reps": 6,
+          "accuracy_mean": 0.4653,
+          "accuracy_sd": 0.1035
+        },
+        {
+          "holdout_topic": 1,
+          "n_train_topics": 3,
+          "stories_per_cell": 1,
+          "stories_per_word": 3,
+          "reps": 32,
+          "accuracy_mean": 0.4596,
+          "accuracy_sd": 0.0752
+        },
+        {
+          "holdout_topic": 1,
+          "n_train_topics": 3,
+          "stories_per_cell": 2,
+          "stories_per_word": 6,
+          "reps": 4,
+          "accuracy_mean": 0.5,
+          "accuracy_sd": 0.034
+        },
+        {
+          "holdout_topic": 1,
+          "n_train_topics": 4,
+          "stories_per_cell": 1,
+          "stories_per_word": 4,
+          "reps": 16,
+          "accuracy_mean": 0.5052,
+          "accuracy_sd": 0.0661
+        },
+        {
+          "holdout_topic": 1,
+          "n_train_topics": 4,
+          "stories_per_cell": 2,
+          "stories_per_word": 8,
+          "reps": 1,
+          "accuracy_mean": 0.5,
+          "accuracy_sd": 0.0
+        },
+        {
+          "holdout_topic": 2,
+          "n_train_topics": 1,
+          "stories_per_cell": 2,
+          "stories_per_word": 2,
+          "reps": 4,
+          "accuracy_mean": 0.25,
+          "accuracy_sd": 0.0589
+        },
+        {
+          "holdout_topic": 2,
+          "n_train_topics": 2,
+          "stories_per_cell": 1,
+          "stories_per_word": 2,
+          "reps": 48,
+          "accuracy_mean": 0.2474,
+          "accuracy_sd": 0.07
+        },
+        {
+          "holdout_topic": 2,
+          "n_train_topics": 2,
+          "stories_per_cell": 2,
+          "stories_per_word": 4,
+          "reps": 6,
+          "accuracy_mean": 0.2917,
+          "accuracy_sd": 0.0833
+        },
+        {
+          "holdout_topic": 2,
+          "n_train_topics": 3,
+          "stories_per_cell": 1,
+          "stories_per_word": 3,
+          "reps": 32,
+          "accuracy_mean": 0.3086,
+          "accuracy_sd": 0.0607
+        },
+        {
+          "holdout_topic": 2,
+          "n_train_topics": 3,
+          "stories_per_cell": 2,
+          "stories_per_word": 6,
+          "reps": 4,
+          "accuracy_mean": 0.375,
+          "accuracy_sd": 0.034
+        },
+        {
+          "holdout_topic": 2,
+          "n_train_topics": 4,
+          "stories_per_cell": 1,
+          "stories_per_word": 4,
+          "reps": 16,
+          "accuracy_mean": 0.3073,
+          "accuracy_sd": 0.0643
+        },
+        {
+          "holdout_topic": 2,
+          "n_train_topics": 4,
+          "stories_per_cell": 2,
+          "stories_per_word": 8,
+          "reps": 1,
+          "accuracy_mean": 0.375,
+          "accuracy_sd": 0.0
+        },
+        {
+          "holdout_topic": 3,
+          "n_train_topics": 1,
+          "stories_per_cell": 2,
+          "stories_per_word": 2,
+          "reps": 4,
+          "accuracy_mean": 0.2708,
+          "accuracy_sd": 0.1295
+        },
+        {
+          "holdout_topic": 3,
+          "n_train_topics": 2,
+          "stories_per_cell": 1,
+          "stories_per_word": 2,
+          "reps": 48,
+          "accuracy_mean": 0.3438,
+          "accuracy_sd": 0.1152
+        },
+        {
+          "holdout_topic": 3,
+          "n_train_topics": 2,
+          "stories_per_cell": 2,
+          "stories_per_word": 4,
+          "reps": 6,
+          "accuracy_mean": 0.375,
+          "accuracy_sd": 0.1394
+        },
+        {
+          "holdout_topic": 3,
+          "n_train_topics": 3,
+          "stories_per_cell": 1,
+          "stories_per_word": 3,
+          "reps": 32,
+          "accuracy_mean": 0.3932,
+          "accuracy_sd": 0.0812
+        },
+        {
+          "holdout_topic": 3,
+          "n_train_topics": 3,
+          "stories_per_cell": 2,
+          "stories_per_word": 6,
+          "reps": 4,
+          "accuracy_mean": 0.4375,
+          "accuracy_sd": 0.1295
+        },
+        {
+          "holdout_topic": 3,
+          "n_train_topics": 4,
+          "stories_per_cell": 1,
+          "stories_per_word": 4,
+          "reps": 16,
+          "accuracy_mean": 0.4505,
+          "accuracy_sd": 0.0594
+        },
+        {
+          "holdout_topic": 3,
+          "n_train_topics": 4,
+          "stories_per_cell": 2,
+          "stories_per_word": 8,
+          "reps": 1,
+          "accuracy_mean": 0.4583,
+          "accuracy_sd": 0.0
+        },
+        {
+          "holdout_topic": 4,
+          "n_train_topics": 1,
+          "stories_per_cell": 2,
+          "stories_per_word": 2,
+          "reps": 4,
+          "accuracy_mean": 0.3021,
+          "accuracy_sd": 0.1096
+        },
+        {
+          "holdout_topic": 4,
+          "n_train_topics": 2,
+          "stories_per_cell": 1,
+          "stories_per_word": 2,
+          "reps": 48,
+          "accuracy_mean": 0.3064,
+          "accuracy_sd": 0.069
+        },
+        {
+          "holdout_topic": 4,
+          "n_train_topics": 2,
+          "stories_per_cell": 2,
+          "stories_per_word": 4,
+          "reps": 6,
+          "accuracy_mean": 0.3819,
+          "accuracy_sd": 0.0668
+        },
+        {
+          "holdout_topic": 4,
+          "n_train_topics": 3,
+          "stories_per_cell": 1,
+          "stories_per_word": 3,
+          "reps": 32,
+          "accuracy_mean": 0.362,
+          "accuracy_sd": 0.0788
+        },
+        {
+          "holdout_topic": 4,
+          "n_train_topics": 3,
+          "stories_per_cell": 2,
+          "stories_per_word": 6,
+          "reps": 4,
+          "accuracy_mean": 0.3958,
+          "accuracy_sd": 0.0241
+        },
+        {
+          "holdout_topic": 4,
+          "n_train_topics": 4,
+          "stories_per_cell": 1,
+          "stories_per_word": 4,
+          "reps": 16,
+          "accuracy_mean": 0.375,
+          "accuracy_sd": 0.0569
+        },
+        {
+          "holdout_topic": 4,
+          "n_train_topics": 4,
+          "stories_per_cell": 2,
+          "stories_per_word": 8,
+          "reps": 1,
+          "accuracy_mean": 0.375,
+          "accuracy_sd": 0.0
+        }
+      ],
+      "summary": [
+        {
+          "n_train_topics": 1,
+          "stories_per_cell": 2,
+          "stories_per_word": 2,
+          "accuracy_mean": 0.3021,
+          "accuracy_sd_across_folds": 0.043,
+          "n_folds": 5
+        },
+        {
+          "n_train_topics": 2,
+          "stories_per_cell": 1,
+          "stories_per_word": 2,
+          "accuracy_mean": 0.3283,
+          "accuracy_sd_across_folds": 0.0528,
+          "n_folds": 5
+        },
+        {
+          "n_train_topics": 2,
+          "stories_per_cell": 2,
+          "stories_per_word": 4,
+          "accuracy_mean": 0.3986,
+          "accuracy_sd_across_folds": 0.0762,
+          "n_folds": 5
+        },
+        {
+          "n_train_topics": 3,
+          "stories_per_cell": 1,
+          "stories_per_word": 3,
+          "accuracy_mean": 0.387,
+          "accuracy_sd_across_folds": 0.0563,
+          "n_folds": 5
+        },
+        {
+          "n_train_topics": 3,
+          "stories_per_cell": 2,
+          "stories_per_word": 6,
+          "accuracy_mean": 0.45,
+          "accuracy_sd_across_folds": 0.07,
+          "n_folds": 5
+        },
+        {
+          "n_train_topics": 4,
+          "stories_per_cell": 1,
+          "stories_per_word": 4,
+          "accuracy_mean": 0.413,
+          "accuracy_sd_across_folds": 0.0754,
+          "n_folds": 5
+        },
+        {
+          "n_train_topics": 4,
+          "stories_per_cell": 2,
+          "stories_per_word": 8,
+          "accuracy_mean": 0.4583,
+          "accuracy_sd_across_folds": 0.0884,
+          "n_folds": 5
+        }
+      ]
+    },
+    "stories_per_word_curve": [
+      {
+        "stories_per_word": 2,
+        "reps": 80,
+        "accuracy_mean": 0.2972,
+        "accuracy_sd": 0.0347,
+        "accuracy_p10": 0.25,
+        "accuracy_p90": 0.3417
+      },
+      {
+        "stories_per_word": 3,
+        "reps": 80,
+        "accuracy_mean": 0.3498,
+        "accuracy_sd": 0.0368,
+        "accuracy_p10": 0.3,
+        "accuracy_p90": 0.4
+      },
+      {
+        "stories_per_word": 4,
+        "reps": 80,
+        "accuracy_mean": 0.387,
+        "accuracy_sd": 0.0328,
+        "accuracy_p10": 0.3492,
+        "accuracy_p90": 0.4258
+      },
+      {
+        "stories_per_word": 5,
+        "reps": 80,
+        "accuracy_mean": 0.4034,
+        "accuracy_sd": 0.0268,
+        "accuracy_p10": 0.3742,
+        "accuracy_p90": 0.4333
+      },
+      {
+        "stories_per_word": 6,
+        "reps": 80,
+        "accuracy_mean": 0.4306,
+        "accuracy_sd": 0.025,
+        "accuracy_p10": 0.4,
+        "accuracy_p90": 0.4592
+      },
+      {
+        "stories_per_word": 8,
+        "reps": 80,
+        "accuracy_mean": 0.4583,
+        "accuracy_sd": 0.0,
+        "accuracy_p10": 0.4583,
+        "accuracy_p90": 0.4583
+      }
+    ],
+    "power_law_extrapolation": {
+      "model": "acc(n) = a - b * n^-c",
+      "fit": {
+        "c": 0.2,
+        "a": 0.9605,
+        "b": 0.7612,
+        "sse": 4.5e-05
+      },
+      "fitted_values": [
+        {
+          "n": 2.0,
+          "acc": 0.2978
+        },
+        {
+          "n": 3.0,
+          "acc": 0.3495
+        },
+        {
+          "n": 4.0,
+          "acc": 0.3836
+        },
+        {
+          "n": 5.0,
+          "acc": 0.4088
+        },
+        {
+          "n": 6.0,
+          "acc": 0.4286
+        },
+        {
+          "n": 8.0,
+          "acc": 0.4583
+        }
+      ],
+      "extrapolated": {
+        "n": 38,
+        "acc": 0.5928
+      },
+      "asymptote_a": 0.9605,
+      "label": "stories_per_word",
+      "note": "外推只用 5 主题内的曲线（k≤8），k=38 已远超拟合区间，仅作量级参考；20 主题的多样性效应应由 topics_x_cells 的 m 曲线外推，不能用本曲线代替"
+    },
+    "topics_diversity_extrapolation": {
+      "model": "acc(n) = a - b * n^-c",
+      "fit": {
+        "c": 0.75,
+        "a": 0.5511,
+        "b": 0.2495,
+        "sse": 0.000108
+      },
+      "fitted_values": [
+        {
+          "n": 1.0,
+          "acc": 0.3016
+        },
+        {
+          "n": 2.0,
+          "acc": 0.4027
+        },
+        {
+          "n": 3.0,
+          "acc": 0.4416
+        },
+        {
+          "n": 4.0,
+          "acc": 0.4629
+        }
+      ],
+      "extrapolated": {
+        "n": 19,
+        "acc": 0.5237
+      },
+      "asymptote_a": 0.5511,
+      "label": "n_train_topics",
+      "note": "m 曲线只在 1-4 个训练主题上拟合，外推到 19 个主题属于长程外推，必须标注不确定性；它衡量的是'主题多样性增加'而非'每格样本变多'"
+    },
+    "target_stories_per_word": 38,
+    "test_ci_now": {
+      "n": 120,
+      "wilson95_at_0.4583": [
+        0.3719,
+        0.5474
+      ]
+    },
+    "test_ci_if_480": {
+      "n": 480,
+      "wilson95_at_0.4583": [
+        0.4143,
+        0.5031
+      ]
+    }
+  },
+  "T_token_profile": {
+    "n_stories": 480,
+    "chars_mean": 177.4,
+    "n_tokens_mean": 123.8,
+    "punct_char_ratio_mean": 0.0993,
+    "digit_char_ratio_mean": 0.0,
+    "function_char_ratio_mean": 0.2204,
+    "content_char_ratio_mean": 0.6803,
+    "content_char_ratio_p10_p90": [
+      0.6407,
+      0.7175
+    ],
+    "est_content_tokens_if_char_ratio_transfers": 84.3,
+    "est_kept_after_token_start": 73.8,
+    "est_last_third_tokens": 24.6,
+    "note": "字符级近似：content = 1 - (标点+数字+高频虚词字)。真实 token 边界会合并字符，需 GPU 重抽时按 tokenizer 精确统计",
+    "tokenizer_used": true,
+    "tokenizer_stats_n": 200,
+    "tokenizer_method": "return_offsets_mapping → 用原文 span 判定标点/数字/虚词（字节级BPE需按原文判定）",
+    "tokenizer_positions_after_start_mean": 74.0,
+    "tokenizer_punct_token_ratio_mean": 0.1537,
+    "tokenizer_digit_token_ratio_mean": 0.0,
+    "tokenizer_function_token_ratio_mean": 0.1451,
+    "tokenizer_content_tokens_mean": 51.9,
+    "tokenizer_content_token_ratio_mean": 0.7012
+  },
+  "X_variant_search": {
+    "variants": {
+      "baseline_centered_cos": {
+        "accuracy": 0.4583,
+        "correct": 55,
+        "n": 120
+      },
+      "project_out_1_train_topic_dirs_centered1": {
+        "accuracy": 0.5083,
+        "correct": 61,
+        "n": 120
+      },
+      "project_out_1_train_topic_dirs_centered0": {
+        "accuracy": 0.1417,
+        "correct": 17,
+        "n": 120
+      },
+      "project_out_2_train_topic_dirs_centered1": {
+        "accuracy": 0.5167,
+        "correct": 62,
+        "n": 120
+      },
+      "project_out_2_train_topic_dirs_centered0": {
+        "accuracy": 0.1417,
+        "correct": 17,
+        "n": 120
+      },
+      "project_out_3_train_topic_dirs_centered1": {
+        "accuracy": 0.5083,
+        "correct": 61,
+        "n": 120
+      },
+      "project_out_3_train_topic_dirs_centered0": {
+        "accuracy": 0.1417,
+        "correct": 17,
+        "n": 120
+      },
+      "project_out_4_train_topic_dirs_centered1": {
+        "accuracy": 0.5083,
+        "correct": 61,
+        "n": 120
+      },
+      "project_out_4_train_topic_dirs_centered0": {
+        "accuracy": 0.1917,
+        "correct": 23,
+        "n": 120
+      },
+      "pca5_centroid_shrink0.1": {
+        "accuracy": 0.3167,
+        "correct": 38,
+        "n": 120
+      },
+      "pca5_dircos_shrink0.1": {
+        "accuracy": 0.2833,
+        "correct": 34,
+        "n": 120
+      },
+      "pca5_centroid_shrink0.3": {
+        "accuracy": 0.3167,
+        "correct": 38,
+        "n": 120
+      },
+      "pca5_dircos_shrink0.3": {
+        "accuracy": 0.2833,
+        "correct": 34,
+        "n": 120
+      },
+      "pca5_centroid_shrink0.5": {
+        "accuracy": 0.3167,
+        "correct": 38,
+        "n": 120
+      },
+      "pca5_dircos_shrink0.5": {
+        "accuracy": 0.275,
+        "correct": 33,
+        "n": 120
+      },
+      "pca5_centroid_shrink0.8": {
+        "accuracy": 0.3,
+        "correct": 36,
+        "n": 120
+      },
+      "pca5_dircos_shrink0.8": {
+        "accuracy": 0.2667,
+        "correct": 32,
+        "n": 120
+      },
+      "pca5_centroid_shrink0.95": {
+        "accuracy": 0.3,
+        "correct": 36,
+        "n": 120
+      },
+      "pca5_dircos_shrink0.95": {
+        "accuracy": 0.2667,
+        "correct": 32,
+        "n": 120
+      },
+      "pca8_centroid_shrink0.1": {
+        "accuracy": 0.3917,
+        "correct": 47,
+        "n": 120
+      },
+      "pca8_dircos_shrink0.1": {
+        "accuracy": 0.375,
+        "correct": 45,
+        "n": 120
+      },
+      "pca8_centroid_shrink0.3": {
+        "accuracy": 0.3917,
+        "correct": 47,
+        "n": 120
+      },
+      "pca8_dircos_shrink0.3": {
+        "accuracy": 0.3833,
+        "correct": 46,
+        "n": 120
+      },
+      "pca8_centroid_shrink0.5": {
+        "accuracy": 0.375,
+        "correct": 45,
+        "n": 120
+      },
+      "pca8_dircos_shrink0.5": {
+        "accuracy": 0.3917,
+        "correct": 47,
+        "n": 120
+      },
+      "pca8_centroid_shrink0.8": {
+        "accuracy": 0.3667,
+        "correct": 44,
+        "n": 120
+      },
+      "pca8_dircos_shrink0.8": {
+        "accuracy": 0.3917,
+        "correct": 47,
+        "n": 120
+      },
+      "pca8_centroid_shrink0.95": {
+        "accuracy": 0.3667,
+        "correct": 44,
+        "n": 120
+      },
+      "pca8_dircos_shrink0.95": {
+        "accuracy": 0.4,
+        "correct": 48,
+        "n": 120
+      },
+      "pca12_centroid_shrink0.1": {
+        "accuracy": 0.45,
+        "correct": 54,
+        "n": 120
+      },
+      "pca12_dircos_shrink0.1": {
+        "accuracy": 0.4417,
+        "correct": 53,
+        "n": 120
+      },
+      "pca12_centroid_shrink0.3": {
+        "accuracy": 0.4417,
+        "correct": 53,
+        "n": 120
+      },
+      "pca12_dircos_shrink0.3": {
+        "accuracy": 0.425,
+        "correct": 51,
+        "n": 120
+      },
+      "pca12_centroid_shrink0.5": {
+        "accuracy": 0.4333,
+        "correct": 52,
+        "n": 120
+      },
+      "pca12_dircos_shrink0.5": {
+        "accuracy": 0.425,
+        "correct": 51,
+        "n": 120
+      },
+      "pca12_centroid_shrink0.8": {
+        "accuracy": 0.4333,
+        "correct": 52,
+        "n": 120
+      },
+      "pca12_dircos_shrink0.8": {
+        "accuracy": 0.425,
+        "correct": 51,
+        "n": 120
+      },
+      "pca12_centroid_shrink0.95": {
+        "accuracy": 0.4333,
+        "correct": 52,
+        "n": 120
+      },
+      "pca12_dircos_shrink0.95": {
+        "accuracy": 0.4167,
+        "correct": 50,
+        "n": 120
+      },
+      "pca20_centroid_shrink0.1": {
+        "accuracy": 0.425,
+        "correct": 51,
+        "n": 120
+      },
+      "pca20_dircos_shrink0.1": {
+        "accuracy": 0.45,
+        "correct": 54,
+        "n": 120
+      },
+      "pca20_centroid_shrink0.3": {
+        "accuracy": 0.4167,
+        "correct": 50,
+        "n": 120
+      },
+      "pca20_dircos_shrink0.3": {
+        "accuracy": 0.4417,
+        "correct": 53,
+        "n": 120
+      },
+      "pca20_centroid_shrink0.5": {
+        "accuracy": 0.4167,
+        "correct": 50,
+        "n": 120
+      },
+      "pca20_dircos_shrink0.5": {
+        "accuracy": 0.4417,
+        "correct": 53,
+        "n": 120
+      },
+      "pca20_centroid_shrink0.8": {
+        "accuracy": 0.4,
+        "correct": 48,
+        "n": 120
+      },
+      "pca20_dircos_shrink0.8": {
+        "accuracy": 0.4417,
+        "correct": 53,
+        "n": 120
+      },
+      "pca20_centroid_shrink0.95": {
+        "accuracy": 0.4,
+        "correct": 48,
+        "n": 120
+      },
+      "pca20_dircos_shrink0.95": {
+        "accuracy": 0.4333,
+        "correct": 52,
+        "n": 120
+      },
+      "pca30_centroid_shrink0.1": {
+        "accuracy": 0.425,
+        "correct": 51,
+        "n": 120
+      },
+      "pca30_dircos_shrink0.1": {
+        "accuracy": 0.475,
+        "correct": 57,
+        "n": 120
+      },
+      "pca30_centroid_shrink0.3": {
+        "accuracy": 0.4167,
+        "correct": 50,
+        "n": 120
+      },
+      "pca30_dircos_shrink0.3": {
+        "accuracy": 0.475,
+        "correct": 57,
+        "n": 120
+      },
+      "pca30_centroid_shrink0.5": {
+        "accuracy": 0.4083,
+        "correct": 49,
+        "n": 120
+      },
+      "pca30_dircos_shrink0.5": {
+        "accuracy": 0.4667,
+        "correct": 56,
+        "n": 120
+      },
+      "pca30_centroid_shrink0.8": {
+        "accuracy": 0.3917,
+        "correct": 47,
+        "n": 120
+      },
+      "pca30_dircos_shrink0.8": {
+        "accuracy": 0.4667,
+        "correct": 56,
+        "n": 120
+      },
+      "pca30_centroid_shrink0.95": {
+        "accuracy": 0.3833,
+        "correct": 46,
+        "n": 120
+      },
+      "pca30_dircos_shrink0.95": {
+        "accuracy": 0.4667,
+        "correct": 56,
+        "n": 120
+      },
+      "pca40_centroid_shrink0.1": {
+        "accuracy": 0.475,
+        "correct": 57,
+        "n": 120
+      },
+      "pca40_dircos_shrink0.1": {
+        "accuracy": 0.4417,
+        "correct": 53,
+        "n": 120
+      },
+      "pca40_centroid_shrink0.3": {
+        "accuracy": 0.4833,
+        "correct": 58,
+        "n": 120
+      },
+      "pca40_dircos_shrink0.3": {
+        "accuracy": 0.4333,
+        "correct": 52,
+        "n": 120
+      },
+      "pca40_centroid_shrink0.5": {
+        "accuracy": 0.475,
+        "correct": 57,
+        "n": 120
+      },
+      "pca40_dircos_shrink0.5": {
+        "accuracy": 0.4417,
+        "correct": 53,
+        "n": 120
+      },
+      "pca40_centroid_shrink0.8": {
+        "accuracy": 0.475,
+        "correct": 57,
+        "n": 120
+      },
+      "pca40_dircos_shrink0.8": {
+        "accuracy": 0.425,
+        "correct": 51,
+        "n": 120
+      },
+      "pca40_centroid_shrink0.95": {
+        "accuracy": 0.475,
+        "correct": 57,
+        "n": 120
+      },
+      "pca40_dircos_shrink0.95": {
+        "accuracy": 0.425,
+        "correct": 51,
+        "n": 120
+      },
+      "global_whiten_eps1e-06": {
+        "accuracy": 0.4917,
+        "correct": 59,
+        "n": 120
+      },
+      "global_whiten_eps0.001": {
+        "accuracy": 0.4917,
+        "correct": 59,
+        "n": 120
+      },
+      "global_whiten_eps0.01": {
+        "accuracy": 0.4917,
+        "correct": 59,
+        "n": 120
+      },
+      "rank_cos": {
+        "accuracy": 0.4833,
+        "correct": 58,
+        "n": 120
+      }
+    },
+    "n_variants": 73,
+    "best_variant": "project_out_2_train_topic_dirs_centered1",
+    "best_accuracy": 0.5167,
+    "best_wilson95": [
+      0.4281,
+      0.6042
+    ],
+    "top10": [
+      {
+        "variant": "project_out_2_train_topic_dirs_centered1",
+        "accuracy": 0.5167
+      },
+      {
+        "variant": "project_out_1_train_topic_dirs_centered1",
+        "accuracy": 0.5083
+      },
+      {
+        "variant": "project_out_3_train_topic_dirs_centered1",
+        "accuracy": 0.5083
+      },
+      {
+        "variant": "project_out_4_train_topic_dirs_centered1",
+        "accuracy": 0.5083
+      },
+      {
+        "variant": "global_whiten_eps1e-06",
+        "accuracy": 0.4917
+      },
+      {
+        "variant": "global_whiten_eps0.001",
+        "accuracy": 0.4917
+      },
+      {
+        "variant": "global_whiten_eps0.01",
+        "accuracy": 0.4917
+      },
+      {
+        "variant": "pca40_centroid_shrink0.3",
+        "accuracy": 0.4833
+      },
+      {
+        "variant": "rank_cos",
+        "accuracy": 0.4833
+      },
+      {
+        "variant": "pca30_dircos_shrink0.1",
+        "accuracy": 0.475
+      }
+    ],
+    "multiple_comparison_warning": "共尝试 73 个变体，最大值会被选择效应抬高；任何 >0.60 的结果只能作为探索性线索，需独立验证集复核"
+  },
+  "X_permutation_null": {
+    "reps": 300,
+    "mean": 0.0815,
+    "p95": 0.1171,
+    "max": 0.175,
+    "p_value_of_observed": null
+  },
+  "direction_mode_consistency": {
+    "per_word_cosine": {
+      "afraid": 1.0,
+      "angry": 1.0,
+      "calm": 1.0,
+      "exhausted": 1.0,
+      "happy": 1.0,
+      "hopeful": 1.0,
+      "jealous": 1.0,
+      "love": 1.0,
+      "nostalgic": 1.0,
+      "proud": 1.0,
+      "regret": 1.0,
+      "sad": 1.0
+    },
+    "mean_cosine": 1.0,
+    "min_cosine": 1.0,
+    "interpretation": "若两种构造几乎同向（cos≈1），说明主题效应主要是「可加偏移」μ_tw = μ_t + μ_w：主题内中心化在代数上被消掉，因此改方向构造是 no-op，真正的杠杆在测试侧去主题均值"
+  },
+  "gpu_cost_model": {
+    "layer_scan_single_pass_480x5": {
+      "n_stories": 480,
+      "n_layers": 5,
+      "batch_size": 4,
+      "n_batches": 120,
+      "forward_seconds": 1029.4,
+      "forward_minutes": 17.2,
+      "multilayer_transfer_seconds": 0.9,
+      "multilayer_pooling_seconds": 30.0,
+      "load_minutes": 2.0,
+      "total_minutes": 19.7,
+      "single_layer_baseline_minutes": 20.1,
+      "measured_reference": {
+        "stories": 120,
+        "batch_size": 4,
+        "sec_per_batch": 9.03,
+        "load_seconds": 123.0,
+        "source": "build/motivation_v2/emotion171/t3_extract_120.log"
+      },
+      "note": "多取 5 层不增加前向计算（hidden_states 本就返回全部层）；额外成本只有 5×D×L×B 的 host 拷贝与 pool，实测量级为秒级。因此「分层扫描」应一次前向同时抓 5 层，而不是跑 5 次。"
+    },
+    "layer_scan_single_pass_480x5_bs2": {
+      "n_stories": 480,
+      "n_layers": 5,
+      "batch_size": 2,
+      "n_batches": 240,
+      "forward_seconds": 1083.6,
+      "forward_minutes": 18.1,
+      "multilayer_transfer_seconds": 0.9,
+      "multilayer_pooling_seconds": 60.0,
+      "load_minutes": 2.0,
+      "total_minutes": 21.1,
+      "single_layer_baseline_minutes": 20.1,
+      "measured_reference": {
+        "stories": 120,
+        "batch_size": 4,
+        "sec_per_batch": 9.03,
+        "load_seconds": 123.0,
+        "source": "build/motivation_v2/emotion171/t3_extract_120.log"
+      },
+      "note": "多取 5 层不增加前向计算（hidden_states 本就返回全部层）；额外成本只有 5×D×L×B 的 host 拷贝与 pool，实测量级为秒级。因此「分层扫描」应一次前向同时抓 5 层，而不是跑 5 次。"
+    },
+    "full_480_single_layer_single_pass": {
+      "n_stories": 480,
+      "n_layers": 1,
+      "batch_size": 4,
+      "n_batches": 120,
+      "forward_seconds": 1029.4,
+      "forward_minutes": 17.2,
+      "multilayer_transfer_seconds": 0.2,
+      "multilayer_pooling_seconds": 6.0,
+      "load_minutes": 2.0,
+      "total_minutes": 19.3,
+      "single_layer_baseline_minutes": 20.1,
+      "measured_reference": {
+        "stories": 120,
+        "batch_size": 4,
+        "sec_per_batch": 9.03,
+        "load_seconds": 123.0,
+        "source": "build/motivation_v2/emotion171/t3_extract_120.log"
+      },
+      "note": "多取 5 层不增加前向计算（hidden_states 本就返回全部层）；额外成本只有 5×D×L×B 的 host 拷贝与 pool，实测量级为秒级。因此「分层扫描」应一次前向同时抓 5 层，而不是跑 5 次。"
+    },
+    "five_separate_single_layer_runs": {
+      "total_minutes": 96.5,
+      "note": "不推荐：同一前向重复 5 次"
+    },
+    "token_pooling_variants_extra_cost": {
+      "extra_forward_minutes": 0.0,
+      "extra_host_bytes_mb": 15.7,
+      "note": "多种 pool（全篇/末1/3/内容token/分段）共用同一前向，只多存几个 2048 维聚合向量"
+    }
+  }
+}

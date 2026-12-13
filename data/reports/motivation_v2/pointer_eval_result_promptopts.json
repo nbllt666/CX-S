@@ -1,0 +1,1047 @@
+{
+  "artifact": "pointer_eval_result",
+  "tag": "promptopts",
+  "generated_at_local": "2026-12-12T20:17:30+0800",
+  "weights": "build\\motivation_v2\\pointer_cache\\heads_promptopts.pt",
+  "opts_source": "prompt",
+  "holdout_definition": "group split inherited from dataset (holdout questions + holdout scenes)",
+  "per_type": {
+    "choice": {
+      "status": "evaluated",
+      "K": 4,
+      "rows": 6,
+      "accuracy": 0.5,
+      "chance_level": 0.25,
+      "mean_nll": 90.1431,
+      "mean_confidence": 0.9273,
+      "ece_10bin_equal_frequency": 0.427275,
+      "ece_bins": [
+        {
+          "n": 1,
+          "conf_mean": 0.5636,
+          "acc": 0.0
+        },
+        {
+          "n": 1,
+          "conf_mean": 1.0,
+          "acc": 1.0
+        },
+        {
+          "n": 1,
+          "conf_mean": 1.0,
+          "acc": 0.0
+        },
+        {
+          "n": 1,
+          "conf_mean": 1.0,
+          "acc": 1.0
+        },
+        {
+          "n": 1,
+          "conf_mean": 1.0,
+          "acc": 0.0
+        },
+        {
+          "n": 1,
+          "conf_mean": 1.0,
+          "acc": 1.0
+        }
+      ]
+    },
+    "noul": {
+      "status": "evaluated",
+      "K": 2,
+      "rows": 6,
+      "accuracy": 1.0,
+      "chance_level": 0.5,
+      "mean_nll": 0.0,
+      "mean_confidence": 1.0,
+      "ece_10bin_equal_frequency": 0.0,
+      "ece_bins": [
+        {
+          "n": 1,
+          "conf_mean": 1.0,
+          "acc": 1.0
+        },
+        {
+          "n": 1,
+          "conf_mean": 1.0,
+          "acc": 1.0
+        },
+        {
+          "n": 1,
+          "conf_mean": 1.0,
+          "acc": 1.0
+        },
+        {
+          "n": 1,
+          "conf_mean": 1.0,
+          "acc": 1.0
+        },
+        {
+          "n": 1,
+          "conf_mean": 1.0,
+          "acc": 1.0
+        },
+        {
+          "n": 1,
+          "conf_mean": 1.0,
+          "acc": 1.0
+        }
+      ]
+    },
+    "score": {
+      "status": "evaluated",
+      "K": 5,
+      "rows": 6,
+      "accuracy": 0.8333,
+      "chance_level": 0.2,
+      "mean_nll": 0.7819,
+      "mean_confidence": 0.9443,
+      "ece_10bin_equal_frequency": 0.217956,
+      "ece_bins": [
+        {
+          "n": 1,
+          "conf_mean": 0.76,
+          "acc": 1.0
+        },
+        {
+          "n": 1,
+          "conf_mean": 0.9417,
+          "acc": 1.0
+        },
+        {
+          "n": 1,
+          "conf_mean": 0.9869,
+          "acc": 0.0
+        },
+        {
+          "n": 1,
+          "conf_mean": 0.9872,
+          "acc": 1.0
+        },
+        {
+          "n": 1,
+          "conf_mean": 0.9927,
+          "acc": 1.0
+        },
+        {
+          "n": 1,
+          "conf_mean": 0.9976,
+          "acc": 1.0
+        }
+      ],
+      "expected_mae": 0.2082,
+      "expected": [
+        1.7761,
+        2.9918,
+        3.0131,
+        0.9988,
+        1.9926,
+        2.9784
+      ],
+      "labels": [
+        2,
+        3,
+        4,
+        1,
+        2,
+        3
+      ]
+    }
+  },
+  "per_question": [
+    {
+      "sample_id": "q-c02|direct",
+      "question_id": "q-c02",
+      "type": "choice",
+      "modality": "text",
+      "provenance": "synthetic_text_cue",
+      "labeling_mode": "rule",
+      "K": 4,
+      "candidate_values": [
+        "请求帮助",
+        "普通闲聊",
+        "明确指令",
+        "试探质疑"
+      ],
+      "label_index": 1,
+      "label_phrase": "普通闲聊",
+      "pointer_probs": [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "pointer_argmax": 2,
+      "pointer_argmax_phrase": "明确指令",
+      "correct": false,
+      "confidence": 1.0,
+      "online_label_token_probs_space": [
+        0.132855,
+        0.866323,
+        0.000676,
+        0.000146
+      ],
+      "online_label_token_probs_bare": [
+        0.132879,
+        0.866482,
+        0.00051,
+        0.000129
+      ],
+      "online_argmax_space": 1,
+      "online_argmax_bare": 1,
+      "argmax_agree_pointer_vs_online": false,
+      "delta_p_max_pointer_vs_online": 0.999324,
+      "online_correct_space": true,
+      "online_absent_reason": null,
+      "held_out_group": "question:q-c02"
+    },
+    {
+      "sample_id": "q-c02|quoted",
+      "question_id": "q-c02",
+      "type": "choice",
+      "modality": "text",
+      "provenance": "synthetic_text_cue",
+      "labeling_mode": "rule",
+      "K": 4,
+      "candidate_values": [
+        "请求帮助",
+        "普通闲聊",
+        "明确指令",
+        "试探质疑"
+      ],
+      "label_index": 2,
+      "label_phrase": "明确指令",
+      "pointer_probs": [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "pointer_argmax": 2,
+      "pointer_argmax_phrase": "明确指令",
+      "correct": true,
+      "confidence": 1.0,
+      "online_label_token_probs_space": [
+        0.080028,
+        0.003743,
+        0.91587,
+        0.000359
+      ],
+      "online_label_token_probs_bare": [
+        0.075667,
+        0.002285,
+        0.921808,
+        0.000241
+      ],
+      "online_argmax_space": 2,
+      "online_argmax_bare": 2,
+      "argmax_agree_pointer_vs_online": true,
+      "delta_p_max_pointer_vs_online": 0.08413,
+      "online_correct_space": true,
+      "online_absent_reason": null,
+      "held_out_group": "question:q-c02"
+    },
+    {
+      "sample_id": "q-c02|terse",
+      "question_id": "q-c02",
+      "type": "choice",
+      "modality": "text",
+      "provenance": "synthetic_text_cue",
+      "labeling_mode": "rule",
+      "K": 4,
+      "candidate_values": [
+        "请求帮助",
+        "普通闲聊",
+        "明确指令",
+        "试探质疑"
+      ],
+      "label_index": 3,
+      "label_phrase": "试探质疑",
+      "pointer_probs": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "pointer_argmax": 3,
+      "pointer_argmax_phrase": "试探质疑",
+      "correct": true,
+      "confidence": 1.0,
+      "online_label_token_probs_space": [
+        0.140111,
+        0.002062,
+        0.051544,
+        0.806283
+      ],
+      "online_label_token_probs_bare": [
+        0.140647,
+        0.001379,
+        0.048606,
+        0.809368
+      ],
+      "online_argmax_space": 3,
+      "online_argmax_bare": 3,
+      "argmax_agree_pointer_vs_online": true,
+      "delta_p_max_pointer_vs_online": 0.193717,
+      "online_correct_space": true,
+      "online_absent_reason": null,
+      "held_out_group": "question:q-c02"
+    },
+    {
+      "sample_id": "q-c06|direct",
+      "question_id": "q-c06",
+      "type": "choice",
+      "modality": "text",
+      "provenance": "synthetic_text_cue",
+      "labeling_mode": "rule",
+      "K": 4,
+      "candidate_values": [
+        "顺利推进",
+        "部分受阻",
+        "停滞不前",
+        "已经完成"
+      ],
+      "label_index": 1,
+      "label_phrase": "部分受阻",
+      "pointer_probs": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pointer_argmax": 0,
+      "pointer_argmax_phrase": "顺利推进",
+      "correct": false,
+      "confidence": 1.0,
+      "online_label_token_probs_space": [
+        0.191412,
+        0.805873,
+        0.00241,
+        0.000306
+      ],
+      "online_label_token_probs_bare": [
+        0.201279,
+        0.796074,
+        0.00238,
+        0.000267
+      ],
+      "online_argmax_space": 1,
+      "online_argmax_bare": 1,
+      "argmax_agree_pointer_vs_online": false,
+      "delta_p_max_pointer_vs_online": 0.808588,
+      "online_correct_space": true,
+      "online_absent_reason": null,
+      "held_out_group": "question:q-c06"
+    },
+    {
+      "sample_id": "q-c06|quoted",
+      "question_id": "q-c06",
+      "type": "choice",
+      "modality": "text",
+      "provenance": "synthetic_text_cue",
+      "labeling_mode": "rule",
+      "K": 4,
+      "candidate_values": [
+        "顺利推进",
+        "部分受阻",
+        "停滞不前",
+        "已经完成"
+      ],
+      "label_index": 2,
+      "label_phrase": "停滞不前",
+      "pointer_probs": [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "pointer_argmax": 2,
+      "pointer_argmax_phrase": "停滞不前",
+      "correct": true,
+      "confidence": 1.0,
+      "online_label_token_probs_space": [
+        0.105938,
+        0.006362,
+        0.887008,
+        0.000692
+      ],
+      "online_label_token_probs_bare": [
+        0.100345,
+        0.004693,
+        0.894365,
+        0.000597
+      ],
+      "online_argmax_space": 2,
+      "online_argmax_bare": 2,
+      "argmax_agree_pointer_vs_online": true,
+      "delta_p_max_pointer_vs_online": 0.112992,
+      "online_correct_space": true,
+      "online_absent_reason": null,
+      "held_out_group": "question:q-c06"
+    },
+    {
+      "sample_id": "q-c06|terse",
+      "question_id": "q-c06",
+      "type": "choice",
+      "modality": "text",
+      "provenance": "synthetic_text_cue",
+      "labeling_mode": "rule",
+      "K": 4,
+      "candidate_values": [
+        "顺利推进",
+        "部分受阻",
+        "停滞不前",
+        "已经完成"
+      ],
+      "label_index": 3,
+      "label_phrase": "已经完成",
+      "pointer_probs": [
+        0.563649,
+        0.0,
+        0.0,
+        0.436351
+      ],
+      "pointer_argmax": 0,
+      "pointer_argmax_phrase": "顺利推进",
+      "correct": false,
+      "confidence": 0.563649,
+      "online_label_token_probs_space": [
+        0.161902,
+        0.001743,
+        0.014147,
+        0.822208
+      ],
+      "online_label_token_probs_bare": [
+        0.131546,
+        0.001138,
+        0.009529,
+        0.857787
+      ],
+      "online_argmax_space": 3,
+      "online_argmax_bare": 3,
+      "argmax_agree_pointer_vs_online": false,
+      "delta_p_max_pointer_vs_online": 0.401747,
+      "online_correct_space": true,
+      "online_absent_reason": null,
+      "held_out_group": "question:q-c06"
+    },
+    {
+      "sample_id": "q-n02|direct",
+      "question_id": "q-n02",
+      "type": "noul",
+      "modality": "text",
+      "provenance": "synthetic_text_cue",
+      "labeling_mode": "rule",
+      "K": 2,
+      "candidate_values": [
+        "yes",
+        "no"
+      ],
+      "label_index": 1,
+      "label_phrase": "no",
+      "pointer_probs": [
+        0.0,
+        1.0
+      ],
+      "pointer_argmax": 1,
+      "pointer_argmax_phrase": "no",
+      "correct": true,
+      "confidence": 1.0,
+      "online_label_token_probs_space": [
+        0.211833,
+        0.787053,
+        0.000718,
+        0.000396
+      ],
+      "online_label_token_probs_bare": [
+        0.182234,
+        0.816715,
+        0.0007,
+        0.000352
+      ],
+      "online_argmax_space": 1,
+      "online_argmax_bare": 1,
+      "argmax_agree_pointer_vs_online": true,
+      "delta_p_max_pointer_vs_online": 0.212947,
+      "online_correct_space": true,
+      "online_absent_reason": null,
+      "held_out_group": "question:q-n02"
+    },
+    {
+      "sample_id": "q-n02|quoted",
+      "question_id": "q-n02",
+      "type": "noul",
+      "modality": "text",
+      "provenance": "synthetic_text_cue",
+      "labeling_mode": "rule",
+      "K": 2,
+      "candidate_values": [
+        "yes",
+        "no"
+      ],
+      "label_index": 0,
+      "label_phrase": "yes",
+      "pointer_probs": [
+        1.0,
+        0.0
+      ],
+      "pointer_argmax": 0,
+      "pointer_argmax_phrase": "yes",
+      "correct": true,
+      "confidence": 1.0,
+      "online_label_token_probs_space": [
+        0.964367,
+        0.035127,
+        0.000304,
+        0.000202
+      ],
+      "online_label_token_probs_bare": [
+        0.979348,
+        0.020326,
+        0.000226,
+        0.0001
+      ],
+      "online_argmax_space": 0,
+      "online_argmax_bare": 0,
+      "argmax_agree_pointer_vs_online": true,
+      "delta_p_max_pointer_vs_online": 0.035633,
+      "online_correct_space": true,
+      "online_absent_reason": null,
+      "held_out_group": "question:q-n02"
+    },
+    {
+      "sample_id": "q-n02|terse",
+      "question_id": "q-n02",
+      "type": "noul",
+      "modality": "text",
+      "provenance": "synthetic_text_cue",
+      "labeling_mode": "rule",
+      "K": 2,
+      "candidate_values": [
+        "yes",
+        "no"
+      ],
+      "label_index": 1,
+      "label_phrase": "no",
+      "pointer_probs": [
+        0.0,
+        1.0
+      ],
+      "pointer_argmax": 1,
+      "pointer_argmax_phrase": "no",
+      "correct": true,
+      "confidence": 1.0,
+      "online_label_token_probs_space": [
+        0.173222,
+        0.826398,
+        0.000252,
+        0.000127
+      ],
+      "online_label_token_probs_bare": [
+        0.147995,
+        0.85165,
+        0.000237,
+        0.000119
+      ],
+      "online_argmax_space": 1,
+      "online_argmax_bare": 1,
+      "argmax_agree_pointer_vs_online": true,
+      "delta_p_max_pointer_vs_online": 0.173602,
+      "online_correct_space": true,
+      "online_absent_reason": null,
+      "held_out_group": "question:q-n02"
+    },
+    {
+      "sample_id": "q-n06|direct",
+      "question_id": "q-n06",
+      "type": "noul",
+      "modality": "text",
+      "provenance": "synthetic_text_cue",
+      "labeling_mode": "rule",
+      "K": 2,
+      "candidate_values": [
+        "yes",
+        "no"
+      ],
+      "label_index": 1,
+      "label_phrase": "no",
+      "pointer_probs": [
+        0.0,
+        1.0
+      ],
+      "pointer_argmax": 1,
+      "pointer_argmax_phrase": "no",
+      "correct": true,
+      "confidence": 1.0,
+      "online_label_token_probs_space": [
+        0.294069,
+        0.705434,
+        0.000367,
+        0.000131
+      ],
+      "online_label_token_probs_bare": [
+        0.29411,
+        0.705534,
+        0.000268,
+        8.7e-05
+      ],
+      "online_argmax_space": 1,
+      "online_argmax_bare": 1,
+      "argmax_agree_pointer_vs_online": true,
+      "delta_p_max_pointer_vs_online": 0.294566,
+      "online_correct_space": true,
+      "online_absent_reason": null,
+      "held_out_group": "question:q-n06"
+    },
+    {
+      "sample_id": "q-n06|quoted",
+      "question_id": "q-n06",
+      "type": "noul",
+      "modality": "text",
+      "provenance": "synthetic_text_cue",
+      "labeling_mode": "rule",
+      "K": 2,
+      "candidate_values": [
+        "yes",
+        "no"
+      ],
+      "label_index": 0,
+      "label_phrase": "yes",
+      "pointer_probs": [
+        1.0,
+        0.0
+      ],
+      "pointer_argmax": 0,
+      "pointer_argmax_phrase": "yes",
+      "correct": true,
+      "confidence": 1.0,
+      "online_label_token_probs_space": [
+        0.80751,
+        0.191801,
+        0.000382,
+        0.000307
+      ],
+      "online_label_token_probs_bare": [
+        0.866705,
+        0.132913,
+        0.000226,
+        0.000156
+      ],
+      "online_argmax_space": 0,
+      "online_argmax_bare": 0,
+      "argmax_agree_pointer_vs_online": true,
+      "delta_p_max_pointer_vs_online": 0.19249,
+      "online_correct_space": true,
+      "online_absent_reason": null,
+      "held_out_group": "question:q-n06"
+    },
+    {
+      "sample_id": "q-n06|terse",
+      "question_id": "q-n06",
+      "type": "noul",
+      "modality": "text",
+      "provenance": "synthetic_text_cue",
+      "labeling_mode": "rule",
+      "K": 2,
+      "candidate_values": [
+        "yes",
+        "no"
+      ],
+      "label_index": 1,
+      "label_phrase": "no",
+      "pointer_probs": [
+        0.0,
+        1.0
+      ],
+      "pointer_argmax": 1,
+      "pointer_argmax_phrase": "no",
+      "correct": true,
+      "confidence": 1.0,
+      "online_label_token_probs_space": [
+        0.268862,
+        0.730842,
+        0.000197,
+        9.9e-05
+      ],
+      "online_label_token_probs_bare": [
+        0.245033,
+        0.754755,
+        0.000144,
+        6.8e-05
+      ],
+      "online_argmax_space": 1,
+      "online_argmax_bare": 1,
+      "argmax_agree_pointer_vs_online": true,
+      "delta_p_max_pointer_vs_online": 0.269158,
+      "online_correct_space": true,
+      "online_absent_reason": null,
+      "held_out_group": "question:q-n06"
+    },
+    {
+      "sample_id": "q-s02|direct",
+      "question_id": "q-s02",
+      "type": "score",
+      "modality": "text",
+      "provenance": "synthetic_text_cue",
+      "labeling_mode": "rule",
+      "K": 5,
+      "candidate_values": [
+        "很容易",
+        "较容易",
+        "中等",
+        "较困难",
+        "极困难"
+      ],
+      "label_index": 2,
+      "label_phrase": "中等",
+      "pointer_probs": [
+        0.000172,
+        0.231961,
+        0.759978,
+        0.007361,
+        0.000528
+      ],
+      "pointer_argmax": 2,
+      "pointer_argmax_phrase": "中等",
+      "correct": true,
+      "confidence": 0.759978,
+      "online_label_token_probs_space": [
+        0.068017,
+        0.135267,
+        0.77841,
+        0.018306
+      ],
+      "online_label_token_probs_bare": [
+        0.059965,
+        0.098865,
+        0.82779,
+        0.01338
+      ],
+      "online_argmax_space": null,
+      "online_argmax_bare": null,
+      "argmax_agree_pointer_vs_online": null,
+      "delta_p_max_pointer_vs_online": null,
+      "online_correct_space": null,
+      "online_absent_reason": "online_score_unsupported",
+      "held_out_group": "question:q-s02"
+    },
+    {
+      "sample_id": "q-s02|quoted",
+      "question_id": "q-s02",
+      "type": "score",
+      "modality": "text",
+      "provenance": "synthetic_text_cue",
+      "labeling_mode": "rule",
+      "K": 5,
+      "candidate_values": [
+        "很容易",
+        "较容易",
+        "中等",
+        "较困难",
+        "极困难"
+      ],
+      "label_index": 3,
+      "label_phrase": "较困难",
+      "pointer_probs": [
+        7.4e-05,
+        0.020885,
+        0.001797,
+        0.941662,
+        0.035582
+      ],
+      "pointer_argmax": 3,
+      "pointer_argmax_phrase": "较困难",
+      "correct": true,
+      "confidence": 0.941662,
+      "online_label_token_probs_space": [
+        0.092203,
+        0.055924,
+        0.250634,
+        0.601239
+      ],
+      "online_label_token_probs_bare": [
+        0.091856,
+        0.035971,
+        0.234563,
+        0.637609
+      ],
+      "online_argmax_space": null,
+      "online_argmax_bare": null,
+      "argmax_agree_pointer_vs_online": null,
+      "delta_p_max_pointer_vs_online": null,
+      "online_correct_space": null,
+      "online_absent_reason": "online_score_unsupported",
+      "held_out_group": "question:q-s02"
+    },
+    {
+      "sample_id": "q-s02|terse",
+      "question_id": "q-s02",
+      "type": "score",
+      "modality": "text",
+      "provenance": "synthetic_text_cue",
+      "labeling_mode": "rule",
+      "K": 5,
+      "candidate_values": [
+        "很容易",
+        "较容易",
+        "中等",
+        "较困难",
+        "极困难"
+      ],
+      "label_index": 4,
+      "label_phrase": "极困难",
+      "pointer_probs": [
+        4e-06,
+        1e-06,
+        1e-06,
+        0.986883,
+        0.01311
+      ],
+      "pointer_argmax": 3,
+      "pointer_argmax_phrase": "较困难",
+      "correct": false,
+      "confidence": 0.986883,
+      "online_label_token_probs_space": [
+        0.170345,
+        0.05887,
+        0.097059,
+        0.673726
+      ],
+      "online_label_token_probs_bare": [
+        0.194413,
+        0.040751,
+        0.08627,
+        0.678566
+      ],
+      "online_argmax_space": null,
+      "online_argmax_bare": null,
+      "argmax_agree_pointer_vs_online": null,
+      "delta_p_max_pointer_vs_online": null,
+      "online_correct_space": null,
+      "online_absent_reason": "online_score_unsupported",
+      "held_out_group": "question:q-s02"
+    },
+    {
+      "sample_id": "q-s06|direct",
+      "question_id": "q-s06",
+      "type": "score",
+      "modality": "text",
+      "provenance": "synthetic_text_cue",
+      "labeling_mode": "rule",
+      "K": 5,
+      "candidate_values": [
+        "完全按指令",
+        "细节自定",
+        "方法自选",
+        "范围自定",
+        "完全自主"
+      ],
+      "label_index": 1,
+      "label_phrase": "细节自定",
+      "pointer_probs": [
+        0.001954,
+        0.997648,
+        2.2e-05,
+        0.000368,
+        8e-06
+      ],
+      "pointer_argmax": 1,
+      "pointer_argmax_phrase": "细节自定",
+      "correct": true,
+      "confidence": 0.997648,
+      "online_label_token_probs_space": [
+        0.06443,
+        0.889422,
+        0.025231,
+        0.020917
+      ],
+      "online_label_token_probs_bare": [
+        0.065447,
+        0.903463,
+        0.015545,
+        0.015545
+      ],
+      "online_argmax_space": null,
+      "online_argmax_bare": null,
+      "argmax_agree_pointer_vs_online": null,
+      "delta_p_max_pointer_vs_online": null,
+      "online_correct_space": null,
+      "online_absent_reason": "online_score_unsupported",
+      "held_out_group": "question:q-s06"
+    },
+    {
+      "sample_id": "q-s06|quoted",
+      "question_id": "q-s06",
+      "type": "score",
+      "modality": "text",
+      "provenance": "synthetic_text_cue",
+      "labeling_mode": "rule",
+      "K": 5,
+      "candidate_values": [
+        "完全按指令",
+        "细节自定",
+        "方法自选",
+        "范围自定",
+        "完全自主"
+      ],
+      "label_index": 2,
+      "label_phrase": "方法自选",
+      "pointer_probs": [
+        0.000134,
+        0.007157,
+        0.992659,
+        3.1e-05,
+        2e-05
+      ],
+      "pointer_argmax": 2,
+      "pointer_argmax_phrase": "方法自选",
+      "correct": true,
+      "confidence": 0.992659,
+      "online_label_token_probs_space": [
+        0.024702,
+        0.035941,
+        0.926936,
+        0.012421
+      ],
+      "online_label_token_probs_bare": [
+        0.024952,
+        0.030098,
+        0.936326,
+        0.008623
+      ],
+      "online_argmax_space": null,
+      "online_argmax_bare": null,
+      "argmax_agree_pointer_vs_online": null,
+      "delta_p_max_pointer_vs_online": null,
+      "online_correct_space": null,
+      "online_absent_reason": "online_score_unsupported",
+      "held_out_group": "question:q-s06"
+    },
+    {
+      "sample_id": "q-s06|terse",
+      "question_id": "q-s06",
+      "type": "score",
+      "modality": "text",
+      "provenance": "synthetic_text_cue",
+      "labeling_mode": "rule",
+      "K": 5,
+      "candidate_values": [
+        "完全按指令",
+        "细节自定",
+        "方法自选",
+        "范围自定",
+        "完全自主"
+      ],
+      "label_index": 3,
+      "label_phrase": "范围自定",
+      "pointer_probs": [
+        6.3e-05,
+        0.011273,
+        0.000154,
+        0.987201,
+        0.001309
+      ],
+      "pointer_argmax": 3,
+      "pointer_argmax_phrase": "范围自定",
+      "correct": true,
+      "confidence": 0.987201,
+      "online_label_token_probs_space": [
+        0.019643,
+        0.113036,
+        0.082699,
+        0.784623
+      ],
+      "online_label_token_probs_bare": [
+        0.02023,
+        0.096513,
+        0.075164,
+        0.808093
+      ],
+      "online_argmax_space": null,
+      "online_argmax_bare": null,
+      "argmax_agree_pointer_vs_online": null,
+      "delta_p_max_pointer_vs_online": null,
+      "online_correct_space": null,
+      "online_absent_reason": "online_score_unsupported",
+      "held_out_group": "question:q-s06"
+    }
+  ],
+  "online_choice_token_contrast": {
+    "online_reference": "label-token readout from the same BF16 forward (space A-D ids), i.e. a replica of the online choice-token route, NOT the Strata GGUF engine",
+    "samples": 12,
+    "delta_p_max": {
+      "min": 0.035633,
+      "median": 0.203332,
+      "max": 0.999324
+    },
+    "argmax_agreement_rate": 0.75,
+    "pointer_correct_rate": 0.75,
+    "online_correct_rate": 1.0,
+    "score_questions": "absent_reason=online_score_unsupported (在线 choice-token 无 E=Σk·p_k 路径)",
+    "note": "只记录差异；两侧都对着同一份合成构造标签，正确率不是准确率结论，也不用于判定谁更准。"
+  },
+  "claim": {
+    "generalization_claim": false,
+    "accuracy_claimed": false,
+    "statement": "受限于合成构造标签（labeling_mode=rule / synthetic_constructed），以下指标不代表真实泛化；ECE 只说明该合成留出集上的概率校准状态。"
+  },
+  "overall_holdout": {
+    "rows": 18,
+    "accuracy": 0.7778,
+    "ece_10bin_equal_frequency": 0.181926,
+    "ece_bins": [
+      {
+        "n": 2,
+        "conf_mean": 0.6618,
+        "acc": 0.5
+      },
+      {
+        "n": 2,
+        "conf_mean": 0.9643,
+        "acc": 0.5
+      },
+      {
+        "n": 2,
+        "conf_mean": 0.9899,
+        "acc": 1.0
+      },
+      {
+        "n": 2,
+        "conf_mean": 0.9988,
+        "acc": 1.0
+      },
+      {
+        "n": 2,
+        "conf_mean": 1.0,
+        "acc": 1.0
+      },
+      {
+        "n": 2,
+        "conf_mean": 1.0,
+        "acc": 0.5
+      },
+      {
+        "n": 2,
+        "conf_mean": 1.0,
+        "acc": 1.0
+      },
+      {
+        "n": 2,
+        "conf_mean": 1.0,
+        "acc": 0.5
+      },
+      {
+        "n": 1,
+        "conf_mean": 1.0,
+        "acc": 1.0
+      },
+      {
+        "n": 1,
+        "conf_mean": 1.0,
+        "acc": 1.0
+      }
+    ]
+  }
+}

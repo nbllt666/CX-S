@@ -1,0 +1,486 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://cx-s.local/specs/implement-motivation-affect-engine/proposals/ac3_affect_carriers.schema.json",
+  "title": "AC-3 affect carriers — PROPOSAL DRAFT (未生效，非冻结标的)",
+  "description": "【提案，非冻结标的，需 s0601 + 人类批准】本文件是为 AC-3 缺失载体写的 Draft-07 草案，位于 `.trae/specs/implement-motivation-affect-engine/proposals/`（`contracts/` 的兄弟目录，2026-12-13 由 `contracts/proposals/` 迁出，不在 `snapshot.py` 扫描范围、不在 `FREEZE_PACKAGE.md` §1 的 65 个冻结标的内），**不替换** contracts/core/motivation_v2.schema.json 与 motivation_v2_ext.schema.json，也**不构成**任何已生效契约。内容全部是『建议态』：仅用于给人类 s0601 裁决提供可校验的正反例，任何消费方不得 import/引用本文件产出运行时行为。落地方案见同目录 ac3_affect_carriers.md。为可被单文件独立校验，本草案把请求中用到的两个公共定义（unitInterval / nonEmptyId）**内联为同字面副本**（键名带 Replica 后缀；本草案未使用 timestamp，故不建副本）；正式落地时必须改为 $ref 主 schema（主 schema 禁止复制定义），副本与冻结原文的逐值一致性由 ac3_affect_carriers.md §6 的 drift 断言与 x-proposal-samples 中 DRIFT- 前缀用例共同守护。",
+  "definitions": {
+    "unitIntervalReplica": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "内联副本，对应 motivation_v2.schema.json#/definitions/unitInterval。正式落地必须改为 $ref，不得保留副本。"
+    },
+    "nonEmptyIdReplica": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "description": "内联副本，对应 motivation_v2.schema.json#/definitions/nonEmptyId。正式落地必须改为 $ref。"
+    },
+    "needIdProposed": {
+      "enum": ["curiosity", "social_need", "creative_drive", "fatigue", "belonging", "competence", "autonomy", "safety"],
+      "description": "8 项 needs 枚举，逐值与 ext calibrationManualPayload.need_id 同字面（P4 不新增 need，本枚举只用于 need_relevance 的键约束）。"
+    },
+    "appraisalCreatedPayloadProposed": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "【P1+P2 提案】appraisal.created payload 的**建议态**。相对冻结版只做两处纯新增：① source 枚举增加 independent_llm；② 增加可选 control / target_relevance / goal_state / need_relevance 四个字段。旧客户端与旧夹具不带新字段仍然合法（全部可选）。**刻意不加 arousal 与 certainty**：certainty 已有载体（confidence，见 design/t5_reducer.md §5.2），arousal 由 reducer 从 probabilities 派生；再加字段会与 §5.2 派生规则形成双真相。本定义不接受 model 自报的『情绪结论』以外的任何层号/系数（层号系数在契约层不存在）。",
+      "required": ["source"],
+      "properties": {
+        "source": {
+          "enum": ["jev", "deterministic_fallback", "rule", "manual", "independent_llm"],
+          "description": "P2 新增 independent_llm（独立语义评价 LLM/VLM，对应 design/t6_jev_questions.md §7.1 受限评价）。落地前 t6 §9.2 把它临时记为 jev，属借用标签，本提案让该借用退场。"
+        },
+        "degraded": {"type": "boolean", "default": false},
+        "reason": {"type": ["string", "null"], "maxLength": 512},
+        "question_id": {"type": ["string", "null"], "maxLength": 128},
+        "probabilities": {
+          "type": "object",
+          "additionalProperties": {"$ref": "#/definitions/unitIntervalReplica"}
+        },
+        "probabilities_source": {"enum": ["model", "deterministic_rule", "manual"]},
+        "confidence": {"$ref": "#/definitions/unitIntervalReplica"},
+        "intent_created": {"type": "boolean"},
+        "episode_id": {"type": ["string", "null"], "maxLength": 128},
+        "model_revision": {"type": ["string", "null"], "maxLength": 128},
+        "head_version": {"type": ["string", "null"], "maxLength": 128},
+        "prompt_version": {"type": ["string", "null"], "maxLength": 128},
+        "calibration_version": {"type": ["string", "null"], "maxLength": 128},
+        "control": {
+          "$ref": "#/definitions/unitIntervalReplica",
+          "description": "【P1 新增，可选】控制感 ∈[0,1]。来源 design/t5_reducer.md §12-4 裁决『来源引用 T6』；落地后 §5.2 的 control=0.5 占位常量必须删除，reducer 改为读取本字段，缺省时才回落到 0.5 并记 audit 标记（不得静默等价）。"
+        },
+        "target_relevance": {
+          "type": ["number", "null"],
+          "minimum": -1,
+          "maximum": 1,
+          "description": "【P1 新增，可选】目标相关性 ∈[-1,1]，正值=目标促进、负值=目标受阻、0=无关。来源 design/t6_jev_questions.md §12-D7 指出的 goal_state（促进/受阻）。同时承载 t5 §6.2 视觉融合的作用面（融合只调整 confidence 与 target_relevance）。"
+        },
+        "goal_state": {
+          "enum": ["promote", "hinder", "neutral", "unknown"],
+          "description": "【P1 新增，可选】T6 的原始口径（促进/受阻/中性/未知），与 target_relevance 的符号一致性由 allOf 强制。保留原值是为了让 target_relevance 的符号可回溯、可审计；人类若认为冗余，可整块裁剪（本字段是 P1 的可裁部分，裁剪不影响 P1 主字段）。"
+        },
+        "need_relevance": {
+          "type": "object",
+          "propertyNames": {"$ref": "#/definitions/needIdProposed"},
+          "additionalProperties": {"$ref": "#/definitions/unitIntervalReplica"},
+          "minProperties": 1,
+          "maxProperties": 8,
+          "description": "【P1 新增，可选】结构化需要相关性：键必须是 8 项 needs 之一，值 ∈[0,1]。选 object-map 而非 array 的原因：draft-07 无法对数组元素按 need_id 去重（uniqueItems 只整体去重），而 object 的键天然唯一，可同时表达『键合法』与『不重复』两条约束。空对象被 minProperties=1 拒绝，避免用 {} 冒充『全部无关』。"
+        }
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"degraded": {"const": true}}, "required": ["degraded"]},
+          "then": {"required": ["reason", "probabilities_source"]},
+          "description": "沿用冻结版的降级约束，不加不减。"
+        },
+        {
+          "if": {"properties": {"goal_state": {"const": "promote"}}, "required": ["goal_state"]},
+          "then": {
+            "required": ["target_relevance"],
+            "properties": {"target_relevance": {"type": "number", "minimum": 0}}
+          },
+          "description": "促进 ⇒ 必须给出非负 target_relevance。"
+        },
+        {
+          "if": {"properties": {"goal_state": {"const": "hinder"}}, "required": ["goal_state"]},
+          "then": {
+            "required": ["target_relevance"],
+            "properties": {"target_relevance": {"type": "number", "maximum": 0}}
+          },
+          "description": "受阻 ⇒ 必须给出非正 target_relevance。"
+        },
+        {
+          "if": {"properties": {"goal_state": {"const": "neutral"}}, "required": ["goal_state"]},
+          "then": {"properties": {"target_relevance": {"const": 0}}},
+          "description": "中性 ⇒ target_relevance 必须恰为 0（若同时给出）。"
+        },
+        {
+          "if": {"properties": {"goal_state": {"const": "unknown"}}, "required": ["goal_state"]},
+          "then": {"properties": {"target_relevance": {"type": "null"}}},
+          "description": "未知 ⇒ 不得给出数值 target_relevance，只能 null 或缺省，避免把『不知道』写成 0（等价于中性）。"
+        }
+      ]
+    },
+    "feedbackPayloadProposed": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "【P3 提案】feedback 事件（合适 / 过强 / 不适）的 payload 建议态。对应 spec FR-12『合适/过强/不适反馈』与 design/t13_ui_privacy.md §3.5 / §6.4-A7 已冻结的 UI 契约 {rating, intent_id, intent_version, reason?} 的超集（只多出可选的 episode_id / state_version）。**不得**塞进 action.result（那是真实执行结果，禁止模型/用户自报冒用，见 ext actionResultPayload 与 t13 §3.5）。本 payload 只表达『人对已签发方向的感受』，不含任何需要/情绪数值。",
+      "required": ["rating", "intent_id", "intent_version"],
+      "properties": {
+        "rating": {
+          "enum": ["appropriate", "too_strong", "uncomfortable"],
+          "description": "三档，逐字对齐 t13 §6.4-A7 与 i18n 键 affect.feedback.appropriate/tooStrong/uncomfortable。**不新增第四档**（如 too_weak）——扩档需重新裁决语义。"
+        },
+        "intent_id": {"$ref": "#/definitions/nonEmptyIdReplica"},
+        "intent_version": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "必填：反馈只对『某一具体决策版本』成立；无 intent 时 UI 已禁用按钮（t13 §3.5），故不得用 null 表达『无目标』。"
+        },
+        "episode_id": {"type": ["string", "null"], "maxLength": 128},
+        "reason": {"type": ["string", "null"], "maxLength": 512},
+        "state_version": {"type": "integer", "minimum": 0}
+      }
+    },
+    "calibrationAffectPayloadProposed": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "【P4 提案】calibration.affect 事件（手动情绪调整）的 payload 建议态。存在理由：冻结的 calibrationManualPayload 只有 need_id（8 项 needs 枚举），**无 valence/arousal 载体**，故 design/t13_ui_privacy.md §8-U2 裁决『首版情绪区只读』。本提案提供载体，但**不自行决定**是否允许人工覆盖自动 episode —— 该覆盖会与 FR-4『情绪由需要评价与目标进展派生』冲突，属人类裁决项（见 ac3_affect_carriers.md §P4 与 §待批准点）。confirmed_by_human 用 const true 硬锁：非人工确认的写入在结构层即非法。",
+      "required": ["target", "before", "after", "confirmed_by_human"],
+      "properties": {
+        "target": {
+          "enum": ["valence", "arousal"],
+          "description": "只允许调『体验维度』valence/arousal。control 与 certainty 是否也可手动覆盖**未纳入**本提案：它们是评价证据的派生量（control 来自 T6、certainty 来自 confidence），人工覆写会直接污染 AC-3 的证据链。"
+        },
+        "before": {"type": "number", "minimum": -1, "maximum": 1},
+        "after": {"type": "number", "minimum": -1, "maximum": 1},
+        "reason": {"type": ["string", "null"], "maxLength": 512},
+        "confirmed_by_human": {"const": true},
+        "cooldown_s": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3600,
+          "description": "与 calibrationManualPayload.cooldown_s 同区间同语义，便于冷却拒绝（t13 B10『冷却拒绝不回显为已生效』）。对应配置键 feedback/affect 冷却在冻结 config 中**尚不存在**，属本提案的配置侧缺口。"
+        },
+        "state_version": {"type": "integer", "minimum": 0}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"target": {"const": "arousal"}}, "required": ["target"]},
+          "then": {
+            "properties": {
+              "before": {"type": "number", "minimum": 0, "maximum": 1},
+              "after": {"type": "number", "minimum": 0, "maximum": 1}
+            }
+          },
+          "description": "arousal 是 [0,1] 无符号量：负值必须被拒，不得夹到 0。"
+        },
+        {
+          "if": {"properties": {"target": {"const": "valence"}}, "required": ["target"]},
+          "then": {
+            "properties": {
+              "before": {"type": "number", "minimum": -1, "maximum": 1},
+              "after": {"type": "number", "minimum": -1, "maximum": 1}
+            }
+          },
+          "description": "valence 是 [-1,1] 有符号量（与 episode.valence 同域）。"
+        }
+      ]
+    },
+    "eventTypeProposed": {
+      "enum": [
+        "observation.text",
+        "observation.asr",
+        "observation.visual",
+        "action.result",
+        "appraisal.created",
+        "calibration.manual",
+        "lifecycle",
+        "deletion.tombstone",
+        "feedback",
+        "calibration.affect"
+      ],
+      "description": "【P3+P4 提案】冻结 event.type 为 8 类，本提案增至 10 类（新增 feedback、calibration.affect）。该枚举在冻结版中位于 motivation_v2.schema.json#/definitions/event.properties.type，扩展需同步三处：主 schema event.type、主 schema event.allOf 的 if/then payload 绑定、ext eventPayload.type 与 oneOf。漏改任一处会造成『枚举接受但 payload 不绑定』的半生效态。"
+    }
+  },
+  "x-proposal-samples": {
+    "note": "本键非 JSON Schema 关键字（draft-07 校验器忽略），仅承载正反样例，供脚本双向校验。expect=valid 必须通过、expect=invalid 必须被拒；DRIFT- 前缀用例是『内联副本 vs 冻结原文』的防漂移守护，期望 valid 表示两侧逐值一致。",
+    "cases": [
+      {
+        "id": "P1-pos-legacy-jev-minimal",
+        "definition": "appraisalCreatedPayloadProposed",
+        "expect": "valid",
+        "why": "向后兼容核心断言：冻结夹具 payload.appraisal_created.json 的最小形状（不带任何新字段）必须仍然合法。",
+        "payload": {
+          "source": "jev",
+          "degraded": false,
+          "reason": null,
+          "question_id": "q-appraisal-1",
+          "probabilities": {"curious": 0.6, "bored": 0.4},
+          "probabilities_source": "model",
+          "confidence": 0.72,
+          "intent_created": true,
+          "episode_id": "episode-1",
+          "model_revision": "qwen3-4b-instruct@2026-11",
+          "head_version": "head-v1",
+          "prompt_version": "prompt-v3",
+          "calibration_version": null
+        }
+      },
+      {
+        "id": "P1-pos-degraded-fallback",
+        "definition": "appraisalCreatedPayloadProposed",
+        "expect": "valid",
+        "why": "降级分支（source=deterministic_fallback + degraded=true + reason + probabilities_source）在扩字段后仍合法。",
+        "payload": {
+          "source": "deterministic_fallback",
+          "degraded": true,
+          "reason": "independent_llm_timeout 1500ms",
+          "probabilities_source": "deterministic_rule",
+          "confidence": 0.3
+        }
+      },
+      {
+        "id": "P1-pos-full-new-fields",
+        "definition": "appraisalCreatedPayloadProposed",
+        "expect": "valid",
+        "why": "四个新字段同时给出且自洽（promote ⇒ target_relevance 非负）。",
+        "payload": {
+          "source": "jev",
+          "degraded": false,
+          "probabilities": {"positive": 0.7, "negative": 0.1, "neutral": 0.2},
+          "probabilities_source": "model",
+          "confidence": 0.66,
+          "question_id": "q-goal-3",
+          "control": 0.35,
+          "target_relevance": 0.5,
+          "goal_state": "promote",
+          "need_relevance": {"competence": 0.8, "social_need": 0.2}
+        }
+      },
+      {
+        "id": "P2-pos-independent-llm",
+        "definition": "appraisalCreatedPayloadProposed",
+        "expect": "valid",
+        "why": "P2 的唯一目的：source=independent_llm 从『非法』变为『合法』。",
+        "payload": {
+          "source": "independent_llm",
+          "degraded": false,
+          "probabilities": {"positive": 0.4, "negative": 0.5, "neutral": 0.1},
+          "probabilities_source": "model",
+          "confidence": 0.55,
+          "control": 0.2,
+          "target_relevance": -0.4,
+          "goal_state": "hinder",
+          "need_relevance": {"autonomy": 0.6}
+        }
+      },
+      {
+        "id": "P1-neg-unknown-source",
+        "definition": "appraisalCreatedPayloadProposed",
+        "expect": "invalid",
+        "why": "source 仍为闭集：llm_appraisal（t6 D2 的旧提议名）不在枚举内，必须先裁决命名再落地。",
+        "payload": {"source": "llm_appraisal", "confidence": 0.5}
+      },
+      {
+        "id": "P1-neg-extra-arousal",
+        "definition": "appraisalCreatedPayloadProposed",
+        "expect": "invalid",
+        "why": "additionalProperties=false：本提案**不**加 arousal，任何生产者不得自带 arousal 绕开 §5.2 派生规则。",
+        "payload": {"source": "jev", "probabilities": {"positive": 0.5, "negative": 0.5}, "arousal": 0.7}
+      },
+      {
+        "id": "P1-neg-need-relevance-unknown-key",
+        "definition": "appraisalCreatedPayloadProposed",
+        "expect": "invalid",
+        "why": "need_relevance 的键被 propertyNames 锁死为 8 项 needs；自造 need 必须被拒。",
+        "payload": {"source": "jev", "need_relevance": {"libido": 0.5}}
+      },
+      {
+        "id": "P1-neg-need-relevance-out-of-range",
+        "definition": "appraisalCreatedPayloadProposed",
+        "expect": "invalid",
+        "why": "相关性值必须 ∈[0,1]，1.5 越界即拒（不截断）。",
+        "payload": {"source": "jev", "need_relevance": {"curiosity": 1.5}}
+      },
+      {
+        "id": "P1-neg-need-relevance-empty",
+        "definition": "appraisalCreatedPayloadProposed",
+        "expect": "invalid",
+        "why": "minProperties=1：{} 不得用来冒充『全部无关』（等价于把缺失写成中性）。",
+        "payload": {"source": "jev", "need_relevance": {}}
+      },
+      {
+        "id": "P1-neg-control-out-of-range",
+        "definition": "appraisalCreatedPayloadProposed",
+        "expect": "invalid",
+        "why": "control ∈[0,1]。",
+        "payload": {"source": "jev", "control": 1.2}
+      },
+      {
+        "id": "P1-neg-target-relevance-out-of-range",
+        "definition": "appraisalCreatedPayloadProposed",
+        "expect": "invalid",
+        "why": "target_relevance ∈[-1,1]。",
+        "payload": {"source": "jev", "target_relevance": -1.4}
+      },
+      {
+        "id": "P1-neg-goal-state-promote-negative",
+        "definition": "appraisalCreatedPayloadProposed",
+        "expect": "invalid",
+        "why": "跨字段反向：goal_state=promote 却给负 target_relevance，属符号自相矛盾。",
+        "payload": {"source": "jev", "goal_state": "promote", "target_relevance": -0.4}
+      },
+      {
+        "id": "P1-neg-goal-state-neutral-nonzero",
+        "definition": "appraisalCreatedPayloadProposed",
+        "expect": "invalid",
+        "why": "goal_state=neutral ⇒ target_relevance 必须为 0。",
+        "payload": {"source": "jev", "goal_state": "neutral", "target_relevance": 0.3}
+      },
+      {
+        "id": "P1-pos-goal-state-unknown-null",
+        "definition": "appraisalCreatedPayloadProposed",
+        "expect": "valid",
+        "why": "未知就写 null（+ 缺省），禁止把未知写成 0。",
+        "payload": {"source": "jev", "goal_state": "unknown", "target_relevance": null}
+      },
+      {
+        "id": "P1-neg-goal-state-unknown-number",
+        "definition": "appraisalCreatedPayloadProposed",
+        "expect": "invalid",
+        "why": "goal_state=unknown 却给数值 target_relevance。",
+        "payload": {"source": "jev", "goal_state": "unknown", "target_relevance": 0.0}
+      },
+      {
+        "id": "P1-neg-degraded-missing-reason",
+        "definition": "appraisalCreatedPayloadProposed",
+        "expect": "invalid",
+        "why": "冻结版既有约束不得因扩字段而放松：degraded=true 仍必须带 reason + probabilities_source。",
+        "payload": {"source": "jev", "degraded": true, "confidence": 0.3}
+      },
+      {
+        "id": "P3-pos-feedback-appropriate",
+        "definition": "feedbackPayloadProposed",
+        "expect": "valid",
+        "why": "t13 §3.5 的 UI 契约 + 可选 episode_id/state_version。",
+        "payload": {
+          "rating": "appropriate",
+          "intent_id": "intent-7",
+          "intent_version": 3,
+          "episode_id": "episode-2",
+          "reason": null,
+          "state_version": 41
+        }
+      },
+      {
+        "id": "P3-pos-feedback-uncomfortable",
+        "definition": "feedbackPayloadProposed",
+        "expect": "valid",
+        "why": "最负向档也必须可表达，且可带自由原因。",
+        "payload": {"rating": "uncomfortable", "intent_id": "intent-7", "intent_version": 3, "reason": "语气过冷"}
+      },
+      {
+        "id": "P3-neg-feedback-fourth-rating",
+        "definition": "feedbackPayloadProposed",
+        "expect": "invalid",
+        "why": "三档是闭集：too_weak 未裁决，不得自行扩档。",
+        "payload": {"rating": "too_weak", "intent_id": "intent-7", "intent_version": 3}
+      },
+      {
+        "id": "P3-neg-feedback-missing-version",
+        "definition": "feedbackPayloadProposed",
+        "expect": "invalid",
+        "why": "反馈必须绑定具体决策版本；缺 intent_version 时无法判断反馈针对哪一版意图。",
+        "payload": {"rating": "too_strong", "intent_id": "intent-7"}
+      },
+      {
+        "id": "P3-neg-feedback-smuggles-need",
+        "definition": "feedbackPayloadProposed",
+        "expect": "invalid",
+        "why": "feedback 不得冒充 calibration：带 need_id/before/after 必须被拒，否则反馈会变成后门式 need 覆盖。",
+        "payload": {"rating": "too_strong", "intent_id": "intent-7", "intent_version": 2, "need_id": "safety", "after": 0.1}
+      },
+      {
+        "id": "P4-pos-calibration-valence",
+        "definition": "calibrationAffectPayloadProposed",
+        "expect": "valid",
+        "why": "valence 有符号区间，人工确认后下调。",
+        "payload": {
+          "target": "valence",
+          "before": 0.4,
+          "after": -0.2,
+          "reason": "人工确认：本轮情绪过亮",
+          "confirmed_by_human": true,
+          "cooldown_s": 60,
+          "state_version": 42
+        }
+      },
+      {
+        "id": "P4-pos-calibration-arousal",
+        "definition": "calibrationAffectPayloadProposed",
+        "expect": "valid",
+        "why": "arousal 无符号区间内的合法调整。",
+        "payload": {"target": "arousal", "before": 0.8, "after": 0.3, "confirmed_by_human": true}
+      },
+      {
+        "id": "P4-neg-calibration-arousal-negative",
+        "definition": "calibrationAffectPayloadProposed",
+        "expect": "invalid",
+        "why": "arousal 不得为负；负值必须被拒而非夹到 0。",
+        "payload": {"target": "arousal", "before": -0.5, "after": 0.3, "confirmed_by_human": true}
+      },
+      {
+        "id": "P4-neg-calibration-not-human",
+        "definition": "calibrationAffectPayloadProposed",
+        "expect": "invalid",
+        "why": "confirmed_by_human 为 const true：模型/脚本不得自报人工确认（AC-3 权限矩阵）。",
+        "payload": {"target": "valence", "before": 0.1, "after": 0.6, "confirmed_by_human": false}
+      },
+      {
+        "id": "P4-neg-calibration-target-control",
+        "definition": "calibrationAffectPayloadProposed",
+        "expect": "invalid",
+        "why": "control/certainty 不在可手动覆盖范围（会污染证据链）。",
+        "payload": {"target": "control", "before": 0.3, "after": 0.9, "confirmed_by_human": true}
+      },
+      {
+        "id": "P4-neg-calibration-missing-after",
+        "definition": "calibrationAffectPayloadProposed",
+        "expect": "invalid",
+        "why": "before/after 必须成对给出，否则无法审计变化量。",
+        "payload": {"target": "valence", "before": 0.1, "confirmed_by_human": true}
+      },
+      {
+        "id": "P4-neg-calibration-smuggles-need",
+        "definition": "calibrationAffectPayloadProposed",
+        "expect": "invalid",
+        "why": "情绪校准不得携带 need_id（那是 calibration.manual 的职责），两者不得混用。",
+        "payload": {"target": "valence", "before": 0.1, "after": 0.2, "confirmed_by_human": true, "need_id": "safety"}
+      },
+      {
+        "id": "P5-pos-event-type-feedback",
+        "definition": "eventTypeProposed",
+        "expect": "valid",
+        "why": "P3 的落点断言：feedback 进入 event.type 枚举。",
+        "payload": "feedback"
+      },
+      {
+        "id": "P5-pos-event-type-calibration-affect",
+        "definition": "eventTypeProposed",
+        "expect": "valid",
+        "why": "P4 的落点断言：calibration.affect 进入 event.type 枚举。",
+        "payload": "calibration.affect"
+      },
+      {
+        "id": "P5-neg-event-type-invented",
+        "definition": "eventTypeProposed",
+        "expect": "invalid",
+        "why": "不得自造事件类型（如 mood.swing）。",
+        "payload": "mood.swing"
+      },
+      {
+        "id": "DRIFT-unit-interval-replica",
+        "definition": "unitIntervalReplica",
+        "expect": "valid",
+        "why": "防漂移：内联副本必须与冻结 unitInterval 逐值一致（0 与 1 两侧边界均须命中）。",
+        "payload": 1
+      },
+      {
+        "id": "DRIFT-unit-interval-replica-lower",
+        "definition": "unitIntervalReplica",
+        "expect": "valid",
+        "why": "同上，下边界。",
+        "payload": 0
+      },
+      {
+        "id": "DRIFT-unit-interval-replica-reject",
+        "definition": "unitIntervalReplica",
+        "expect": "invalid",
+        "why": "同上，1.0001 必须被拒。",
+        "payload": 1.0001
+      }
+    ]
+  }
+}

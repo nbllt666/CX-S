@@ -1,0 +1,278 @@
+{
+  "schema_version": 1,
+  "model_key": "qwen3.6-35b-a3b",
+  "steer_json": "C:\\CX-S\\data\\reports\\gain_a10_steer.json",
+  "dump_dir": "C:\\CX-S\\data\\generated\\directions\\serene_20261205193635\\.dump",
+  "eps": {
+    "GDN": 0.05,
+    "QSA": 0.07
+  },
+  "definition": "λ = min(1, ε‖H‖_F/‖Y‖_F)，ΔH_final = λΔH；不含 δ 项（保守）",
+  "rows": [
+    {
+      "probe": "neg_00",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 35,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.17704228897410518,
+      "ratio_final": 0.01213111028606988,
+      "lambda_min": 0.06852097516568044,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "neg_01",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 40,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.1757435739076247,
+      "ratio_final": 0.012052543683001956,
+      "lambda_min": 0.06858028100269022,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "neg_02",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 38,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.17891399201196642,
+      "ratio_final": 0.01222328102016375,
+      "lambda_min": 0.06831931299898676,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "neg_03",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 40,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.1757435739076247,
+      "ratio_final": 0.012052543683001956,
+      "lambda_min": 0.06858028100269022,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "neg_04",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 42,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.18448537525198927,
+      "ratio_final": 0.012591959614092638,
+      "lambda_min": 0.06825451392498312,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "neg_05",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 41,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.1757435739076247,
+      "ratio_final": 0.012052543683001956,
+      "lambda_min": 0.06858028100269022,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "neg_06",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 39,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.17924328414596358,
+      "ratio_final": 0.012255907458746797,
+      "lambda_min": 0.06837582516489946,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "neg_07",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 40,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.1757435739076247,
+      "ratio_final": 0.012052543683001956,
+      "lambda_min": 0.06858028100269022,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "pos_00",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 37,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.17585717634897183,
+      "ratio_final": 0.012057269906470656,
+      "lambda_min": 0.06754927755001403,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "pos_01",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 43,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.1757435739076247,
+      "ratio_final": 0.012052543683001956,
+      "lambda_min": 0.06759560546054491,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "pos_02",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 36,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.17735433049628346,
+      "ratio_final": 0.012070374679877755,
+      "lambda_min": 0.06805796422394488,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "pos_03",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 40,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.1757435739076247,
+      "ratio_final": 0.012052543683001956,
+      "lambda_min": 0.06801411733135534,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "pos_04",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 37,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.17585717634897183,
+      "ratio_final": 0.012057269906470656,
+      "lambda_min": 0.06826684421694314,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "pos_05",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 44,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.1772097133140298,
+      "ratio_final": 0.0121414345330883,
+      "lambda_min": 0.0674584798959963,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "pos_06",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 38,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.17954012063995958,
+      "ratio_final": 0.012228752423905928,
+      "lambda_min": 0.06811153061676299,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "pos_07",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 39,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.1763794817530956,
+      "ratio_final": 0.012087558084614218,
+      "lambda_min": 0.06779235907216884,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    }
+  ],
+  "summary": {
+    "row_count": 16,
+    "pass_count": 16,
+    "max_ratio_final": 0.012591959614092638,
+    "max_ratio_layer": 31,
+    "max_ratio_probe": "neg_04",
+    "margin": 0.05740804038590737,
+    "verdict": "PASS"
+  }
+}

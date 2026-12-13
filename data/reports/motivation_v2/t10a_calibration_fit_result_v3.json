@@ -1,0 +1,337 @@
+{
+  "generated_at": "2026-12-12T10:50:30Z",
+  "algorithm_version": "v3",
+  "algorithm_changes": {
+    "polarity_space": "1-D 色温投影（w=训练暖/冷帧均值差，L2 归一）+ 三原型中心 + 显式中性死区",
+    "level_space": "原 2048-D 嵌入去掉 w 方向后重新 L2 归一，k=5 原型在该空间重建",
+    "separation_reason": "v2 让 k=5 与 k=3 共用同一批向量：色温能量压过结构差异，导致 novelty 退化且极性分数随 delta 漂移",
+    "neutral_dead_zone": {
+      "score_scale": "0 = 训练中性中心，±1 ≈ 暖/冷中心（以 d 为尺度）",
+      "boundaries_score": [
+        -0.5847484072793466,
+        0.4152515927206535
+      ],
+      "boundaries_projection": [
+        -0.04582782095497811,
+        0.1645491414121866
+      ],
+      "symmetric_reference_tau": 0.5,
+      "rule": "score ∈ [score_boundary_cool, score_boundary_warm] → neutral（等价于 1-D 空间内三者最近原型的 L2 argmin）"
+    }
+  },
+  "dataset": {
+    "dataset_jsonl": "data/reports/motivation_v2/t10a_calibration_dataset.jsonl",
+    "scene_count": 36,
+    "train_scene_count": 24,
+    "holdout_scene_count": 12,
+    "image_count": 189,
+    "image_count_real": 81,
+    "image_count_synthetic": 108,
+    "scene_count_real": 0,
+    "scene_count_synthetic": 36,
+    "provenance_mix": [
+      "synthetic_rendered"
+    ],
+    "labeling_mode": "rule",
+    "labeling_mode_detail": {
+      "manifest_enum": "rule",
+      "real_scenes": "无（真实图按设计 §2.3 不得使用 rule/构造标签，只进 inventory，不进带标签评估集）",
+      "synthetic_scenes": "synthetic_constructed（构造参数直接给定，非像素统计）",
+      "note": "manifest schema 的 labeling_mode 枚举只有 human/rule/human_corrected_weak；合成场景的 synthetic_constructed 是 rule 的子口径，逐条记录在 dataset.jsonl 的 labeling_mode 字段。"
+    },
+    "exclude_reasons": {
+      "real_no_rule_ground_truth": 32
+    },
+    "data_untouched": true
+  },
+  "polarity_axis": {
+    "n_warm_frames": 30,
+    "n_cool_frames": 33,
+    "centroid_warm": 0.2519085101068847,
+    "centroid_neutral": 0.07718977271748849,
+    "centroid_cool": -0.1688454146274447,
+    "scale_d": 0.2103769623671647,
+    "proj_boundary_warm": 0.1645491414121866,
+    "proj_boundary_cool": -0.04582782095497811,
+    "score_boundary_warm": 0.4152515927206535,
+    "score_boundary_cool": -0.5847484072793466,
+    "dead_zone_rule": "score ∈ [score_boundary_cool, score_boundary_warm] → neutral（等价于 1-D 空间内三者最近原型的 L2 argmin）",
+    "train_proj_mean": 0.03722311909664253,
+    "train_proj_std": 0.207912617992033,
+    "sha256": "5bcb6f398ba51c276a706fd24b3c7707098b9089ffcdba93290e3f93d720acb1"
+  },
+  "prototypes": {
+    "k_level": 5,
+    "k_polarity": 3,
+    "max_iter": 20,
+    "tol": 0.0001,
+    "params_bytes": 49152,
+    "sha256": "2e866a51cbabd9935eb490b3385f5128aab77d2bf1c0077f864ecb744303bee9",
+    "built_on_split": "train",
+    "polarity_space_dim": 1,
+    "level_space_transform": "polarity_orthogonalized"
+  },
+  "robust_bounds": {
+    "q_low": 5.0,
+    "q_high": 95.0,
+    "change_q05": null,
+    "change_q95": null,
+    "novelty_q05": 0.11479704897752874,
+    "novelty_q95": 0.3512017186106644,
+    "degenerate": {
+      "novelty": false
+    },
+    "note": "change_cos 的分位边界由 calib_build_dataset 在数据集内固定（v3 未改）；此处只重算 novelty 边界"
+  },
+  "logistic": {
+    "arousal": {
+      "a": 35.6784166995389,
+      "b": -5.604548014539206,
+      "usable": true,
+      "reason": null
+    }
+  },
+  "ece": {
+    "bins": 10,
+    "before_temperature": 0.021329296855615937,
+    "temperature": 1.0,
+    "after_temperature": 0.021329296855615937,
+    "detail": [
+      {
+        "n": 2,
+        "accuracy": 0.0,
+        "confidence": 0.003667583282725736,
+        "gap": 0.003667583282725736
+      },
+      {
+        "n": 2,
+        "accuracy": 0.0,
+        "confidence": 0.009047330428209512,
+        "gap": 0.009047330428209512
+      },
+      {
+        "n": 1,
+        "accuracy": 0.0,
+        "confidence": 0.014453152222557991,
+        "gap": 0.014453152222557991
+      },
+      {
+        "n": 1,
+        "accuracy": 0.0,
+        "confidence": 0.025702611855848656,
+        "gap": 0.025702611855848656
+      },
+      {
+        "n": 1,
+        "accuracy": 1.0,
+        "confidence": 0.8096527764251878,
+        "gap": 0.19034722357481215
+      },
+      {
+        "n": 1,
+        "accuracy": 1.0,
+        "confidence": 0.9999819774853114,
+        "gap": 1.8022514688631475e-05
+      },
+      {
+        "n": 1,
+        "accuracy": 1.0,
+        "confidence": 0.9999992928743693,
+        "gap": 7.071256307167317e-07
+      },
+      {
+        "n": 1,
+        "accuracy": 1.0,
+        "confidence": 0.9999999825851028,
+        "gap": 1.741489719098155e-08
+      },
+      {
+        "n": 1,
+        "accuracy": 1.0,
+        "confidence": 0.9999999998630014,
+        "gap": 1.369986346588803e-10
+      },
+      {
+        "n": 1,
+        "accuracy": 1.0,
+        "confidence": 0.9999999999999132,
+        "gap": 8.681944052568724e-14
+      }
+    ]
+  },
+  "loso": {
+    "arousal_folds": 36,
+    "arousal_direction_hits": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "loso_rho_std": 0.16433554953054486,
+    "note": "单点留出无法算 ρ，改用「档位误差 ≤1 记命中」的方向代理；不替代独立留出集"
+  },
+  "trials": {
+    "candidate_count": 7,
+    "prior_order": [
+      "T2",
+      "T1",
+      "T4",
+      "T3",
+      "T5",
+      "T6",
+      "T0"
+    ],
+    "selected_trial": "T2",
+    "selected_agreement": 0.8333333333333334,
+    "rows": [
+      {
+        "trial_id": "T0",
+        "name": "v2 基线：共享向量 k=5/k=3 + 1/d² 加权原型 + ±0.05 死区",
+        "prior_rank": 7,
+        "level_space": "shared",
+        "polarity_axis": "weighted_prototype_v2",
+        "tuned_on_holdout": false,
+        "agreement": 0.4166666666666667,
+        "neutral_hit": "0/3",
+        "polar_sign": "5/9"
+      },
+      {
+        "trial_id": "T1",
+        "name": "色温投影 + 三原型最近判别（场景均值）",
+        "prior_rank": 2,
+        "level_space": "shared",
+        "polarity_axis": "color_temp_projection",
+        "tuned_on_holdout": false,
+        "agreement": 0.8333333333333334,
+        "neutral_hit": "3/3",
+        "polar_sign": "7/9"
+      },
+      {
+        "trial_id": "T2",
+        "name": "色温投影 + 三原型最近判别 + 水平空间去极性",
+        "prior_rank": 1,
+        "level_space": "orth",
+        "polarity_axis": "color_temp_projection",
+        "tuned_on_holdout": false,
+        "agreement": 0.8333333333333334,
+        "neutral_hit": "3/3",
+        "polar_sign": "7/9"
+      },
+      {
+        "trial_id": "T3",
+        "name": "同 T2，但场景判定改为帧级多数投票",
+        "prior_rank": 4,
+        "level_space": "orth",
+        "polarity_axis": "color_temp_projection",
+        "tuned_on_holdout": false,
+        "agreement": 0.8333333333333334,
+        "neutral_hit": "3/3",
+        "polar_sign": "7/9"
+      },
+      {
+        "trial_id": "T4",
+        "name": "LDA 白化方向 + 三原型最近判别",
+        "prior_rank": 3,
+        "level_space": "orth",
+        "polarity_axis": "lda_whitened_direction",
+        "tuned_on_holdout": false,
+        "agreement": 1.0,
+        "neutral_hit": "3/3",
+        "polar_sign": "9/9"
+      },
+      {
+        "trial_id": "T5",
+        "name": "多项 logistic（z 投影 + 去极性 novelty）",
+        "prior_rank": 5,
+        "level_space": "orth",
+        "polarity_axis": "color_temp_projection + novelty",
+        "tuned_on_holdout": false,
+        "agreement": 0.8333333333333334,
+        "neutral_hit": "3/3",
+        "polar_sign": "7/9"
+      },
+      {
+        "trial_id": "T6",
+        "name": "有序 logistic / 累积 logit（仅 z 投影）",
+        "prior_rank": 6,
+        "level_space": "orth",
+        "polarity_axis": "color_temp_projection",
+        "tuned_on_holdout": false,
+        "agreement": 0.8333333333333334,
+        "neutral_hit": "3/3",
+        "polar_sign": "7/9"
+      }
+    ],
+    "file": "data/reports/motivation_v2/t10a_calibration_trials_v3.json"
+  },
+  "holdout_metrics": {
+    "scenes_evaluated": 12,
+    "arousal_spearman_rho": 0.9249450923943954,
+    "novelty_spearman_rho": 0.5298655010269132,
+    "valence_direction_agreement": 0.8333333333333334,
+    "expected_calibration_error": 0.021329296855615937,
+    "kendall_tau_novelty_arousal": 0.016574838603294898,
+    "loso_rho_std": 0.16433554953054486
+  },
+  "dimension_status": {
+    "arousal": "calibrated",
+    "novelty": "calibrated",
+    "valence_direction": "calibrated"
+  },
+  "thresholds": {
+    "min_total_scenes": 30,
+    "min_holdout_scenes": 10,
+    "min_scenes_per_dimension": 5,
+    "min_spearman_rho": 0.3,
+    "max_ece": 0.1,
+    "min_direction_agreement": 0.6,
+    "regression_tolerance": 0.05
+  },
+  "sample_counts": {
+    "total_scenes": 36,
+    "holdout_scenes": 12,
+    "per_dimension": {
+      "arousal": 36,
+      "novelty": 36,
+      "valence_direction": 36
+    }
+  },
+  "outputs": {
+    "manifest": "data/reports/motivation_v2/t10a_calibration_manifest.json",
+    "registry": "data/reports/motivation_v2/t10a_calibration_registry.json",
+    "features_v3": "data/reports/motivation_v2/t10a_calibration_features_v3.json",
+    "trials_v3": "data/reports/motivation_v2/t10a_calibration_trials_v3.json"
+  }
+}

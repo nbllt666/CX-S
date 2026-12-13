@@ -1,0 +1,809 @@
+{
+  "probe": "bf16_full_model_load",
+  "source_class": "command measured on real BF16 safetensors; random-init heads carry NO accuracy meaning",
+  "generated_at_local": "2026-12-12T16:49:37+0800",
+  "prior_attempt": {
+    "when": "2026-12-12T16:39 (first run of this probe)",
+    "outcome": "failed: ModuleNotFoundError: No module named 'triton'",
+    "detail": "transformers 5.26.0 fetched kernels-community/fla (335 files) for the linear_attention layers; that kernel imports triton, which has no Windows/python3.14 wheel. 72 GB of BF16 shards had already been read (peak RSS 36.7 GiB, GPU peak 14.3/15.7 GiB) before the kernelize step raised.",
+    "fix": "USE_HUB_KERNELS=NO -> pure-torch fallback for linear attention"
+  },
+  "host": {
+    "python": "3.14.4 (tags/v3.14.4:23116f9, Apr  7 2026, 14:10:54) [MSC v.1944 64 bit (AMD64)]",
+    "executable": "C:\\Python314\\python.exe",
+    "torch": "2.11.0+cu128",
+    "cuda": "12.8",
+    "cuda_available": true,
+    "gpu_count": 2,
+    "ram_total_gib": 127.9,
+    "ram_available_gib_at_start": 103.85
+  },
+  "timeline": [
+    {
+      "tag": "load_start",
+      "t_plus_s": 11.005
+    },
+    {
+      "tag": "load_done",
+      "t_plus_s": 89.005,
+      "seconds": 77.974
+    },
+    {
+      "tag": "prefill_done",
+      "t_plus_s": 116.709,
+      "ms": [
+        10339.373,
+        8648.82,
+        8611.874
+      ]
+    },
+    {
+      "tag": "choice_compare_done",
+      "t_plus_s": 116.726,
+      "sets": {
+        "bare_A-D": true,
+        "space_A-D": true
+      }
+    },
+    {
+      "tag": "vision_recheck_done",
+      "t_plus_s": 117.97,
+      "ms": [
+        606.1,
+        194.5
+      ],
+      "block26_cos": 1.0
+    },
+    {
+      "tag": "head_probe_done",
+      "t_plus_s": 119.223,
+      "cases": 4
+    },
+    {
+      "tag": "probe_complete",
+      "t_plus_s": 119.226
+    }
+  ],
+  "stages": {
+    "load": {
+      "source_dir": "c:\\CX-S\\data\\models\\motivation_v2\\native-bf16",
+      "dtype_requested": "torch.bfloat16",
+      "device_map": "auto",
+      "max_memory": {
+        "0": "17GiB",
+        "1": "17GiB",
+        "cpu": "96GiB"
+      },
+      "low_cpu_mem_usage": true,
+      "use_hub_kernels": "NO",
+      "architectures": [
+        "Qwen3_5MoeForConditionalGeneration"
+      ],
+      "num_hidden_layers": 40,
+      "status": "success",
+      "load_seconds": 77.974,
+      "model_dtype": "torch.bfloat16",
+      "param_dtype_numel": {
+        "torch.bfloat16": 35107181936
+      },
+      "total_params_billions": 35.1072,
+      "num_parameters": 35107181936,
+      "runtime_warnings": [
+        "causal_conv1d_fn fell back to reference PyTorch implementation (causal_conv1d not installed / unsupported)",
+        "chunk_gated_delta_rule fell back to reference PyTorch implementation (flash-linear-attention not installed)"
+      ],
+      "peak_process_rss_gib": 37.733,
+      "vram_after_load": [
+        {
+          "gpu": 0,
+          "name": "NVIDIA GeForce RTX 3080",
+          "total_gib": 19.999,
+          "allocated_gib": 14.312,
+          "reserved_gib": 14.324,
+          "peak_allocated_gib": 14.312,
+          "peak_reserved_gib": 14.324
+        },
+        {
+          "gpu": 1,
+          "name": "NVIDIA GeForce RTX 3080",
+          "total_gib": 20.0,
+          "allocated_gib": 15.672,
+          "reserved_gib": 15.688,
+          "peak_allocated_gib": 15.672,
+          "peak_reserved_gib": 15.688
+        }
+      ],
+      "module_device_census": {
+        "cuda:0": 292,
+        "cuda:1": 156,
+        "meta:-": 342
+      },
+      "param_gib_per_device": {
+        "cuda:0": 14.312,
+        "cuda:1": 15.672,
+        "meta:-": 35.407
+      },
+      "hooked": true,
+      "hf_device_map_size": 45,
+      "hf_device_map_examples": {
+        "first_on_gpu0": [
+          "model.visual",
+          "model.language_model.embed_tokens",
+          "model.language_model.layers.0"
+        ],
+        "last_on_gpu0": [
+          "model.language_model.layers.5",
+          "model.language_model.layers.6",
+          "model.language_model.layers.7"
+        ],
+        "cpu_count": 25,
+        "cpu_examples": [
+          "model.language_model.layers.18",
+          "model.language_model.layers.19",
+          "model.language_model.layers.20"
+        ]
+      },
+      "final_vram": [
+        {
+          "gpu": 0,
+          "name": "NVIDIA GeForce RTX 3080",
+          "total_gib": 19.999,
+          "allocated_gib": 14.451,
+          "reserved_gib": 15.297,
+          "peak_allocated_gib": 14.453,
+          "peak_reserved_gib": 15.299
+        },
+        {
+          "gpu": 1,
+          "name": "NVIDIA GeForce RTX 3080",
+          "total_gib": 20.0,
+          "allocated_gib": 15.68,
+          "reserved_gib": 15.688,
+          "peak_allocated_gib": 15.701,
+          "peak_reserved_gib": 15.723
+        }
+      ]
+    },
+    "prefill": {
+      "status": "success",
+      "prompt_tokens": 16,
+      "prompt_source": "data/reports/motivation_v2/choice_prompt.json ids[:16]",
+      "input_device": "cuda:0",
+      "prefill_ms_runs": [
+        10339.373,
+        8648.82,
+        8611.874
+      ],
+      "prefill_ms_warm_p50_of_last2": 8611.874,
+      "logits_device": "cuda:0",
+      "logits_shape": [
+        248320
+      ],
+      "hidden_states_layers": 41,
+      "last_hidden_shape": [
+        2048
+      ],
+      "vram_after_prefill": [
+        {
+          "gpu": 0,
+          "name": "NVIDIA GeForce RTX 3080",
+          "total_gib": 19.999,
+          "allocated_gib": 14.33,
+          "reserved_gib": 15.297,
+          "peak_allocated_gib": 15.834,
+          "peak_reserved_gib": 15.85
+        },
+        {
+          "gpu": 1,
+          "name": "NVIDIA GeForce RTX 3080",
+          "total_gib": 20.0,
+          "allocated_gib": 15.68,
+          "reserved_gib": 15.689,
+          "peak_allocated_gib": 15.701,
+          "peak_reserved_gib": 15.723
+        }
+      ]
+    },
+    "choice_token_vs_q4": {
+      "method": "full-vocab logits at last prompt token, softmax over candidate token ids",
+      "status": "success",
+      "q4_source": "Q4 GGUF real engine, first prompt last-token full logits, one trivial known-answer prompt; no accuracy significance",
+      "sets": {
+        "bare_A-D": {
+          "token_ids": [
+            32,
+            33,
+            34,
+            35
+          ],
+          "bf16_logits": [
+            7.125,
+            4.375,
+            4.21875,
+            3.90625
+          ],
+          "bf16_probs": [
+            0.8631007489756919,
+            0.055176184887923384,
+            0.047194691922535684,
+            0.03452837421384894
+          ],
+          "q4_logits": [
+            21.602203369140625,
+            14.159208297729492,
+            12.238667488098145,
+            10.978254318237305
+          ],
+          "q4_probs": [
+            0.9993048321463763,
+            0.0005851218270735412,
+            8.573655384916948e-05,
+            2.4309472700865667e-05
+          ],
+          "bf16_top_id": 32,
+          "q4_top_id": 32,
+          "top1_same": true,
+          "max_abs_prob_diff": 0.13620408317068444,
+          "logit_l2_dist": 20.48542022705078
+        },
+        "space_A-D": {
+          "token_ids": [
+            357,
+            417,
+            351,
+            414
+          ],
+          "bf16_logits": [
+            5.28125,
+            2.984375,
+            2.140625,
+            2.25
+          ],
+          "bf16_probs": [
+            0.8388672858869357,
+            0.08436709978679334,
+            0.03628583746464516,
+            0.040479776861625995
+          ],
+          "q4_logits": [
+            16.22952651977539,
+            9.170990943908691,
+            7.3828535079956055,
+            6.254756927490234
+          ],
+          "q4_probs": [
+            0.9989506461485428,
+            0.0008591341478803674,
+            0.0001437086004567515,
+            4.651110312025926e-05
+          ],
+          "bf16_top_id": 357,
+          "q4_top_id": 357,
+          "top1_same": true,
+          "max_abs_prob_diff": 0.16008336026160708,
+          "logit_l2_dist": 14.200634956359863
+        }
+      },
+      "note": "single trivial prompt; no accuracy significance, cross-precision readout comparison only",
+      "prompt_length_mismatch_warning": "CONFOUNDED: this stage used ids[:16] of the prompt, while q4_choice_probs.json came from the FULL 44-token prompt. The large probability gaps here are NOT a precision signal. Use stages.choice_token_vs_q4_full_prompt (same 44-token prompt) for any BF16-vs-Q4 statement."
+    },
+    "vision_in_model_recheck": {
+      "status": "success",
+      "visual_device": "cuda:0",
+      "visual_dtype": "torch.bfloat16",
+      "blocks": 27,
+      "image": "c:\\CX-S\\vendor\\strata\\terminal\\tools\\qwen35\\pictures\\shapes.png",
+      "pixel_values_shape": [
+        960,
+        1536
+      ],
+      "grid_thw": [
+        [
+          1,
+          24,
+          40
+        ]
+      ],
+      "encode_ms_run_a": 606.056,
+      "encode_ms_run_b": 194.5,
+      "output_hidden_states_count": 28,
+      "layers": {
+        "block_00_output": {
+          "shape": [
+            960,
+            1152
+          ],
+          "zero_vector": false,
+          "cos": 1.0000000000000002,
+          "nrmse": 0.0,
+          "elements": 1105920
+        },
+        "block_01_output": {
+          "shape": [
+            960,
+            1152
+          ],
+          "zero_vector": false,
+          "cos": 1.0,
+          "nrmse": 0.0,
+          "elements": 1105920
+        },
+        "block_02_output": {
+          "shape": [
+            960,
+            1152
+          ],
+          "zero_vector": false,
+          "cos": 1.0,
+          "nrmse": 0.0,
+          "elements": 1105920
+        },
+        "block_03_output": {
+          "shape": [
+            960,
+            1152
+          ],
+          "zero_vector": false,
+          "cos": 1.0,
+          "nrmse": 0.0,
+          "elements": 1105920
+        },
+        "block_04_output": {
+          "shape": [
+            960,
+            1152
+          ],
+          "zero_vector": false,
+          "cos": 1.0000000000000002,
+          "nrmse": 0.0,
+          "elements": 1105920
+        },
+        "block_05_output": {
+          "shape": [
+            960,
+            1152
+          ],
+          "zero_vector": false,
+          "cos": 1.0000000000000002,
+          "nrmse": 0.0,
+          "elements": 1105920
+        },
+        "block_06_output": {
+          "shape": [
+            960,
+            1152
+          ],
+          "zero_vector": false,
+          "cos": 1.0,
+          "nrmse": 0.0,
+          "elements": 1105920
+        },
+        "block_07_output": {
+          "shape": [
+            960,
+            1152
+          ],
+          "zero_vector": false,
+          "cos": 1.0000000000000002,
+          "nrmse": 0.0,
+          "elements": 1105920
+        },
+        "block_08_output": {
+          "shape": [
+            960,
+            1152
+          ],
+          "zero_vector": false,
+          "cos": 1.0,
+          "nrmse": 0.0,
+          "elements": 1105920
+        },
+        "block_09_output": {
+          "shape": [
+            960,
+            1152
+          ],
+          "zero_vector": false,
+          "cos": 1.0,
+          "nrmse": 0.0,
+          "elements": 1105920
+        },
+        "block_10_output": {
+          "shape": [
+            960,
+            1152
+          ],
+          "zero_vector": false,
+          "cos": 1.0000000000000002,
+          "nrmse": 0.0,
+          "elements": 1105920
+        },
+        "block_11_output": {
+          "shape": [
+            960,
+            1152
+          ],
+          "zero_vector": false,
+          "cos": 0.9999999999999999,
+          "nrmse": 0.0,
+          "elements": 1105920
+        },
+        "block_12_output": {
+          "shape": [
+            960,
+            1152
+          ],
+          "zero_vector": false,
+          "cos": 0.9999999999999999,
+          "nrmse": 0.0,
+          "elements": 1105920
+        },
+        "block_13_output": {
+          "shape": [
+            960,
+            1152
+          ],
+          "zero_vector": false,
+          "cos": 1.0,
+          "nrmse": 0.0,
+          "elements": 1105920
+        },
+        "block_14_output": {
+          "shape": [
+            960,
+            1152
+          ],
+          "zero_vector": false,
+          "cos": 1.0,
+          "nrmse": 0.0,
+          "elements": 1105920
+        },
+        "block_15_output": {
+          "shape": [
+            960,
+            1152
+          ],
+          "zero_vector": false,
+          "cos": 1.0000000000000002,
+          "nrmse": 0.0,
+          "elements": 1105920
+        },
+        "block_16_output": {
+          "shape": [
+            960,
+            1152
+          ],
+          "zero_vector": false,
+          "cos": 1.0,
+          "nrmse": 0.0,
+          "elements": 1105920
+        },
+        "block_17_output": {
+          "shape": [
+            960,
+            1152
+          ],
+          "zero_vector": false,
+          "cos": 1.0,
+          "nrmse": 0.0,
+          "elements": 1105920
+        },
+        "block_18_output": {
+          "shape": [
+            960,
+            1152
+          ],
+          "zero_vector": false,
+          "cos": 1.0000000000000002,
+          "nrmse": 0.0,
+          "elements": 1105920
+        },
+        "block_19_output": {
+          "shape": [
+            960,
+            1152
+          ],
+          "zero_vector": false,
+          "cos": 1.0000000000000002,
+          "nrmse": 0.0,
+          "elements": 1105920
+        },
+        "block_20_output": {
+          "shape": [
+            960,
+            1152
+          ],
+          "zero_vector": false,
+          "cos": 1.0,
+          "nrmse": 0.0,
+          "elements": 1105920
+        },
+        "block_21_output": {
+          "shape": [
+            960,
+            1152
+          ],
+          "zero_vector": false,
+          "cos": 0.9999999999999998,
+          "nrmse": 0.0,
+          "elements": 1105920
+        },
+        "block_22_output": {
+          "shape": [
+            960,
+            1152
+          ],
+          "zero_vector": false,
+          "cos": 1.0000000000000002,
+          "nrmse": 0.0,
+          "elements": 1105920
+        },
+        "block_23_output": {
+          "shape": [
+            960,
+            1152
+          ],
+          "zero_vector": false,
+          "cos": 0.9999999999999999,
+          "nrmse": 0.0,
+          "elements": 1105920
+        },
+        "block_24_output": {
+          "shape": [
+            960,
+            1152
+          ],
+          "zero_vector": false,
+          "cos": 1.0000000000000002,
+          "nrmse": 0.0,
+          "elements": 1105920
+        },
+        "block_25_output": {
+          "shape": [
+            960,
+            1152
+          ],
+          "zero_vector": false,
+          "cos": 1.0,
+          "nrmse": 0.0,
+          "elements": 1105920
+        },
+        "block_26_output": {
+          "shape": [
+            960,
+            1152
+          ],
+          "zero_vector": false,
+          "cos": 1.0,
+          "nrmse": 0.0,
+          "elements": 1105920
+        },
+        "last_hidden_state_pre_merger": {
+          "shape": [
+            960,
+            1152
+          ],
+          "zero_vector": false,
+          "cos": 1.0,
+          "nrmse": 0.0,
+          "elements": 1105920
+        },
+        "pooler_output_projected": {
+          "shape": [
+            240,
+            2048
+          ],
+          "zero_vector": false,
+          "cos": 0.9999999999999999,
+          "nrmse": 0.0,
+          "elements": 491520
+        }
+      },
+      "vs_t1_reference": {
+        "block_12": {
+          "status": "compared",
+          "vs": "vision_tap_block12_runA.f32",
+          "zero_vector": false,
+          "cos": 0.9999527902676395,
+          "nrmse": 0.009727173636268578,
+          "elements": 1105920
+        },
+        "block_26": {
+          "status": "compared",
+          "vs": "vision_tap_block26_runA.f32",
+          "zero_vector": false,
+          "cos": 0.9996956858538486,
+          "nrmse": 0.024724497538916305,
+          "elements": 1105920
+        }
+      },
+      "note": "taps are ViT block residual outputs BEFORE post norm/merger; pooler is post-norm+merger"
+    },
+    "pointer_head_probe": {
+      "status": "success",
+      "head_class": "JevAny PointerHead(d, dp=256, residual_dim∈{0,256}) — structure replica, RANDOM INIT",
+      "accuracy_meaning": "NONE — random weights; this is a structure/resource probe only",
+      "hidden_size": 2048,
+      "dp": 256,
+      "K_options": 4,
+      "head_device": "cuda:0",
+      "hidden_source": "last prefill token of 16-token prompt, final decoder layer",
+      "option_embedding_source": "model input embeddings (embed_tokens) over ' A',' B',' C',' D'",
+      "cases": [
+        {
+          "residual_dim": 0,
+          "dtype": "torch.float32",
+          "K_options": 4,
+          "params": 1049088,
+          "param_bytes": 4196352,
+          "output_shape": [
+            4
+          ],
+          "vram_delta_gib": 0.003908,
+          "cuda_peak_allocated_gib_after_head": 14.455,
+          "latency_ms_p50": 0.4975,
+          "latency_ms_p95": 0.8568,
+          "note": "head-only latency incl. CUDA launch/sync; excludes backbone prefill"
+        },
+        {
+          "residual_dim": 0,
+          "dtype": "torch.bfloat16",
+          "K_options": 4,
+          "params": 1049088,
+          "param_bytes": 2098176,
+          "output_shape": [
+            4
+          ],
+          "vram_delta_gib": 0.001954,
+          "cuda_peak_allocated_gib_after_head": 14.453,
+          "latency_ms_p50": 0.7043,
+          "latency_ms_p95": 0.8419,
+          "note": "head-only latency incl. CUDA launch/sync; excludes backbone prefill"
+        },
+        {
+          "residual_dim": 256,
+          "dtype": "torch.float32",
+          "K_options": 4,
+          "params": 1115137,
+          "param_bytes": 4460548,
+          "output_shape": [
+            4
+          ],
+          "vram_delta_gib": 0.004155,
+          "cuda_peak_allocated_gib_after_head": 14.455,
+          "latency_ms_p50": 0.9951,
+          "latency_ms_p95": 1.1396,
+          "note": "head-only latency incl. CUDA launch/sync; excludes backbone prefill"
+        },
+        {
+          "residual_dim": 256,
+          "dtype": "torch.bfloat16",
+          "K_options": 4,
+          "params": 1115137,
+          "param_bytes": 2230274,
+          "output_shape": [
+            4
+          ],
+          "vram_delta_gib": 0.002078,
+          "cuda_peak_allocated_gib_after_head": 14.453,
+          "latency_ms_p50": 0.9667,
+          "latency_ms_p95": 1.6461,
+          "note": "head-only latency incl. CUDA launch/sync; excludes backbone prefill"
+        }
+      ],
+      "choice_token_route": {
+        "lm_head_params": 508559360,
+        "vocab_size": 248320,
+        "dtype": "torch.bfloat16"
+      }
+    },
+    "choice_token_vs_q4_full_prompt": {
+      "status": "success",
+      "prompt_tokens": 44,
+      "prompt_source": "data/reports/motivation_v2/choice_prompt.json ids (FULL prompt, matches the Q4 baseline)",
+      "load_seconds": 77.034,
+      "prefill_ms_runs": [
+        10233.387,
+        10362.003
+      ],
+      "logits_top5_ids": [
+        32,
+        248046,
+        357,
+        271,
+        198
+      ],
+      "logits_top5_values": [
+        21.125,
+        16.0,
+        15.5,
+        14.375,
+        14.0625
+      ],
+      "sets": {
+        "bare_A-D": {
+          "token_ids": [
+            32,
+            33,
+            34,
+            35
+          ],
+          "bf16_logits": [
+            21.125,
+            13.75,
+            11.625,
+            10.6875
+          ],
+          "bf16_probs": [
+            0.9992696428853007,
+            0.0006262689641452737,
+            7.479716132119385e-05,
+            2.929098923283175e-05
+          ],
+          "q4_logits": [
+            21.602203369140625,
+            14.159208297729492,
+            12.238667488098145,
+            10.978254318237305
+          ],
+          "q4_probs": [
+            0.9993048321463763,
+            0.0005851218270735412,
+            8.573655384916948e-05,
+            2.4309472700865667e-05
+          ],
+          "bf16_top_id": 32,
+          "q4_top_id": 32,
+          "top1_same": true,
+          "max_abs_prob_diff": 4.1147137071732495e-05,
+          "logit_l2_dist": 0.9253649711608887
+        },
+        "space_A-D": {
+          "token_ids": [
+            357,
+            417,
+            351,
+            414
+          ],
+          "bf16_logits": [
+            15.5,
+            8.4375,
+            6.4375,
+            5.75
+          ],
+          "bf16_probs": [
+            0.9989702003046728,
+            0.000855751668928608,
+            0.00011581339449465717,
+            5.8234631903919556e-05
+          ],
+          "q4_logits": [
+            16.22952651977539,
+            9.170990943908691,
+            7.3828535079956055,
+            6.254756927490234
+          ],
+          "q4_probs": [
+            0.9989506461485428,
+            0.0008591341478803674,
+            0.0001437086004567515,
+            4.651110312025926e-05
+          ],
+          "bf16_top_id": 357,
+          "q4_top_id": 357,
+          "top1_same": true,
+          "max_abs_prob_diff": 2.7895205962094334e-05,
+          "logit_l2_dist": 1.4895269870758057
+        }
+      },
+      "note": "same 43-token prompt and same candidate token ids as q4_choice_probs.json; one trivial prompt, no accuracy significance"
+    }
+  },
+  "elapsed_seconds": 119.227,
+  "verdict": {
+    "load_ok": true,
+    "prefill_ok": true,
+    "vision_ok": true,
+    "head_ok": true
+  }
+}

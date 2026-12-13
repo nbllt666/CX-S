@@ -1,0 +1,1162 @@
+{
+  "probe": "pointer_hidden_state_extraction",
+  "generated_at_local": "2026-12-12T20:02:39+0800",
+  "backbone": {
+    "source_dir": "C:\\CX-S\\data\\models\\motivation_v2\\native-bf16",
+    "dtype": "bfloat16",
+    "device_map": "auto",
+    "max_memory": {
+      "0": "17GiB",
+      "1": "17GiB",
+      "cpu": "96GiB"
+    },
+    "use_hub_kernels": "NO",
+    "frozen": true,
+    "trainable_params": 0
+  },
+  "dataset": {
+    "path": "data\\reports\\motivation_v2\\pointer_dataset.json",
+    "total": 60,
+    "usable": 57,
+    "planned_for_this_run": 57,
+    "labeling_mode": {
+      "text": "rule",
+      "image": "synthetic_constructed"
+    },
+    "generalization_claim": false
+  },
+  "time_budget_s": 2100.0,
+  "stages": {
+    "load": {
+      "status": "success",
+      "load_seconds": 76.636,
+      "num_parameters": 35107181936,
+      "vram_after_load": [
+        {
+          "gpu": 0,
+          "name": "NVIDIA GeForce RTX 3080",
+          "total_gib": 19.999,
+          "allocated_gib": 14.312,
+          "peak_allocated_gib": 14.312
+        },
+        {
+          "gpu": 1,
+          "name": "NVIDIA GeForce RTX 3080",
+          "total_gib": 20.0,
+          "allocated_gib": 15.672,
+          "peak_allocated_gib": 15.672
+        }
+      ]
+    },
+    "forward": {
+      "status": "success",
+      "requested": 57,
+      "extracted": 57,
+      "failed": 0,
+      "truncated_by_budget": false,
+      "elapsed_s": 602.0,
+      "mean_forward_s": 9.194,
+      "max_forward_s": 10.777,
+      "hidden_size": 2048,
+      "hidden_layer": "last",
+      "vram_after": [
+        {
+          "gpu": 0,
+          "name": "NVIDIA GeForce RTX 3080",
+          "total_gib": 19.999,
+          "allocated_gib": 14.509,
+          "peak_allocated_gib": 16.095
+        },
+        {
+          "gpu": 1,
+          "name": "NVIDIA GeForce RTX 3080",
+          "total_gib": 20.0,
+          "allocated_gib": 15.68,
+          "peak_allocated_gib": 15.761
+        }
+      ],
+      "failures": []
+    }
+  },
+  "timeline": [
+    {
+      "tag": "load_start",
+      "t_plus_s": 0.003
+    },
+    {
+      "tag": "load_done",
+      "t_plus_s": 76.645,
+      "seconds": 76.636
+    },
+    {
+      "tag": "forward_start",
+      "t_plus_s": 77.654,
+      "samples": 57
+    },
+    {
+      "tag": "forward_progress",
+      "t_plus_s": 125.055,
+      "done": 5,
+      "of": 57,
+      "last": "q-c02|quoted",
+      "last_forward_s": 9.034
+    },
+    {
+      "tag": "forward_progress",
+      "t_plus_s": 170.581,
+      "done": 10,
+      "of": 57,
+      "last": "q-c06|direct",
+      "last_forward_s": 9.033
+    },
+    {
+      "tag": "forward_progress",
+      "t_plus_s": 215.972,
+      "done": 15,
+      "of": 57,
+      "last": "q-c08|terse",
+      "last_forward_s": 8.945
+    },
+    {
+      "tag": "forward_progress",
+      "t_plus_s": 260.439,
+      "done": 20,
+      "of": 57,
+      "last": "q-n02|quoted",
+      "last_forward_s": 8.957
+    },
+    {
+      "tag": "forward_progress",
+      "t_plus_s": 305.191,
+      "done": 25,
+      "of": 57,
+      "last": "q-n06|direct",
+      "last_forward_s": 8.957
+    },
+    {
+      "tag": "forward_progress",
+      "t_plus_s": 350.052,
+      "done": 30,
+      "of": 57,
+      "last": "q-n08|terse",
+      "last_forward_s": 8.899
+    },
+    {
+      "tag": "forward_progress",
+      "t_plus_s": 395.531,
+      "done": 35,
+      "of": 57,
+      "last": "q-s02|quoted",
+      "last_forward_s": 9.134
+    },
+    {
+      "tag": "forward_progress",
+      "t_plus_s": 440.928,
+      "done": 40,
+      "of": 57,
+      "last": "q-s06|direct",
+      "last_forward_s": 9.027
+    },
+    {
+      "tag": "forward_progress",
+      "t_plus_s": 486.569,
+      "done": 45,
+      "of": 57,
+      "last": "q-s08|terse",
+      "last_forward_s": 9.284
+    },
+    {
+      "tag": "forward_progress",
+      "t_plus_s": 534.378,
+      "done": 50,
+      "of": 57,
+      "last": "q-c07|scene0",
+      "last_forward_s": 9.471
+    },
+    {
+      "tag": "forward_progress",
+      "t_plus_s": 583.048,
+      "done": 55,
+      "of": 57,
+      "last": "q-s04|scene1",
+      "last_forward_s": 9.731
+    },
+    {
+      "tag": "forward_done",
+      "t_plus_s": 602.013,
+      "extracted": 57,
+      "failed": 0,
+      "truncated": false
+    },
+    {
+      "tag": "cache_written",
+      "t_plus_s": 602.13,
+      "rows": 57,
+      "path": "build\\motivation_v2\\pointer_cache\\hidden_states.npz"
+    }
+  ],
+  "per_sample": [
+    {
+      "sample_id": "q-c01|direct",
+      "question_id": "q-c01",
+      "type": "choice",
+      "modality": "text",
+      "K": 4,
+      "label_index": 0,
+      "seq_len": 168,
+      "forward_s": 10.777,
+      "candidate_token_positions": [
+        66,
+        72,
+        78,
+        84
+      ],
+      "argmax_choice_token_space": 0,
+      "argmax_choice_token_bare": 0
+    },
+    {
+      "sample_id": "q-c01|quoted",
+      "question_id": "q-c01",
+      "type": "choice",
+      "modality": "text",
+      "K": 4,
+      "label_index": 1,
+      "seq_len": 177,
+      "forward_s": 9.15,
+      "candidate_token_positions": [
+        75,
+        81,
+        87,
+        93
+      ],
+      "argmax_choice_token_space": 0,
+      "argmax_choice_token_bare": 0
+    },
+    {
+      "sample_id": "q-c01|terse",
+      "question_id": "q-c01",
+      "type": "choice",
+      "modality": "text",
+      "K": 4,
+      "label_index": 2,
+      "seq_len": 171,
+      "forward_s": 9.361,
+      "candidate_token_positions": [
+        69,
+        75,
+        81,
+        87
+      ],
+      "argmax_choice_token_space": 0,
+      "argmax_choice_token_bare": 0
+    },
+    {
+      "sample_id": "q-c02|direct",
+      "question_id": "q-c02",
+      "type": "choice",
+      "modality": "text",
+      "K": 4,
+      "label_index": 1,
+      "seq_len": 156,
+      "forward_s": 9.042,
+      "candidate_token_positions": [
+        49,
+        55,
+        61,
+        67
+      ],
+      "argmax_choice_token_space": 1,
+      "argmax_choice_token_bare": 1
+    },
+    {
+      "sample_id": "q-c02|quoted",
+      "question_id": "q-c02",
+      "type": "choice",
+      "modality": "text",
+      "K": 4,
+      "label_index": 2,
+      "seq_len": 167,
+      "forward_s": 9.034,
+      "candidate_token_positions": [
+        60,
+        66,
+        72,
+        78
+      ],
+      "argmax_choice_token_space": 2,
+      "argmax_choice_token_bare": 2
+    },
+    {
+      "sample_id": "q-c02|terse",
+      "question_id": "q-c02",
+      "type": "choice",
+      "modality": "text",
+      "K": 4,
+      "label_index": 3,
+      "seq_len": 162,
+      "forward_s": 9.1,
+      "candidate_token_positions": [
+        55,
+        61,
+        67,
+        73
+      ],
+      "argmax_choice_token_space": 3,
+      "argmax_choice_token_bare": 3
+    },
+    {
+      "sample_id": "q-c05|direct",
+      "question_id": "q-c05",
+      "type": "choice",
+      "modality": "text",
+      "K": 4,
+      "label_index": 0,
+      "seq_len": 148,
+      "forward_s": 8.982,
+      "candidate_token_positions": [
+        59,
+        66,
+        72,
+        78
+      ],
+      "argmax_choice_token_space": 0,
+      "argmax_choice_token_bare": 0
+    },
+    {
+      "sample_id": "q-c05|quoted",
+      "question_id": "q-c05",
+      "type": "choice",
+      "modality": "text",
+      "K": 4,
+      "label_index": 1,
+      "seq_len": 153,
+      "forward_s": 9.191,
+      "candidate_token_positions": [
+        64,
+        71,
+        77,
+        83
+      ],
+      "argmax_choice_token_space": 1,
+      "argmax_choice_token_bare": 1
+    },
+    {
+      "sample_id": "q-c05|terse",
+      "question_id": "q-c05",
+      "type": "choice",
+      "modality": "text",
+      "K": 4,
+      "label_index": 2,
+      "seq_len": 149,
+      "forward_s": 9.194,
+      "candidate_token_positions": [
+        60,
+        67,
+        73,
+        79
+      ],
+      "argmax_choice_token_space": 2,
+      "argmax_choice_token_bare": 2
+    },
+    {
+      "sample_id": "q-c06|direct",
+      "question_id": "q-c06",
+      "type": "choice",
+      "modality": "text",
+      "K": 4,
+      "label_index": 1,
+      "seq_len": 162,
+      "forward_s": 9.033,
+      "candidate_token_positions": [
+        62,
+        68,
+        74,
+        79
+      ],
+      "argmax_choice_token_space": 1,
+      "argmax_choice_token_bare": 1
+    },
+    {
+      "sample_id": "q-c06|quoted",
+      "question_id": "q-c06",
+      "type": "choice",
+      "modality": "text",
+      "K": 4,
+      "label_index": 2,
+      "seq_len": 172,
+      "forward_s": 9.252,
+      "candidate_token_positions": [
+        72,
+        78,
+        84,
+        89
+      ],
+      "argmax_choice_token_space": 2,
+      "argmax_choice_token_bare": 2
+    },
+    {
+      "sample_id": "q-c06|terse",
+      "question_id": "q-c06",
+      "type": "choice",
+      "modality": "text",
+      "K": 4,
+      "label_index": 3,
+      "seq_len": 162,
+      "forward_s": 9.115,
+      "candidate_token_positions": [
+        62,
+        68,
+        74,
+        79
+      ],
+      "argmax_choice_token_space": 3,
+      "argmax_choice_token_bare": 3
+    },
+    {
+      "sample_id": "q-c08|direct",
+      "question_id": "q-c08",
+      "type": "choice",
+      "modality": "text",
+      "K": 4,
+      "label_index": 3,
+      "seq_len": 149,
+      "forward_s": 9.072,
+      "candidate_token_positions": [
+        61,
+        67,
+        73,
+        79
+      ],
+      "argmax_choice_token_space": 0,
+      "argmax_choice_token_bare": 0
+    },
+    {
+      "sample_id": "q-c08|quoted",
+      "question_id": "q-c08",
+      "type": "choice",
+      "modality": "text",
+      "K": 4,
+      "label_index": 0,
+      "seq_len": 150,
+      "forward_s": 8.982,
+      "candidate_token_positions": [
+        62,
+        68,
+        74,
+        80
+      ],
+      "argmax_choice_token_space": 0,
+      "argmax_choice_token_bare": 0
+    },
+    {
+      "sample_id": "q-c08|terse",
+      "question_id": "q-c08",
+      "type": "choice",
+      "modality": "text",
+      "K": 4,
+      "label_index": 1,
+      "seq_len": 148,
+      "forward_s": 8.945,
+      "candidate_token_positions": [
+        60,
+        66,
+        72,
+        78
+      ],
+      "argmax_choice_token_space": 0,
+      "argmax_choice_token_bare": 0
+    },
+    {
+      "sample_id": "q-n01|direct",
+      "question_id": "q-n01",
+      "type": "noul",
+      "modality": "text",
+      "K": 2,
+      "label_index": 0,
+      "seq_len": 134,
+      "forward_s": 8.871,
+      "candidate_token_positions": [
+        66,
+        70
+      ],
+      "argmax_choice_token_space": 0,
+      "argmax_choice_token_bare": 0
+    },
+    {
+      "sample_id": "q-n01|quoted",
+      "question_id": "q-n01",
+      "type": "noul",
+      "modality": "text",
+      "K": 2,
+      "label_index": 1,
+      "seq_len": 135,
+      "forward_s": 8.819,
+      "candidate_token_positions": [
+        67,
+        71
+      ],
+      "argmax_choice_token_space": 1,
+      "argmax_choice_token_bare": 1
+    },
+    {
+      "sample_id": "q-n01|terse",
+      "question_id": "q-n01",
+      "type": "noul",
+      "modality": "text",
+      "K": 2,
+      "label_index": 0,
+      "seq_len": 136,
+      "forward_s": 8.826,
+      "candidate_token_positions": [
+        68,
+        72
+      ],
+      "argmax_choice_token_space": 0,
+      "argmax_choice_token_bare": 0
+    },
+    {
+      "sample_id": "q-n02|direct",
+      "question_id": "q-n02",
+      "type": "noul",
+      "modality": "text",
+      "K": 2,
+      "label_index": 1,
+      "seq_len": 124,
+      "forward_s": 8.978,
+      "candidate_token_positions": [
+        55,
+        59
+      ],
+      "argmax_choice_token_space": 1,
+      "argmax_choice_token_bare": 1
+    },
+    {
+      "sample_id": "q-n02|quoted",
+      "question_id": "q-n02",
+      "type": "noul",
+      "modality": "text",
+      "K": 2,
+      "label_index": 0,
+      "seq_len": 136,
+      "forward_s": 8.957,
+      "candidate_token_positions": [
+        67,
+        71
+      ],
+      "argmax_choice_token_space": 0,
+      "argmax_choice_token_bare": 0
+    },
+    {
+      "sample_id": "q-n02|terse",
+      "question_id": "q-n02",
+      "type": "noul",
+      "modality": "text",
+      "K": 2,
+      "label_index": 1,
+      "seq_len": 126,
+      "forward_s": 8.96,
+      "candidate_token_positions": [
+        57,
+        61
+      ],
+      "argmax_choice_token_space": 1,
+      "argmax_choice_token_bare": 1
+    },
+    {
+      "sample_id": "q-n05|direct",
+      "question_id": "q-n05",
+      "type": "noul",
+      "modality": "text",
+      "K": 2,
+      "label_index": 0,
+      "seq_len": 127,
+      "forward_s": 8.938,
+      "candidate_token_positions": [
+        61,
+        65
+      ],
+      "argmax_choice_token_space": 0,
+      "argmax_choice_token_bare": 0
+    },
+    {
+      "sample_id": "q-n05|quoted",
+      "question_id": "q-n05",
+      "type": "noul",
+      "modality": "text",
+      "K": 2,
+      "label_index": 1,
+      "seq_len": 131,
+      "forward_s": 8.961,
+      "candidate_token_positions": [
+        65,
+        69
+      ],
+      "argmax_choice_token_space": 1,
+      "argmax_choice_token_bare": 1
+    },
+    {
+      "sample_id": "q-n05|terse",
+      "question_id": "q-n05",
+      "type": "noul",
+      "modality": "text",
+      "K": 2,
+      "label_index": 0,
+      "seq_len": 129,
+      "forward_s": 8.92,
+      "candidate_token_positions": [
+        63,
+        67
+      ],
+      "argmax_choice_token_space": 0,
+      "argmax_choice_token_bare": 0
+    },
+    {
+      "sample_id": "q-n06|direct",
+      "question_id": "q-n06",
+      "type": "noul",
+      "modality": "text",
+      "K": 2,
+      "label_index": 1,
+      "seq_len": 136,
+      "forward_s": 8.957,
+      "candidate_token_positions": [
+        61,
+        65
+      ],
+      "argmax_choice_token_space": 1,
+      "argmax_choice_token_bare": 1
+    },
+    {
+      "sample_id": "q-n06|quoted",
+      "question_id": "q-n06",
+      "type": "noul",
+      "modality": "text",
+      "K": 2,
+      "label_index": 0,
+      "seq_len": 145,
+      "forward_s": 9.056,
+      "candidate_token_positions": [
+        70,
+        74
+      ],
+      "argmax_choice_token_space": 0,
+      "argmax_choice_token_bare": 0
+    },
+    {
+      "sample_id": "q-n06|terse",
+      "question_id": "q-n06",
+      "type": "noul",
+      "modality": "text",
+      "K": 2,
+      "label_index": 1,
+      "seq_len": 138,
+      "forward_s": 8.919,
+      "candidate_token_positions": [
+        63,
+        67
+      ],
+      "argmax_choice_token_space": 1,
+      "argmax_choice_token_bare": 1
+    },
+    {
+      "sample_id": "q-n08|direct",
+      "question_id": "q-n08",
+      "type": "noul",
+      "modality": "text",
+      "K": 2,
+      "label_index": 1,
+      "seq_len": 128,
+      "forward_s": 9.049,
+      "candidate_token_positions": [
+        61,
+        65
+      ],
+      "argmax_choice_token_space": 1,
+      "argmax_choice_token_bare": 1
+    },
+    {
+      "sample_id": "q-n08|quoted",
+      "question_id": "q-n08",
+      "type": "noul",
+      "modality": "text",
+      "K": 2,
+      "label_index": 0,
+      "seq_len": 142,
+      "forward_s": 8.922,
+      "candidate_token_positions": [
+        75,
+        79
+      ],
+      "argmax_choice_token_space": 0,
+      "argmax_choice_token_bare": 0
+    },
+    {
+      "sample_id": "q-n08|terse",
+      "question_id": "q-n08",
+      "type": "noul",
+      "modality": "text",
+      "K": 2,
+      "label_index": 1,
+      "seq_len": 130,
+      "forward_s": 8.899,
+      "candidate_token_positions": [
+        63,
+        67
+      ],
+      "argmax_choice_token_space": 1,
+      "argmax_choice_token_bare": 1
+    },
+    {
+      "sample_id": "q-s01|direct",
+      "question_id": "q-s01",
+      "type": "score",
+      "modality": "text",
+      "K": 5,
+      "label_index": 1,
+      "seq_len": 158,
+      "forward_s": 9.123,
+      "candidate_token_positions": [
+        74,
+        81,
+        86,
+        92,
+        98
+      ],
+      "argmax_choice_token_space": 0,
+      "argmax_choice_token_bare": 0
+    },
+    {
+      "sample_id": "q-s01|quoted",
+      "question_id": "q-s01",
+      "type": "score",
+      "modality": "text",
+      "K": 5,
+      "label_index": 2,
+      "seq_len": 169,
+      "forward_s": 9.037,
+      "candidate_token_positions": [
+        85,
+        92,
+        97,
+        103,
+        109
+      ],
+      "argmax_choice_token_space": 2,
+      "argmax_choice_token_bare": 2
+    },
+    {
+      "sample_id": "q-s01|terse",
+      "question_id": "q-s01",
+      "type": "score",
+      "modality": "text",
+      "K": 5,
+      "label_index": 3,
+      "seq_len": 164,
+      "forward_s": 9.085,
+      "candidate_token_positions": [
+        80,
+        87,
+        92,
+        98,
+        104
+      ],
+      "argmax_choice_token_space": 3,
+      "argmax_choice_token_bare": 3
+    },
+    {
+      "sample_id": "q-s02|direct",
+      "question_id": "q-s02",
+      "type": "score",
+      "modality": "text",
+      "K": 5,
+      "label_index": 2,
+      "seq_len": 164,
+      "forward_s": 9.067,
+      "candidate_token_positions": [
+        81,
+        87,
+        92,
+        98,
+        104
+      ],
+      "argmax_choice_token_space": 2,
+      "argmax_choice_token_bare": 2
+    },
+    {
+      "sample_id": "q-s02|quoted",
+      "question_id": "q-s02",
+      "type": "score",
+      "modality": "text",
+      "K": 5,
+      "label_index": 3,
+      "seq_len": 174,
+      "forward_s": 9.134,
+      "candidate_token_positions": [
+        91,
+        97,
+        102,
+        108,
+        114
+      ],
+      "argmax_choice_token_space": 3,
+      "argmax_choice_token_bare": 3
+    },
+    {
+      "sample_id": "q-s02|terse",
+      "question_id": "q-s02",
+      "type": "score",
+      "modality": "text",
+      "K": 5,
+      "label_index": 4,
+      "seq_len": 168,
+      "forward_s": 9.132,
+      "candidate_token_positions": [
+        85,
+        91,
+        96,
+        102,
+        108
+      ],
+      "argmax_choice_token_space": 3,
+      "argmax_choice_token_bare": 3
+    },
+    {
+      "sample_id": "q-s05|direct",
+      "question_id": "q-s05",
+      "type": "score",
+      "modality": "text",
+      "K": 5,
+      "label_index": 0,
+      "seq_len": 156,
+      "forward_s": 9.049,
+      "candidate_token_positions": [
+        73,
+        79,
+        84,
+        90,
+        96
+      ],
+      "argmax_choice_token_space": 0,
+      "argmax_choice_token_bare": 0
+    },
+    {
+      "sample_id": "q-s05|quoted",
+      "question_id": "q-s05",
+      "type": "score",
+      "modality": "text",
+      "K": 5,
+      "label_index": 1,
+      "seq_len": 162,
+      "forward_s": 9.025,
+      "candidate_token_positions": [
+        79,
+        85,
+        90,
+        96,
+        102
+      ],
+      "argmax_choice_token_space": 1,
+      "argmax_choice_token_bare": 1
+    },
+    {
+      "sample_id": "q-s05|terse",
+      "question_id": "q-s05",
+      "type": "score",
+      "modality": "text",
+      "K": 5,
+      "label_index": 2,
+      "seq_len": 157,
+      "forward_s": 9.136,
+      "candidate_token_positions": [
+        74,
+        80,
+        85,
+        91,
+        97
+      ],
+      "argmax_choice_token_space": 0,
+      "argmax_choice_token_bare": 0
+    },
+    {
+      "sample_id": "q-s06|direct",
+      "question_id": "q-s06",
+      "type": "score",
+      "modality": "text",
+      "K": 5,
+      "label_index": 1,
+      "seq_len": 161,
+      "forward_s": 9.027,
+      "candidate_token_positions": [
+        75,
+        82,
+        88,
+        95,
+        101
+      ],
+      "argmax_choice_token_space": 1,
+      "argmax_choice_token_bare": 1
+    },
+    {
+      "sample_id": "q-s06|quoted",
+      "question_id": "q-s06",
+      "type": "score",
+      "modality": "text",
+      "K": 5,
+      "label_index": 2,
+      "seq_len": 169,
+      "forward_s": 9.081,
+      "candidate_token_positions": [
+        83,
+        90,
+        96,
+        103,
+        109
+      ],
+      "argmax_choice_token_space": 2,
+      "argmax_choice_token_bare": 2
+    },
+    {
+      "sample_id": "q-s06|terse",
+      "question_id": "q-s06",
+      "type": "score",
+      "modality": "text",
+      "K": 5,
+      "label_index": 3,
+      "seq_len": 161,
+      "forward_s": 8.957,
+      "candidate_token_positions": [
+        75,
+        82,
+        88,
+        95,
+        101
+      ],
+      "argmax_choice_token_space": 3,
+      "argmax_choice_token_bare": 3
+    },
+    {
+      "sample_id": "q-s08|direct",
+      "question_id": "q-s08",
+      "type": "score",
+      "modality": "text",
+      "K": 5,
+      "label_index": 3,
+      "seq_len": 166,
+      "forward_s": 9.107,
+      "candidate_token_positions": [
+        82,
+        88,
+        94,
+        100,
+        106
+      ],
+      "argmax_choice_token_space": 3,
+      "argmax_choice_token_bare": 3
+    },
+    {
+      "sample_id": "q-s08|quoted",
+      "question_id": "q-s08",
+      "type": "score",
+      "modality": "text",
+      "K": 5,
+      "label_index": 4,
+      "seq_len": 175,
+      "forward_s": 9.184,
+      "candidate_token_positions": [
+        91,
+        97,
+        103,
+        109,
+        115
+      ],
+      "argmax_choice_token_space": 3,
+      "argmax_choice_token_bare": 3
+    },
+    {
+      "sample_id": "q-s08|terse",
+      "question_id": "q-s08",
+      "type": "score",
+      "modality": "text",
+      "K": 5,
+      "label_index": 0,
+      "seq_len": 170,
+      "forward_s": 9.284,
+      "candidate_token_positions": [
+        86,
+        92,
+        98,
+        104,
+        110
+      ],
+      "argmax_choice_token_space": 0,
+      "argmax_choice_token_bare": 0
+    },
+    {
+      "sample_id": "q-c03|scene0",
+      "question_id": "q-c03",
+      "type": "choice",
+      "modality": "image",
+      "K": 4,
+      "label_index": 2,
+      "seq_len": 261,
+      "forward_s": 10.043,
+      "candidate_token_positions": null,
+      "argmax_choice_token_space": 0,
+      "argmax_choice_token_bare": 0
+    },
+    {
+      "sample_id": "q-c03|scene1",
+      "question_id": "q-c03",
+      "type": "choice",
+      "modality": "image",
+      "K": 4,
+      "label_index": 3,
+      "seq_len": 261,
+      "forward_s": 9.294,
+      "candidate_token_positions": null,
+      "argmax_choice_token_space": 0,
+      "argmax_choice_token_bare": 0
+    },
+    {
+      "sample_id": "q-c04|scene0",
+      "question_id": "q-c04",
+      "type": "choice",
+      "modality": "image",
+      "K": 4,
+      "label_index": 1,
+      "seq_len": 267,
+      "forward_s": 9.46,
+      "candidate_token_positions": null,
+      "argmax_choice_token_space": 3,
+      "argmax_choice_token_bare": 3
+    },
+    {
+      "sample_id": "q-c04|scene1",
+      "question_id": "q-c04",
+      "type": "choice",
+      "modality": "image",
+      "K": 4,
+      "label_index": 0,
+      "seq_len": 267,
+      "forward_s": 9.513,
+      "candidate_token_positions": null,
+      "argmax_choice_token_space": 3,
+      "argmax_choice_token_bare": 3
+    },
+    {
+      "sample_id": "q-c07|scene0",
+      "question_id": "q-c07",
+      "type": "choice",
+      "modality": "image",
+      "K": 4,
+      "label_index": 0,
+      "seq_len": 248,
+      "forward_s": 9.471,
+      "candidate_token_positions": null,
+      "argmax_choice_token_space": 2,
+      "argmax_choice_token_bare": 0
+    },
+    {
+      "sample_id": "q-c07|scene1",
+      "question_id": "q-c07",
+      "type": "choice",
+      "modality": "image",
+      "K": 4,
+      "label_index": 1,
+      "seq_len": 248,
+      "forward_s": 9.81,
+      "candidate_token_positions": null,
+      "argmax_choice_token_space": 2,
+      "argmax_choice_token_bare": 2
+    },
+    {
+      "sample_id": "q-s03|scene0",
+      "question_id": "q-s03",
+      "type": "score",
+      "modality": "image",
+      "K": 5,
+      "label_index": 0,
+      "seq_len": 247,
+      "forward_s": 9.753,
+      "candidate_token_positions": null,
+      "argmax_choice_token_space": 0,
+      "argmax_choice_token_bare": 0
+    },
+    {
+      "sample_id": "q-s03|scene1",
+      "question_id": "q-s03",
+      "type": "score",
+      "modality": "image",
+      "K": 5,
+      "label_index": 1,
+      "seq_len": 247,
+      "forward_s": 9.67,
+      "candidate_token_positions": null,
+      "argmax_choice_token_space": 0,
+      "argmax_choice_token_bare": 0
+    },
+    {
+      "sample_id": "q-s04|scene0",
+      "question_id": "q-s04",
+      "type": "score",
+      "modality": "image",
+      "K": 5,
+      "label_index": 2,
+      "seq_len": 239,
+      "forward_s": 9.679,
+      "candidate_token_positions": null,
+      "argmax_choice_token_space": 1,
+      "argmax_choice_token_bare": 1
+    },
+    {
+      "sample_id": "q-s04|scene1",
+      "question_id": "q-s04",
+      "type": "score",
+      "modality": "image",
+      "K": 5,
+      "label_index": 3,
+      "seq_len": 239,
+      "forward_s": 9.731,
+      "candidate_token_positions": null,
+      "argmax_choice_token_space": 1,
+      "argmax_choice_token_bare": 0
+    },
+    {
+      "sample_id": "q-s07|scene0",
+      "question_id": "q-s07",
+      "type": "score",
+      "modality": "image",
+      "K": 5,
+      "label_index": 4,
+      "seq_len": 278,
+      "forward_s": 9.393,
+      "candidate_token_positions": null,
+      "argmax_choice_token_space": 3,
+      "argmax_choice_token_bare": 3
+    },
+    {
+      "sample_id": "q-s07|scene1",
+      "question_id": "q-s07",
+      "type": "score",
+      "modality": "image",
+      "K": 5,
+      "label_index": 0,
+      "seq_len": 270,
+      "forward_s": 9.556,
+      "candidate_token_positions": null,
+      "argmax_choice_token_space": 1,
+      "argmax_choice_token_bare": 1
+    }
+  ],
+  "cache": {
+    "path": "build\\motivation_v2\\pointer_cache\\hidden_states.npz",
+    "rows": 57,
+    "size_bytes": 1871897
+  },
+  "verdict": {
+    "status": "ok",
+    "extracted": 57,
+    "planned": 57,
+    "note": "backbone frozen; no gradient step ran in this stage"
+  }
+}

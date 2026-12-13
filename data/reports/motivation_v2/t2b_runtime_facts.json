@@ -1,0 +1,238 @@
+{
+  "schema": "t2b_runtime_facts/v1",
+  "task": "T2b 真机事实补采（补齐 contracts/runtime/README.md §4 的 5 项）",
+  "generated_at_local": "2026-12-12 (Asia/Shanghai)",
+  "executor": "subagent T2b-facts 分支",
+  "read_only_scope": {
+    "modified": [
+      "c:/CX-S/data/reports/motivation_v2/t2b_runtime_facts.json",
+      "c:/CX-S/.trae/documents/20261212_模块0_动机v2_T2b真机事实.md"
+    ],
+    "untouched": ["public/", "cx_serve/", "cx_steer/", "cx_calib/", "configs/", "vendor/", "build/ 下任何二进制", "data/models/*"],
+    "temp_workspace": "c:/Users/NBLLT666/AppData/Local/Temp/t2b (脚本、SVE、原始 JSON；不属于仓库)"
+  },
+  "environment": {
+    "os": "Windows + WSL2 Ubuntu-24.04 (root)",
+    "cpu_threads_used_by_encoder": 16,
+    "encoder": "c:/CX-S/build/motivation_v2/vision-cpu/bin/strata-vision (Linux ELF, CPU, 557,088 B)",
+    "encoder_build": "STRATA_VISION_CUDA=OFF, STRATA_PORTABLE=OFF, Release",
+    "mmproj": "data/models/motivation_v2/mmproj-F16.gguf",
+    "engine": "c:/CX-S/build/engine/strata-q36 (含 GENI/BGENI/--vision)",
+    "engine_model": "/opt/models/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf (ext4 副本)",
+    "gpu": "RTX 3080 x2 (20480 MiB each)；本次只用 --gpu 1",
+    "port_policy": "引擎只有 stdin/stdout 行协议，不监听任何端口；本次未启动任何 HTTP 服务、未杀死任何进程（开始前 ps/nvidia-smi 确认无 strata-q36/strata-vision 在跑）"
+  },
+
+  "F1_cpu_encode_ms": {
+    "claim": "CPU 编码实测耗时（240 行 / 1024 行两档，各 3 次，含进程启动）",
+    "method": "每次 ENC 都新起 strata-vision 进程 → 等 READY → 发 `ENC <img> <out>` → 收 OK → QUIT；同时记录 (a) 编码器自报 ms（OK 第 5 字段，不含进程启动）、(b) startup_ms（spawn→READY）、(c) total_ms_incl_startup（spawn→OK）",
+    "tiers": {
+      "tier_240_rows": {
+        "image": "shapes_640x384.png（shapes.png 的 640x384 缩放副本，使 smart_resize 落在 20x12=240）",
+        "max_tokens_flag": 300,
+        "n": 3,
+        "n_rows": 240,
+        "nx": 20,
+        "ny": 12,
+        "reported_ms": [1746.0, 1848.0, 1786.0],
+        "startup_ms": [16247.7, 14650.9, 14574.5],
+        "total_ms_incl_startup": [17994.0, 16499.1, 16360.6],
+        "sve_bytes": 1966100,
+        "sve_header": [826627667, 240, 20, 12, 2048],
+        "sve_sha_identical": true
+      },
+      "tier_240_rows_source_image_as_is": {
+        "image": "vendor/strata/terminal/tools/qwen35/pictures/shapes.png（640x400，未缩放）",
+        "max_tokens_flag": 300,
+        "n": 3,
+        "n_rows": 260,
+        "nx": 20,
+        "ny": 13,
+        "reported_ms": [1861.0, 1883.0, 1891.0],
+        "startup_ms": [15033.6, 14717.8, 14849.3],
+        "total_ms_incl_startup": [16894.8, 16600.7, 16740.3],
+        "sve_bytes": 2129940,
+        "sve_header": [826627667, 260, 20, 13, 2048],
+        "sve_sha_identical": true,
+        "note": "当前 CPU 编码器对 shapes.png 实际给 260 行，不是 README/vision_protocol §4.1 与 image_prompt.json 记的 240 行（见 D1）"
+      },
+      "tier_1024_rows": {
+        "image": "vendor/strata/terminal/tools/qwen35/pictures/big1024.png（1024x1024）",
+        "max_tokens_flag": 1024,
+        "n": 3,
+        "n_rows": 1024,
+        "nx": 32,
+        "ny": 32,
+        "reported_ms": [13352.0, 13720.0, 13523.0],
+        "startup_ms": [14921.7, 14862.3, 14910.6],
+        "total_ms_incl_startup": [28274.0, 28582.0, 28434.0],
+        "sve_bytes": 8388628,
+        "sve_header": [826627667, 1024, 32, 32, 2048],
+        "sve_sha_identical": true
+      }
+    },
+    "conclusion": "CPU 单张编码（16 线程）：240 行 ≈ 1.75–1.85 s；1024 行 ≈ 13.4–13.7 s。进程启动（加载 0.9 GB mmproj）≈ 14.6–16.3 s，远大于编码本身，因此 encode_ms 与“进程启动”必须分开计；若首轮冷启动算进用户等待，240 行约 16.4–18.0 s，1024 行约 28.2–28.6 s。同一输入三次 SVE 逐字节相同（sha256 一致）。",
+    "status": "已闭合",
+    "evidence_files": [
+      "c:/Users/NBLLT666/AppData/Local/Temp/t2b/encode_timing.json（tier_240_rows_source_image_as_is + tier_1024_rows，3 次/档）",
+      "c:/Users/NBLLT666/AppData/Local/Temp/t2b/encode_timing_240.json（tier_240_rows，3 次）"
+    ]
+  },
+
+  "F2_geni_plus_steer_same_request": {
+    "claim": "同请求 GENI + STEER 实测：applied、units、STEER_OK 与 T/DONE 的相对顺序",
+    "engine_args": "strata-q36 --native /opt/models/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf --gpu 1 --chunk 2048 --max-context 2048 --kv int8 --mtp 0 --expert-vram 8 --steer-vectors data/generated/calib_qwen36/steer_vectors.json --serve --vision --fixed-experts",
+    "steer_line": "data/generated/calib_qwen36/steer_line_layer31_valence_pos.txt（2 units: layer 31 dir_slot 3 / dir_slot 7, enabled=true）",
+    "request": "GENI 8 img_keys=8ce5152cfb9377dc <img_A.sve(260 rows)> <282 ids = 模板 23 ids 把 1 个 image_pad 展开成 260>",
+    "observed": {
+      "steer_ok_before_geni": "STEER_OK {\"request_id\":9001,\"units\":2,\"loaded_dirs\":2} @ t=58.462 s（在 GENI 之前）",
+      "geni_accepted": true,
+      "pp_line": "PP 282 282 1626 173.5",
+      "audit": {
+        "request_id": 9001,
+        "enabled": true,
+        "units": 2,
+        "loaded_dirs": 2,
+        "injected_layers": 7,
+        "tokens": 7,
+        "samples": 14,
+        "identity_ok": true,
+        "inject_failures": 0,
+        "clamp_hit_neg": 0,
+        "clamp_hit_pos": 0,
+        "clamp_hit_both": 0,
+        "clamp_hit_sat": 0
+      },
+      "done": "DONE 8 282 1625.7 284.7 length 0 0 0 0 0 0 0 0.0 282 0 @ t=60.406 s",
+      "tokens": [97237, 96719, 117443, 97913, 97904, 96875, 102137, 1710],
+      "late_steer": "生成中（首个 T 之后）再发 STEER 9002 → 其 STEER_OK 与 R1 的 DONE 同一毫秒写出，且 stdout 顺序为 DONE 在前、STEER_OK 在后（t=60.406）",
+      "applied": true,
+      "units": 2
+    },
+    "conclusion": "同请求 GENI + STEER 可跑通且注入真实生效：带图请求的 INFO steer_audit 给出 injected_layers=7、tokens=7、samples=14、identity_ok=true、inject_failures=0，说明图行与 decode 相位注入不互斥。但“请求级 bind ack”仍不存在：在生成中发送的 STEER 依旧要等 DONE 之后才回 STEER_OK；只有“GEN 之前”发 STEER 才能拿到先于生成的 STEER_OK（本案 9001）。",
+    "status": "已闭合（T10 首要风险 R1 由“未实测”升级为“可行且有审计证据”）",
+    "evidence_files": ["c:/Users/NBLLT666/AppData/Local/Temp/t2b/engine_probe_A.json（含 all_lines 全时间序与 stderr）"]
+  },
+
+  "F3_apply_chat_template_parts": {
+    "claim": "本仓 tokenizer 下 apply_chat_template 吃 OpenAI content parts 的实际 ids",
+    "tokenizer": "data/models/tokenizer_qwen36（AutoTokenizer，transformers 5.26.0，Windows Python 3.14.4）",
+    "vision_ids": {"vision_start": 248053, "image_pad": 248056, "vision_end": 248054},
+    "cases": {
+      "string_content": {"len": 20, "image_pad_count": 0, "has_vision_start": false},
+      "one_image_url_part_plus_text": {
+        "len": 23,
+        "image_pad_count": 1,
+        "vision_start_count": 1,
+        "vision_end_count": 1,
+        "ids": [248045, 846, 198, 248053, 248056, 248054, 112148, 96198, 96067, 98691, 102137, 10992, 96220, 117443, 97913, 1710, 248046, 198, 248045, 74455, 198, 248068, 198],
+        "rendered_text": "<|im_start|>user\\n<|vision_start|><|image_pad|><|vision_end|>这张图里有什么形状？请简短回答。<|im_end|>\\n<|im_start|>assistant\\n<think>\\n"
+      },
+      "two_image_url_parts": {"len": 28, "image_pad_count": 2, "vision_start_count": 2, "order_preserved": true}
+    },
+    "conclusion": "模板确实认得 image_url part 并输出 vision_start(248053) + image_pad(248056) + vision_end(248054)；但每张图固定只输出 **1** 个 image_pad，而编码器实际 n_rows 为 240/260/350/1024，因此 image_pad 数 ≠ n_rows，服务侧必须按 vendor 规则把 1 个 pad 展开成 n_rows 个（否则引擎报 `image k has n rows but fewer <|image_pad|> tokens`）。多图按 parts 顺序一一对应。",
+    "status": "已闭合",
+    "evidence_files": ["c:/Users/NBLLT666/AppData/Local/Temp/t2b/chat_template_parts.json", "c:/Users/NBLLT666/AppData/Local/Temp/t2b/prompts.json"]
+  },
+
+  "F4_multiturn_done_reused": {
+    "claim": "n_streams=1 下多轮图会话的 DONE.reused 序列",
+    "engine_args": "同上（--serve --vision --fixed-experts，单流，无 --batch）",
+    "gdN_checkpoint_note": "引擎 stderr 报 `GDN checkpoints: 4 per session ... every 4096 tokens`；本档 --max-context 2048，因此 282～372 token 的会话里没有任何 checkpoint",
+    "sequence": [
+      {
+        "turn": "R1",
+        "kind": "首次，图 A(shapes,260 行)，282 ids",
+        "reuse": 0,
+        "fresh": 282,
+        "done": "DONE 8 282 1625.7 284.7 length 0 0 0 0 0 0 0 0.0 282 0"
+      },
+      {
+        "turn": "R2",
+        "kind": "同一会话、同一图、**完全相同的 282 ids 再发一次**",
+        "reuse": 0,
+        "fresh": 282,
+        "done": "DONE 8 282 1616.4 265.5 length 0 0 0 0 0 0 0 0.0 282 0"
+      },
+      {
+        "turn": "R3",
+        "kind": "真实第二轮：R2 的 282 ids + R2 输出的 8 个 token + 新用户轮（18 ids）= 308 ids，同图 A",
+        "reuse": 289,
+        "fresh": 19,
+        "done": "DONE 7 308 146.8 238.6 stop 0 0 289 0 0 0 0 0.0 19 0"
+      },
+      {
+        "turn": "R4",
+        "kind": "同一会话换图 B(code4217,350 行)，372 ids",
+        "reuse": 0,
+        "fresh": 372,
+        "done": "DONE 8 372 1622.1 262.5 length 0 0 0 0 0 0 0 0.0 372 0"
+      }
+    ],
+    "reuse_sequence": [0, 0, 289, 0],
+    "conclusion": "只有“prompt 严格把会话已持有的整段前缀再往前接”才复用：R3 reuse=289（= R2 的 282 + 已持有 7 个输出 token；最后 1 个输出 token 未进 ss.live），prefill 只读 19 token。**同一图同一提示原样重发不复用（reuse=0）**——因为无 GDN checkpoint 且 L != ss.live.size()。换图必归零。因此 README §8.1 的“闸 4：img_keys 让同一图第二轮只 prefill 增量”在 n_streams=1 + ctx 2048 档下，仅在“对话继续”形态成立，不能靠“重发同一请求”取得。",
+    "status": "已闭合",
+    "evidence_files": ["c:/Users/NBLLT666/AppData/Local/Temp/t2b/engine_probe_A.json"]
+  },
+
+  "F5_vision_x_fixed_experts": {
+    "claim": "--vision 与 --fixed-experts 组合是否与现有运行档等价（能否同时启动）",
+    "runs": {
+      "A_vision_and_fixed_experts": {
+        "args_extra": ["--vision", "--fixed-experts"],
+        "ready": "READY 2048 stop",
+        "ready_s": 58.454,
+        "extra_stderr": "strata-q36: experts fixed (--fixed-experts): no slot rebalancing, dumps are reproducible",
+        "geni_prompt_tokens": 282,
+        "tokens": [97237, 96719, 117443, 97913, 97904, 96875, 102137, 1710],
+        "audit_injected_layers": 7,
+        "prompt_ms": 1625.7
+      },
+      "B_vision_only": {
+        "args_extra": ["--vision"],
+        "ready": "READY 2048 stop",
+        "ready_s": 40.093,
+        "geni_prompt_tokens": 282,
+        "tokens": [97237, 96719, 117443, 97913, 97904, 96875, 102137, 1710],
+        "audit_injected_layers": 7,
+        "prompt_ms": 1923.8
+      }
+    },
+    "conclusion": "两者可同时启动（各自 READY 正常），且在本次单请求（贪心、8 token、260 行图、2 units）上行为等价：prompt 长度、图像行数、输出 token 序列、注入层数/审计计数完全相同；差异只有 --fixed-experts 多一行 stderr 与启动耗时（58.5 s vs 40.1 s，属磁盘/缓存波动，不作为结论）。即：为确定性 probe 加 --fixed-experts 不会破坏 --vision 路径。尚未覆盖：长生成（>8 token）下两种专家路由的输出分叉、以及 --fixed-experts 对多轮复用/吞吐的影响。",
+    "status": "已闭合（可同时启动等价的单请求证据）；长生成等价性未测",
+    "evidence_files": ["c:/Users/NBLLT666/AppData/Local/Temp/t2b/engine_probe_A.json", "c:/Users/NBLLT666/AppData/Local/Temp/t2b/engine_probe_B.json"]
+  },
+
+  "discrepancies": [
+    {
+      "id": "D1",
+      "title": "shapes.png 的 n_rows 基线漂移：README/vision_protocol 记 240，当前 CPU 编码器给 260",
+      "detail": "vision_protocol §4.1 与 visual_handle fixture 都以 `shapes.png → [826627667,240,20,12,2048]` 为基准；data/reports/motivation_v2/probe_shapes_a.sve 也确为 240/20/12。但用当前 build/motivation_v2/vision-cpu/bin/strata-vision（2026-12-12 15:09 构建）对同一文件 ENC，三次都得到 [826627667,260,20,13,2048]。根因方向：own/image_resize.cpp:146-147 用 std::round(400/32)=13（0.5 向上），而 240 行版本对应 12。",
+      "impact": "image_prompt.json 里的 240 个 pad 与当前编码器输出不再匹配；任何以 240 为常量的断言/样例要么改成 260，要么改用 640x384 输入。",
+      "action": "冻结前必须在 README §3/§5 更新基准或注明“n_rows 依赖编码器构建”，并把 fixtures 的 240 改成运行时实测值。"
+    },
+    {
+      "id": "D2",
+      "title": "现有 image_prompt.json 的 ids 与当前模板渲染不一致",
+      "detail": "image_prompt.json 尾部为 [...248068, 271, 248069, 271]（<think>\\n\\n</think>\\n\\n），当前 tokenizer + chat_template + add_generation_prompt 渲染尾部为 [...248068, 198]（只有 <think>\\n）；除 pad 数外还有模板版本差异。",
+      "impact": "T1 的 GENI 探针用的是旧 ids；不能当作“本仓当前模板”的证据。",
+      "action": "合同里“模板字面量/parts”相关样例以 F3 的新渲染为基准。"
+    },
+    {
+      "id": "D3",
+      "title": "serve 模式下没有可观测的 t1（视觉 embedding 就绪）标记",
+      "detail": "本次 GENI 全流程 stdout/stderr 里没有 `N picture(s), M rows` 之类标记（该文案只出现在非 serve 的 --tokens/--emb 路径）。图行是否就绪只能由 PP/DONE 间接判断。",
+      "impact": "engine_timing 契约里 t1 无法从引擎行直接取；实现时只能取“服务侧写完 GENI 行后、PP 前”的代理点，或新增引擎标记。",
+      "action": "冻结前在 vision_protocol §6 明确 t1 的取值口径（代理点），或登记为引擎侧待补能力。"
+    }
+  ],
+
+  "blocked": [],
+  "unblock_conditions": [],
+  "open_items": [
+    "长生成（>8 token）下 --fixed-experts 与默认专家路由的输出分叉未测",
+    "1024 行图进入引擎 GENI（--max-context 2048 下 1046+8 token）未跑；本次只在编码器侧测了 1024 行耗时",
+    "多图（2 张）同请求 GENI（合并 SVE + 2 个 img_keys）未跑；本次只测单图",
+    "编码与生成并发的卡死复现（vendor server.py:6125-6128）未在本仓复现/证伪"
+  ]
+}

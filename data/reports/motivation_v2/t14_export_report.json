@@ -1,0 +1,310 @@
+{
+  "ac17_compliance": {
+    "evidence": [
+      {
+        "kind": "导出清单",
+        "path": "C:\\CX-O\\CX-O-SERVER\\data\\exports\\motivation_v2\\repeat0\\t14-repeat.manifest.json"
+      },
+      {
+        "kind": "扫描报告",
+        "path": "本报告 privacy_scan 段 + E04/E05 用例"
+      },
+      {
+        "kind": "第一次哈希",
+        "value": "eafb665549cf8e88cbcb7436067d7067af0de7eec8a1b5c850e3e18befd089ba"
+      },
+      {
+        "kind": "第二次哈希",
+        "value": "7e80dc4c873186128499d72d13399509ae83b81e47b115fba61b79d36a3e6687"
+      },
+      {
+        "kind": "redacted 报告",
+        "value": [
+          {
+            "deletion_epoch": 1,
+            "event_id": "ev-3",
+            "seq": 3,
+            "type": "appraisal.created"
+          }
+        ]
+      }
+    ],
+    "given": "含 JEV 输出（ev-3 appraisal.created）、人工修正（ev-4 calibration.manual）、intent/A10/ack（policy_audit）× 固定会话的导出包",
+    "pass_condition": {
+      "导出—回放—删除—再回放全链通过": true
+    },
+    "then": {
+      "redacted_event_count": 1,
+      "删除后不恢复原文/张量": true,
+      "删除后标记 redacted": true,
+      "导出可关联人工修正": true,
+      "导出可关联模型版本": true,
+      "无网络调用": true,
+      "未删除事件仍可回放": true,
+      "未删除数据回放状态哈希一致": true
+    },
+    "when": "导出 → schema/隐私扫描 → 离线回放 → 删除 episode-1 后再次导出/回放"
+  },
+  "authorization": {
+    "model": "authorization 只决定隐私类与外部 ref 可否出现在导出里，不解除脱敏",
+    "unauthorized_privacy_class_blocked": "E06",
+    "unauthorized_ref_blocked": "E07"
+  },
+  "environment": {
+    "jsonschema": "4.26.0",
+    "pytest": "9.0.3",
+    "python": "3.14.4"
+  },
+  "generated_at": "2026-12-12T14:17:47.000Z",
+  "not_in_scope": {
+    "ac13_30_scenarios": "AC-13 的 30 场景评估报告不在本任务：它需要真实交互数据（在线/离线双轨模型输出），本任务只交付可导出/可回放的工具与证据；导出物已具备 AC-13 报告所需的事件、JEV 候选/概率、intent/A10/ack、人工修正、授权与模型版本字段。",
+    "explicitly_not_implemented": [
+      "TTL 清理（属 T15/T14+）",
+      "跨进程写锁协议（D-4）",
+      "导出物加密（D-3）",
+      "原文/原图/音频导出开关（研究导出始终脱敏）",
+      "FR-14 的『可选张量 manifest』：默认脱敏不携带张量，训练消费者只拿固定 JSONL"
+    ]
+  },
+  "privacy_scan": {
+    "covered_by_tests": [
+      "E03",
+      "E04",
+      "E05"
+    ],
+    "default_desensitization": "去原文/原图/音频/完整张量，仅保留 ref 与哈希",
+    "findings": 0,
+    "gate": "产物级扫描命中即 export_privacy_violation 且不落盘（E04 覆盖）",
+    "result": "clean"
+  },
+  "real_run": {
+    "after_deletion": {
+      "deletion_epoch": 1,
+      "deletion_id": "del-76acf366bc9c4dcd",
+      "deletion_scope": "episode",
+      "deletion_status": "deleted",
+      "deletion_target": "episode-1",
+      "export": {
+        "export_id": "t14-after-deletion",
+        "file_sha256": "9bb12d2735586bb73e3bf9513c07f0e9d4d7084f6227931ef3d4a4f06f348dc6",
+        "jsonl": "t14-after-deletion.jsonl",
+        "line_count": 15,
+        "record_counts": {
+          "authorization": 1,
+          "event": 7,
+          "export_header": 1,
+          "jev_candidate": 0,
+          "manual_correction": 1,
+          "model_version": 1,
+          "policy_audit": 3,
+          "state_hash": 1
+        },
+        "redacted_entries": [
+          [
+            3,
+            1
+          ]
+        ],
+        "snapshot_hash": "7e80dc4c873186128499d72d13399509ae83b81e47b115fba61b79d36a3e6687",
+        "store_snapshot_hash": "041c6cec2b0d14d6ce752a1edd83fe59469912bead63cc21612560023aa23847"
+      },
+      "hash_changed_by_deletion": true,
+      "replay": {
+        "applied_events": 2,
+        "episode_id": null,
+        "event_count": 7,
+        "export_id": "t14-after-deletion",
+        "export_path": "C:\\CX-O\\CX-O-SERVER\\data\\exports\\motivation_v2\\t14-after-deletion.jsonl",
+        "exported_snapshot_hash": "7e80dc4c873186128499d72d13399509ae83b81e47b115fba61b79d36a3e6687",
+        "file_sha256": "9bb12d2735586bb73e3bf9513c07f0e9d4d7084f6227931ef3d4a4f06f348dc6",
+        "hash_match": true,
+        "ignored_events": 4,
+        "intent": {
+          "created": false,
+          "notices": [],
+          "reason": "arbitration_deferred_to_t8",
+          "steer_force_null": false
+        },
+        "line_count": 15,
+        "manifest_verified": true,
+        "models_used": false,
+        "needs": {
+          "autonomy": 0.2,
+          "belonging": 0.2,
+          "competence": 0.2,
+          "creative_drive": 0.2,
+          "curiosity": 0.32,
+          "fatigue": 0.02,
+          "safety": 0.8,
+          "social_need": 0.2
+        },
+        "network_used": false,
+        "notes": [
+          "redacted_events:1"
+        ],
+        "redacted_events": [
+          {
+            "deletion_epoch": 1,
+            "event_id": "ev-3",
+            "seq": 3,
+            "type": "appraisal.created"
+          }
+        ],
+        "rejected_events": 0,
+        "skipped_events": [],
+        "snapshot_hash": "7e80dc4c873186128499d72d13399509ae83b81e47b115fba61b79d36a3e6687",
+        "state_complete": false,
+        "state_digest": "23bbf62edb6cbfdc54921b0d484120d93ca6241c74c6afebfa81927b4a043ee5",
+        "state_version": 2,
+        "store_hash_match": false,
+        "store_snapshot_hash": "041c6cec2b0d14d6ce752a1edd83fe59469912bead63cc21612560023aa23847"
+      }
+    },
+    "before_deletion": {
+      "export": {
+        "entry_count": 16,
+        "excluded": {
+          "privacy_class:ephemeral": 1
+        },
+        "export_id": "t14-repeat",
+        "file_bytes": 10414,
+        "file_sha256": "7fb6ae1f33ce649511f413e6ba96665cffd4ceb1dbd8c9759d287f52da514792",
+        "jsonl": "t14-repeat.jsonl",
+        "line_count": 16,
+        "manifest": "t14-repeat.manifest.json",
+        "privacy_scan": {
+          "clean": true,
+          "findings": 0
+        },
+        "record_counts": {
+          "authorization": 1,
+          "event": 7,
+          "export_header": 1,
+          "jev_candidate": 1,
+          "manual_correction": 1,
+          "model_version": 1,
+          "policy_audit": 3,
+          "state_hash": 1
+        },
+        "redacted_field_count": 3,
+        "schema_checked": 7,
+        "snapshot_hash": "eafb665549cf8e88cbcb7436067d7067af0de7eec8a1b5c850e3e18befd089ba",
+        "store_snapshot_hash": "a4bd5aee7eb860fe8adcea7d51248bad2254286f763955ac2863ce9551e3b7b9"
+      },
+      "replay": {
+        "applied_events": 2,
+        "episode_id": null,
+        "event_count": 7,
+        "export_id": "t14-repeat",
+        "export_path": "C:\\CX-O\\CX-O-SERVER\\data\\exports\\motivation_v2\\repeat0\\t14-repeat.jsonl",
+        "exported_snapshot_hash": "eafb665549cf8e88cbcb7436067d7067af0de7eec8a1b5c850e3e18befd089ba",
+        "file_sha256": "7fb6ae1f33ce649511f413e6ba96665cffd4ceb1dbd8c9759d287f52da514792",
+        "hash_match": true,
+        "ignored_events": 5,
+        "intent": {
+          "created": false,
+          "notices": [],
+          "reason": "arbitration_deferred_to_t8",
+          "steer_force_null": false
+        },
+        "line_count": 16,
+        "manifest_verified": true,
+        "models_used": false,
+        "needs": {
+          "autonomy": 0.2,
+          "belonging": 0.2,
+          "competence": 0.2,
+          "creative_drive": 0.2,
+          "curiosity": 0.32,
+          "fatigue": 0.02,
+          "safety": 0.8,
+          "social_need": 0.2
+        },
+        "network_used": false,
+        "notes": [],
+        "redacted_events": [],
+        "rejected_events": 0,
+        "skipped_events": [],
+        "snapshot_hash": "eafb665549cf8e88cbcb7436067d7067af0de7eec8a1b5c850e3e18befd089ba",
+        "state_complete": true,
+        "state_digest": "23bbf62edb6cbfdc54921b0d484120d93ca6241c74c6afebfa81927b4a043ee5",
+        "state_version": 2,
+        "store_hash_match": false,
+        "store_snapshot_hash": "a4bd5aee7eb860fe8adcea7d51248bad2254286f763955ac2863ce9551e3b7b9"
+      }
+    },
+    "clean_session_hash_equality": {
+      "event_count": 3,
+      "export_id": "t14-clean-session",
+      "line_count": 10,
+      "note": "无 ephemeral/无删除的会话：导出哈希 == 库内哈希 == 回放重算哈希",
+      "replay_hash": "a0d11e6aa32243d6a982d4737702e8fdd28b5befd504d03ac1b867a8ff6bc85d",
+      "replay_hash_match": true,
+      "replay_state_complete": true,
+      "replay_state_version": 1,
+      "replay_store_hash_match": true,
+      "session_id": "session-t14-clean",
+      "snapshot_hash": "a0d11e6aa32243d6a982d4737702e8fdd28b5befd504d03ac1b867a8ff6bc85d",
+      "store_hash_equal": true,
+      "store_snapshot_hash": "a0d11e6aa32243d6a982d4737702e8fdd28b5befd504d03ac1b867a8ff6bc85d"
+    },
+    "db": {
+      "append_all_accepted": true,
+      "basename": "affect_t14.db",
+      "kind": "T3 EventStore 临时 sqlite（WAL）",
+      "privacy_classes": {
+        "ephemeral": 1,
+        "research_authorized": 5,
+        "sensitive_content": 1
+      },
+      "redaction_probe": {
+        "tensor_len": 20,
+        "text_chars": 22
+      },
+      "seeded_events": 8
+    },
+    "hash_scope_note": "含 ephemeral 事件的会话里 store_snapshot_hash 与导出 snapshot_hash 必然不同——ephemeral 永不导出，导出哈希只覆盖导出行；回放比对的是后者（导出侧权威值）。",
+    "repeatability": {
+      "file_sha256": [
+        "7fb6ae1f33ce649511f413e6ba96665cffd4ceb1dbd8c9759d287f52da514792",
+        "7fb6ae1f33ce649511f413e6ba96665cffd4ceb1dbd8c9759d287f52da514792",
+        "7fb6ae1f33ce649511f413e6ba96665cffd4ceb1dbd8c9759d287f52da514792"
+      ],
+      "file_sha256_identical": true,
+      "hash_match_all": true,
+      "note": "同一库、同一 export_id 连导 3 次：snapshot_hash 与产物文件 sha256 均逐位相同（AC-13 的 3 次重复口径在导出层可复现）",
+      "runs": 3,
+      "snapshot_hash_identical": true,
+      "snapshot_hashes": [
+        "eafb665549cf8e88cbcb7436067d7067af0de7eec8a1b5c850e3e18befd089ba",
+        "eafb665549cf8e88cbcb7436067d7067af0de7eec8a1b5c850e3e18befd089ba",
+        "eafb665549cf8e88cbcb7436067d7067af0de7eec8a1b5c850e3e18befd089ba"
+      ]
+    }
+  },
+  "record_version": "motivation-export-v2.1.0",
+  "task": "T14",
+  "test_summary": {
+    "collected": 16,
+    "command": "python -m pytest -q tests/test_affect_export.py",
+    "duration_s": 1.54,
+    "exit_code": 0,
+    "failed": 0,
+    "last_line": "16 passed in 1.54s",
+    "passed": 16
+  },
+  "title": "动机/情绪 v2 研究导出与离线回放（工具 + 证据）",
+  "tooling": {
+    "contracts_read_only": [
+      "public/schema/motivation_v2.schema.json#/definitions/event",
+      "public/schema/motivation_v2_ext.schema.json#/definitions/{appraisalCreatedPayload,intent,a10Attestation,steerAck}"
+    ],
+    "export": "tools/affect_export.py",
+    "replay": "tools/affect_replay.py",
+    "tests": "tests/test_affect_export.py",
+    "upstream_imports_only": [
+      "server.autonomy.core.affect.events.EventStore (T3)",
+      "server.autonomy.core.affect.reducer (T5)"
+    ]
+  }
+}

@@ -1,0 +1,2 @@
+-rwxrwxrwx 1 nbllt666 nbllt666 545K Dec 12 15:09 /mnt/c/CX-S/build/motivation_v2/vision-cpu/bin/strata-vision
+unknown argument --help

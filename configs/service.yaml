@@ -1,0 +1,24 @@
+# cx_serve 服务配置（v4.0 §5）。路径一律相对仓库根，装载时解析为绝对路径。
+# 环境变量覆盖：`CX_SERVE_HOST` / `CX_SERVE_PORT` / `CX_SERVE_ENGINE_TIMEOUT_S` /
+# `CX_SERVE_RESTART_MAX` / `CX_SERVE_AUDIT_PATH` / `CX_SERVE_REPORTS_DIR` /
+# `CX_SERVE_DEBUG_MODE` / `CX_SERVE_MODEL_CONFIG_PATH`。
+host: 127.0.0.1
+port: 8080
+# 单请求超时（引擎 DONE 的等待上限，秒）
+engine_timeout_s: 120
+# 启动重试与运行期崩溃重启的次数上限（指数退避）
+restart_max: 3
+# 审计落盘（`/v1/audit/recent` 读取同一文件）
+audit_path: data/reports/audit_logs.jsonl
+# TTFT / 验收报告 / 引擎日志（`engine-<model>-<时间戳>.log`）
+reports_dir: data/reports
+# true 时才注册 POST /v1/debug/steer（§5.4）
+debug_mode: false
+# true 时才注册 /v1/admin/steer/*（联调/标定链路；默认关闭）
+admin_enabled: false
+# gain 门控：A10 无法复算时默认拒绝（fail-closed）；联调可显式置 false 放行
+gain_require_a10: true
+# A10 复算优先方向目录的 .dump（与作业同源），缺失回落 calib_dump_dir
+a10_prefer_direction_dump: true
+# 当前默认模型档（qwen4 / qwen36 二选一）
+model_config_path: configs/models/qwen4.yaml

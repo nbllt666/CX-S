@@ -1,0 +1,644 @@
+{
+  "format": "contracts-snapshot/v1",
+  "generated_at": "2026-12-13T14:11:04+08:00",
+  "contracts_root": "C:\\CX-S\\.trae\\specs\\implement-motivation-affect-engine\\contracts",
+  "algorithm": "sha256 over lines '<rel_path>\\t<file_sha256>\\n' sorted by rel_path codepoint asc (mtime excluded)",
+  "extensions": [
+    ".md",
+    ".py",
+    ".json",
+    ".pyi",
+    ".sql",
+    ".sha256"
+  ],
+  "excluded_dir_names": [
+    ".pytest_cache",
+    "__pycache__"
+  ],
+  "excluded_file_names": [
+    "SNAPSHOT.json",
+    "verify_report.json"
+  ],
+  "file_count": 102,
+  "content_fingerprint": "0f1feecb5b7e6ec83365da88460fcc8482cb65f9e81ce1dd7c47195bca2ebc8c",
+  "verify_report": {
+    "path": "verify_report.json",
+    "sha256": "a0304255bb24deaaa98503e42cef36701c4f535c31ecc687bc0d8453e3fdfcb9",
+    "overall": "PASS",
+    "generated_at": "2026-12-13T14:10:58+08:00"
+  },
+  "entries": [
+    {
+      "path": "FREEZE_PACKAGE.md",
+      "sha256": "5a2644142325d7d17ddab14f6d1021ca7136ef3313d392123740aea3f849865b",
+      "size_bytes": 122679,
+      "mtime_utc": "2026-12-13T06:10:59Z"
+    },
+    {
+      "path": "LANDING.md",
+      "sha256": "eacf9b9cddcb653573d45dbcc0a7208c41c4ef1bf9c0f354be07e7ed2bcf9b95",
+      "size_bytes": 35161,
+      "mtime_utc": "2026-12-13T06:09:53Z"
+    },
+    {
+      "path": "README.md",
+      "sha256": "6de66aa61fbde67c01a18e4d2c70475341be68916de3d64bdd0d70539098c60b",
+      "size_bytes": 2154,
+      "mtime_utc": "2026-12-12T09:56:14Z"
+    },
+    {
+      "path": "README_snapshot.md",
+      "sha256": "7090155f3522f33fbbce7891ce1cca505370b379ca32ccc223384427138fe241",
+      "size_bytes": 12605,
+      "mtime_utc": "2026-12-12T11:45:56Z"
+    },
+    {
+      "path": "README_verify.md",
+      "sha256": "eede6f101becf272437860b59ff50a28d7fe05ef5a98c2aa3c1e4458d356a613",
+      "size_bytes": 37908,
+      "mtime_utc": "2026-12-12T11:56:29Z"
+    },
+    {
+      "path": "bench/README.md",
+      "sha256": "bc9c6a8cac9b3b52e1ed8499f798083bd2fdfea9c7a3be670b61ef8f77fe18d8",
+      "size_bytes": 9411,
+      "mtime_utc": "2026-12-12T08:40:00Z"
+    },
+    {
+      "path": "bench/bench_inputs.json",
+      "sha256": "f0c169d09b3daadaea4c03e4d8a83b418cb781e53d1b9b5983cc9f229bbe0df9",
+      "size_bytes": 14781,
+      "mtime_utc": "2026-12-12T11:12:32Z"
+    },
+    {
+      "path": "bench/bench_policy.py",
+      "sha256": "e7d4aa4be5d28656764591a9c6048b2f54fb5b58b456ea094dbb40582281b941",
+      "size_bytes": 15033,
+      "mtime_utc": "2026-12-12T08:38:01Z"
+    },
+    {
+      "path": "bench/test_bench_contract.py",
+      "sha256": "a7d10316f75bf81dcb88cea4d6ad01aa6883e10ecb7f35e7a3b99e79ec3598b7",
+      "size_bytes": 12718,
+      "mtime_utc": "2026-12-12T08:39:16Z"
+    },
+    {
+      "path": "core/README_cx_o.md",
+      "sha256": "6be2f481e36356251e9cb2216bf2eb4ccb0c66f63bc704b76c11354661ea0b2c",
+      "size_bytes": 20856,
+      "mtime_utc": "2026-12-12T11:27:20Z"
+    },
+    {
+      "path": "core/README_ext.md",
+      "sha256": "df7e47fcea06b2ebc16637dfcb9971189bae11641c7caa6931c7ca20cfcab34f",
+      "size_bytes": 25295,
+      "mtime_utc": "2026-12-12T11:13:47Z"
+    },
+    {
+      "path": "core/canonicalization.md",
+      "sha256": "8a3179bc58989ec3689feaacfeb32d332ceae1ce0a92ec9ece72524585c041ac",
+      "size_bytes": 7363,
+      "mtime_utc": "2026-12-12T09:13:27Z"
+    },
+    {
+      "path": "core/compatibility_matrix.md",
+      "sha256": "79ac5e8e825fca128547dd5b4e4fa74aa621d3f137aecf256f570a347026d2f3",
+      "size_bytes": 12388,
+      "mtime_utc": "2026-12-12T11:00:34Z"
+    },
+    {
+      "path": "core/cx_o_autonomy_motivation_v2.schema.json",
+      "sha256": "6453e278362ad390157ace543b94f7966fcb3e18c64fce30bc22854255e7217f",
+      "size_bytes": 5454,
+      "mtime_utc": "2026-12-12T10:43:34Z"
+    },
+    {
+      "path": "core/cx_o_interface_stub.pyi",
+      "sha256": "208e170bd3621896cd650983af4af3423cc153e29ec064ec594a838ee70285bb",
+      "size_bytes": 3212,
+      "mtime_utc": "2026-12-12T11:27:02Z"
+    },
+    {
+      "path": "core/errors.md",
+      "sha256": "af3950e1eedecfe16515b67c4e408cb5499d6a1874f49be4487bed08add0bb54",
+      "size_bytes": 18105,
+      "mtime_utc": "2026-12-12T11:15:55Z"
+    },
+    {
+      "path": "core/motivation_v2.pyi",
+      "sha256": "06ed9e7e5eec2dc591962431881d5c4b212856e43fea3e84c8cca3c02ac29378",
+      "size_bytes": 11497,
+      "mtime_utc": "2026-12-12T11:13:16Z"
+    },
+    {
+      "path": "core/motivation_v2.schema.json",
+      "sha256": "ce21b3592ee9816827f793e90026267be9ac46559bf3fc5906bd34295182fe45",
+      "size_bytes": 18688,
+      "mtime_utc": "2026-12-13T02:18:59Z"
+    },
+    {
+      "path": "core/motivation_v2_config.schema.json",
+      "sha256": "b028d940a400fb6a1f4e87029b82910f27c94e46cb212d038840350868c84d17",
+      "size_bytes": 8105,
+      "mtime_utc": "2026-12-12T11:15:56Z"
+    },
+    {
+      "path": "core/motivation_v2_ext.schema.json",
+      "sha256": "8b65f1d1b2ea189e160f240d60e2859839eeb9dcb306365967f043c20e2091f8",
+      "size_bytes": 44909,
+      "mtime_utc": "2026-12-13T05:53:27Z"
+    },
+    {
+      "path": "core/needs_catalog.md",
+      "sha256": "c912d620efd67f0afaa3e37d81192005b315f6fee714c17357d45b9d3a7ce952",
+      "size_bytes": 2808,
+      "mtime_utc": "2026-12-12T07:29:18Z"
+    },
+    {
+      "path": "design/t10_vision.md",
+      "sha256": "0a1cba240afb30fcbaebafcb1d536db89449eb004f7569c1374d16b1600492ae",
+      "size_bytes": 28997,
+      "mtime_utc": "2026-12-12T09:27:23Z"
+    },
+    {
+      "path": "design/t10a_calibration_manifest.sample.v4.json",
+      "sha256": "b6db8a5adffb98c1a7ca38aad0bf894c7ea355d9d8b15c7a7fc8ffa97a12b192",
+      "size_bytes": 5644,
+      "mtime_utc": "2026-12-12T11:28:25Z"
+    },
+    {
+      "path": "design/t10a_calibration_manifest.schema.json",
+      "sha256": "ab2d13ec286b2b6d6b1e0af7dc925e78fea8e769b977bb90220de035a8c7f328",
+      "size_bytes": 25205,
+      "mtime_utc": "2026-12-12T11:27:32Z"
+    },
+    {
+      "path": "design/t10a_vision_calibration.md",
+      "sha256": "9b931da427d7aa4ef8aea00eead2a2f7e9e913a3280891de05cfbe532c9d7a37",
+      "size_bytes": 95766,
+      "mtime_utc": "2026-12-12T11:28:14Z"
+    },
+    {
+      "path": "design/t11_provider_entry.md",
+      "sha256": "c8b9bfa5383b6bd446308a538733e1f33dead7b8beb0b658724d6fa204c0e224",
+      "size_bytes": 57191,
+      "mtime_utc": "2026-12-12T09:51:45Z"
+    },
+    {
+      "path": "design/t13_ui_privacy.md",
+      "sha256": "dfdd188b5c06ef569b0f86e20ac7fb87fac095fc665b5d089d5bd73ae145fe51",
+      "size_bytes": 40411,
+      "mtime_utc": "2026-12-12T10:00:22Z"
+    },
+    {
+      "path": "design/t3_event_store.md",
+      "sha256": "c5db70aba850c4873497cb8d12c4634248533c6dd9985c39329ad0982d5f3d55",
+      "size_bytes": 31779,
+      "mtime_utc": "2026-12-12T11:12:36Z"
+    },
+    {
+      "path": "design/t3_event_store.sql",
+      "sha256": "f5bb467ac28a5df891ff543a97f4084638aab18900f399d36753a83408021607",
+      "size_bytes": 13017,
+      "mtime_utc": "2026-12-12T11:12:47Z"
+    },
+    {
+      "path": "design/t4_affect_mapping.md",
+      "sha256": "fa302f533e8d3bbc22b506e63fec55a57893b8ea82517c4728f8c3082e892a37",
+      "size_bytes": 33756,
+      "mtime_utc": "2026-12-12T09:59:59Z"
+    },
+    {
+      "path": "design/t4_mapping_vectors.json",
+      "sha256": "f8e8069a2b119c776347299007662134f82b2d94b232123cd049fc3497ca0fcc",
+      "size_bytes": 38067,
+      "mtime_utc": "2026-12-12T09:07:04Z"
+    },
+    {
+      "path": "design/t5_reducer.md",
+      "sha256": "4d86a59e24bf8dc97b6d03a528fa5e1775ad21ec6ef24b41ff73b7034d95dc3d",
+      "size_bytes": 35920,
+      "mtime_utc": "2026-12-12T10:00:16Z"
+    },
+    {
+      "path": "design/t5_vectors.json",
+      "sha256": "e1c5dff4b519a6192833816f82f772d151dac474ce45fd63104952c491144de7",
+      "size_bytes": 67044,
+      "mtime_utc": "2026-12-12T09:04:12Z"
+    },
+    {
+      "path": "design/t6_jev_questions.md",
+      "sha256": "d1322965256bd4cbdb2c9c8a7df55b1ec7f5f87e13eef1244cf7e7a9aeaf4152",
+      "size_bytes": 56596,
+      "mtime_utc": "2026-12-12T09:53:09Z"
+    },
+    {
+      "path": "design/t6_question_bank.json",
+      "sha256": "bb2951da77933e3b132cb9b7c47a554415108c97da16d8d01ef8679eba491df5",
+      "size_bytes": 43681,
+      "mtime_utc": "2026-12-12T09:49:14Z"
+    },
+    {
+      "path": "design/t7_precheck_service.md",
+      "sha256": "32eead76dbd768d3f733b15c816e669256c2c21371c507b9700ad92dd5c7b941",
+      "size_bytes": 41900,
+      "mtime_utc": "2026-12-12T10:00:39Z"
+    },
+    {
+      "path": "design/t8_arbitration.md",
+      "sha256": "796a07ffcccfea471483014bda34c6329cfca2a1473940ca163ec5429c485e8f",
+      "size_bytes": 70591,
+      "mtime_utc": "2026-12-13T01:44:35Z"
+    },
+    {
+      "path": "design/t9_bind_ack.md",
+      "sha256": "56c0406be73afa06847c1f0277086a9265d54a71825d73126ecb4e66983138c2",
+      "size_bytes": 36852,
+      "mtime_utc": "2026-12-12T09:58:34Z"
+    },
+    {
+      "path": "fixtures/_validator.py",
+      "sha256": "c883d20d378903680ada7bf893907e4301b600b43e1f056420e3dad6822d3c44",
+      "size_bytes": 16320,
+      "mtime_utc": "2026-12-12T10:45:20Z"
+    },
+    {
+      "path": "fixtures/check_root_dispatch.py",
+      "sha256": "835b3fe30fc06683f6e460305a3899b3f96109c5c9a4f77ec855d1eff25f9614",
+      "size_bytes": 4700,
+      "mtime_utc": "2026-12-12T09:23:13Z"
+    },
+    {
+      "path": "fixtures/golden/README.md",
+      "sha256": "b095e8d2234e38accef772177ec1696500e7bb86448f28d415ff53dac1e309ae",
+      "size_bytes": 13649,
+      "mtime_utc": "2026-12-12T11:00:12Z"
+    },
+    {
+      "path": "fixtures/golden/candidate_execution.q36_minimal.json",
+      "sha256": "dc8d9bea071818b9861c932dac1a3949300350233745f40cdeb85c54a2e72630",
+      "size_bytes": 2153,
+      "mtime_utc": "2026-12-12T09:13:08Z"
+    },
+    {
+      "path": "fixtures/golden/candidate_execution.q36_minimal.sha256",
+      "sha256": "914635692548485001a4b4d9f77b9ef0e6c70e48f552b6719372d02b978eb513",
+      "size_bytes": 65,
+      "mtime_utc": "2026-12-12T09:13:08Z"
+    },
+    {
+      "path": "fixtures/golden/candidate_execution.q4_bipolar.json",
+      "sha256": "9eb800f802aa899c8b7e15b63fb8ee5cbfb944f72ff7460642c36c069d41758e",
+      "size_bytes": 2947,
+      "mtime_utc": "2026-12-12T09:13:08Z"
+    },
+    {
+      "path": "fixtures/golden/candidate_execution.q4_bipolar.sha256",
+      "sha256": "79e6fa66b1ea63fd3ce55389b9b753684a985e5726709b687ba9c5e625ba2830",
+      "size_bytes": 65,
+      "mtime_utc": "2026-12-12T09:13:08Z"
+    },
+    {
+      "path": "fixtures/golden/gen_golden.py",
+      "sha256": "1c12fa4368d9da6083d8a8c05a14cf97a825d394040aba8d4f1fbd0f32730a8b",
+      "size_bytes": 21004,
+      "mtime_utc": "2026-12-12T09:12:08Z"
+    },
+    {
+      "path": "fixtures/golden/test_gen_golden.py",
+      "sha256": "2abb0c0a448a020c05ea675db89436d971677d5e6dc8767b6d1e017c1ce55d79",
+      "size_bytes": 14951,
+      "mtime_utc": "2026-12-12T09:12:50Z"
+    },
+    {
+      "path": "fixtures/implemented_limits.json",
+      "sha256": "62bab7cd09fd54cc9c09b6eee6962b7d3df51a04edaca158700ea196fdae3b1c",
+      "size_bytes": 79,
+      "mtime_utc": "2026-12-12T10:42:46Z"
+    },
+    {
+      "path": "fixtures/test_contract_drafts.py",
+      "sha256": "5013644fef56e88ccbad21da39237580af75c05a322e6a06cfec0b1600b46a7e",
+      "size_bytes": 87108,
+      "mtime_utc": "2026-12-13T02:19:56Z"
+    },
+    {
+      "path": "mock/README.md",
+      "sha256": "6694f35986fb7147bd8c4dec00a8120ecfa1e3b370c7548395585243b6000f50",
+      "size_bytes": 5056,
+      "mtime_utc": "2026-12-12T11:14:14Z"
+    },
+    {
+      "path": "mock/provider.py",
+      "sha256": "321c1a66c78c726c0570a683d7fca3f5a11c4a144f08046dd2b31b48f0ae9cda",
+      "size_bytes": 3143,
+      "mtime_utc": "2026-12-12T10:41:55Z"
+    },
+    {
+      "path": "mock/scenarios/README.md",
+      "sha256": "8f84dafa494ed5bb36975175af12a6f903f4ccf8e868b6b5e3088330b1d268bf",
+      "size_bytes": 34308,
+      "mtime_utc": "2026-12-12T11:41:32Z"
+    },
+    {
+      "path": "mock/scenarios/a10.ok.json",
+      "sha256": "6dc99e0bf204e5d35a66d12a46c26cfff6c568d76f82de96b3a9ab269d0d2f90",
+      "size_bytes": 2206,
+      "mtime_utc": "2026-12-12T10:44:43Z"
+    },
+    {
+      "path": "mock/scenarios/a10.tampered.json",
+      "sha256": "df3142196162349ba613249803cd01d2808e590937beb31337c99a2a702e4093",
+      "size_bytes": 2556,
+      "mtime_utc": "2026-12-12T10:44:51Z"
+    },
+    {
+      "path": "mock/scenarios/appraisal.invalid_json.json",
+      "sha256": "4e1da928ab6ec5432c2731f37cf7fcf1be4eb978416453350e22ea3cca9c6da6",
+      "size_bytes": 1417,
+      "mtime_utc": "2026-12-12T07:48:12Z"
+    },
+    {
+      "path": "mock/scenarios/appraisal.timeout.json",
+      "sha256": "f21bc00427727c36b964741bc60f7037c799918c6e33460d56ded22a4d7e29e6",
+      "size_bytes": 1406,
+      "mtime_utc": "2026-12-12T07:48:09Z"
+    },
+    {
+      "path": "mock/scenarios/cx_s.unavailable.json",
+      "sha256": "ae8f44a2cfe899bf12fe519a8dcc5e71412b5c6195f89a92a579054fbd8d4fec",
+      "size_bytes": 573,
+      "mtime_utc": "2026-12-12T07:48:54Z"
+    },
+    {
+      "path": "mock/scenarios/event.duplicate.json",
+      "sha256": "6b1b560f8346c4c92a8c8401c32f3345c8b6e9e5518d68c7aec9a982f1f79f7b",
+      "size_bytes": 1349,
+      "mtime_utc": "2026-12-12T07:47:57Z"
+    },
+    {
+      "path": "mock/scenarios/event.gap.json",
+      "sha256": "8353a5e7d79412492cb35d70b0725f6cf4871b3903b178594a9678f6fe0bed50",
+      "size_bytes": 1615,
+      "mtime_utc": "2026-12-12T11:12:32Z"
+    },
+    {
+      "path": "mock/scenarios/event.seq_conflict.json",
+      "sha256": "e7ec835af9c3d35dc14affec8272b4dc7485c1e525e6ef3ccf5da5a3b311c1f6",
+      "size_bytes": 1311,
+      "mtime_utc": "2026-12-12T07:48:00Z"
+    },
+    {
+      "path": "mock/scenarios/ext/episode.active.json",
+      "sha256": "78811a4adf28c2943f1958123a8b00766eefabd140834051a5721895ec296819",
+      "size_bytes": 1049,
+      "mtime_utc": "2026-12-12T08:30:30Z"
+    },
+    {
+      "path": "mock/scenarios/ext/episode.ended.json",
+      "sha256": "796fbe5aa54d2f259b58f54c04c758202a392733839602151c54129ac7d3ca08",
+      "size_bytes": 1105,
+      "mtime_utc": "2026-12-12T08:30:32Z"
+    },
+    {
+      "path": "mock/scenarios/ext/intent.rejected.json",
+      "sha256": "bdf88f1d4507b2714d13b0e3c58313656c7d6dae46f0d2785638500c595eaa57",
+      "size_bytes": 1089,
+      "mtime_utc": "2026-12-12T08:31:14Z"
+    },
+    {
+      "path": "mock/scenarios/ext/intent.superseded.json",
+      "sha256": "206c5ca3e93701db3fd2e4154016387f560094a84003f43b537f47d6b5b7a743",
+      "size_bytes": 1203,
+      "mtime_utc": "2026-12-12T08:31:16Z"
+    },
+    {
+      "path": "mock/scenarios/ext/needsCatalog.default.json",
+      "sha256": "8829a181b69cf1d8f5039148448562599a71e71a5fa7900bb20abd51f690b23b",
+      "size_bytes": 3445,
+      "mtime_utc": "2026-12-12T08:31:09Z"
+    },
+    {
+      "path": "mock/scenarios/ext/payload.action_result.json",
+      "sha256": "9b3c0397fb511a54333d86fac633b62ae24cb2e4554e20cea864a60309e85764",
+      "size_bytes": 1188,
+      "mtime_utc": "2026-12-12T08:30:52Z"
+    },
+    {
+      "path": "mock/scenarios/ext/payload.appraisal_carriers.json",
+      "sha256": "1a63eb10821de8fbe634eb402b02547bd5126064c1edae5fcd7f3b4b8ddae1e6",
+      "size_bytes": 1743,
+      "mtime_utc": "2026-12-13T02:19:16Z"
+    },
+    {
+      "path": "mock/scenarios/ext/payload.appraisal_created.json",
+      "sha256": "4a8f9c083784bc58d98f8262c44e2b53e599c578b16ada75c289ea7bab8b0060",
+      "size_bytes": 1428,
+      "mtime_utc": "2026-12-12T08:30:54Z"
+    },
+    {
+      "path": "mock/scenarios/ext/payload.calibration_affect.json",
+      "sha256": "077de18335d19d4a6f8c64164ae50e1c97c5e9a86e6d5d0def4de4baf619f6a7",
+      "size_bytes": 1158,
+      "mtime_utc": "2026-12-13T02:19:19Z"
+    },
+    {
+      "path": "mock/scenarios/ext/payload.calibration_manual.json",
+      "sha256": "b0aa00c4414b5f9fc849f531fa6b903d62d2f3291b10a39f96bb6a132128e631",
+      "size_bytes": 1210,
+      "mtime_utc": "2026-12-12T08:30:59Z"
+    },
+    {
+      "path": "mock/scenarios/ext/payload.deletion_tombstone.json",
+      "sha256": "b006dcc8a9647afc0ad5bb43439668d8df17282ef15781449fbc46ed6bb6a08b",
+      "size_bytes": 1393,
+      "mtime_utc": "2026-12-12T08:37:53Z"
+    },
+    {
+      "path": "mock/scenarios/ext/payload.feedback.json",
+      "sha256": "8a19b6c4b55e88a436ff22bf0dfd64fcdf7ba084386333af9bdfdde08ff6b958",
+      "size_bytes": 1073,
+      "mtime_utc": "2026-12-13T02:19:17Z"
+    },
+    {
+      "path": "mock/scenarios/ext/payload.lifecycle.json",
+      "sha256": "51d1d3131e856f2615923e28d6330a0ea51815fdf3a2fc047c42b63f1f423a2d",
+      "size_bytes": 1109,
+      "mtime_utc": "2026-12-12T08:37:48Z"
+    },
+    {
+      "path": "mock/scenarios/ext/payload.observation_asr.json",
+      "sha256": "646acd6443c34fd25b7eb58e60d9a8ca5109266fb5ae71fc67fc4c583c242572",
+      "size_bytes": 1028,
+      "mtime_utc": "2026-12-12T08:30:47Z"
+    },
+    {
+      "path": "mock/scenarios/ext/payload.observation_text.json",
+      "sha256": "1c03cfc149110f8b5fe4e9a3c63d09dc2aea93cf026de35f380d6699f615e835",
+      "size_bytes": 1058,
+      "mtime_utc": "2026-12-12T08:30:45Z"
+    },
+    {
+      "path": "mock/scenarios/ext/payload.observation_visual.json",
+      "sha256": "8df50ceca59de58782c8db2d98f834e46f7590f2724640d828a68391aed1ba28",
+      "size_bytes": 1476,
+      "mtime_utc": "2026-12-12T10:43:48Z"
+    },
+    {
+      "path": "mock/scenarios/ext/precheck.a10_unavailable.json",
+      "sha256": "24baab0409596adbb53646a3bbd93363e9c8e170c0bf01039579c455e97801ca",
+      "size_bytes": 1530,
+      "mtime_utc": "2026-12-12T08:44:57Z"
+    },
+    {
+      "path": "mock/scenarios/ext/precheck.empty_candidates.json",
+      "sha256": "7f861c622ad100a63c0a87f9ffa205917fea8c968925be267be9bed5c1812e1f",
+      "size_bytes": 657,
+      "mtime_utc": "2026-12-12T08:30:38Z"
+    },
+    {
+      "path": "mock/scenarios/ext/validate_ext_scenarios.py",
+      "sha256": "fe7b641e41a8b3a4f3d3447f4924c860e94c44d354ef06ef2d3137d5b75cbd88",
+      "size_bytes": 11421,
+      "mtime_utc": "2026-12-12T10:46:00Z"
+    },
+    {
+      "path": "mock/scenarios/index.json",
+      "sha256": "67cd9e2b0a8d6f4bb3a109a886659c2c7216fabcef1b8babec5f28f246d19bb1",
+      "size_bytes": 8697,
+      "mtime_utc": "2026-12-13T02:19:24Z"
+    },
+    {
+      "path": "mock/scenarios/intent.expired.json",
+      "sha256": "c5cedf22081046d683e000222d8258adde05e72ff41cba6a7b0ccbc68e084c7c",
+      "size_bytes": 598,
+      "mtime_utc": "2026-12-12T07:58:30Z"
+    },
+    {
+      "path": "mock/scenarios/intent.state_stale.json",
+      "sha256": "893e4bc71eb199f95fed584042e644c11d87d0d180cfc9f892ba04e614fd02e9",
+      "size_bytes": 622,
+      "mtime_utc": "2026-12-12T07:48:32Z"
+    },
+    {
+      "path": "mock/scenarios/qwen4.unsupported.json",
+      "sha256": "1633ec7198fae9c80bd06b36063c81cf879f905ea341bcaf774fd017d170957a",
+      "size_bytes": 565,
+      "mtime_utc": "2026-12-12T07:48:57Z"
+    },
+    {
+      "path": "mock/scenarios/steer.applied.json",
+      "sha256": "306a651bd763f4ccafe850f0eafc6737d64ea512bc66e478566ac43843c105a2",
+      "size_bytes": 1189,
+      "mtime_utc": "2026-12-12T07:58:46Z"
+    },
+    {
+      "path": "mock/scenarios/steer.bind_uncertain.json",
+      "sha256": "dde2b2165de9dd8e0458a6ea5e67bc4ba5dc638cde0f125a2fd0133eda10a192",
+      "size_bytes": 1115,
+      "mtime_utc": "2026-12-12T07:48:51Z"
+    },
+    {
+      "path": "mock/scenarios/steer.join_timeout.json",
+      "sha256": "e66f881754b7054bc3a441137990f913a506c1e3121a0d36543aaa5bb7b2d6b6",
+      "size_bytes": 1117,
+      "mtime_utc": "2026-12-12T07:48:48Z"
+    },
+    {
+      "path": "mock/scenarios/validate_scenarios.py",
+      "sha256": "9b192e3e7cd01fe81338f3e1bfd49e8581590de8a9bb84a76a871a545d36ae64",
+      "size_bytes": 16864,
+      "mtime_utc": "2026-12-12T11:13:58Z"
+    },
+    {
+      "path": "mock/scenarios/vision.calibrated.json",
+      "sha256": "e2d9ca16f26407a95be22b8f8030beb434f0b286f6f3a7f5bea7026dcb3c930c",
+      "size_bytes": 1711,
+      "mtime_utc": "2026-12-12T07:58:29Z"
+    },
+    {
+      "path": "mock/scenarios/vision.missing.json",
+      "sha256": "62cb21afb51f1115c46bcb55280d1eedfa70f745dbc136799ac2c07378e3247b",
+      "size_bytes": 557,
+      "mtime_utc": "2026-12-12T07:58:24Z"
+    },
+    {
+      "path": "mock/scenarios/vision.missing_reason.json",
+      "sha256": "a68096ac5c48539e4eba333542d55af314e5c7f208949a36de2ed304f86aecc3",
+      "size_bytes": 1026,
+      "mtime_utc": "2026-12-12T11:13:52Z"
+    },
+    {
+      "path": "mock/scenarios/vision.shadow.json",
+      "sha256": "99ffea198c8f15617e4296aa172b6b9c96314ca0060bb6811fec136a16f2026a",
+      "size_bytes": 658,
+      "mtime_utc": "2026-12-12T07:58:23Z"
+    },
+    {
+      "path": "run_all_contracts.py",
+      "sha256": "5d236c28b63de31ade9fab88e1834af53f4a4e245395b779003fe8daa01afb5a",
+      "size_bytes": 12557,
+      "mtime_utc": "2026-12-12T08:43:33Z"
+    },
+    {
+      "path": "runtime/README.md",
+      "sha256": "00063419d56529f57fc0a8e0fb47585201cc74989aeaee22ac0bc10991d4e72b",
+      "size_bytes": 18105,
+      "mtime_utc": "2026-12-12T09:56:23Z"
+    },
+    {
+      "path": "runtime/engine_timing.schema.json",
+      "sha256": "62cd88c6dfea4cb253c750046f396d55bd7de5111e401f88533b68ff36939340",
+      "size_bytes": 4537,
+      "mtime_utc": "2026-12-12T08:37:02Z"
+    },
+    {
+      "path": "runtime/runtime_fixtures/engine_timing.bind_rejected_after_first_token.json",
+      "sha256": "5914f114ef949ce0cd4c7a7b128aed366a43b78dcdcc7ca73a87cc489a8063ac",
+      "size_bytes": 313,
+      "mtime_utc": "2026-12-12T08:37:37Z"
+    },
+    {
+      "path": "runtime/runtime_fixtures/engine_timing.server_applied.json",
+      "sha256": "c6ba56f27da21dad20dc6d85791107b0efb05582fe6e18a19d7a5de86f51e203",
+      "size_bytes": 280,
+      "mtime_utc": "2026-12-12T08:37:36Z"
+    },
+    {
+      "path": "runtime/runtime_fixtures/validate_runtime_fixtures.py",
+      "sha256": "abaf3f22a34d76e9bbdbe48898a6c884ac145e1f7c03bb3601a738a48d97a20c",
+      "size_bytes": 6418,
+      "mtime_utc": "2026-12-12T08:38:07Z"
+    },
+    {
+      "path": "runtime/runtime_fixtures/visual_handle.ok.json",
+      "sha256": "b38bb132fe777cdbe60300fa337719516798416d396d8787ee32380cc2d535f7",
+      "size_bytes": 495,
+      "mtime_utc": "2026-12-12T09:24:03Z"
+    },
+    {
+      "path": "runtime/vision_protocol.md",
+      "sha256": "723bb50ef69ebd302c880d81b58edf59114e08785218c7d00befdf007f115923",
+      "size_bytes": 33260,
+      "mtime_utc": "2026-12-12T09:27:16Z"
+    },
+    {
+      "path": "runtime/visual_handle.schema.json",
+      "sha256": "a51f0d6a842decfd15ff648b5e896ff8c3a2754162c3c4fc87848fce791f3323",
+      "size_bytes": 4114,
+      "mtime_utc": "2026-12-12T08:37:19Z"
+    },
+    {
+      "path": "snapshot.py",
+      "sha256": "1a38c4ac63d8c9cebf89776fe37efbdec41f22c91c2fa5dc3b29c241dbffb615",
+      "size_bytes": 9672,
+      "mtime_utc": "2026-12-12T09:14:41Z"
+    },
+    {
+      "path": "verify_freeze_package.py",
+      "sha256": "9b9182729b2bb58257faa14263e902ee6f3a1ce1d843df8c653a4bc6465f9e16",
+      "size_bytes": 8804,
+      "mtime_utc": "2026-12-13T02:22:23Z"
+    }
+  ]
+}

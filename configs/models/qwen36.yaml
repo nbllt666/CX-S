@@ -1,0 +1,42 @@
+# Qwen3.6-35B-A3B（tag `qwen3.6:35a3b`）—— Strata `strata-q36 --serve`
+#
+# 参数基线：v4.0 §4.3（Unsloth UD-Q4_K_XL GGUF + GGUF 自带 MTP 块）。
+# 与 vendor 源码核对（`vendor/strata/engine/src/qwen35/q36_engine.cu` 的 serve 参数分支）后的差异：
+#   §4.3 `--expert-cache auto`        → q36 无此参数（专家驻留由 `--expert-vram` / `--expert-slots` / `--hybrid-rows` 决定）
+#   §4.3 `--spec 2`                   → q36 的投机是 `--mtp <drafts>`（`--spec` 不是它的参数；serve 模式下会被忽略并提示）
+#   §4.3 `--vram-reserve-mib 512`     → q36 无此参数（对端显存预留叫 `--peer-reserve-mib`；serve 模式下未知参数只提示不致命）
+#   §4.3 `--gpus 0,1`                 → q36 只接受单值 `--gpu`（由 strata 外层折算成 CUDA_VISIBLE_DEVICES）；
+#                                       双卡 tier 另用 `--peer-device` / `--peer-slots`，以冒烟实测为准
+# `--native` / `--expert-profile` / `--prefill`（= `--chunk`）/ `--max-context` / `--kv` / `--serve` 与 vendor 一致。
+# 路径一律相对仓库根（引擎 cwd = 仓库根），禁止写绝对路径。
+name: qwen36
+tag: qwen3.6:35a3b
+backend: strata
+exe: build/engine/strata-q36
+args:
+  - --native
+  - data/models/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf
+  - --chunk
+  - "4096"
+  - --max-context
+  - "8192"
+  - --kv
+  - int8
+  - --mtp
+  - "2"
+  # GPU0 被 Hyper-V VM 占用；固定 GPU1，专家只驻留 6GiB（其余 RAM/按需）。
+  - --expert-vram
+  - "6"
+  - --serve
+env:
+  CUDA_DEVICE_ORDER: PCI_BUS_ID
+gpu: [1]
+pack_paths:
+  main: data/models/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf
+  expert_profile: data/models/expert-profile-q36.bin
+context_length: 32768
+n_streams: 1
+# 0 = 只记录 p50/p95，不设门槛（v4.0 §1.2）
+ttft_target_ms: 0
+# 引擎 ids in / ids out：messages → ids 的 tokenizer（本地目录，相对路径按仓库根解析）
+tokenizer: data/models/tokenizer_qwen36

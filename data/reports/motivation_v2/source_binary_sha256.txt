@@ -1,0 +1,4 @@
+65acd89efbe5a42c944fca2abe60c9201841bfc7bd2df3e6902c5d88af3feb0e  /mnt/c/CX-S/build/engine/strata-q36
+9ea82d9ef8402af8544f8780208e94eb58cf96b14463b9e4b052fd58fc6d7a0a  /mnt/c/CX-S/vendor/strata/engine/src/qwen35/q36_engine.cu
+246c94dc2cd7f0e9aa6624395c2fb39fa6edfebf9d9daba0e8fd1d9bd9a7afae  /mnt/c/CX-S/vendor/strata/terminal/tools/vision/own/vit_cpu.cpp
+6055e4f22c39287357ca8a473ea6372b5492b218a0a34004af2673e3146d0721  /mnt/c/CX-S/vendor/strata/terminal/tools/vision/own/own_reader.cpp

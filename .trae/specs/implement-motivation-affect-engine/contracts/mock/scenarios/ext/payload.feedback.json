@@ -1,0 +1,37 @@
+{
+  "scenario": "payload.feedback",
+  "input": {
+    "event": {
+      "schema_version": 1,
+      "event_id": "evt-feedback-1",
+      "cxo_agent_id": "agent-default",
+      "session_id": "session-1",
+      "seq": 17,
+      "ts": "2026-12-12T12:03:00Z",
+      "type": "feedback",
+      "privacy_class": "local_metadata",
+      "causation_id": null,
+      "evidence_refs": [{ "kind": "event", "ref": "evt-intent-applied-1", "sha256": null }],
+      "state_version": 20,
+      "payload": {
+        "rating": "too_strong",
+        "intent_id": "intent-7",
+        "intent_version": 3,
+        "episode_id": "episode-1",
+        "reason": "方向强度偏大",
+        "state_version": 20
+      }
+    }
+  },
+  "expected": {
+    "error_code": null,
+    "http_status": 200,
+    "accepted": true,
+    "state_version_advanced_to": 20,
+    "payload_definition": "feedbackPayload（ext）",
+    "event_payload_union_accepts": true,
+    "rating_enum": ["appropriate", "too_strong", "uncomfortable"],
+    "binds_to_concrete_intent_version": true,
+    "does_not_change_state": true
+  }
+}

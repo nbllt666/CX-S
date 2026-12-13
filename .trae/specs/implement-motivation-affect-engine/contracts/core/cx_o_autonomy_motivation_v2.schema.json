@@ -1,0 +1,110 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://cx-s.local/specs/implement-motivation-affect-engine/contracts/core/cx_o_autonomy_motivation_v2.schema.json",
+  "title": "CxoAutonomyMotivationV2Config (draft-v1)",
+  "description": "CX-O 侧 autonomy.motivation_v2 子对象草案。落点：CX-O/public/schema/autonomy_config.schema.json 的 properties.autonomy.properties.motivation_v2（父对象 additionalProperties=false、现有 11 键不动）。9 个共享键以 $ref 指向 motivation_v2_config.schema.json 的同名 property，取值域与默认值只在该文件定义一次，本文件不复写默认值。needs_overrides 与 affect 为 CX-O 侧新增可选节（主 config 无同名键），缺省即不启用。全部键可选。注意：`mode` 只是**配置原档位**，CX-O 必须与 `autonomy.enabled` / `auto_start` 求交（fail-closed、只压不上抬）后，把结果的 `effective_mode` / `mode_cause` 传给 CX-S `AffectPolicy.arbitrate`（形状见 motivation_v2_ext.schema.json#/definitions/effectiveMode，8 组组合见 compatibility_matrix.md §5）；CX-S 侧不重算，也不得接收配置原文 `mode`。",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "mode": {
+      "$ref": "motivation_v2_config.schema.json#/properties/mode"
+    },
+    "prompt_context_enabled": {
+      "$ref": "motivation_v2_config.schema.json#/properties/prompt_context_enabled"
+    },
+    "tts_enabled": {
+      "$ref": "motivation_v2_config.schema.json#/properties/tts_enabled"
+    },
+    "steer_enabled": {
+      "$ref": "motivation_v2_config.schema.json#/properties/steer_enabled"
+    },
+    "visual_influence_enabled": {
+      "$ref": "motivation_v2_config.schema.json#/properties/visual_influence_enabled"
+    },
+    "cx_agent_mapping": {
+      "$ref": "motivation_v2_config.schema.json#/properties/cx_agent_mapping"
+    },
+    "cx_s_base_url": {
+      "$ref": "motivation_v2_config.schema.json#/properties/cx_s_base_url"
+    },
+    "event_retention_days": {
+      "$ref": "motivation_v2_config.schema.json#/properties/event_retention_days"
+    },
+    "deletion_slo_target_s": {
+      "$ref": "motivation_v2_config.schema.json#/properties/deletion_slo_target_s"
+    },
+    "needs_overrides": {
+      "type": "object",
+      "description": "按 need_id 覆盖 needs 目录参数。键必须取自 needDescriptor.need_id 的 8 值枚举；未出现的 need 沿用 needsCatalog 默认（本文件不写第二套默认值）。",
+      "default": {},
+      "propertyNames": {
+        "$ref": "motivation_v2_ext.schema.json#/definitions/needDescriptor/properties/need_id"
+      },
+      "additionalProperties": {
+        "$ref": "#/definitions/needOverride"
+      }
+    },
+    "affect": {
+      "type": "object",
+      "description": "affect 事件与评价开关；整节缺省等价于两个开关均为 false（不产事件、不评价）。",
+      "default": {},
+      "additionalProperties": false,
+      "properties": {
+        "event_emit_enabled": {
+          "type": "boolean",
+          "default": false
+        },
+        "appraisal_enabled": {
+          "type": "boolean",
+          "default": false
+        }
+      }
+    }
+  },
+  "definitions": {
+    "needOverride": {
+      "type": "object",
+      "description": "单个 need 的目录参数覆盖。取值域逐字段 $ref needDescriptor 同名字段（不复制数值）；全部可选且不设默认值，缺省=沿用目录初值。safety 的 homeostasis 两字段在此同样可选，仅当目录侧要求时生效。",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "initial_value": {
+          "$ref": "motivation_v2_ext.schema.json#/definitions/needDescriptor/properties/initial_value"
+        },
+        "min_value": {
+          "$ref": "motivation_v2_ext.schema.json#/definitions/needDescriptor/properties/min_value"
+        },
+        "max_value": {
+          "$ref": "motivation_v2_ext.schema.json#/definitions/needDescriptor/properties/max_value"
+        },
+        "time_evolution_per_hour": {
+          "$ref": "motivation_v2_ext.schema.json#/definitions/needDescriptor/properties/time_evolution_per_hour"
+        },
+        "success_feedback_ratio": {
+          "$ref": "motivation_v2_ext.schema.json#/definitions/needDescriptor/properties/success_feedback_ratio"
+        },
+        "success_feedback_delta": {
+          "$ref": "motivation_v2_ext.schema.json#/definitions/needDescriptor/properties/success_feedback_delta"
+        },
+        "failure_feedback_delta": {
+          "$ref": "motivation_v2_ext.schema.json#/definitions/needDescriptor/properties/failure_feedback_delta"
+        },
+        "manual_offset_max": {
+          "$ref": "motivation_v2_ext.schema.json#/definitions/needDescriptor/properties/manual_offset_max"
+        },
+        "cooldown_s": {
+          "$ref": "motivation_v2_ext.schema.json#/definitions/needDescriptor/properties/cooldown_s"
+        },
+        "max_delta_per_min": {
+          "$ref": "motivation_v2_ext.schema.json#/definitions/needDescriptor/properties/max_delta_per_min"
+        },
+        "homeostasis_target": {
+          "$ref": "motivation_v2_ext.schema.json#/definitions/needDescriptor/properties/homeostasis_target"
+        },
+        "homeostasis_rate_per_hour": {
+          "$ref": "motivation_v2_ext.schema.json#/definitions/needDescriptor/properties/homeostasis_rate_per_hour"
+        }
+      }
+    }
+  }
+}

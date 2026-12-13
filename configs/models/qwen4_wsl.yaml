@@ -1,0 +1,34 @@
+# 本机联调专用：Windows 侧 cx_serve 通过 wsl.exe 拉起 Linux 引擎（GPU1）。
+# 说明：生产部署（CX-O）应直接以 Linux 进程运行 engine + service，此文件只用于本机验证。
+name: qwen4_wsl
+tag: qwen4:35a3b
+backend: strata
+exe: C:\Windows\System32\wsl.exe
+args:
+  - -d
+  - Ubuntu-24.04
+  - -u
+  - root
+  - --
+  - /mnt/c/CX-S/build/engine/strata-q4-lite
+  - --model
+  - data/models/Qwen4-35B-A3B-Balanced.strata
+  - --ple-gguf
+  - data/models/Qwen4-35B-A3B-PLE-Q4.gguf
+  - --gpu
+  - "1"
+  - --steer-vectors
+  - data/generated/demo/steer_vectors.json
+  - --max-context
+  - "2048"
+  - --serve
+env: {}
+gpu: []
+pack_paths:
+  main: data/models/Qwen4-35B-A3B-Balanced.strata
+  ple: data/models/Qwen4-35B-A3B-PLE-Q4.gguf
+  mtp: data/models/Qwen4-35B-A3B-MTP.strata
+context_length: 8192
+n_streams: 4
+ttft_target_ms: 0
+tokenizer: data/models/tokenizer_qwen4/tokenizer-compat

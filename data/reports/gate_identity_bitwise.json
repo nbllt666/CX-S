@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "gate": "A7_identity_bitwise",
+  "model": "qwen3.6:35a3b (UD-Q4_K_XL, /opt/models ext4)",
+  "prompt_tokens": 14,
+  "prompt_ids": [
+    248045,
+    846,
+    198,
+    95826,
+    110827,
+    97431,
+    111522,
+    248046,
+    198,
+    248045,
+    74455,
+    198,
+    248068,
+    198
+  ],
+  "decode_tokens": 8,
+  "generated_ids": [
+    8160,
+    579,
+    264,
+    7047,
+    1817,
+    25,
+    271,
+    16
+  ],
+  "engines": {
+    "pristine": {
+      "path": "/tmp/strata-q36-pristine",
+      "sha256": "3694fa01f7f06e8745d11dc9187af1b3adb589947616cd6aa1f9137a00f646c9",
+      "bytes": 44330720,
+      "source": "vendor/strata @ f73230d (git checkout -f f73230d, engine/src/steer 不存在)"
+    },
+    "patched": {
+      "path": "build/engine/strata-q36",
+      "sha256": "10ffdc087b24b73a96dcacd22230c292735cab9c372abd3d5884605c9b1b0fcf",
+      "source": "vendor/strata HEAD 1c1be79（STEER v1 + 标定探测导出；q36_engine.cu 归一为 LF 后重建）",
+      "bytes": 47388576
+    }
+  },
+  "logits": {
+    "pristine_sha256": "186f75254ac103efb38df60782472cd7a333e716c37d1d88ab204c357c38a57f",
+    "patched_sha256": "186f75254ac103efb38df60782472cd7a333e716c37d1d88ab204c357c38a57f",
+    "bytes_each": 7946240,
+    "bitwise_identical": true
+  },
+  "flags": [
+    "--native /opt/models/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf",
+    "--chunk 2048",
+    "--max-context 2048",
+    "--kv int8",
+    "--mtp 0",
+    "--expert-vram 8",
+    "--tokens <ids>",
+    "--n 8",
+    "--dump-full-logits"
+  ],
+  "verdict": "PASS",
+  "note": "改造版在未下发 STEER 时与 pin 处未改造版逐 bit 相同（同一 GPU、同一确定性执行路径）；改造版在 LF 归一后重建仍字节一致"
+}

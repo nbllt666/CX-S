@@ -1,0 +1,24 @@
+{
+  "fixture_environment": true,
+  "keys": [
+    {
+      "key_id": "fixture-ed25519-t10a-smoke-v1",
+      "key_scope": "test_only",
+      "not_after": "2027-03-12T10:50:30Z",
+      "pubkey_hex": "66949b58c9b415466b4ba5283058e590ed20459d87b8274c645b707c2d8375c1"
+    }
+  ],
+  "note": "fixture 专用注册表，仅含 test_only 公钥；v2 版本登记为 superseded（仍可审计，但不再作为新证据依据）。",
+  "registry_index": {
+    "manifest_version_major_known": [
+      "1"
+    ],
+    "revoked": [],
+    "superseded": {
+      "fixture:cx/visual-calib/q36-native-hf/v0-expanded-v3": "fixture:cx/visual-calib/q36-native-hf/v0-expanded"
+    },
+    "trusted_versions": [
+      "fixture:cx/visual-calib/q36-native-hf/v0-expanded-v3"
+    ]
+  }
+}

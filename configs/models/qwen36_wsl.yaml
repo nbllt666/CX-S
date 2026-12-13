@@ -1,0 +1,67 @@
+# 本机联调专用：Windows 侧 cx_serve 通过 wsl.exe 拉起 Linux 引擎（GPU1）。
+# Qwen3.6：Unsloth UD-Q4_K_XL（含 MTP 块）；22.85GB > 单卡 20GB，
+# 用 --expert-vram 限制专家驻留，其余走 RAM；上下文先取 2048 做冒烟。
+#
+# --native 指向 WSL 内 ext4 副本 /opt/models/，不用 /mnt/c 的 9p 路径：
+# 从 /mnt/c 流式读 22.85GB 会让 wslservice.exe 以 0xc00000fd（STATUS_STACK_OVERFLOW）
+# 崩溃、整机重启（引擎表现为静默退出 / exit 1）。ext4 副本一次复制、之后加载快约 6x：
+#   wsl.exe -d Ubuntu-24.04 -u root -- mkdir -p /opt/models
+#   wsl.exe -d Ubuntu-24.04 -u root -- cp /mnt/c/CX-S/data/models/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf /opt/models/
+# 字节数与 data/models/manifest.json 一致（22,853,663,008 B）。
+#
+# --mtp 0：注入只在 decode（单 token forward）相位生效，MTP 推测解码的 verify 窗口按契约不注入
+# （q36_engine.cu §10 #8：`--mtp 2` 时 steer 请求的 injected_layers 恒为 0，引擎会打一行 stderr 警告）。
+# 要做 steer 联调必须关掉 MTP；只跑非注入 chat 可改回 --mtp 2 换吞吐。
+name: qwen36_wsl
+tag: qwen3.6:35a3b
+backend: strata
+exe: C:\Windows\System32\wsl.exe
+args:
+  - -d
+  - Ubuntu-24.04
+  - -u
+  - root
+  - --
+  - /mnt/c/CX-S/build/engine/strata-q36
+  - --native
+  - /opt/models/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf
+  - --gpu
+  - "1"
+  - --chunk
+  - "2048"
+  - --max-context
+  - "2048"
+  - --kv
+  - int8
+  - --mtp
+  - "0"
+  - --expert-vram
+  - "8"
+  - --steer-vectors
+  - data/generated/directions/serene_20261205193635/steer_vectors.json
+  - --serve
+  # --vision：只是开关，不加载编码器、不读 mmproj（q36_engine.cu）；缺它任何 GENI 直接
+  # ERR "this engine was started without --vision"。mmproj 只传给独立进程 strata-vision。
+  - --vision
+env: {}
+gpu: []
+pack_paths:
+  main: data/models/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf
+context_length: 2048
+n_streams: 1
+ttft_target_ms: 0
+tokenizer: data/models/tokenizer_qwen36
+# 视觉编码器档（T10 装配）：`strata-vision` 独立进程 + SVE 缓存，引擎只带 `--vision` 开关。
+# 缺该段或 enabled=false 时服务照常启动，但带图请求一律 503 main_visual_unavailable
+# （fail-closed，不静默降级为纯文本）。路径相对仓库根；WSL 档由 cx_serve 转 /mnt/c/...。
+# 实测（T2b F1）：startup_ms 14.6–16.3 s（0.9 GB mmproj）与 encode_ms 分计，不得混入 t0～t6。
+vision:
+  enabled: true
+  encoder_path: build/motivation_v2/vision-cpu/bin/strata-vision
+  mmproj_path: data/models/motivation_v2/mmproj-F16.gguf
+  launcher: [wsl.exe, -d, Ubuntu-24.04, -u, root, --]
+  workdir: data/vision_cache
+  max_images: 4
+  ttl_s: 3600
+  threads: 16
+  max_tokens: 300

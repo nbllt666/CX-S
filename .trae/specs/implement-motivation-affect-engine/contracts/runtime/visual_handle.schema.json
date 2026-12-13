@@ -1,0 +1,96 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://cx-s.local/specs/implement-motivation-affect-engine/contracts/runtime/visual_handle.schema.json",
+  "title": "VisualHandle",
+  "description": "draft-v1（T2b 草案，未冻结）。一次图片编码产物（一个 SVE 文件）的身份与元数据。执行侧必须在请求进入引擎前产出本对象；引擎侧只认 sve_path_ref 指向的文件与 engine_img_key。所有数值必须为有限 JSON 数值（禁止 NaN/Infinity，加载时以 parse_constant 抛错）。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "vision_handle",
+    "content_sha256",
+    "engine_img_key",
+    "n_rows",
+    "nx",
+    "ny",
+    "n_embd",
+    "dtype",
+    "sve_path_ref",
+    "created_at",
+    "expires_at",
+    "main_model_consumed_image",
+    "encode_ms"
+  ],
+  "properties": {
+    "vision_handle": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{32}$",
+      "description": "= content_sha256[:32]，32 位小写 hex。SVE 文件名 stem，也是服务侧编码缓存键。禁止使用 embedding 浮点求 hash 派生。"
+    },
+    "content_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "归一化后字节的 sha256，64 位小写 hex。唯一身份；不含原始上传字节（原始字节 sha256 只进审计，不进本契约）。"
+    },
+    "engine_img_key": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{16}$",
+      "description": "= vision_handle[:16]，16 位小写 hex（64 bit），仅用于 GENI/BGENI 顶层 img_keys。引擎以 strtoull(...,16) 读取，必须与 vendor 的 Path(p).stem[:16] 切法一致。"
+    },
+    "n_rows": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "SVE 记录行数 = 该图占用的 image token（<|image_pad|>）个数；必须与提示中展开后的 pad 数一致。"
+    },
+    "nx": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "视觉网格宽（列数）。必须满足 nx * ny == n_rows。"
+    },
+    "ny": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "视觉网格高（行数）。行 i 对应网格 (x=i%nx, y=i/nx)。"
+    },
+    "n_embd": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "行宽（每行 float32 个数），必须等于引擎的 n_embd（当前档 2048）。引擎会校验，不匹配报 bad embeddings file。"
+    },
+    "dtype": {
+      "enum": ["float32"],
+      "description": "SVE 载荷元素类型。当前只有 float32；改为 bf16/fp16 属 MAJOR 变更，必须同步引擎与编码器。"
+    },
+    "sve_path_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512,
+      "pattern": "^\\S+$",
+      "description": "SVE 文件路径（引擎可见的 WSL 路径）。禁止含空格（引擎按空格切分 SVE 路径与 ids，vendor issue #480）。"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "SVE 写入完成时刻，RFC3339（UTC）。"
+    },
+    "expires_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "缓存保留截止时刻，RFC3339（UTC）。必须晚于 created_at；到期后不得再用于新的 GENI，命中即报 vision_handle_expired。"
+    },
+    "main_model_consumed_image": {
+      "type": "boolean",
+      "description": "主视觉链是否真的消费了该图（该 handle 进入了某次 GENI 的 SVE 并完成 build_images）。false 表示仅编码未使用。"
+    },
+    "encode_ms": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 600000,
+      "description": "本次编码耗时（毫秒，有限值）。仅统计真正下发 ENC 的那一次；缓存命中不填 0 而应复用原 handle 的原值。本字段不计入 t0～t6。"
+    }
+  },
+  "x-invariants": [
+    "nx * ny == n_rows（几何自洽；draft-07 无法表达乘法，由执行侧断言）",
+    "created_at < expires_at（RFC3339 解析后比较）",
+    "engine_img_key == vision_handle[:16] 且 vision_handle == content_sha256[:32]"
+  ]
+}

@@ -1,0 +1,9 @@
+===UNSLOTH_CARD===
+===QWEN_LICENSE===
+===SPEED_BF16_RANGE===
+curl: (28) Operation timed out after 32513 milliseconds with 4747283 out of 104857600 bytes received
+url=https://cas-bridge.xethub.hf.co/xet-bridge-us/69df2937a1a44a4df58e0dd5/eeebb9aadd20a0cb42d41e29dd1fac1be360f951a34c15bfc034582be58c8179?Expires=1797062520&Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly9jYXMtYnJpZGdlLnhldGh1Yi5oZi5jby94ZXQtYnJpZGdlLXVzLzY5ZGYyOTM3YTFhNDRhNGRmNThlMGRkNS9lZWViYjlhYWRkMjBhMGNiNDJkNDFlMjlkZDFmYWMxYmUzNjBmOTUxYTM0YzE1YmZjMDM0NTgyYmU1OGM4MTc5KiIsIkNvbmRpdGlvbiI6eyJEYXRlTGVzc1RoYW4iOnsiQVdTOkVwb2NoVGltZSI6MTc5NzA2MjUyMH19fV19&Signature=MEQCIAMeFf8wDJ71tAYsmpBHTI4nYyQeBmK1JgTnEqogH-BrAiA0O1O-sfFrS09fuumPlGjySrSPEo4n2ldhJ3DS%7EkWcyg__&Key-Pair-Id=K3EPXBYC3CKDRZ&response-content-disposition=inline%3B+filename*%3DUTF-8%27%27model-00001-of-00026.safetensors%3B+filename%3D%22model-00001-of-00026.safetensors%22%3B&X-Xet-Cas-Uid=62171e3b6a99db28e0b3159d&xip=tVICCzDxZ5M&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=cas%2F20261212%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261212T070200Z&X-Amz-Expires=3600&X-Amz-SignedHeaders=host&X-Amz-Signature=b2540ed8ee08059e798ffcb3c64739fb664d85541080257b40f889724a892bf9
+http=206
+size=4747283
+speed_Bps=135585
+time=35.013206

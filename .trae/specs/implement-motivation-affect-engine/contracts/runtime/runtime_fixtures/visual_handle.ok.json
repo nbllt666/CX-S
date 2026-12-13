@@ -1,0 +1,15 @@
+{
+  "vision_handle": "9f2c4a1b7d3e5f6081a2b3c4d5e6f708",
+  "content_sha256": "9f2c4a1b7d3e5f6081a2b3c4d5e6f7089a0b1c2d3e4f5061728394a5b6c7d8e0",
+  "engine_img_key": "9f2c4a1b7d3e5f60",
+  "n_rows": 240,
+  "nx": 20,
+  "ny": 12,
+  "n_embd": 2048,
+  "dtype": "float32",
+  "sve_path_ref": "/mnt/c/CX-S/data/vision_cache/9f2c4a1b7d3e5f6081a2b3c4d5e6f708.sve",
+  "created_at": "2026-12-12T08:10:04Z",
+  "expires_at": "2026-12-12T09:10:04Z",
+  "main_model_consumed_image": true,
+  "encode_ms": 1786.0
+}

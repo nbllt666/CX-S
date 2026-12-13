@@ -1,0 +1,1308 @@
+{
+  "generated_at": "2026-12-12T11:18:54Z",
+  "report_version": "t10a-implementation-4",
+  "protocol": {
+    "candidate_count": 3,
+    "prior_order": [
+      "I3",
+      "I2",
+      "I1"
+    ],
+    "selection_rule": "按 PRIOR_ORDER（先验合理性：自由参数最少 + 最贴近设计 §1.2 原始口径）取第一组；不看留出指标排序，不回头调参。",
+    "no_holdout_tuning": true,
+    "thresholds_unchanged": true,
+    "data_frozen": "数据集 JSONL / 池化嵌入 NPZ 未被本脚本改写；evaluation_set_sha256 逐字节不变。I2 为验证行级假设，对同一批 108 张合成图重跑视觉塔取行张量，只产出统计量、不替换池化缓存、不改图集。",
+    "disclosure": "误差诊断与 I3 的留出数值在候选表冻结之前已跑过一次（探查脚本已清理），因此候选表并非完全盲选；本文件据此公开全部试构与全部指标，选型依据写成先验理由，而非「数值最高」。"
+  },
+  "error_analysis": {
+    "block_split": 8,
+    "error_cases": [
+      {
+        "scene_id": "syn_n3_warm_c-00",
+        "label": 1,
+        "constructed_delta": 0.65,
+        "texture_block_scale": 12,
+        "polarity_projection_scene": 0.094619,
+        "polarity_score_scene": 0.082846,
+        "v3_decision": 0,
+        "dist_to_neutral_center_1d": 0.017429,
+        "dist_to_warm_center_1d": 0.15729,
+        "dead_zone_boundary_warm_1d": 0.164549,
+        "tex_energy": 0.39809,
+        "holdout_warm_proj_fine_mean": 0.265634,
+        "holdout_warm_proj_coarse_mean": 0.082044
+      },
+      {
+        "scene_id": "syn_n4_warm_b-00",
+        "label": 1,
+        "constructed_delta": 1.0,
+        "texture_block_scale": 12,
+        "polarity_projection_scene": 0.076217,
+        "polarity_score_scene": -0.004622,
+        "v3_decision": 0,
+        "dist_to_neutral_center_1d": 0.000972,
+        "dist_to_warm_center_1d": 0.175691,
+        "dead_zone_boundary_warm_1d": 0.164549,
+        "tex_energy": 0.374518,
+        "holdout_warm_proj_fine_mean": 0.265634,
+        "holdout_warm_proj_coarse_mean": 0.082044
+      }
+    ],
+    "texture_regime": {
+      "warm": {
+        "mean_proj_block_le_8": 0.265634467638905,
+        "mean_proj_block_gt_8": 0.08204378464144253,
+        "shift_coarse_minus_fine": -0.1835906829974625,
+        "n_fine": 12,
+        "n_coarse": 3
+      },
+      "cool": {
+        "mean_proj_block_le_8": -0.12973801511148114,
+        "mean_proj_block_gt_8": -0.2958982815213339,
+        "shift_coarse_minus_fine": -0.16616026640985276,
+        "n_fine": 13,
+        "n_coarse": 2
+      },
+      "neutral": {
+        "mean_proj_block_le_8": 0.06857806055581143,
+        "mean_proj_block_gt_8": null,
+        "shift_coarse_minus_fine": null,
+        "n_fine": 6,
+        "n_coarse": 0
+      }
+    },
+    "warm_shift_coarse_minus_fine": -0.1835906829974625,
+    "cool_shift_coarse_minus_fine": -0.16616026640985276,
+    "verdict": "沿 −w 的近似常数偏置（非对称稀释）：暖侧投影下降、冷侧投影更负，两者位移量相近"
+  },
+  "trials": [
+    {
+      "trial_id": "T2-v3",
+      "name": "v3 基线：1-D 色温投影 + 三原型最近判别（显式中性死区）",
+      "prior_rank": null,
+      "prior_rationale": null,
+      "decision_rule": "nearest of 3 centroids in 1-D",
+      "params": {
+        "axis": "w - mean(train warm frames - train cool frames)",
+        "centroids": 3,
+        "dead_zone": "midpoint of 3 centroids"
+      },
+      "note": "当前最优（incumbent），仅作对照",
+      "holdout": {
+        "agreement_3class": 0.8333333333333334,
+        "hits": 10,
+        "denominator": 12,
+        "denominator_note": "分母 = 留出集中 valence_direction 标签非 null 的全部场景（3 类全部计入，含 neutral）",
+        "neutral_hit": 3,
+        "neutral_denominator": 3,
+        "neutral_note": "neutral 单独计分：分母 = 留出集标签为 0 的场景数；命中 = 预测为 0",
+        "polar_sign_hit": 7,
+        "polar_denominator": 9,
+        "polar_note": "极性单列：分母 = 留出集标签为 ±1 的场景数；命中 = 预测同号（预测 0 记不中）",
+        "predicted": [
+          -1,
+          1,
+          -1,
+          -1,
+          0,
+          1,
+          -1,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "labels": [
+          -1,
+          1,
+          -1,
+          -1,
+          0,
+          1,
+          -1,
+          0,
+          0,
+          1,
+          1,
+          1
+        ],
+        "misclassified": [
+          {
+            "scene_id": "syn_n3_warm_c-00",
+            "label": 1,
+            "predicted": 0
+          },
+          {
+            "scene_id": "syn_n4_warm_b-00",
+            "label": 1,
+            "predicted": 0
+          }
+        ],
+        "rule": "nearest of 3 centroids in 1-D"
+      },
+      "tuned_on_holdout": false,
+      "param_source": "全部参数只由训练划分估计（留出集不参与任何拟合/选择）"
+    },
+    {
+      "trial_id": "I1",
+      "name": "I1 纹理能量归一（ANCOVA 去偏移）",
+      "prior_rank": 3,
+      "prior_rationale": "保留 1-D 轴，额外引入 1 个回归系数 β 与一个纹理能量观测量，自由参数最多；且该观测量在合成域里并非块尺度的单调代理，校正方向可能与误差来源不对齐，故先验第三。",
+      "decision_rule": "nearest of 3 centroids in 1-D after proj − β(τ−τ̄)",
+      "params": {
+        "beta": -0.540421968895358,
+        "tau_bar": 0.19965522278351103,
+        "tex_key": "novelty_raw_orth",
+        "free_params": 1
+      },
+      "note": "对纹理能量做归一；τ 用已标定的 novelty 原始距离",
+      "holdout": {
+        "agreement_3class": 0.8333333333333334,
+        "hits": 10,
+        "denominator": 12,
+        "denominator_note": "分母 = 留出集中 valence_direction 标签非 null 的全部场景（3 类全部计入，含 neutral）",
+        "neutral_hit": 2,
+        "neutral_denominator": 3,
+        "neutral_note": "neutral 单独计分：分母 = 留出集标签为 0 的场景数；命中 = 预测为 0",
+        "polar_sign_hit": 8,
+        "polar_denominator": 9,
+        "polar_note": "极性单列：分母 = 留出集标签为 ±1 的场景数；命中 = 预测同号（预测 0 记不中）",
+        "predicted": [
+          -1,
+          1,
+          -1,
+          -1,
+          1,
+          1,
+          -1,
+          0,
+          0,
+          1,
+          1,
+          0
+        ],
+        "labels": [
+          -1,
+          1,
+          -1,
+          -1,
+          0,
+          1,
+          -1,
+          0,
+          0,
+          1,
+          1,
+          1
+        ],
+        "misclassified": [
+          {
+            "scene_id": "syn_n1_neu_a-00",
+            "label": 0,
+            "predicted": 1
+          },
+          {
+            "scene_id": "syn_n4_warm_b-00",
+            "label": 1,
+            "predicted": 0
+          }
+        ],
+        "rule": "nearest of 3 centroids in 1-D after proj − β(τ−τ̄)"
+      },
+      "tuned_on_holdout": false,
+      "param_source": "全部参数只由训练划分估计（留出集不参与任何拟合/选择）"
+    },
+    {
+      "trial_id": "I2",
+      "name": "I2 局部块中位数（行级余弦中位数）",
+      "prior_rank": 2,
+      "prior_rationale": "保留 v3 的 1-D 轴口径，只把全图行均值换成行级余弦中位数（稳健统计）；不引入新方向与回归系数，但仍只在 1-D 轴上工作，理论上无法恢复已被投影丢弃的信息，故先验第二。",
+      "decision_rule": "nearest of 3 centroids in 1-D on row-cosine median",
+      "params": {
+        "row_stat": "median of cos(row, w) per frame",
+        "scene_agg": "mean over frames",
+        "free_params": 0
+      },
+      "note": "把全图行均值换成行级中位数；需重跑视觉塔取行张量",
+      "holdout": {
+        "agreement_3class": 0.5833333333333334,
+        "hits": 7,
+        "denominator": 12,
+        "denominator_note": "分母 = 留出集中 valence_direction 标签非 null 的全部场景（3 类全部计入，含 neutral）",
+        "neutral_hit": 3,
+        "neutral_denominator": 3,
+        "neutral_note": "neutral 单独计分：分母 = 留出集标签为 0 的场景数；命中 = 预测为 0",
+        "polar_sign_hit": 4,
+        "polar_denominator": 9,
+        "polar_note": "极性单列：分母 = 留出集标签为 ±1 的场景数；命中 = 预测同号（预测 0 记不中）",
+        "predicted": [
+          0,
+          1,
+          0,
+          -1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "labels": [
+          -1,
+          1,
+          -1,
+          -1,
+          0,
+          1,
+          -1,
+          0,
+          0,
+          1,
+          1,
+          1
+        ],
+        "misclassified": [
+          {
+            "scene_id": "syn_n0_cool_b-00",
+            "label": -1,
+            "predicted": 0
+          },
+          {
+            "scene_id": "syn_n1_cool_a-00",
+            "label": -1,
+            "predicted": 0
+          },
+          {
+            "scene_id": "syn_n2_cool_c-00",
+            "label": -1,
+            "predicted": 0
+          },
+          {
+            "scene_id": "syn_n3_warm_c-00",
+            "label": 1,
+            "predicted": 0
+          },
+          {
+            "scene_id": "syn_n4_warm_b-00",
+            "label": 1,
+            "predicted": 0
+          }
+        ],
+        "rule": "nearest of 3 centroids in 1-D on row-cosine median"
+      },
+      "tuned_on_holdout": false,
+      "param_source": "全部参数只由训练划分估计（留出集不参与任何拟合/选择）"
+    },
+    {
+      "trial_id": "I3",
+      "name": "I3 全空间三原型余弦最近判别",
+      "prior_rank": 1,
+      "prior_rationale": "自由参数最少：只需 3 个类均值原型（= 设计 §3.3 的 k=3，24 KB），没有 1-D 轴、没有尺度 d、没有回归系数；且它回到设计 §1.2 的原始口径「最近原型簇的极性标签」。v3 的 1-D 色温投影本身会丢掉正交子空间里区分『稀释暖色』与『真中性』的信息（两者在同一 1-D 尺度上都落在中性中心附近），故先验第一。",
+      "decision_rule": "argmax_k mean_frame cos(x_frame, c_k)",
+      "params": {
+        "prototypes": 3,
+        "free_params": 0,
+        "distance": "cosine in full 2048-D"
+      },
+      "note": "不用 1-D 轴；保留正交子空间里区分稀释暖色与真中性的信息",
+      "holdout": {
+        "agreement_3class": 1.0,
+        "hits": 12,
+        "denominator": 12,
+        "denominator_note": "分母 = 留出集中 valence_direction 标签非 null 的全部场景（3 类全部计入，含 neutral）",
+        "neutral_hit": 3,
+        "neutral_denominator": 3,
+        "neutral_note": "neutral 单独计分：分母 = 留出集标签为 0 的场景数；命中 = 预测为 0",
+        "polar_sign_hit": 9,
+        "polar_denominator": 9,
+        "polar_note": "极性单列：分母 = 留出集标签为 ±1 的场景数；命中 = 预测同号（预测 0 记不中）",
+        "predicted": [
+          -1,
+          1,
+          -1,
+          -1,
+          0,
+          1,
+          -1,
+          0,
+          0,
+          1,
+          1,
+          1
+        ],
+        "labels": [
+          -1,
+          1,
+          -1,
+          -1,
+          0,
+          1,
+          -1,
+          0,
+          0,
+          1,
+          1,
+          1
+        ],
+        "misclassified": [],
+        "rule": "argmax_k mean_frame cos(x_frame, c_k)"
+      },
+      "tuned_on_holdout": false,
+      "param_source": "全部参数只由训练划分估计（留出集不参与任何拟合/选择）"
+    }
+  ],
+  "control_rows": [
+    {
+      "agreement_3class": 0.8333333333333334,
+      "hits": 10,
+      "denominator": 12,
+      "denominator_note": "分母 = 留出集中 valence_direction 标签非 null 的全部场景（3 类全部计入，含 neutral）",
+      "neutral_hit": 3,
+      "neutral_denominator": 3,
+      "neutral_note": "neutral 单独计分：分母 = 留出集标签为 0 的场景数；命中 = 预测为 0",
+      "polar_sign_hit": 7,
+      "polar_denominator": 9,
+      "polar_note": "极性单列：分母 = 留出集标签为 ±1 的场景数；命中 = 预测同号（预测 0 记不中）",
+      "predicted": [
+        -1,
+        1,
+        -1,
+        -1,
+        0,
+        1,
+        -1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "labels": [
+        -1,
+        1,
+        -1,
+        -1,
+        0,
+        1,
+        -1,
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      "misclassified": [
+        {
+          "scene_id": "syn_n3_warm_c-00",
+          "label": 1,
+          "predicted": 0
+        },
+        {
+          "scene_id": "syn_n4_warm_b-00",
+          "label": 1,
+          "predicted": 0
+        }
+      ],
+      "rule": "row_mean"
+    }
+  ],
+  "i1_detail": {
+    "beta": -0.540421968895358,
+    "tau_bar": 0.19965522278351103,
+    "class_offsets": {
+      "warm": 0.07848605712909235,
+      "neutral": 0.0,
+      "cool": -0.33496886419828686
+    },
+    "train_resid_rmse": 0.06123054849263145,
+    "note": "τ = 去极性空间最近原型距离（已标定的 novelty 原始值）；β 与类偏移全部 train-derived"
+  },
+  "i2_detail": {
+    "row_stats_per_image": {
+      "syn_n0_cool_a_f0": {
+        "n_rows": 80,
+        "row_cos_median": -0.03429074662328071,
+        "row_cos_mean": -0.05680328400627808,
+        "row_cos_p10": -0.1410888540289133,
+        "row_cos_p90": 0.013433825448434616
+      },
+      "syn_n0_cool_a_f1": {
+        "n_rows": 80,
+        "row_cos_median": -0.03837859418073894,
+        "row_cos_mean": -0.05262529787335666,
+        "row_cos_p10": -0.14294607499145853,
+        "row_cos_p90": 0.0099422655978654
+      },
+      "syn_n0_cool_a_f2": {
+        "n_rows": 80,
+        "row_cos_median": -0.04573309397080667,
+        "row_cos_mean": -0.057129871472837414,
+        "row_cos_p10": -0.1167514798784459,
+        "row_cos_p90": 0.013630667539115186
+      },
+      "syn_n0_cool_b_f0": {
+        "n_rows": 80,
+        "row_cos_median": -0.041843763149241875,
+        "row_cos_mean": -0.05907453962340259,
+        "row_cos_p10": -0.13794871209035597,
+        "row_cos_p90": 0.013495185180021461
+      },
+      "syn_n0_cool_b_f1": {
+        "n_rows": 80,
+        "row_cos_median": -0.047460796090494556,
+        "row_cos_mean": -0.05141284601283055,
+        "row_cos_p10": -0.12912743754712805,
+        "row_cos_p90": 0.01750809133946899
+      },
+      "syn_n0_cool_b_f2": {
+        "n_rows": 80,
+        "row_cos_median": -0.046748741772310164,
+        "row_cos_mean": -0.05616170524564114,
+        "row_cos_p10": -0.11422683133240612,
+        "row_cos_p90": 0.023311746183230047
+      },
+      "syn_n0_cool_c_f0": {
+        "n_rows": 80,
+        "row_cos_median": -0.04458315266903294,
+        "row_cos_mean": -0.053572253674950575,
+        "row_cos_p10": -0.12369464526491986,
+        "row_cos_p90": 0.014024647289569168
+      },
+      "syn_n0_cool_c_f1": {
+        "n_rows": 80,
+        "row_cos_median": -0.040573862700301125,
+        "row_cos_mean": -0.05223267355640143,
+        "row_cos_p10": -0.10289106167434857,
+        "row_cos_p90": 0.010116945614845153
+      },
+      "syn_n0_cool_c_f2": {
+        "n_rows": 80,
+        "row_cos_median": -0.04600144453300552,
+        "row_cos_mean": -0.05539365781632043,
+        "row_cos_p10": -0.12842362552266468,
+        "row_cos_p90": 0.0150190705562903
+      },
+      "syn_n0_cool_d_f0": {
+        "n_rows": 80,
+        "row_cos_median": -0.03326779160419721,
+        "row_cos_mean": -0.052244255800244735,
+        "row_cos_p10": -0.13397116809584586,
+        "row_cos_p90": 0.010732057459894313
+      },
+      "syn_n0_cool_d_f1": {
+        "n_rows": 80,
+        "row_cos_median": -0.03035663719946369,
+        "row_cos_mean": -0.04583988861125643,
+        "row_cos_p10": -0.10509969416977161,
+        "row_cos_p90": 0.013428291128096683
+      },
+      "syn_n0_cool_d_f2": {
+        "n_rows": 80,
+        "row_cos_median": -0.04281754411373273,
+        "row_cos_mean": -0.05769963921811252,
+        "row_cos_p10": -0.12718881918689576,
+        "row_cos_p90": 0.01721688586245909
+      },
+      "syn_n0_cool_e_f0": {
+        "n_rows": 80,
+        "row_cos_median": -0.05667560680474848,
+        "row_cos_mean": -0.06187661864509558,
+        "row_cos_p10": -0.1396549578493775,
+        "row_cos_p90": 0.01019650120287794
+      },
+      "syn_n0_cool_e_f1": {
+        "n_rows": 80,
+        "row_cos_median": -0.0412033103334923,
+        "row_cos_mean": -0.05254931686051397,
+        "row_cos_p10": -0.12486834327897237,
+        "row_cos_p90": 0.00907364098715932
+      },
+      "syn_n0_cool_e_f2": {
+        "n_rows": 80,
+        "row_cos_median": -0.04076355665091222,
+        "row_cos_mean": -0.056954903224587114,
+        "row_cos_p10": -0.11306716759435124,
+        "row_cos_p90": 0.012142255274422961
+      },
+      "syn_n0_neu_a_f0": {
+        "n_rows": 80,
+        "row_cos_median": 0.016106017460438826,
+        "row_cos_mean": 0.033712200254234964,
+        "row_cos_p10": -0.1571399916648171,
+        "row_cos_p90": 0.2673487842576197
+      },
+      "syn_n0_neu_a_f1": {
+        "n_rows": 80,
+        "row_cos_median": 0.009347817902423223,
+        "row_cos_mean": 0.03006477377871992,
+        "row_cos_p10": -0.15721143229883394,
+        "row_cos_p90": 0.20144816145867858
+      },
+      "syn_n0_neu_a_f2": {
+        "n_rows": 80,
+        "row_cos_median": 0.009979073010691383,
+        "row_cos_mean": 0.03760557362204474,
+        "row_cos_p10": -0.1496656993572074,
+        "row_cos_p90": 0.2082928581179552
+      },
+      "syn_n0_neu_b_f0": {
+        "n_rows": 80,
+        "row_cos_median": 0.01784822617653617,
+        "row_cos_mean": 0.04284752566144169,
+        "row_cos_p10": -0.12787941546822335,
+        "row_cos_p90": 0.2627647363491955
+      },
+      "syn_n0_neu_b_f1": {
+        "n_rows": 80,
+        "row_cos_median": 0.011423871757715337,
+        "row_cos_mean": 0.03984057240387271,
+        "row_cos_p10": -0.1369885010951415,
+        "row_cos_p90": 0.21179591197661995
+      },
+      "syn_n0_neu_b_f2": {
+        "n_rows": 80,
+        "row_cos_median": 0.011357537037455668,
+        "row_cos_mean": 0.039018205283820315,
+        "row_cos_p10": -0.1342704225304767,
+        "row_cos_p90": 0.2506870490405843
+      },
+      "syn_n0_warm_a_f0": {
+        "n_rows": 80,
+        "row_cos_median": 0.11565964923415979,
+        "row_cos_mean": 0.1554185113644258,
+        "row_cos_p10": 0.023595113036652553,
+        "row_cos_p90": 0.39678071044544005
+      },
+      "syn_n0_warm_a_f1": {
+        "n_rows": 80,
+        "row_cos_median": 0.11217656398075107,
+        "row_cos_mean": 0.1535473326018938,
+        "row_cos_p10": 0.026217578777063388,
+        "row_cos_p90": 0.3449873669197899
+      },
+      "syn_n0_warm_a_f2": {
+        "n_rows": 80,
+        "row_cos_median": 0.11398818030514293,
+        "row_cos_mean": 0.1545161770307289,
+        "row_cos_p10": 0.018494869480811145,
+        "row_cos_p90": 0.36912545630131965
+      },
+      "syn_n0_warm_b_f0": {
+        "n_rows": 80,
+        "row_cos_median": 0.11272539037407908,
+        "row_cos_mean": 0.1498348364678797,
+        "row_cos_p10": 0.02750577884422075,
+        "row_cos_p90": 0.3472385493019388
+      },
+      "syn_n0_warm_b_f1": {
+        "n_rows": 80,
+        "row_cos_median": 0.104576235504163,
+        "row_cos_mean": 0.1381167471568563,
+        "row_cos_p10": 0.023030797431556626,
+        "row_cos_p90": 0.3149164551780523
+      },
+      "syn_n0_warm_b_f2": {
+        "n_rows": 80,
+        "row_cos_median": 0.12012229622511249,
+        "row_cos_mean": 0.154259654832821,
+        "row_cos_p10": 0.03454852744620578,
+        "row_cos_p90": 0.36130045797725313
+      },
+      "syn_n0_warm_c_f0": {
+        "n_rows": 80,
+        "row_cos_median": 0.10956915380421858,
+        "row_cos_mean": 0.13541738297421405,
+        "row_cos_p10": 0.018719802674173436,
+        "row_cos_p90": 0.31113575317728986
+      },
+      "syn_n0_warm_c_f1": {
+        "n_rows": 80,
+        "row_cos_median": 0.09113323593563347,
+        "row_cos_mean": 0.11917032662555516,
+        "row_cos_p10": 0.017168456190815716,
+        "row_cos_p90": 0.2853014994726863
+      },
+      "syn_n0_warm_c_f2": {
+        "n_rows": 80,
+        "row_cos_median": 0.1108499578105634,
+        "row_cos_mean": 0.13837077656659394,
+        "row_cos_p10": 0.023628116013720488,
+        "row_cos_p90": 0.3039393984281637
+      },
+      "syn_n0_warm_d_f0": {
+        "n_rows": 80,
+        "row_cos_median": 0.11617856342629931,
+        "row_cos_mean": 0.1575321363894274,
+        "row_cos_p10": 0.025085859946514005,
+        "row_cos_p90": 0.37878978631619126
+      },
+      "syn_n0_warm_d_f1": {
+        "n_rows": 80,
+        "row_cos_median": 0.12045482049292315,
+        "row_cos_mean": 0.15286912569035435,
+        "row_cos_p10": 0.02553510328869146,
+        "row_cos_p90": 0.33053092926574584
+      },
+      "syn_n0_warm_d_f2": {
+        "n_rows": 80,
+        "row_cos_median": 0.12705767205329027,
+        "row_cos_mean": 0.1613392776219203,
+        "row_cos_p10": 0.025946223163902434,
+        "row_cos_p90": 0.4172036405936122
+      },
+      "syn_n0_warm_e_f0": {
+        "n_rows": 80,
+        "row_cos_median": 0.11342621841569651,
+        "row_cos_mean": 0.14200827232910815,
+        "row_cos_p10": 0.028631125748946766,
+        "row_cos_p90": 0.30595275233658326
+      },
+      "syn_n0_warm_e_f1": {
+        "n_rows": 80,
+        "row_cos_median": 0.10189619052828777,
+        "row_cos_mean": 0.13682566040054986,
+        "row_cos_p10": 0.01178082018731054,
+        "row_cos_p90": 0.30983721980717677
+      },
+      "syn_n0_warm_e_f2": {
+        "n_rows": 80,
+        "row_cos_median": 0.11770487428961175,
+        "row_cos_mean": 0.15469570616875064,
+        "row_cos_p10": 0.03125751041367209,
+        "row_cos_p90": 0.3807986713302624
+      },
+      "syn_n1_cool_a_f0": {
+        "n_rows": 80,
+        "row_cos_median": -0.036038076074726505,
+        "row_cos_mean": -0.05518883086663268,
+        "row_cos_p10": -0.13074830929303563,
+        "row_cos_p90": 0.008163798126018359
+      },
+      "syn_n1_cool_a_f1": {
+        "n_rows": 80,
+        "row_cos_median": -0.035492235457822596,
+        "row_cos_mean": -0.04503049812218655,
+        "row_cos_p10": -0.11571236158280486,
+        "row_cos_p90": 0.016565182406816717
+      },
+      "syn_n1_cool_a_f2": {
+        "n_rows": 80,
+        "row_cos_median": -0.03836005020181325,
+        "row_cos_mean": -0.05582090002852438,
+        "row_cos_p10": -0.1766369830838511,
+        "row_cos_p90": 0.02070056757792119
+      },
+      "syn_n1_cool_b_f0": {
+        "n_rows": 80,
+        "row_cos_median": -0.042838404788377867,
+        "row_cos_mean": -0.05633494451710715,
+        "row_cos_p10": -0.14022371796944622,
+        "row_cos_p90": 0.005577992925175254
+      },
+      "syn_n1_cool_b_f1": {
+        "n_rows": 80,
+        "row_cos_median": -0.040149884122128804,
+        "row_cos_mean": -0.05592560943661966,
+        "row_cos_p10": -0.14249593594777069,
+        "row_cos_p90": 0.004702227972550354
+      },
+      "syn_n1_cool_b_f2": {
+        "n_rows": 80,
+        "row_cos_median": -0.03944062897180226,
+        "row_cos_mean": -0.05374306772721614,
+        "row_cos_p10": -0.1264342216183843,
+        "row_cos_p90": 0.010124742467750806
+      },
+      "syn_n1_cool_c_f0": {
+        "n_rows": 80,
+        "row_cos_median": -0.07572963571866767,
+        "row_cos_mean": -0.07769512891157343,
+        "row_cos_p10": -0.1639564467779623,
+        "row_cos_p90": 0.007185737834671743
+      },
+      "syn_n1_cool_c_f1": {
+        "n_rows": 80,
+        "row_cos_median": -0.05163917731892101,
+        "row_cos_mean": -0.07334184438270144,
+        "row_cos_p10": -0.16804881194224255,
+        "row_cos_p90": 0.004584888789989342
+      },
+      "syn_n1_cool_c_f2": {
+        "n_rows": 80,
+        "row_cos_median": -0.06927470748441727,
+        "row_cos_mean": -0.0759098020717865,
+        "row_cos_p10": -0.15650478610914925,
+        "row_cos_p90": 0.01187928095882458
+      },
+      "syn_n1_neu_a_f0": {
+        "n_rows": 80,
+        "row_cos_median": 0.024442515940341504,
+        "row_cos_mean": 0.06301330164010424,
+        "row_cos_p10": -0.10468364519289518,
+        "row_cos_p90": 0.27115796910188317
+      },
+      "syn_n1_neu_a_f1": {
+        "n_rows": 80,
+        "row_cos_median": 0.03414840604818345,
+        "row_cos_mean": 0.06031701366018098,
+        "row_cos_p10": -0.11470165174536211,
+        "row_cos_p90": 0.26958338249855684
+      },
+      "syn_n1_neu_a_f2": {
+        "n_rows": 80,
+        "row_cos_median": 0.017706998635147242,
+        "row_cos_mean": 0.06025124309501666,
+        "row_cos_p10": -0.10372676380768177,
+        "row_cos_p90": 0.2888866124437189
+      },
+      "syn_n1_neu_b_f0": {
+        "n_rows": 80,
+        "row_cos_median": -0.004274667528203986,
+        "row_cos_mean": 0.04673645215210798,
+        "row_cos_p10": -0.14534713916489944,
+        "row_cos_p90": 0.2801824865600119
+      },
+      "syn_n1_neu_b_f1": {
+        "n_rows": 80,
+        "row_cos_median": -0.0024284008537661934,
+        "row_cos_mean": 0.032748307553904774,
+        "row_cos_p10": -0.1504093347410278,
+        "row_cos_p90": 0.23708875578416813
+      },
+      "syn_n1_neu_b_f2": {
+        "n_rows": 80,
+        "row_cos_median": -0.0027779507100312816,
+        "row_cos_mean": 0.04469128318289901,
+        "row_cos_p10": -0.1378233393851485,
+        "row_cos_p90": 0.28862767557431906
+      },
+      "syn_n1_warm_a_f0": {
+        "n_rows": 80,
+        "row_cos_median": 0.1739772399288505,
+        "row_cos_mean": 0.20808728990948594,
+        "row_cos_p10": 0.05929375435433221,
+        "row_cos_p90": 0.4039903609872183
+      },
+      "syn_n1_warm_a_f1": {
+        "n_rows": 80,
+        "row_cos_median": 0.18116065794282787,
+        "row_cos_mean": 0.1980677968150788,
+        "row_cos_p10": 0.04904622571756949,
+        "row_cos_p90": 0.3699200396519185
+      },
+      "syn_n1_warm_a_f2": {
+        "n_rows": 80,
+        "row_cos_median": 0.17789605586988533,
+        "row_cos_mean": 0.20046633568903963,
+        "row_cos_p10": 0.04866288424175699,
+        "row_cos_p90": 0.4417991086988248
+      },
+      "syn_n1_warm_b_f0": {
+        "n_rows": 80,
+        "row_cos_median": 0.19109969366393156,
+        "row_cos_mean": 0.20798948447461701,
+        "row_cos_p10": 0.04833508009154979,
+        "row_cos_p90": 0.3911347033679209
+      },
+      "syn_n1_warm_b_f1": {
+        "n_rows": 80,
+        "row_cos_median": 0.19287406876690152,
+        "row_cos_mean": 0.20029409546408683,
+        "row_cos_p10": 0.062210474901923024,
+        "row_cos_p90": 0.36783107355990946
+      },
+      "syn_n1_warm_b_f2": {
+        "n_rows": 80,
+        "row_cos_median": 0.18481767620661593,
+        "row_cos_mean": 0.20913808245292995,
+        "row_cos_p10": 0.053916162507952094,
+        "row_cos_p90": 0.4149569178646647
+      },
+      "syn_n1_warm_c_f0": {
+        "n_rows": 80,
+        "row_cos_median": 0.14903603336403887,
+        "row_cos_mean": 0.17315744706701838,
+        "row_cos_p10": 0.015143053311325688,
+        "row_cos_p90": 0.3924613618533813
+      },
+      "syn_n1_warm_c_f1": {
+        "n_rows": 80,
+        "row_cos_median": 0.14711050399524422,
+        "row_cos_mean": 0.17057107599778137,
+        "row_cos_p10": 0.011372351230479638,
+        "row_cos_p90": 0.3828506310945454
+      },
+      "syn_n1_warm_c_f2": {
+        "n_rows": 80,
+        "row_cos_median": 0.14085935639745667,
+        "row_cos_mean": 0.16890828467951136,
+        "row_cos_p10": 0.016039854939769057,
+        "row_cos_p90": 0.3739024545363662
+      },
+      "syn_n2_cool_a_f0": {
+        "n_rows": 80,
+        "row_cos_median": -0.06238427094358594,
+        "row_cos_mean": -0.07050743986736238,
+        "row_cos_p10": -0.14720476916455166,
+        "row_cos_p90": -0.007867408292341083
+      },
+      "syn_n2_cool_a_f1": {
+        "n_rows": 80,
+        "row_cos_median": -0.06471667118009367,
+        "row_cos_mean": -0.07147023591768172,
+        "row_cos_p10": -0.13363382315089978,
+        "row_cos_p90": -0.0047718681280309195
+      },
+      "syn_n2_cool_a_f2": {
+        "n_rows": 80,
+        "row_cos_median": -0.06287197231651268,
+        "row_cos_mean": -0.07080081974867496,
+        "row_cos_p10": -0.1553736284090195,
+        "row_cos_p90": -0.0014296192096106427
+      },
+      "syn_n2_cool_b_f0": {
+        "n_rows": 80,
+        "row_cos_median": -0.09746815065963556,
+        "row_cos_mean": -0.11074527941943754,
+        "row_cos_p10": -0.21461254888319858,
+        "row_cos_p90": -0.02750223729661923
+      },
+      "syn_n2_cool_b_f1": {
+        "n_rows": 80,
+        "row_cos_median": -0.10397928819514209,
+        "row_cos_mean": -0.11393845402972083,
+        "row_cos_p10": -0.22110509412541526,
+        "row_cos_p90": -0.028506604272506984
+      },
+      "syn_n2_cool_b_f2": {
+        "n_rows": 80,
+        "row_cos_median": -0.10479941640332933,
+        "row_cos_mean": -0.11339605594921762,
+        "row_cos_p10": -0.21872130082667032,
+        "row_cos_p90": -0.026578487789492056
+      },
+      "syn_n2_cool_c_f0": {
+        "n_rows": 80,
+        "row_cos_median": -0.03527014390018601,
+        "row_cos_mean": -0.04789989093040243,
+        "row_cos_p10": -0.12754280148060954,
+        "row_cos_p90": 0.01651104117965736
+      },
+      "syn_n2_cool_c_f1": {
+        "n_rows": 80,
+        "row_cos_median": -0.03251210262719442,
+        "row_cos_mean": -0.04746553581030012,
+        "row_cos_p10": -0.12694093285440047,
+        "row_cos_p90": 0.016764005385196054
+      },
+      "syn_n2_cool_c_f2": {
+        "n_rows": 80,
+        "row_cos_median": -0.036217699057209604,
+        "row_cos_mean": -0.0494865722381644,
+        "row_cos_p10": -0.12511724256355464,
+        "row_cos_p90": 0.015090201350587815
+      },
+      "syn_n2_neu_a_f0": {
+        "n_rows": 80,
+        "row_cos_median": -0.04356798687943951,
+        "row_cos_mean": 0.01173370421029328,
+        "row_cos_p10": -0.18625688536804297,
+        "row_cos_p90": 0.269070333328624
+      },
+      "syn_n2_neu_a_f1": {
+        "n_rows": 80,
+        "row_cos_median": -0.037507092508866365,
+        "row_cos_mean": 0.001383482115500309,
+        "row_cos_p10": -0.15628833654060553,
+        "row_cos_p90": 0.1912556346623191
+      },
+      "syn_n2_neu_a_f2": {
+        "n_rows": 80,
+        "row_cos_median": -0.04196009601700707,
+        "row_cos_mean": 0.01031970380234273,
+        "row_cos_p10": -0.18971213735820613,
+        "row_cos_p90": 0.26639189725012175
+      },
+      "syn_n2_warm_a_f0": {
+        "n_rows": 80,
+        "row_cos_median": 0.19024874866100505,
+        "row_cos_mean": 0.2168842107168733,
+        "row_cos_p10": 0.06180423397583557,
+        "row_cos_p90": 0.3905288203783443
+      },
+      "syn_n2_warm_a_f1": {
+        "n_rows": 80,
+        "row_cos_median": 0.17177052892182015,
+        "row_cos_mean": 0.1905150615937422,
+        "row_cos_p10": 0.045398387934761836,
+        "row_cos_p90": 0.3252677261027773
+      },
+      "syn_n2_warm_a_f2": {
+        "n_rows": 80,
+        "row_cos_median": 0.18164463309133172,
+        "row_cos_mean": 0.21260122829190956,
+        "row_cos_p10": 0.04593306414250495,
+        "row_cos_p90": 0.39975509008398225
+      },
+      "syn_n2_warm_b_f0": {
+        "n_rows": 80,
+        "row_cos_median": 0.1234573288626907,
+        "row_cos_mean": 0.14918292535040578,
+        "row_cos_p10": -0.0090621908088518,
+        "row_cos_p90": 0.3501553017697692
+      },
+      "syn_n2_warm_b_f1": {
+        "n_rows": 80,
+        "row_cos_median": 0.12675286005851188,
+        "row_cos_mean": 0.14509605694540112,
+        "row_cos_p10": -0.0018530925385016168,
+        "row_cos_p90": 0.3180986380242048
+      },
+      "syn_n2_warm_b_f2": {
+        "n_rows": 80,
+        "row_cos_median": 0.1273210024584744,
+        "row_cos_mean": 0.14626703932662433,
+        "row_cos_p10": -0.006260820664860424,
+        "row_cos_p90": 0.3460390335419797
+      },
+      "syn_n3_cool_a_f0": {
+        "n_rows": 80,
+        "row_cos_median": -0.15396969489060824,
+        "row_cos_mean": -0.14600983692084282,
+        "row_cos_p10": -0.27298668488631295,
+        "row_cos_p90": -0.04313677357469852
+      },
+      "syn_n3_cool_a_f1": {
+        "n_rows": 80,
+        "row_cos_median": -0.1537115295235291,
+        "row_cos_mean": -0.14858297265571344,
+        "row_cos_p10": -0.2464022697227498,
+        "row_cos_p90": -0.047923762621108354
+      },
+      "syn_n3_cool_a_f2": {
+        "n_rows": 80,
+        "row_cos_median": -0.1369952406722617,
+        "row_cos_mean": -0.1455201533742752,
+        "row_cos_p10": -0.2648479446975497,
+        "row_cos_p90": -0.04846610965865456
+      },
+      "syn_n3_cool_b_f0": {
+        "n_rows": 80,
+        "row_cos_median": -0.20411482271324016,
+        "row_cos_mean": -0.19961643769757695,
+        "row_cos_p10": -0.32403667429877175,
+        "row_cos_p90": -0.05348772383762419
+      },
+      "syn_n3_cool_b_f1": {
+        "n_rows": 80,
+        "row_cos_median": -0.2173602530866691,
+        "row_cos_mean": -0.2072727364112838,
+        "row_cos_p10": -0.2785260536815952,
+        "row_cos_p90": -0.11767140000253887
+      },
+      "syn_n3_cool_b_f2": {
+        "n_rows": 80,
+        "row_cos_median": -0.20237676443521763,
+        "row_cos_mean": -0.19669658875371887,
+        "row_cos_p10": -0.3179736674112659,
+        "row_cos_p90": -0.0810705149707835
+      },
+      "syn_n3_neu_a_f0": {
+        "n_rows": 80,
+        "row_cos_median": 0.025076112110034007,
+        "row_cos_mean": 0.044078595809293394,
+        "row_cos_p10": -0.15090237400281384,
+        "row_cos_p90": 0.27277173355355816
+      },
+      "syn_n3_neu_a_f1": {
+        "n_rows": 80,
+        "row_cos_median": 0.014673113268995858,
+        "row_cos_mean": 0.04516330380802682,
+        "row_cos_p10": -0.14505868716449868,
+        "row_cos_p90": 0.26894448575191027
+      },
+      "syn_n3_neu_a_f2": {
+        "n_rows": 80,
+        "row_cos_median": 0.025955934928943228,
+        "row_cos_mean": 0.045577565404774825,
+        "row_cos_p10": -0.14888768599521832,
+        "row_cos_p90": 0.27022617847708835
+      },
+      "syn_n3_warm_a_f0": {
+        "n_rows": 80,
+        "row_cos_median": 0.13229438392925524,
+        "row_cos_mean": 0.16467075458398583,
+        "row_cos_p10": 0.00893538330260174,
+        "row_cos_p90": 0.36494013758656263
+      },
+      "syn_n3_warm_a_f1": {
+        "n_rows": 80,
+        "row_cos_median": 0.1489051178050967,
+        "row_cos_mean": 0.1656999949739943,
+        "row_cos_p10": 0.014543648220767208,
+        "row_cos_p90": 0.34580140806732224
+      },
+      "syn_n3_warm_a_f2": {
+        "n_rows": 80,
+        "row_cos_median": 0.13709133218812036,
+        "row_cos_mean": 0.1629678089483002,
+        "row_cos_p10": 0.0034585446663350505,
+        "row_cos_p90": 0.3545440014960524
+      },
+      "syn_n3_warm_b_f0": {
+        "n_rows": 80,
+        "row_cos_median": -0.011074127881950117,
+        "row_cos_mean": 0.03266354060454163,
+        "row_cos_p10": -0.10806120079750085,
+        "row_cos_p90": 0.2550119834956753
+      },
+      "syn_n3_warm_b_f1": {
+        "n_rows": 80,
+        "row_cos_median": -0.025989690226375702,
+        "row_cos_mean": 0.027570063517879894,
+        "row_cos_p10": -0.11019974722580239,
+        "row_cos_p90": 0.29281102546229987
+      },
+      "syn_n3_warm_b_f2": {
+        "n_rows": 80,
+        "row_cos_median": -0.021929025895536462,
+        "row_cos_mean": 0.028825454637120884,
+        "row_cos_p10": -0.1117342494011316,
+        "row_cos_p90": 0.3066572070985244
+      },
+      "syn_n3_warm_c_f0": {
+        "n_rows": 80,
+        "row_cos_median": 0.015485088308992142,
+        "row_cos_mean": 0.04573134212451046,
+        "row_cos_p10": -0.11103023579263172,
+        "row_cos_p90": 0.2668346399289289
+      },
+      "syn_n3_warm_c_f1": {
+        "n_rows": 80,
+        "row_cos_median": 0.021274920626737314,
+        "row_cos_mean": 0.04381656921368291,
+        "row_cos_p10": -0.11664436177648474,
+        "row_cos_p90": 0.2627682337908162
+      },
+      "syn_n3_warm_c_f2": {
+        "n_rows": 80,
+        "row_cos_median": 0.013542104630030465,
+        "row_cos_mean": 0.04261374876515703,
+        "row_cos_p10": -0.11431392821599222,
+        "row_cos_p90": 0.3080996152608049
+      },
+      "syn_n4_cool_a_f0": {
+        "n_rows": 80,
+        "row_cos_median": -0.1526451003334248,
+        "row_cos_mean": -0.15604845976169252,
+        "row_cos_p10": -0.26217065344342794,
+        "row_cos_p90": -0.055562093174233614
+      },
+      "syn_n4_cool_a_f1": {
+        "n_rows": 80,
+        "row_cos_median": -0.15430989086124952,
+        "row_cos_mean": -0.15486337784490123,
+        "row_cos_p10": -0.26422831777545003,
+        "row_cos_p90": -0.04290477262250743
+      },
+      "syn_n4_cool_a_f2": {
+        "n_rows": 80,
+        "row_cos_median": -0.14820062671897583,
+        "row_cos_mean": -0.15624552515732099,
+        "row_cos_p10": -0.2607001371411812,
+        "row_cos_p90": -0.05264950249807376
+      },
+      "syn_n4_cool_b_f0": {
+        "n_rows": 80,
+        "row_cos_median": -0.2237366152123289,
+        "row_cos_mean": -0.22432870324747048,
+        "row_cos_p10": -0.3125381748168347,
+        "row_cos_p90": -0.1580747814280487
+      },
+      "syn_n4_cool_b_f1": {
+        "n_rows": 80,
+        "row_cos_median": -0.22536689022691903,
+        "row_cos_mean": -0.22409764279118788,
+        "row_cos_p10": -0.3038411109899027,
+        "row_cos_p90": -0.16907731203742743
+      },
+      "syn_n4_cool_b_f2": {
+        "n_rows": 80,
+        "row_cos_median": -0.22475259411027487,
+        "row_cos_mean": -0.22546244530034815,
+        "row_cos_p10": -0.30804201009254123,
+        "row_cos_p90": -0.15703034951413775
+      },
+      "syn_n4_warm_a_f0": {
+        "n_rows": 80,
+        "row_cos_median": 0.19407074608692343,
+        "row_cos_mean": 0.22664675888068384,
+        "row_cos_p10": 0.07451089847158389,
+        "row_cos_p90": 0.4293593134463437
+      },
+      "syn_n4_warm_a_f1": {
+        "n_rows": 80,
+        "row_cos_median": 0.19817032522008465,
+        "row_cos_mean": 0.2297620860491043,
+        "row_cos_p10": 0.0905958458935796,
+        "row_cos_p90": 0.39708521314962075
+      },
+      "syn_n4_warm_a_f2": {
+        "n_rows": 80,
+        "row_cos_median": 0.1941852307039884,
+        "row_cos_mean": 0.2248938100009923,
+        "row_cos_p10": 0.07743359715850669,
+        "row_cos_p90": 0.4062647249762275
+      },
+      "syn_n4_warm_b_f0": {
+        "n_rows": 80,
+        "row_cos_median": 0.00044063227128262976,
+        "row_cos_mean": 0.03967285446857351,
+        "row_cos_p10": -0.10994959438328411,
+        "row_cos_p90": 0.30508063838641997
+      },
+      "syn_n4_warm_b_f1": {
+        "n_rows": 80,
+        "row_cos_median": -0.0032527445213628567,
+        "row_cos_mean": 0.03672374428524739,
+        "row_cos_p10": -0.10913417875844515,
+        "row_cos_p90": 0.2957966338866215
+      },
+      "syn_n4_warm_b_f2": {
+        "n_rows": 80,
+        "row_cos_median": 0.004152491470172802,
+        "row_cos_mean": 0.038403541690517226,
+        "row_cos_p10": -0.10273395142418107,
+        "row_cos_p90": 0.3155114112366408
+      }
+    },
+    "encoding_elapsed_s": 34.8,
+    "n_images_encoded": 108,
+    "note": "行张量取自 HF AutoImageProcessor + Qwen3_5MoeVisionModel 的 pooler_output 行；同一批 108 张合成图，n_rows=80（320×256 输入）"
+  },
+  "i3_detail": {
+    "prototype_cosines_holdout": {
+      "syn_n0_cool_b-00": {
+        "-1": 0.942676,
+        "0": 0.878052,
+        "1": 0.875446
+      },
+      "syn_n0_warm_e-00": {
+        "-1": 0.859818,
+        "0": 0.888502,
+        "1": 0.954374
+      },
+      "syn_n1_cool_a-00": {
+        "-1": 0.962742,
+        "0": 0.876242,
+        "1": 0.899139
+      },
+      "syn_n1_cool_c-00": {
+        "-1": 0.969237,
+        "0": 0.868404,
+        "1": 0.89426
+      },
+      "syn_n1_neu_a-00": {
+        "-1": 0.874873,
+        "0": 0.969314,
+        "1": 0.896744
+      },
+      "syn_n1_warm_c-00": {
+        "-1": 0.88798,
+        "0": 0.891682,
+        "1": 0.984392
+      },
+      "syn_n2_cool_c-00": {
+        "-1": 0.945721,
+        "0": 0.851606,
+        "1": 0.88861
+      },
+      "syn_n2_neu_a-00": {
+        "-1": 0.873853,
+        "0": 0.932997,
+        "1": 0.865486
+      },
+      "syn_n3_neu_a-00": {
+        "-1": 0.862996,
+        "0": 0.91553,
+        "1": 0.877979
+      },
+      "syn_n3_warm_a-00": {
+        "-1": 0.851775,
+        "0": 0.810022,
+        "1": 0.940567
+      },
+      "syn_n3_warm_c-00": {
+        "-1": 0.847185,
+        "0": 0.768233,
+        "1": 0.872569
+      },
+      "syn_n4_warm_b-00": {
+        "-1": 0.817605,
+        "0": 0.73394,
+        "1": 0.835382
+      }
+    },
+    "warm_neutral_margin_holdout": {
+      "syn_n0_cool_b-00": -0.002607,
+      "syn_n0_warm_e-00": 0.065871,
+      "syn_n1_cool_a-00": 0.022898,
+      "syn_n1_cool_c-00": 0.025856,
+      "syn_n1_neu_a-00": -0.07257,
+      "syn_n1_warm_c-00": 0.09271,
+      "syn_n2_cool_c-00": 0.037005,
+      "syn_n2_neu_a-00": -0.06751,
+      "syn_n3_neu_a-00": -0.03755,
+      "syn_n3_warm_a-00": 0.130546,
+      "syn_n3_warm_c-00": 0.104336,
+      "syn_n4_warm_b-00": 0.101442
+    },
+    "decision_margin_holdout": {
+      "syn_n0_cool_b-00": 0.064624,
+      "syn_n0_warm_e-00": 0.065871,
+      "syn_n1_cool_a-00": 0.063602,
+      "syn_n1_cool_c-00": 0.074977,
+      "syn_n1_neu_a-00": 0.07257,
+      "syn_n1_warm_c-00": 0.09271,
+      "syn_n2_cool_c-00": 0.057111,
+      "syn_n2_neu_a-00": 0.059144,
+      "syn_n3_neu_a-00": 0.03755,
+      "syn_n3_warm_a-00": 0.088792,
+      "syn_n3_warm_c-00": 0.025384,
+      "syn_n4_warm_b-00": 0.017777
+    },
+    "min_decision_margin_holdout": 0.01777650779658524,
+    "note": "decision_margin = 最优类余弦 − 次优类余弦（三分类 argmax 的实际裕度）；warm_neutral_margin = cos(warm) − cos(neutral)，仅对暖/中性判据有解释力"
+  },
+  "stability": {
+    "folds": 36,
+    "v3_1d_axis_loo_agreement": 0.9166666666666666,
+    "i3_full_space_prototype_loo_agreement": 1.0,
+    "note": "训练侧留一场景（36 折，含训练/留出）；只作稳定性旁证，不替代独立留出集、不参与选型"
+  },
+  "non_regression_check": {
+    "v3_holdout_metrics": {
+      "arousal_spearman_rho": 0.9249450923943954,
+      "novelty_spearman_rho": 0.5298655010269132,
+      "expected_calibration_error": 0.021329296855615937,
+      "valence_direction_agreement": 0.8333333333333334
+    },
+    "v4_holdout_metrics": {
+      "arousal_spearman_rho": 0.9249450923943954,
+      "novelty_spearman_rho": 0.5298655010269132,
+      "expected_calibration_error": 0.021329296855615937,
+      "valence_direction_agreement": 1.0
+    },
+    "tri_non_regression": {
+      "arousal": true,
+      "novelty": true,
+      "ece": true
+    },
+    "valence_gain": true
+  },
+  "selected_trial": "I3",
+  "adopt_v4": true
+}

@@ -1,0 +1,29 @@
+ids_len=233
+rc=0
+gen: 32
+strata-q36: prompt 44 tokens in 358.2 ms (122.8 tok/s), 1 generated in 12.2 ms (81.7 tok/s)
+strata-q36: hybrid experts: 4929 of 14080 batch entries on the GPU (35.0%), 9151 on the CPU pool in 204 ms, 0 slot replacements
+	Command being timed: "/mnt/c/CX-S/build/engine/strata-q36 --native /opt/models/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf --gpu 1 --chunk 512 --max-context 512 --kv int8 --mtp 0 --expert-vram 8 --fixed-experts --tokens 248045,846,198,96220,96227,97913,96125,110039,4960,99133,101857,101617,99151,98618,97236,101850,10992,357,13,220,104145,417,13,220,98875,351,13,220,101698,414,13,220,104525,248046,198,248045,74455,198,248068,271,248069,271,97632,4960 --n 1 --dump-full-logits /mnt/c/CX-S/data/reports/motivation_v2/q4_choice_logits.f32"
+	User time (seconds): 18.84
+	System time (seconds): 48.45
+	Percent of CPU this job got: 103%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:04.73
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 43822544
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 1184
+	Minor (reclaiming a frame) page faults: 5516949
+	Voluntary context switches: 13083
+	Involuntary context switches: 322
+	Swaps: 0
+	File system inputs: 45558763
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+-rwxrwxrwx 1 nbllt666 nbllt666 993280 Dec 12 15:25 /mnt/c/CX-S/data/reports/motivation_v2/q4_choice_logits.f32

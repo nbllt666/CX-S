@@ -1,0 +1,182 @@
+{
+  "source": "random initialization; structure/resource only; no accuracy meaning",
+  "d": 2048,
+  "dp": 256,
+  "torch": "2.11.0+cu128",
+  "cuda_available": true,
+  "device_count_visible": 1,
+  "devices": [
+    {
+      "index": 0,
+      "name": "NVIDIA GeForce RTX 3080",
+      "total_memory": 21474312192
+    }
+  ],
+  "cases": [
+    {
+      "residual_dim": 0,
+      "dtype": "torch.float32",
+      "K": 2,
+      "params": 1049088,
+      "output_shape": [
+        2
+      ],
+      "cuda_peak_allocated_bytes": 13793792,
+      "latency_ms_p50": 0.4227999997965526,
+      "latency_ms_p95": 0.4606000002240762,
+      "note": "head-only GPU launch/synchronize latency; excludes backbone and prefill"
+    },
+    {
+      "residual_dim": 0,
+      "dtype": "torch.float32",
+      "K": 4,
+      "params": 1049088,
+      "output_shape": [
+        4
+      ],
+      "cuda_peak_allocated_bytes": 13822464,
+      "latency_ms_p50": 0.43820000064442866,
+      "latency_ms_p95": 0.4879000007349532,
+      "note": "head-only GPU launch/synchronize latency; excludes backbone and prefill"
+    },
+    {
+      "residual_dim": 0,
+      "dtype": "torch.float32",
+      "K": 8,
+      "params": 1049088,
+      "output_shape": [
+        8
+      ],
+      "cuda_peak_allocated_bytes": 13871616,
+      "latency_ms_p50": 0.42670000038924627,
+      "latency_ms_p95": 0.47229999836417846,
+      "note": "head-only GPU launch/synchronize latency; excludes backbone and prefill"
+    },
+    {
+      "residual_dim": 0,
+      "dtype": "torch.bfloat16",
+      "K": 2,
+      "params": 1049088,
+      "output_shape": [
+        2
+      ],
+      "cuda_peak_allocated_bytes": 11744768,
+      "latency_ms_p50": 0.4259999986970797,
+      "latency_ms_p95": 0.6342000015138183,
+      "note": "head-only GPU launch/synchronize latency; excludes backbone and prefill"
+    },
+    {
+      "residual_dim": 0,
+      "dtype": "torch.bfloat16",
+      "K": 4,
+      "params": 1049088,
+      "output_shape": [
+        4
+      ],
+      "cuda_peak_allocated_bytes": 11744768,
+      "latency_ms_p50": 0.43310000182827935,
+      "latency_ms_p95": 0.4851000012422446,
+      "note": "head-only GPU launch/synchronize latency; excludes backbone and prefill"
+    },
+    {
+      "residual_dim": 0,
+      "dtype": "torch.bfloat16",
+      "K": 8,
+      "params": 1049088,
+      "output_shape": [
+        8
+      ],
+      "cuda_peak_allocated_bytes": 11744768,
+      "latency_ms_p50": 0.4062999978486914,
+      "latency_ms_p95": 0.735100002202671,
+      "note": "head-only GPU launch/synchronize latency; excludes backbone and prefill"
+    },
+    {
+      "residual_dim": 256,
+      "dtype": "torch.float32",
+      "K": 2,
+      "params": 1115137,
+      "output_shape": [
+        2
+      ],
+      "cuda_peak_allocated_bytes": 14087168,
+      "latency_ms_p50": 0.8883999980753288,
+      "latency_ms_p95": 1.0110000002896413,
+      "note": "head-only GPU launch/synchronize latency; excludes backbone and prefill"
+    },
+    {
+      "residual_dim": 256,
+      "dtype": "torch.float32",
+      "K": 4,
+      "params": 1115137,
+      "output_shape": [
+        4
+      ],
+      "cuda_peak_allocated_bytes": 14088704,
+      "latency_ms_p50": 0.9279000005335547,
+      "latency_ms_p95": 1.0072999975818675,
+      "note": "head-only GPU launch/synchronize latency; excludes backbone and prefill"
+    },
+    {
+      "residual_dim": 256,
+      "dtype": "torch.float32",
+      "K": 8,
+      "params": 1115137,
+      "output_shape": [
+        8
+      ],
+      "cuda_peak_allocated_bytes": 14137856,
+      "latency_ms_p50": 0.9348999992653262,
+      "latency_ms_p95": 1.0150999987672549,
+      "note": "head-only GPU launch/synchronize latency; excludes backbone and prefill"
+    },
+    {
+      "residual_dim": 256,
+      "dtype": "torch.bfloat16",
+      "K": 2,
+      "params": 1115137,
+      "output_shape": [
+        2
+      ],
+      "cuda_peak_allocated_bytes": 11877376,
+      "latency_ms_p50": 1.0194999995292164,
+      "latency_ms_p95": 1.346099998045247,
+      "note": "head-only GPU launch/synchronize latency; excludes backbone and prefill"
+    },
+    {
+      "residual_dim": 256,
+      "dtype": "torch.bfloat16",
+      "K": 4,
+      "params": 1115137,
+      "output_shape": [
+        4
+      ],
+      "cuda_peak_allocated_bytes": 11877376,
+      "latency_ms_p50": 0.9735000021464657,
+      "latency_ms_p95": 1.0733999988588039,
+      "note": "head-only GPU launch/synchronize latency; excludes backbone and prefill"
+    },
+    {
+      "residual_dim": 256,
+      "dtype": "torch.bfloat16",
+      "K": 8,
+      "params": 1115137,
+      "output_shape": [
+        8
+      ],
+      "cuda_peak_allocated_bytes": 11877376,
+      "latency_ms_p50": 0.9123000018007588,
+      "latency_ms_p95": 1.6566999984206632,
+      "note": "head-only GPU launch/synchronize latency; excludes backbone and prefill"
+    }
+  ],
+  "analytic": {
+    "pointer_qk_params": 1049088,
+    "pointer_qk_fp32_bytes": 4196352,
+    "pointer_qk_bf16_bytes": 2098176,
+    "lm_head_params": 508559360,
+    "lm_head_bf16_bytes_excluding_scales": 1017118720,
+    "full_vocab_logits_flops_per_row_approx": 1017118720,
+    "selected_K_logits_flops_per_row_approx": 32768
+  }
+}

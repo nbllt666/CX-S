@@ -1,0 +1,121 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://cx-s.local/specs/implement-motivation-affect-engine/contracts/runtime/engine_timing.schema.json",
+  "title": "EngineTiming",
+  "description": "draft-v1（T2b 草案，未冻结）。单次 generation round 的视觉/判定/绑定时序点。t0～t6 全部取自同一单调时钟（monotonic，毫秒整数，起点任意），必须非递减；未发生的时刻填 null。编码耗时 encode_ms 不在 t0～t6 内（编码必须先于 t0 完成）。所有数值必须有限。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "request_id",
+    "turn_id",
+    "generation_round",
+    "t0",
+    "t1",
+    "t2",
+    "t3",
+    "t4",
+    "t5",
+    "t6",
+    "bind_status",
+    "cancel_reason",
+    "stream_started"
+  ],
+  "properties": {
+    "request_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "description": "本请求标识（与审计行、预检签发共用同一 request_id）。"
+    },
+    "turn_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "description": "本会话的轮次标识。"
+    },
+    "generation_round": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "该请求内的生成轮次，从 1 递增；binding 只绑定单轮。"
+    },
+    "t0": {
+      "type": ["integer", "null"],
+      "minimum": 0,
+      "description": "t0 prefill 派发：服务侧把 GENI 行写入引擎 stdin 的时刻。有图请求必填。"
+    },
+    "t1": {
+      "type": ["integer", "null"],
+      "minimum": 0,
+      "description": "t1 视觉 embedding 就绪：引擎完成 build_images（读入 SVE、校验 n_embd、把 n_rows 行布到 image_pad 位置、算出 M-RoPE）的时刻。注意本时刻晚于 t0，不等于图片编码完成（编码在 t0 之前）。无图请求为 null。"
+    },
+    "t2": {
+      "type": ["integer", "null"],
+      "minimum": 0,
+      "description": "t2 prefill 完成：prompt 全部前向结束。"
+    },
+    "t3": {
+      "type": ["integer", "null"],
+      "minimum": 0,
+      "description": "t3 判定就绪：JEV/判定侧给出可用结论（含 degraded 结论）的时刻。本轮无判定则为 null。"
+    },
+    "t4": {
+      "type": ["integer", "null"],
+      "minimum": 0,
+      "description": "t4 bind 提交：把 binding（方向/units）提交给引擎的时刻。无 binding 为 null。"
+    },
+    "t5": {
+      "type": ["integer", "null"],
+      "minimum": 0,
+      "description": "t5 首次 decode：引擎产出第一个新 token 的时刻。"
+    },
+    "t6": {
+      "type": ["integer", "null"],
+      "minimum": 0,
+      "description": "t6 首 token 对外可见：服务侧已把首个增量写出到客户端。t6 一旦存在即视为流已开始。"
+    },
+    "bind_status": {
+      "enum": [
+        "applied",
+        "rejected_before_first_token",
+        "rejected_after_first_token",
+        "not_attempted",
+        "cancelled"
+      ],
+      "description": "bind 结果。rejected_after_first_token 表示首 token 已对外可见（t6 已发生）后才收到否定：此时禁止整轮重试，只能按流错误中断处理（见 errors.md 的 decision_stream_started）。"
+    },
+    "cancel_reason": {
+      "type": ["string", "null"],
+      "enum": [
+        "deadline_exceeded",
+        "binding_rejected",
+        "client_disconnect",
+        "vision_unavailable",
+        "host_shutdown",
+        null
+      ],
+      "description": "取消原因；未取消为 null。binding_rejected 与 bind_status 的 rejected_* 必须同时出现。"
+    },
+    "stream_started": {
+      "type": "boolean",
+      "description": "首 token 是否已对外可见。true 等价于 t6 非 null；为 true 后任何失败都只能是流错误，不得整轮重试。"
+    }
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"stream_started": {"const": true}}, "required": ["stream_started"]},
+      "then": {"properties": {"t6": {"type": "integer", "minimum": 0}}},
+      "description": "已可见即流开始：stream_started=true 必须有 t6。"
+    },
+    {
+      "if": {
+        "properties": {"bind_status": {"const": "rejected_after_first_token"}},
+        "required": ["bind_status"]
+      },
+      "then": {
+        "properties": {"stream_started": {"const": true}},
+        "required": ["stream_started"]
+      },
+      "description": "首 token 之后才被拒的 bind 必然发生在流开始之后；此类记录不得用于整轮重试。"
+    }
+  ]
+}

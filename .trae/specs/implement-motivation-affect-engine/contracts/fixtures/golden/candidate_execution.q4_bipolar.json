@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "agent_id": 2,
+  "kappa": 0.5,
+  "preset_version": "preset-q4lite-v1",
+  "rules_version": "rules-v1",
+  "prepared_at": "2026-12-12T12:05:00Z",
+  "sent_at": "2026-12-12T12:05:01Z",
+  "audit_created_at": "2026-12-12T12:05:02Z",
+  "non_semantic_reason": "golden 夹具：展示用非语义字段，不参与 hash",
+  "evidence_display": {
+    "summary": "q4-lite bipolar / 2 units",
+    "units_label": "valence_pos + valence_neg"
+  },
+  "model": {
+    "tag": "qwen3.5:4b-lite",
+    "engine": "strata_q4",
+    "engine_patch_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "main_weights_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "vision_weights_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "compat_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+  },
+  "sources": {
+    "dir_registry_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+    "calib_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "preset_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "mapping_ga_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+    "a10_probe_set_sha256": "2222222222222222222222222222222222222222222222222222222222222222"
+  },
+  "steer": {
+    "v": 1,
+    "enabled": true,
+    "request_id": 2048,
+    "n_streams": 4,
+    "hidden": 2560,
+    "epsilon": [
+      0.0,
+      0.125,
+      0.0,
+      0.125
+    ],
+    "omega_tilde_layer": [
+      0.5,
+      0.25
+    ],
+    "tau_layer": [
+      0.25,
+      0.75
+    ],
+    "units": [
+      {
+        "layer": 12,
+        "dir_slot": 5,
+        "layer_group": 0,
+        "alpha_abs": 0.375,
+        "g": 0.375,
+        "g_raw": 0.375,
+        "p_bar": 0.5,
+        "inv_sigma": 1.5,
+        "clamp_lo": null,
+        "clamp_hi": 1.25,
+        "write_weight": [
+          1.0,
+          0.5,
+          0.25,
+          0.0
+        ],
+        "unit_role": 0,
+        "flags": 1,
+        "pair_mode": 1,
+        "opp_unit_index": 1
+      },
+      {
+        "layer": 12,
+        "dir_slot": 6,
+        "layer_group": 0,
+        "alpha_abs": 0.25,
+        "g": -0.25,
+        "g_raw": null,
+        "p_bar": 0.5,
+        "inv_sigma": 1.5,
+        "clamp_lo": -1.25,
+        "clamp_hi": null,
+        "write_weight": [
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "unit_role": 1,
+        "flags": 1,
+        "pair_mode": 1,
+        "opp_unit_index": 0
+      }
+    ]
+  },
+  "directions": [
+    {
+      "dir_id": "valence_pos",
+      "dir_slot": 5,
+      "vector_table_sha256": "3333333333333333333333333333333333333333333333333333333333333333"
+    },
+    {
+      "dir_id": "valence_neg",
+      "dir_slot": 6,
+      "vector_table_sha256": "4444444444444444444444444444444444444444444444444444444444444444"
+    }
+  ]
+}

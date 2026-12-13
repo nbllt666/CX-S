@@ -1,0 +1,104 @@
+{
+  "ts": "2026-12-11 22:23:55",
+  "checks": {
+    "before_gain_pos31": {
+      "status": 200,
+      "applied": true,
+      "units": 2,
+      "layers": 1,
+      "degraded": false,
+      "degraded_reason": "",
+      "error_code": null,
+      "error_message": "",
+      "text": "<think>\nHere's a thinking process:\n\n1.  **Analyze User"
+    },
+    "all39_expect_422": {
+      "status": 422,
+      "applied": null,
+      "units": null,
+      "layers": null,
+      "degraded": null,
+      "degraded_reason": null,
+      "error_code": "units_exceeded",
+      "error_message": "unit 数 78 超过 max_units=64（每个方向在 independent 对里会额外编译一个反向 unit）；请减少每层方向数或层数（当前请求 78 > 64）",
+      "text": ""
+    },
+    "legal_l16": {
+      "status": 200,
+      "applied": true,
+      "units": 32,
+      "layers": 16,
+      "degraded": false,
+      "degraded_reason": "",
+      "error_code": null,
+      "error_message": "",
+      "text": "<think>\nHere's a thinking process:\n\n1.  **Analyze User"
+    },
+    "gain": {
+      "status": 200,
+      "a10_ratio": 0.012591959614092638,
+      "a10_ratio_pre": 0.18448537525198927,
+      "a10_skipped": false,
+      "error_code": null
+    },
+    "after_gain_pos31": {
+      "status": 200,
+      "applied": true,
+      "units": 2,
+      "layers": 1,
+      "degraded": false,
+      "degraded_reason": "",
+      "error_code": null,
+      "error_message": "",
+      "text": "<think>\nHere's a thinking process:\n\n1.  **Analyze User"
+    },
+    "after_gain_all39_expect_422": {
+      "status": 422,
+      "applied": null,
+      "units": null,
+      "layers": null,
+      "degraded": null,
+      "degraded_reason": null,
+      "error_code": "units_exceeded",
+      "error_message": "unit 数 78 超过 max_units=64（每个方向在 independent 对里会额外编译一个反向 unit）；请减少每层方向数或层数（当前请求 78 > 64）",
+      "text": ""
+    }
+  },
+  "audit_tail": [
+    {
+      "request_id": 2,
+      "degraded": true,
+      "degraded_reason": null,
+      "applied": false,
+      "units": 0
+    },
+    {
+      "request_id": 3,
+      "degraded": true,
+      "degraded_reason": null,
+      "applied": false,
+      "units": 0
+    },
+    {
+      "request_id": 1,
+      "degraded": false,
+      "degraded_reason": "",
+      "applied": true,
+      "units": 2
+    },
+    {
+      "request_id": 3,
+      "degraded": false,
+      "degraded_reason": "",
+      "applied": true,
+      "units": 32
+    },
+    {
+      "request_id": 4,
+      "degraded": false,
+      "degraded_reason": "",
+      "applied": true,
+      "units": 2
+    }
+  ]
+}

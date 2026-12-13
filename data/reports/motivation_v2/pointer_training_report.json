@@ -1,0 +1,468 @@
+{
+  "report": "pointer_training_report",
+  "generated_at_local": "2026-12-12T20:17:31+0800",
+  "task": "冻结 35B BF16 主干，离线提取隐藏态，只训练轻量 Pointer/Score 头（不训主干）",
+  "status": "ok",
+  "blocked_reason": null,
+  "scope": {
+    "writable_roots": [
+      "build/motivation_v2/",
+      "data/reports/motivation_v2/"
+    ],
+    "untouched": [
+      "contracts/",
+      "public/",
+      "cx_steer/",
+      "cx_serve/",
+      "cx_calib/",
+      "vendor/"
+    ]
+  },
+  "question_bank": {
+    "path": ".trae/specs/implement-motivation-affect-engine/contracts/design/t6_question_bank.json",
+    "bank_version": "t6-bank-v1",
+    "bank_revision": "r2-2026-12-12",
+    "questions": 24,
+    "dual_track_note": "离线轨（BF16 + Pointer/Score 头）不进入 t9_bind_ack 的 GBIND/BIND_OK（§6.1 B1/B2）"
+  },
+  "dataset": {
+    "path": "data/reports/motivation_v2/pointer_dataset.json",
+    "samples_total": 60,
+    "samples_usable": 57,
+    "samples_excluded_constant_label": 3,
+    "positives": 57,
+    "negatives": 162,
+    "split_counts": {
+      "train": 37,
+      "holdout": 23
+    },
+    "split_rule": {
+      "mode": "group (question for text / scene family for image)",
+      "holdout_questions": [
+        "q-c02",
+        "q-c06",
+        "q-n02",
+        "q-n06",
+        "q-s02",
+        "q-s06"
+      ],
+      "holdout_scenes": [
+        "syn_n0_cool_e",
+        "syn_n1_neu_b",
+        "syn_n3_neu_a"
+      ],
+      "rationale": "同一问题的多个变体、同一场景的多帧必须落同一侧，避免同族泄漏"
+    },
+    "labeling_mode": {
+      "text": "rule",
+      "image": "synthetic_constructed"
+    },
+    "provenance_mix": [
+      "synthetic_rendered",
+      "synthetic_text_cue"
+    ],
+    "generalization_claim": false,
+    "counts_by_bucket": {
+      "('choice', 'text', 'usable')": 15,
+      "('choice', 'image', 'usable')": 6,
+      "('noul', 'text', 'usable')": 15,
+      "('noul', 'image', 'constant_label')": 3,
+      "('score', 'text', 'usable')": 15,
+      "('score', 'image', 'usable')": 6
+    }
+  },
+  "extraction": {
+    "script": "build/motivation_v2/pointer_extract_hidden.py",
+    "report": "data/reports/motivation_v2/pointer_extract_report.json",
+    "cache": {
+      "path": "build\\motivation_v2\\pointer_cache\\hidden_states.npz",
+      "rows": 57,
+      "size_bytes": 1871897
+    },
+    "load_seconds": 76.636,
+    "forward": {
+      "status": "success",
+      "requested": 57,
+      "extracted": 57,
+      "failed": 0,
+      "truncated_by_budget": false,
+      "elapsed_s": 602.0,
+      "mean_forward_s": 9.194,
+      "max_forward_s": 10.777,
+      "hidden_size": 2048,
+      "hidden_layer": "last",
+      "vram_after": [
+        {
+          "gpu": 0,
+          "name": "NVIDIA GeForce RTX 3080",
+          "total_gib": 19.999,
+          "allocated_gib": 14.509,
+          "peak_allocated_gib": 16.095
+        },
+        {
+          "gpu": 1,
+          "name": "NVIDIA GeForce RTX 3080",
+          "total_gib": 20.0,
+          "allocated_gib": 15.68,
+          "peak_allocated_gib": 15.761
+        }
+      ],
+      "failures": []
+    },
+    "verdict": {
+      "status": "ok",
+      "extracted": 57,
+      "planned": 57,
+      "note": "backbone frozen; no gradient step ran in this stage"
+    },
+    "time_budget_s": 2100.0
+  },
+  "heads": {
+    "weights": {
+      "path": "build\\motivation_v2\\pointer_cache\\heads.pt",
+      "sha256_note": "torch.save state_dict, fp32"
+    },
+    "total_params": 2624005,
+    "per_type": {
+      "choice": {
+        "status": "trained",
+        "K": 4,
+        "params": 1049088,
+        "train_rows": 13,
+        "holdout_rows": 8,
+        "train_loss_final": 3.8e-05,
+        "train_accuracy": 1.0,
+        "holdout_accuracy": 0.25,
+        "holdout_nll": 9.3695
+      },
+      "noul": {
+        "status": "trained",
+        "K": 2,
+        "params": 1049088,
+        "train_rows": 9,
+        "holdout_rows": 6,
+        "train_loss_final": 4e-06,
+        "train_accuracy": 1.0,
+        "holdout_accuracy": 1.0,
+        "holdout_nll": 0.0022
+      },
+      "score": {
+        "status": "trained",
+        "K": 5,
+        "params": 525829,
+        "train_rows": 14,
+        "holdout_rows": 7,
+        "train_loss_final": 0.000149,
+        "train_accuracy": 1.0,
+        "holdout_accuracy": 0.4286,
+        "holdout_nll": 1.6388,
+        "holdout_expected_mae": 0.51
+      }
+    },
+    "param_reference": "T1 探针（bf16_load_report.json → pointer_head_probe）JevAny PointerHead d=2048,dp=256 = 1,049,088 参数，头自身 0.50–1.00 ms",
+    "backbone_trained": false
+  },
+  "holdout": {
+    "per_type": {
+      "choice": {
+        "status": "evaluated",
+        "K": 4,
+        "rows": 8,
+        "accuracy": 0.25,
+        "chance_level": 0.25,
+        "mean_nll": 9.3695,
+        "mean_confidence": 0.8573,
+        "ece_10bin_equal_frequency": 0.708503,
+        "ece_bins": [
+          {
+            "n": 1,
+            "conf_mean": 0.5456,
+            "acc": 0.0
+          },
+          {
+            "n": 1,
+            "conf_mean": 0.5967,
+            "acc": 1.0
+          },
+          {
+            "n": 1,
+            "conf_mean": 0.7256,
+            "acc": 0.0
+          },
+          {
+            "n": 1,
+            "conf_mean": 0.995,
+            "acc": 0.0
+          },
+          {
+            "n": 1,
+            "conf_mean": 0.9969,
+            "acc": 0.0
+          },
+          {
+            "n": 1,
+            "conf_mean": 0.9984,
+            "acc": 1.0
+          },
+          {
+            "n": 1,
+            "conf_mean": 1.0,
+            "acc": 0.0
+          },
+          {
+            "n": 1,
+            "conf_mean": 1.0,
+            "acc": 0.0
+          }
+        ]
+      },
+      "noul": {
+        "status": "evaluated",
+        "K": 2,
+        "rows": 6,
+        "accuracy": 1.0,
+        "chance_level": 0.5,
+        "mean_nll": 0.0022,
+        "mean_confidence": 0.9978,
+        "ece_10bin_equal_frequency": 0.002157,
+        "ece_bins": [
+          {
+            "n": 1,
+            "conf_mean": 0.9871,
+            "acc": 1.0
+          },
+          {
+            "n": 1,
+            "conf_mean": 1.0,
+            "acc": 1.0
+          },
+          {
+            "n": 1,
+            "conf_mean": 1.0,
+            "acc": 1.0
+          },
+          {
+            "n": 1,
+            "conf_mean": 1.0,
+            "acc": 1.0
+          },
+          {
+            "n": 1,
+            "conf_mean": 1.0,
+            "acc": 1.0
+          },
+          {
+            "n": 1,
+            "conf_mean": 1.0,
+            "acc": 1.0
+          }
+        ]
+      },
+      "score": {
+        "status": "evaluated",
+        "K": 5,
+        "rows": 7,
+        "accuracy": 0.4286,
+        "chance_level": 0.2,
+        "mean_nll": 1.6388,
+        "mean_confidence": 0.7947,
+        "ece_10bin_equal_frequency": 0.430089,
+        "ece_bins": [
+          {
+            "n": 1,
+            "conf_mean": 0.4608,
+            "acc": 0.0
+          },
+          {
+            "n": 1,
+            "conf_mean": 0.4657,
+            "acc": 0.0
+          },
+          {
+            "n": 1,
+            "conf_mean": 0.7922,
+            "acc": 1.0
+          },
+          {
+            "n": 1,
+            "conf_mean": 0.8674,
+            "acc": 0.0
+          },
+          {
+            "n": 1,
+            "conf_mean": 0.9882,
+            "acc": 1.0
+          },
+          {
+            "n": 1,
+            "conf_mean": 0.9931,
+            "acc": 0.0
+          },
+          {
+            "n": 1,
+            "conf_mean": 0.996,
+            "acc": 1.0
+          }
+        ],
+        "expected_mae": 0.51,
+        "expected": [
+          1.9891,
+          2.0809,
+          3.1306,
+          0.7942,
+          1.996,
+          2.4324,
+          0.9933
+        ],
+        "labels": [
+          2,
+          3,
+          4,
+          1,
+          2,
+          3,
+          0
+        ]
+      }
+    },
+    "overall": {
+      "rows": 21,
+      "accuracy": 0.5238,
+      "ece_10bin_equal_frequency": 0.355301,
+      "ece_bins": [
+        {
+          "n": 3,
+          "conf_mean": 0.4907,
+          "acc": 0.0
+        },
+        {
+          "n": 2,
+          "conf_mean": 0.6612,
+          "acc": 0.5
+        },
+        {
+          "n": 2,
+          "conf_mean": 0.8298,
+          "acc": 0.5
+        },
+        {
+          "n": 2,
+          "conf_mean": 0.9876,
+          "acc": 1.0
+        },
+        {
+          "n": 2,
+          "conf_mean": 0.994,
+          "acc": 0.0
+        },
+        {
+          "n": 2,
+          "conf_mean": 0.9964,
+          "acc": 0.5
+        },
+        {
+          "n": 2,
+          "conf_mean": 0.9992,
+          "acc": 1.0
+        },
+        {
+          "n": 2,
+          "conf_mean": 1.0,
+          "acc": 1.0
+        },
+        {
+          "n": 2,
+          "conf_mean": 1.0,
+          "acc": 1.0
+        },
+        {
+          "n": 2,
+          "conf_mean": 1.0,
+          "acc": 0.0
+        }
+      ]
+    },
+    "ece": {
+      "choice": 0.708503,
+      "noul": 0.002157,
+      "score": 0.430089
+    },
+    "overall_ece": 0.355301
+  },
+  "online_contrast": {
+    "online_reference": "label-token readout from the same BF16 forward (space A-D ids), i.e. a replica of the online choice-token route, NOT the Strata GGUF engine",
+    "samples": 14,
+    "delta_p_max": {
+      "min": 0.03563,
+      "median": 0.281862,
+      "max": 0.995024
+    },
+    "argmax_agreement_rate": 0.5714,
+    "pointer_correct_rate": 0.5714,
+    "online_correct_rate": 0.8571,
+    "score_questions": "absent_reason=online_score_unsupported (在线 choice-token 无 E=Σk·p_k 路径)",
+    "note": "只记录差异；两侧都对着同一份合成构造标签，正确率不是准确率结论，也不用于判定谁更准。"
+  },
+  "ablation_prompt_position_options": {
+    "train": "data/reports/motivation_v2/pointer_train_result_promptopts.json",
+    "eval": "data/reports/motivation_v2/pointer_eval_result_promptopts.json",
+    "describe": "同一批隐藏态，改用候选短语末 token 的隐藏态作为选项表示（仅文本样本有该位置），用于验证“候选位置隐藏态”这条提取路径可用，不作为主线结论",
+    "per_type": {
+      "choice": {
+        "status": "trained",
+        "K": 4,
+        "params": 1049088,
+        "train_rows": 9,
+        "holdout_rows": 6,
+        "train_accuracy": 1.0,
+        "holdout_accuracy": 0.5,
+        "holdout_nll": 90.1431
+      },
+      "noul": {
+        "status": "trained",
+        "K": 2,
+        "params": 1049088,
+        "train_rows": 9,
+        "holdout_rows": 6,
+        "train_accuracy": 1.0,
+        "holdout_accuracy": 1.0,
+        "holdout_nll": 0.0
+      },
+      "score": {
+        "status": "trained",
+        "K": 5,
+        "params": 525829,
+        "train_rows": 9,
+        "holdout_rows": 6,
+        "train_accuracy": 1.0,
+        "holdout_accuracy": 0.8333,
+        "holdout_nll": 0.7819
+      }
+    },
+    "overall_ece": 0.181926
+  },
+  "claims": {
+    "generalization_claim": false,
+    "accuracy_claimed": false,
+    "statement": "样本标签全部为构造标签（文本=cue 规则；图像=T10a synthetic_rendered 构造参数）。本报告的任何 accuracy / ECE / 一致率只描述这份合成留出集，不得当作真实提示词或真实照片上的泛化证据，也不得据此宣称两轨谁更准。",
+    "not_done": [
+      "无人工标注（无 Cohen's κ），因此没有真实任务准确率",
+      "未回填 t9_bind_ack 的 GBIND/BIND_OK（离线轨按规定不产 ack）",
+      "未改 contracts/ 与 public/，未在 T6 设计文档追加（改写到 build/motivation_v2/POINTER_TRAINING.md）",
+      "未接入 cx_serve / 引擎侧的在线加载路径（属 T9 头冻结后的工作）"
+    ]
+  },
+  "evidence_paths": [
+    "build/motivation_v2/pointer_build_dataset.py",
+    "build/motivation_v2/pointer_extract_hidden.py",
+    "build/motivation_v2/pointer_train.py",
+    "build/motivation_v2/pointer_eval.py",
+    "build/motivation_v2/POINTER_TRAINING.md",
+    "data/reports/motivation_v2/pointer_dataset.json",
+    "data/reports/motivation_v2/pointer_extract_report.json",
+    "data/reports/motivation_v2/pointer_extract_console.log",
+    "data/reports/motivation_v2/pointer_train_result.json",
+    "data/reports/motivation_v2/pointer_eval_result.json",
+    "data/reports/motivation_v2/pointer_training_report.json"
+  ]
+}

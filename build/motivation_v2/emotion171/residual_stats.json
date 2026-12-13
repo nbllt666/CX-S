@@ -1,0 +1,44 @@
+{
+  "task": "T3 单层残差提取",
+  "script": "C:\\CX-S\\build\\motivation_v2\\emotion171\\extract_residuals.py",
+  "command": "python extract_residuals.py --dry-run --words happy,calm",
+  "generated_at": "2026-12-13T11:58:42+0800",
+  "model_revision": "Qwen3.6-35B-A3B-native-bf16",
+  "model_path": "C:\\CX-S\\data\\models\\motivation_v2\\native-bf16",
+  "layer": 20,
+  "hidden_states_index": 20,
+  "index_meaning": "hidden_states[0]=embeddings, hidden_states[20]=residual stream output of the 20th decoder block (1-indexed)",
+  "token_start": 50,
+  "token_start_meaning": "positions 0..49 dropped, mean taken over positions >= 50",
+  "n_words": 2,
+  "n_stories_total": 4,
+  "n_stories_per_word": {
+    "happy": 2,
+    "calm": 2
+  },
+  "holdout_per_word_requested": 0,
+  "smoke": true,
+  "blocked": false,
+  "blocked_reason": null,
+  "unblock_condition": null,
+  "dry_run": true,
+  "tokenizer": "C:\\CX-S\\data\\models\\tokenizer_qwen36",
+  "preview": {
+    "happy": {
+      "stories": 2,
+      "token_lens": [
+        118,
+        123
+      ],
+      "usable": 2
+    },
+    "calm": {
+      "stories": 2,
+      "token_lens": [
+        132,
+        145
+      ],
+      "usable": 2
+    }
+  }
+}

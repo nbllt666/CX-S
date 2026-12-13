@@ -1,0 +1,155 @@
+{
+  "claims": {
+    "accuracy_claimed": false,
+    "prohibited_claims": [
+      "视觉情绪识别准确率",
+      "视觉判定为中性",
+      "视觉驱动 STEER",
+      "新奇度分类 F1",
+      "真实场景覆盖",
+      "向真实照片外推"
+    ],
+    "scope_note": "仅对 synthetic_rendered 合成域有效（generalization_claim=false）：合成场景标签由构造参数给定（labeling_mode=synthetic_constructed）；真实图无人工标注、不进带标签评估集；不得外推到真实照片、不得宣称真实场景覆盖，不得用于任何准确率/效果宣称。"
+  },
+  "dimension_status": {
+    "arousal": "calibrated",
+    "novelty": "calibrated",
+    "valence_direction": "calibrated"
+  },
+  "domain_limit": {
+    "generalization_claim": false,
+    "not_valid_for": [
+      "real_photographs",
+      "self_captured",
+      "licensed_dataset",
+      "production_sve_pipeline",
+      "accuracy_or_effect_claims"
+    ],
+    "statement": "本次标的结论仅对 synthetic_rendered 合成域成立（valid_for 仅该来源）；不得外推到真实照片/真实场景，不得据此宣称任何准确率或效果，也不适用于未参与本轮标定的生产 SVE 链路（cpp_smart_resize + strata-vision）。",
+    "valid_for": [
+      "synthetic_rendered"
+    ]
+  },
+  "evaluation_set": {
+    "consent_ref": null,
+    "holdout_scene_count": 12,
+    "human_agreement_kappa": null,
+    "labeling_mode": "rule",
+    "provenance_mix": [
+      "synthetic_rendered"
+    ],
+    "repeats_per_scene": 1,
+    "scene_count": 36,
+    "split_mode": "group_by_scene",
+    "split_seed": 20261212
+  },
+  "evaluation_set_sha256": "5f5388e133594d1b885b91adf0ab5b264edb560551e2af1ab35d907b65864ba1",
+  "evaluation_set_version": "fixture:eval-v1-mixed-internal-fixture-synthetic",
+  "expires_at": "2027-03-12T11:18:54Z",
+  "feature_bindings": [
+    {
+      "enabled": true,
+      "feature_id": "change_cos",
+      "notes": "d_t = 1 - cos(x_t, x_{t-1})，x 为行均值 L2 归一（v4 未改）",
+      "role": "delta",
+      "source": "sve_mean_pool",
+      "statistic": "cosine_distance",
+      "tap_block": null,
+      "target_dimension": "arousal"
+    },
+    {
+      "enabled": true,
+      "feature_id": "novelty_prototype",
+      "notes": "v3 起：先去色温方向再 L2 归一，k=5 原型在该空间重建；v4 未改",
+      "role": "level",
+      "source": "sve_mean_pool",
+      "statistic": "l2_distance",
+      "tap_block": null,
+      "target_dimension": "novelty"
+    },
+    {
+      "enabled": true,
+      "feature_id": "temporal_ewma",
+      "notes": "alpha=0.5^(dt/half_life_s)，dt=1.0s（合成口径；v4 未改）",
+      "role": "level",
+      "source": "sve_mean_pool",
+      "statistic": "ewma",
+      "tap_block": null,
+      "target_dimension": "arousal"
+    },
+    {
+      "enabled": true,
+      "feature_id": "prototype_valence",
+      "notes": "v4：3 个类均值原型（train-only）在完整 2048-D 上做余弦最近判别，场景分数 = 帧级余弦均值；不再用 1-D 色温投影+死区（v3 口径），只出方向、不写 valence 数值",
+      "role": "direction_evidence",
+      "source": "sve_mean_pool",
+      "statistic": "cosine_distance",
+      "tap_block": null,
+      "target_dimension": "valence_direction"
+    }
+  ],
+  "fixture": true,
+  "fusion_bounds": {
+    "visual_single_weight": 0.05,
+    "visual_total_weight": 0.05
+  },
+  "half_life_s": 12.0,
+  "holdout_metrics": {
+    "arousal_spearman_rho": 0.9249450923943954,
+    "expected_calibration_error": 0.021329296855615937,
+    "kendall_tau_novelty_arousal": 0.016574838603294898,
+    "loso_rho_std": 0.16433554953054486,
+    "novelty_spearman_rho": 0.5298655010269132,
+    "scenes_evaluated": 12,
+    "valence_direction_agreement": 1.0
+  },
+  "issued_at": "2026-12-12T11:18:54Z",
+  "issuer_id": "cx-s-t10a-smoke-implementer",
+  "issuer_role": "delegated_calibrator",
+  "key_id": "fixture-ed25519-t10a-smoke-v1",
+  "key_scope": "test_only",
+  "manifest_version": "1.0",
+  "registry_id": "fixture-t10a-expanded-001",
+  "registry_version": "fixture:cx/visual-calib/q36-native-hf/v0-expanded-v4",
+  "revalidation_due_at": "2027-01-11T11:18:54Z",
+  "revocation_reason": null,
+  "revoked_at": null,
+  "runtime_fingerprint": {
+    "device": "cuda",
+    "dtype": "float32",
+    "encoder_build_sha256": "900d6ff68545e32f7aba5b5f5bfc7fd046f1f6706339be65ae42552b451cb364",
+    "mmproj_sha256": "71f3cbc1f7cc0f30d09d41cfa924c0060827ebc33bf15ace7e86661e856f0160",
+    "model_sha256": "55983c5a75a1ab969824077b3bb3de4146e82a9234072b48ad4e8f92ad3fe9f1",
+    "preprocessing_path": "hf_image_processor",
+    "sve_n_embd": 2048,
+    "sve_n_rows_baseline": 240,
+    "tap_block": null
+  },
+  "sample_counts": {
+    "annotated_scenes": 36,
+    "exclude_reasons": {
+      "real_no_rule_ground_truth": 32
+    },
+    "holdout_scenes": 12,
+    "per_dimension": {
+      "arousal": 36,
+      "novelty": 36,
+      "valence_direction": 36
+    },
+    "total_scenes": 36
+  },
+  "signature_algorithm": "ed25519",
+  "signature_value": "4d9ea706a45e8638864f26885c2bc1473445942e897450ee9620eec109dd44e0f1b7c348596b3e8f1b09edde03c6f7de808aa91cdddb25dabccc2f3e373d260d",
+  "signed_payload_sha256": "5bb2ceca5e28f90e457b0a25b390ceafce33b91671416bfa36482bb0426a6c7b",
+  "status": "active",
+  "supersedes": "fixture:cx/visual-calib/q36-native-hf/v0-expanded-v3",
+  "thresholds": {
+    "max_ece": 0.1,
+    "min_direction_agreement": 0.6,
+    "min_holdout_scenes": 10,
+    "min_scenes_per_dimension": 5,
+    "min_spearman_rho": 0.3,
+    "min_total_scenes": 30,
+    "regression_tolerance": 0.05
+  }
+}

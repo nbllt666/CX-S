@@ -1,0 +1,2 @@
+sha 35877c0252136e88c0d0ef1ba0b82e621835515f truncated False message None
+parse_error TypeError('str.join() takes exactly one argument (0 given)')

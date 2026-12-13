@@ -1,0 +1,20 @@
+{
+  "presets": [
+    {
+      "name": "cat_daily",
+      "version": 12,
+      "k_add": 1.0,
+      "epsilon": {"GDN": 0.05, "QSA": 0.07}
+    },
+    {
+      "name": "cat_focus",
+      "version": 13,
+      "k_add": 1.5,
+      "epsilon": {"GDN": 0.04, "QSA": 0.06}
+    }
+  ],
+  "agents": [
+    {"agent_id": 1, "preset": "cat_daily", "auto_authorize": false},
+    {"agent_id": 2, "preset": "cat_focus", "auto_authorize": false}
+  ]
+}

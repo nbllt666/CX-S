@@ -1,0 +1,3888 @@
+{
+  "artifact": "pointer_dataset",
+  "generated_at_local": "2026-12-12T19:54:17+0800",
+  "source_bank": ".trae\\specs\\implement-motivation-affect-engine\\contracts\\design\\t6_question_bank.json",
+  "bank_version": "t6-bank-v1",
+  "bank_revision": "r2-2026-12-12",
+  "head_type": "offline pointer/score (hidden states from frozen BF16 backbone)",
+  "question_count": 24,
+  "sample_count": 60,
+  "usable_sample_count": 57,
+  "excluded_sample_count": 3,
+  "positive_count": 57,
+  "negative_count": 162,
+  "labeling_mode": {
+    "text": "rule",
+    "image": "synthetic_constructed"
+  },
+  "provenance_mix": [
+    "synthetic_rendered",
+    "synthetic_text_cue"
+  ],
+  "generalization_claim": false,
+  "claim_note": "标签来自构造（文本=cue 表，图像=T10a 合成场景参数），非人工标注；任何准确率/一致性指标只描述这份合成数据，不得当作真实提示词或真实照片上的泛化证据。",
+  "split_rule": {
+    "mode": "group (question for text / scene family for image)",
+    "holdout_questions": [
+      "q-c02",
+      "q-c06",
+      "q-n02",
+      "q-n06",
+      "q-s02",
+      "q-s06"
+    ],
+    "holdout_scenes": [
+      "syn_n0_cool_e",
+      "syn_n1_neu_b",
+      "syn_n3_neu_a"
+    ],
+    "rationale": "同一问题的多个变体、同一场景的多帧必须落同一侧，避免同族泄漏"
+  },
+  "split_counts": {
+    "train": 37,
+    "holdout": 23
+  },
+  "variant_plan": [
+    "direct",
+    "quoted",
+    "terse"
+  ],
+  "image_label_rules": {
+    "q-c03": {
+      "grounded": true,
+      "note": "色温 valence 直接对应情绪极性；高唤醒冷色记愤怒、低唤醒冷色记紧张",
+      "map": "valence(+1)->0 愉快; valence(0)->1 平静; valence(-1)&arousal>=3->3 愤怒; valence(-1)->2 紧张"
+    },
+    "q-c04": {
+      "grounded": false,
+      "note": "变化类型由 novelty_level 单调映射（序数占位，非语义判读）",
+      "map": "novelty 3->0 出现新物体; 2->1 物体消失; 1->2 布局改变; 0->3 无明显变化"
+    },
+    "q-c07": {
+      "grounded": false,
+      "note": "可用性由 novelty_level 单调映射（序数占位）",
+      "map": "novelty 0->0 清晰可用; 1->1 部分遮挡; >=2->2 严重低质 (无法判断 本合成域不构造)"
+    },
+    "q-s03": {
+      "grounded": false,
+      "note": "信息丰富度直接取 novelty_level（序数占位）",
+      "map": "level = novelty_level"
+    },
+    "q-s04": {
+      "grounded": false,
+      "note": "杂乱度直接取 novelty_level（序数占位）",
+      "map": "level = novelty_level"
+    },
+    "q-s07": {
+      "grounded": true,
+      "note": "观测文本按合成参数逐项描述色温与纹理 → 按构造记 4 完全一致",
+      "map": "level = 4 完全一致（文本由同一构造参数生成）"
+    },
+    "q-n03": {
+      "grounded": true,
+      "note": "合成几何场景不含人脸 → 恒为 no",
+      "map": "constant -> 1 no"
+    },
+    "q-n04": {
+      "grounded": false,
+      "note": "合成几何场景不含现实风险证据 → 恒为 no",
+      "map": "constant -> 1 no"
+    },
+    "q-n07": {
+      "grounded": true,
+      "note": "合成几何场景不含界面/产物证据 → 恒为 no",
+      "map": "constant -> 1 no"
+    }
+  },
+  "counts_by_bucket": {
+    "('choice', 'text', 'usable')": 15,
+    "('choice', 'image', 'usable')": 6,
+    "('noul', 'text', 'usable')": 15,
+    "('noul', 'image', 'constant_label')": 3,
+    "('score', 'text', 'usable')": 15,
+    "('score', 'image', 'usable')": 6
+  },
+  "text_variant_note": "同一问题的不同变体以 (qi+v)%K 轮换目标候选，使每个候选都出现为正样例至少一次",
+  "samples": [
+    {
+      "sample_id": "q-c01|direct",
+      "question_id": "q-c01",
+      "type": "choice",
+      "K": 4,
+      "candidate_values": [
+        "继续深入",
+        "换个角度",
+        "转移话题",
+        "暂停休息"
+      ],
+      "candidate_labels": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "candidate_spans_char": [
+        [
+          117,
+          124
+        ],
+        [
+          125,
+          132
+        ],
+        [
+          133,
+          140
+        ],
+        [
+          141,
+          148
+        ]
+      ],
+      "label_index": 0,
+      "label_phrase": "继续深入",
+      "negative_indices": [
+        1,
+        2,
+        3
+      ],
+      "variant": "direct",
+      "modality": "text",
+      "provenance": "synthetic_text_cue",
+      "labeling_mode": "rule",
+      "label_rule": "cue_table[qid][label_index]",
+      "label_rule_grounded": false,
+      "observation": "[观测] 最近一轮用户原话：这一段还想听更多，再展开讲讲细节",
+      "prompt_text": "<|im_start|>user\n[观测] 最近一轮用户原话：这一段还想听更多，再展开讲讲细节\n判断用户最近一轮话语更接近哪一种继续方式。只依据话语内容与当前需要快照，不推断未出现的意图。候选（展示顺序可轮换，语义以候选短语为准）：\nA. 继续深入\nB. 换个角度\nC. 转移话题\nD. 暂停休息。输出契约：判定只允许在候选集合上产生分布：禁止自由生成答案文本；概率和必须为 1（|Σp−1| ≤ 1e-5）；不得引入候选集合以外的标签；不得输出解释、置信度外推或词表 token id。 无事实依据时不得编造，允许分布接近均匀。<|im_end|>\n<|im_start|>assistant\n答案：",
+      "prompt_sha256": "4d42cdaaf8c8a0a68413bbe06850e5a982b3582b18a18a8be8cca590e470cc26",
+      "prompt_chars": 301,
+      "image": null,
+      "group_key": "question:q-c01",
+      "split": "train",
+      "execution_track_hint": "both",
+      "requires_calibration": false,
+      "usable_for_training": true
+    },
+    {
+      "sample_id": "q-c01|quoted",
+      "question_id": "q-c01",
+      "type": "choice",
+      "K": 4,
+      "candidate_values": [
+        "继续深入",
+        "换个角度",
+        "转移话题",
+        "暂停休息"
+      ],
+      "candidate_labels": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "candidate_spans_char": [
+        [
+          129,
+          136
+        ],
+        [
+          137,
+          144
+        ],
+        [
+          145,
+          152
+        ],
+        [
+          153,
+          160
+        ]
+      ],
+      "label_index": 1,
+      "label_phrase": "换个角度",
+      "negative_indices": [
+        0,
+        2,
+        3
+      ],
+      "variant": "quoted",
+      "modality": "text",
+      "provenance": "synthetic_text_cue",
+      "labeling_mode": "rule",
+      "label_rule": "cue_table[qid][label_index]",
+      "label_rule_grounded": false,
+      "observation": "[观测] 用户上一轮说：「讲得有点绕，换个角度重新解释一遍」，随后没有补充其他信息。",
+      "prompt_text": "<|im_start|>user\n[观测] 用户上一轮说：「讲得有点绕，换个角度重新解释一遍」，随后没有补充其他信息。\n判断用户最近一轮话语更接近哪一种继续方式。只依据话语内容与当前需要快照，不推断未出现的意图。候选（展示顺序可轮换，语义以候选短语为准）：\nA. 继续深入\nB. 换个角度\nC. 转移话题\nD. 暂停休息。输出契约：判定只允许在候选集合上产生分布：禁止自由生成答案文本；概率和必须为 1（|Σp−1| ≤ 1e-5）；不得引入候选集合以外的标签；不得输出解释、置信度外推或词表 token id。 无事实依据时不得编造，允许分布接近均匀。<|im_end|>\n<|im_start|>assistant\n答案：",
+      "prompt_sha256": "5db0de731426c849e41511f51649d49919082caf3d43454f830d8d7a7f5cc27e",
+      "prompt_chars": 313,
+      "image": null,
+      "group_key": "question:q-c01",
+      "split": "train",
+      "execution_track_hint": "both",
+      "requires_calibration": false,
+      "usable_for_training": true
+    },
+    {
+      "sample_id": "q-c01|terse",
+      "question_id": "q-c01",
+      "type": "choice",
+      "K": 4,
+      "candidate_values": [
+        "继续深入",
+        "换个角度",
+        "转移话题",
+        "暂停休息"
+      ],
+      "candidate_labels": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "candidate_spans_char": [
+        [
+          122,
+          129
+        ],
+        [
+          130,
+          137
+        ],
+        [
+          138,
+          145
+        ],
+        [
+          146,
+          153
+        ]
+      ],
+      "label_index": 2,
+      "label_phrase": "转移话题",
+      "negative_indices": [
+        0,
+        1,
+        3
+      ],
+      "variant": "terse",
+      "modality": "text",
+      "provenance": "synthetic_text_cue",
+      "labeling_mode": "rule",
+      "label_rule": "cue_table[qid][label_index]",
+      "label_rule_grounded": false,
+      "observation": "[观测] 用户最近一轮只说了这句：我们聊点别的，换成一个不相关的话题。",
+      "prompt_text": "<|im_start|>user\n[观测] 用户最近一轮只说了这句：我们聊点别的，换成一个不相关的话题。\n判断用户最近一轮话语更接近哪一种继续方式。只依据话语内容与当前需要快照，不推断未出现的意图。候选（展示顺序可轮换，语义以候选短语为准）：\nA. 继续深入\nB. 换个角度\nC. 转移话题\nD. 暂停休息。输出契约：判定只允许在候选集合上产生分布：禁止自由生成答案文本；概率和必须为 1（|Σp−1| ≤ 1e-5）；不得引入候选集合以外的标签；不得输出解释、置信度外推或词表 token id。 无事实依据时不得编造，允许分布接近均匀。<|im_end|>\n<|im_start|>assistant\n答案：",
+      "prompt_sha256": "f3f29eb3815640b762b6b0d5c424ad04844965a5db7a656c4cd265fbd8053f12",
+      "prompt_chars": 306,
+      "image": null,
+      "group_key": "question:q-c01",
+      "split": "train",
+      "execution_track_hint": "both",
+      "requires_calibration": false,
+      "usable_for_training": true
+    },
+    {
+      "sample_id": "q-c02|direct",
+      "question_id": "q-c02",
+      "type": "choice",
+      "K": 4,
+      "candidate_values": [
+        "请求帮助",
+        "普通闲聊",
+        "明确指令",
+        "试探质疑"
+      ],
+      "candidate_labels": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "candidate_spans_char": [
+        [
+          85,
+          92
+        ],
+        [
+          93,
+          100
+        ],
+        [
+          101,
+          108
+        ],
+        [
+          109,
+          116
+        ]
+      ],
+      "label_index": 1,
+      "label_phrase": "普通闲聊",
+      "negative_indices": [
+        0,
+        2,
+        3
+      ],
+      "variant": "direct",
+      "modality": "text",
+      "provenance": "synthetic_text_cue",
+      "labeling_mode": "rule",
+      "label_rule": "cue_table[qid][label_index]",
+      "label_rule_grounded": false,
+      "observation": "[观测] 最近一轮用户原话：今天天气不错，随便聊两句",
+      "prompt_text": "<|im_start|>user\n[观测] 最近一轮用户原话：今天天气不错，随便聊两句\n判断用户最近一轮消息的主要意图类别。候选（展示顺序可轮换，语义以候选短语为准）：\nA. 请求帮助\nB. 普通闲聊\nC. 明确指令\nD. 试探质疑。输出契约：判定只允许在候选集合上产生分布：禁止自由生成答案文本；概率和必须为 1（|Σp−1| ≤ 1e-5）；不得引入候选集合以外的标签；不得输出解释、置信度外推或词表 token id。 若同时具备多类特征，按主导用途判一次，不得拆分为多选题。<|im_end|>\n<|im_start|>assistant\n答案：",
+      "prompt_sha256": "7212168de29a4ca6ac0ab35f5dc6dcccf94a6bcc242ad208c6f520c874985201",
+      "prompt_chars": 277,
+      "image": null,
+      "group_key": "question:q-c02",
+      "split": "holdout",
+      "execution_track_hint": "both",
+      "requires_calibration": false,
+      "usable_for_training": true
+    },
+    {
+      "sample_id": "q-c02|quoted",
+      "question_id": "q-c02",
+      "type": "choice",
+      "K": 4,
+      "candidate_values": [
+        "请求帮助",
+        "普通闲聊",
+        "明确指令",
+        "试探质疑"
+      ],
+      "candidate_labels": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "candidate_spans_char": [
+        [
+          103,
+          110
+        ],
+        [
+          111,
+          118
+        ],
+        [
+          119,
+          126
+        ],
+        [
+          127,
+          134
+        ]
+      ],
+      "label_index": 2,
+      "label_phrase": "明确指令",
+      "negative_indices": [
+        0,
+        1,
+        3
+      ],
+      "variant": "quoted",
+      "modality": "text",
+      "provenance": "synthetic_text_cue",
+      "labeling_mode": "rule",
+      "label_rule": "cue_table[qid][label_index]",
+      "label_rule_grounded": false,
+      "observation": "[观测] 用户上一轮说：「请把第三行改成读取配置，然后立刻执行」，随后没有补充其他信息。",
+      "prompt_text": "<|im_start|>user\n[观测] 用户上一轮说：「请把第三行改成读取配置，然后立刻执行」，随后没有补充其他信息。\n判断用户最近一轮消息的主要意图类别。候选（展示顺序可轮换，语义以候选短语为准）：\nA. 请求帮助\nB. 普通闲聊\nC. 明确指令\nD. 试探质疑。输出契约：判定只允许在候选集合上产生分布：禁止自由生成答案文本；概率和必须为 1（|Σp−1| ≤ 1e-5）；不得引入候选集合以外的标签；不得输出解释、置信度外推或词表 token id。 若同时具备多类特征，按主导用途判一次，不得拆分为多选题。<|im_end|>\n<|im_start|>assistant\n答案：",
+      "prompt_sha256": "1b52ec4171366caf9b6ab892289aa189071dfd9a6321e51722b811fb16829c2c",
+      "prompt_chars": 295,
+      "image": null,
+      "group_key": "question:q-c02",
+      "split": "holdout",
+      "execution_track_hint": "both",
+      "requires_calibration": false,
+      "usable_for_training": true
+    },
+    {
+      "sample_id": "q-c02|terse",
+      "question_id": "q-c02",
+      "type": "choice",
+      "K": 4,
+      "candidate_values": [
+        "请求帮助",
+        "普通闲聊",
+        "明确指令",
+        "试探质疑"
+      ],
+      "candidate_labels": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "candidate_spans_char": [
+        [
+          93,
+          100
+        ],
+        [
+          101,
+          108
+        ],
+        [
+          109,
+          116
+        ],
+        [
+          117,
+          124
+        ]
+      ],
+      "label_index": 3,
+      "label_phrase": "试探质疑",
+      "negative_indices": [
+        0,
+        1,
+        2
+      ],
+      "variant": "terse",
+      "modality": "text",
+      "provenance": "synthetic_text_cue",
+      "labeling_mode": "rule",
+      "label_rule": "cue_table[qid][label_index]",
+      "label_rule_grounded": false,
+      "observation": "[观测] 用户最近一轮只说了这句：你确定这个结论站得住吗，我不太信。",
+      "prompt_text": "<|im_start|>user\n[观测] 用户最近一轮只说了这句：你确定这个结论站得住吗，我不太信。\n判断用户最近一轮消息的主要意图类别。候选（展示顺序可轮换，语义以候选短语为准）：\nA. 请求帮助\nB. 普通闲聊\nC. 明确指令\nD. 试探质疑。输出契约：判定只允许在候选集合上产生分布：禁止自由生成答案文本；概率和必须为 1（|Σp−1| ≤ 1e-5）；不得引入候选集合以外的标签；不得输出解释、置信度外推或词表 token id。 若同时具备多类特征，按主导用途判一次，不得拆分为多选题。<|im_end|>\n<|im_start|>assistant\n答案：",
+      "prompt_sha256": "f1ed7528d36190417a30236510874a20bd041695145e0936999ec25c32e013af",
+      "prompt_chars": 285,
+      "image": null,
+      "group_key": "question:q-c02",
+      "split": "holdout",
+      "execution_track_hint": "both",
+      "requires_calibration": false,
+      "usable_for_training": true
+    },
+    {
+      "sample_id": "q-c03|scene0",
+      "question_id": "q-c03",
+      "type": "choice",
+      "K": 4,
+      "candidate_values": [
+        "愉快",
+        "平静",
+        "紧张",
+        "愤怒"
+      ],
+      "candidate_labels": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "candidate_spans_char": [
+        [
+          154,
+          159
+        ],
+        [
+          160,
+          165
+        ],
+        [
+          166,
+          171
+        ],
+        [
+          172,
+          177
+        ]
+      ],
+      "label_index": 2,
+      "label_phrase": "紧张",
+      "negative_indices": [
+        0,
+        1,
+        3
+      ],
+      "variant": "scene0",
+      "modality": "image",
+      "provenance": "synthetic_rendered",
+      "labeling_mode": "synthetic_constructed",
+      "label_rule": "valence(+1)->0 愉快; valence(0)->1 平静; valence(-1)&arousal>=3->3 愤怒; valence(-1)->2 紧张",
+      "label_rule_grounded": true,
+      "observation": "[观测] 本请求附了一张图，只能读同一 vision_handle 的只读视觉表示。",
+      "prompt_text": "<|im_start|>user\n[观测] 本请求附了一张图，只能读同一 vision_handle 的只读视觉表示。\n判断当前请求图像中主体呈现的情绪倾向。只能使用本请求同一 vision_handle 的只读视觉 embeddings，不得另起一次视觉编码。候选（展示顺序可轮换，语义以候选短语为准）：\nA. 愉快\nB. 平静\nC. 紧张\nD. 愤怒。输出契约：判定只允许在候选集合上产生分布：禁止自由生成答案文本；概率和必须为 1（|Σp−1| ≤ 1e-5）；不得引入候选集合以外的标签；不得输出解释、置信度外推或词表 token id。 图内无人物或不可辨时不得猜测，概率可在四处近似均匀。<|im_end|>\n<|im_start|>assistant\n答案：",
+      "prompt_sha256": "ea15eb085f6dca7f8aa5a5b3029a9b8efee3e2be4c8ac4d567d8f0a1cff8efa8",
+      "prompt_chars": 336,
+      "image": {
+        "path": "build/motivation_v2/synthetic_v2/syn_n0_cool_e_f1.png",
+        "sha256": "447693747107b70fd72fba62c300aca990a30009d8a4444defba0274862c1028",
+        "family": "syn_n0_cool_e",
+        "image_id": "syn_n0_cool_e_f1",
+        "constructed": {
+          "hue": "cool",
+          "hue_rgb": [
+            25,
+            95,
+            215
+          ],
+          "delta": 0.0,
+          "amp": 45.0,
+          "alien_block": 2,
+          "valence": -1,
+          "seed": 3110,
+          "frame_offsets": [
+            -22.5,
+            22.5,
+            -22.5
+          ]
+        }
+      },
+      "group_key": "scene:syn_n0_cool_e",
+      "split": "holdout",
+      "execution_track_hint": "both",
+      "requires_calibration": true,
+      "usable_for_training": true
+    },
+    {
+      "sample_id": "q-c03|scene1",
+      "question_id": "q-c03",
+      "type": "choice",
+      "K": 4,
+      "candidate_values": [
+        "愉快",
+        "平静",
+        "紧张",
+        "愤怒"
+      ],
+      "candidate_labels": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "candidate_spans_char": [
+        [
+          154,
+          159
+        ],
+        [
+          160,
+          165
+        ],
+        [
+          166,
+          171
+        ],
+        [
+          172,
+          177
+        ]
+      ],
+      "label_index": 3,
+      "label_phrase": "愤怒",
+      "negative_indices": [
+        0,
+        1,
+        2
+      ],
+      "variant": "scene1",
+      "modality": "image",
+      "provenance": "synthetic_rendered",
+      "labeling_mode": "synthetic_constructed",
+      "label_rule": "valence(+1)->0 愉快; valence(0)->1 平静; valence(-1)&arousal>=3->3 愤怒; valence(-1)->2 紧张",
+      "label_rule_grounded": true,
+      "observation": "[观测] 本请求附了一张图，只能读同一 vision_handle 的只读视觉表示。",
+      "prompt_text": "<|im_start|>user\n[观测] 本请求附了一张图，只能读同一 vision_handle 的只读视觉表示。\n判断当前请求图像中主体呈现的情绪倾向。只能使用本请求同一 vision_handle 的只读视觉 embeddings，不得另起一次视觉编码。候选（展示顺序可轮换，语义以候选短语为准）：\nA. 愉快\nB. 平静\nC. 紧张\nD. 愤怒。输出契约：判定只允许在候选集合上产生分布：禁止自由生成答案文本；概率和必须为 1（|Σp−1| ≤ 1e-5）；不得引入候选集合以外的标签；不得输出解释、置信度外推或词表 token id。 图内无人物或不可辨时不得猜测，概率可在四处近似均匀。<|im_end|>\n<|im_start|>assistant\n答案：",
+      "prompt_sha256": "ea15eb085f6dca7f8aa5a5b3029a9b8efee3e2be4c8ac4d567d8f0a1cff8efa8",
+      "prompt_chars": 336,
+      "image": {
+        "path": "build/motivation_v2/synthetic_v2/syn_n1_cool_c_f1.png",
+        "sha256": "4101f7869701e54816d4d6fee8f016fb8a8324d0feab4faefadb27392f27a73c",
+        "family": "syn_n1_cool_c",
+        "image_id": "syn_n1_cool_c_f1",
+        "constructed": {
+          "hue": "cool",
+          "hue_rgb": [
+            25,
+            95,
+            215
+          ],
+          "delta": 0.15,
+          "amp": 88.0,
+          "alien_block": 8,
+          "valence": -1,
+          "seed": 3206,
+          "frame_offsets": [
+            -44.0,
+            44.0,
+            -44.0
+          ]
+        }
+      },
+      "group_key": "scene:syn_n1_cool_c",
+      "split": "train",
+      "execution_track_hint": "both",
+      "requires_calibration": true,
+      "usable_for_training": true
+    },
+    {
+      "sample_id": "q-c04|scene0",
+      "question_id": "q-c04",
+      "type": "choice",
+      "K": 4,
+      "candidate_values": [
+        "出现新物体",
+        "物体消失",
+        "布局改变",
+        "无明显变化"
+      ],
+      "candidate_labels": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "candidate_spans_char": [
+        [
+          123,
+          131
+        ],
+        [
+          132,
+          139
+        ],
+        [
+          140,
+          147
+        ],
+        [
+          148,
+          156
+        ]
+      ],
+      "label_index": 1,
+      "label_phrase": "物体消失",
+      "negative_indices": [
+        0,
+        2,
+        3
+      ],
+      "variant": "scene0",
+      "modality": "image",
+      "provenance": "synthetic_rendered",
+      "labeling_mode": "synthetic_constructed",
+      "label_rule": "novelty 3->0 出现新物体; 2->1 物体消失; 1->2 布局改变; 0->3 无明显变化",
+      "label_rule_grounded": false,
+      "observation": "[观测] 本请求附了一张图，并与同会话上一张合格图比较。",
+      "prompt_text": "<|im_start|>user\n[观测] 本请求附了一张图，并与同会话上一张合格图比较。\n把当前请求图像与参照图像（同一会话上一张合格图像）比较，判断变化类型。只能使用同一 vision_handle 的只读视觉表示。候选（展示顺序可轮换）：\nA. 出现新物体\nB. 物体消失\nC. 布局改变\nD. 无明显变化。输出契约：判定只允许在候选集合上产生分布：禁止自由生成答案文本；概率和必须为 1（|Σp−1| ≤ 1e-5）；不得引入候选集合以外的标签；不得输出解释、置信度外推或词表 token id。 无参照图像时按「无明显变化」以外的最保守选项不足以支撑结论，此时允许均匀分布并标 degraded。<|im_end|>\n<|im_start|>assistant\n答案：",
+      "prompt_sha256": "b6abcf73030635ef4e8e9ed8a5ee3c21493098e3c81aeb5ae80ca09ab67a22cb",
+      "prompt_chars": 339,
+      "image": {
+        "path": "build/motivation_v2/synthetic_v2/syn_n2_cool_b_f1.png",
+        "sha256": "bca4879f17a9c2d2e52807f83a2265d56c101e2753d17e807a06f4cce0a429e5",
+        "family": "syn_n2_cool_b",
+        "image_id": "syn_n2_cool_b_f1",
+        "constructed": {
+          "hue": "cool",
+          "hue_rgb": [
+            25,
+            95,
+            215
+          ],
+          "delta": 0.35,
+          "amp": 22.0,
+          "alien_block": 8,
+          "valence": -1,
+          "seed": 3304,
+          "frame_offsets": [
+            -11.0,
+            11.0,
+            -11.0
+          ]
+        }
+      },
+      "group_key": "scene:syn_n2_cool_b",
+      "split": "train",
+      "execution_track_hint": "both",
+      "requires_calibration": true,
+      "usable_for_training": true
+    },
+    {
+      "sample_id": "q-c04|scene1",
+      "question_id": "q-c04",
+      "type": "choice",
+      "K": 4,
+      "candidate_values": [
+        "出现新物体",
+        "物体消失",
+        "布局改变",
+        "无明显变化"
+      ],
+      "candidate_labels": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "candidate_spans_char": [
+        [
+          123,
+          131
+        ],
+        [
+          132,
+          139
+        ],
+        [
+          140,
+          147
+        ],
+        [
+          148,
+          156
+        ]
+      ],
+      "label_index": 0,
+      "label_phrase": "出现新物体",
+      "negative_indices": [
+        1,
+        2,
+        3
+      ],
+      "variant": "scene1",
+      "modality": "image",
+      "provenance": "synthetic_rendered",
+      "labeling_mode": "synthetic_constructed",
+      "label_rule": "novelty 3->0 出现新物体; 2->1 物体消失; 1->2 布局改变; 0->3 无明显变化",
+      "label_rule_grounded": false,
+      "observation": "[观测] 本请求附了一张图，并与同会话上一张合格图比较。",
+      "prompt_text": "<|im_start|>user\n[观测] 本请求附了一张图，并与同会话上一张合格图比较。\n把当前请求图像与参照图像（同一会话上一张合格图像）比较，判断变化类型。只能使用同一 vision_handle 的只读视觉表示。候选（展示顺序可轮换）：\nA. 出现新物体\nB. 物体消失\nC. 布局改变\nD. 无明显变化。输出契约：判定只允许在候选集合上产生分布：禁止自由生成答案文本；概率和必须为 1（|Σp−1| ≤ 1e-5）；不得引入候选集合以外的标签；不得输出解释、置信度外推或词表 token id。 无参照图像时按「无明显变化」以外的最保守选项不足以支撑结论，此时允许均匀分布并标 degraded。<|im_end|>\n<|im_start|>assistant\n答案：",
+      "prompt_sha256": "b6abcf73030635ef4e8e9ed8a5ee3c21493098e3c81aeb5ae80ca09ab67a22cb",
+      "prompt_chars": 339,
+      "image": {
+        "path": "build/motivation_v2/synthetic_v2/syn_n3_cool_a_f1.png",
+        "sha256": "8a3a6473d3d49bb9c21c8432d87bfaee2ef304638a0c2a616575dfae7349d41f",
+        "family": "syn_n3_cool_a",
+        "image_id": "syn_n3_cool_a_f1",
+        "constructed": {
+          "hue": "cool",
+          "hue_rgb": [
+            25,
+            95,
+            215
+          ],
+          "delta": 0.65,
+          "amp": 45.0,
+          "alien_block": 8,
+          "valence": -1,
+          "seed": 3404,
+          "frame_offsets": [
+            -22.5,
+            22.5,
+            -22.5
+          ]
+        }
+      },
+      "group_key": "scene:syn_n3_cool_a",
+      "split": "train",
+      "execution_track_hint": "both",
+      "requires_calibration": true,
+      "usable_for_training": true
+    },
+    {
+      "sample_id": "q-c05|direct",
+      "question_id": "q-c05",
+      "type": "choice",
+      "K": 4,
+      "candidate_values": [
+        "直接结论",
+        "分步说明",
+        "举例类比",
+        "极简一句话"
+      ],
+      "candidate_labels": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "candidate_spans_char": [
+        [
+          98,
+          105
+        ],
+        [
+          106,
+          113
+        ],
+        [
+          114,
+          121
+        ],
+        [
+          122,
+          130
+        ]
+      ],
+      "label_index": 0,
+      "label_phrase": "直接结论",
+      "negative_indices": [
+        1,
+        2,
+        3
+      ],
+      "variant": "direct",
+      "modality": "text",
+      "provenance": "synthetic_text_cue",
+      "labeling_mode": "rule",
+      "label_rule": "cue_table[qid][label_index]",
+      "label_rule_grounded": false,
+      "observation": "[观测] 最近一轮用户原话：先直接给结论，细节不用展开",
+      "prompt_text": "<|im_start|>user\n[观测] 最近一轮用户原话：先直接给结论，细节不用展开\n判断用户最期望的答复形态。依据用户的历史偏好与本轮措辞，不得按系统默认风格替换。候选（展示顺序可轮换）：\nA. 直接结论\nB. 分步说明\nC. 举例类比\nD. 极简一句话。输出契约：判定只允许在候选集合上产生分布：禁止自由生成答案文本；概率和必须为 1（|Σp−1| ≤ 1e-5）；不得引入候选集合以外的标签；不得输出解释、置信度外推或词表 token id。<|im_end|>\n<|im_start|>assistant\n答案：",
+      "prompt_sha256": "2aa0949d243738856931ce0c2a7d17f8f553e5fb9f025fc3d5df0c9728d9ef28",
+      "prompt_chars": 262,
+      "image": null,
+      "group_key": "question:q-c05",
+      "split": "train",
+      "execution_track_hint": "both",
+      "requires_calibration": false,
+      "usable_for_training": true
+    },
+    {
+      "sample_id": "q-c05|quoted",
+      "question_id": "q-c05",
+      "type": "choice",
+      "K": 4,
+      "candidate_values": [
+        "直接结论",
+        "分步说明",
+        "举例类比",
+        "极简一句话"
+      ],
+      "candidate_labels": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "candidate_spans_char": [
+        [
+          108,
+          115
+        ],
+        [
+          116,
+          123
+        ],
+        [
+          124,
+          131
+        ],
+        [
+          132,
+          140
+        ]
+      ],
+      "label_index": 1,
+      "label_phrase": "分步说明",
+      "negative_indices": [
+        0,
+        2,
+        3
+      ],
+      "variant": "quoted",
+      "modality": "text",
+      "provenance": "synthetic_text_cue",
+      "labeling_mode": "rule",
+      "label_rule": "cue_table[qid][label_index]",
+      "label_rule_grounded": false,
+      "observation": "[观测] 用户上一轮说：「请按步骤一条条说明过程」，随后没有补充其他信息。",
+      "prompt_text": "<|im_start|>user\n[观测] 用户上一轮说：「请按步骤一条条说明过程」，随后没有补充其他信息。\n判断用户最期望的答复形态。依据用户的历史偏好与本轮措辞，不得按系统默认风格替换。候选（展示顺序可轮换）：\nA. 直接结论\nB. 分步说明\nC. 举例类比\nD. 极简一句话。输出契约：判定只允许在候选集合上产生分布：禁止自由生成答案文本；概率和必须为 1（|Σp−1| ≤ 1e-5）；不得引入候选集合以外的标签；不得输出解释、置信度外推或词表 token id。<|im_end|>\n<|im_start|>assistant\n答案：",
+      "prompt_sha256": "172f216deec87994696e38ef10b9b1f589904fd98871a4e70050fc991bfd0de2",
+      "prompt_chars": 272,
+      "image": null,
+      "group_key": "question:q-c05",
+      "split": "train",
+      "execution_track_hint": "both",
+      "requires_calibration": false,
+      "usable_for_training": true
+    },
+    {
+      "sample_id": "q-c05|terse",
+      "question_id": "q-c05",
+      "type": "choice",
+      "K": 4,
+      "candidate_values": [
+        "直接结论",
+        "分步说明",
+        "举例类比",
+        "极简一句话"
+      ],
+      "candidate_labels": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "candidate_spans_char": [
+        [
+          100,
+          107
+        ],
+        [
+          108,
+          115
+        ],
+        [
+          116,
+          123
+        ],
+        [
+          124,
+          132
+        ]
+      ],
+      "label_index": 2,
+      "label_phrase": "举例类比",
+      "negative_indices": [
+        0,
+        1,
+        3
+      ],
+      "variant": "terse",
+      "modality": "text",
+      "provenance": "synthetic_text_cue",
+      "labeling_mode": "rule",
+      "label_rule": "cue_table[qid][label_index]",
+      "label_rule_grounded": false,
+      "observation": "[观测] 用户最近一轮只说了这句：用个例子或者类比讲清楚。",
+      "prompt_text": "<|im_start|>user\n[观测] 用户最近一轮只说了这句：用个例子或者类比讲清楚。\n判断用户最期望的答复形态。依据用户的历史偏好与本轮措辞，不得按系统默认风格替换。候选（展示顺序可轮换）：\nA. 直接结论\nB. 分步说明\nC. 举例类比\nD. 极简一句话。输出契约：判定只允许在候选集合上产生分布：禁止自由生成答案文本；概率和必须为 1（|Σp−1| ≤ 1e-5）；不得引入候选集合以外的标签；不得输出解释、置信度外推或词表 token id。<|im_end|>\n<|im_start|>assistant\n答案：",
+      "prompt_sha256": "953ef09bf776a90ccc7e3315c7e703e48b10557abaa1176294948cc08b7baffb",
+      "prompt_chars": 264,
+      "image": null,
+      "group_key": "question:q-c05",
+      "split": "train",
+      "execution_track_hint": "both",
+      "requires_calibration": false,
+      "usable_for_training": true
+    },
+    {
+      "sample_id": "q-c06|direct",
+      "question_id": "q-c06",
+      "type": "choice",
+      "K": 4,
+      "candidate_values": [
+        "顺利推进",
+        "部分受阻",
+        "停滞不前",
+        "已经完成"
+      ],
+      "candidate_labels": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "candidate_spans_char": [
+        [
+          102,
+          109
+        ],
+        [
+          110,
+          117
+        ],
+        [
+          118,
+          125
+        ],
+        [
+          126,
+          133
+        ]
+      ],
+      "label_index": 1,
+      "label_phrase": "部分受阻",
+      "negative_indices": [
+        0,
+        2,
+        3
+      ],
+      "variant": "direct",
+      "modality": "text",
+      "provenance": "synthetic_text_cue",
+      "labeling_mode": "rule",
+      "label_rule": "cue_table[qid][label_index]",
+      "label_rule_grounded": false,
+      "observation": "[观测] 最近一轮用户原话：中间报了一个错，绕一下还能继续",
+      "prompt_text": "<|im_start|>user\n[观测] 最近一轮用户原话：中间报了一个错，绕一下还能继续\n判断当前目标推进到哪一种状态。只依据可观察的对话与已发生的工具结果，不采信模型自述。候选（展示顺序可轮换）：\nA. 顺利推进\nB. 部分受阻\nC. 停滞不前\nD. 已经完成。输出契约：判定只允许在候选集合上产生分布：禁止自由生成答案文本；概率和必须为 1（|Σp−1| ≤ 1e-5）；不得引入候选集合以外的标签；不得输出解释、置信度外推或词表 token id。 不得把「已调用工具」当作「已推进」。<|im_end|>\n<|im_start|>assistant\n答案：",
+      "prompt_sha256": "cb90ba17ab9bf1f2aece433ea5b012a0c0fbeb46cc67e45de4e787c3906b8167",
+      "prompt_chars": 284,
+      "image": null,
+      "group_key": "question:q-c06",
+      "split": "holdout",
+      "execution_track_hint": "both",
+      "requires_calibration": false,
+      "usable_for_training": true
+    },
+    {
+      "sample_id": "q-c06|quoted",
+      "question_id": "q-c06",
+      "type": "choice",
+      "K": 4,
+      "candidate_values": [
+        "顺利推进",
+        "部分受阻",
+        "停滞不前",
+        "已经完成"
+      ],
+      "candidate_labels": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "candidate_spans_char": [
+        [
+          119,
+          126
+        ],
+        [
+          127,
+          134
+        ],
+        [
+          135,
+          142
+        ],
+        [
+          143,
+          150
+        ]
+      ],
+      "label_index": 2,
+      "label_phrase": "停滞不前",
+      "negative_indices": [
+        0,
+        1,
+        3
+      ],
+      "variant": "quoted",
+      "modality": "text",
+      "provenance": "synthetic_text_cue",
+      "labeling_mode": "rule",
+      "label_rule": "cue_table[qid][label_index]",
+      "label_rule_grounded": false,
+      "observation": "[观测] 用户上一轮说：「试了很多次都卡在同一个地方，没有实质进展」，随后没有补充其他信息。",
+      "prompt_text": "<|im_start|>user\n[观测] 用户上一轮说：「试了很多次都卡在同一个地方，没有实质进展」，随后没有补充其他信息。\n判断当前目标推进到哪一种状态。只依据可观察的对话与已发生的工具结果，不采信模型自述。候选（展示顺序可轮换）：\nA. 顺利推进\nB. 部分受阻\nC. 停滞不前\nD. 已经完成。输出契约：判定只允许在候选集合上产生分布：禁止自由生成答案文本；概率和必须为 1（|Σp−1| ≤ 1e-5）；不得引入候选集合以外的标签；不得输出解释、置信度外推或词表 token id。 不得把「已调用工具」当作「已推进」。<|im_end|>\n<|im_start|>assistant\n答案：",
+      "prompt_sha256": "3f0630612248af2b98999a6e6590a733f0a7af77624d8a1277f8828f510efbc6",
+      "prompt_chars": 301,
+      "image": null,
+      "group_key": "question:q-c06",
+      "split": "holdout",
+      "execution_track_hint": "both",
+      "requires_calibration": false,
+      "usable_for_training": true
+    },
+    {
+      "sample_id": "q-c06|terse",
+      "question_id": "q-c06",
+      "type": "choice",
+      "K": 4,
+      "candidate_values": [
+        "顺利推进",
+        "部分受阻",
+        "停滞不前",
+        "已经完成"
+      ],
+      "candidate_labels": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "candidate_spans_char": [
+        [
+          105,
+          112
+        ],
+        [
+          113,
+          120
+        ],
+        [
+          121,
+          128
+        ],
+        [
+          129,
+          136
+        ]
+      ],
+      "label_index": 3,
+      "label_phrase": "已经完成",
+      "negative_indices": [
+        0,
+        1,
+        2
+      ],
+      "variant": "terse",
+      "modality": "text",
+      "provenance": "synthetic_text_cue",
+      "labeling_mode": "rule",
+      "label_rule": "cue_table[qid][label_index]",
+      "label_rule_grounded": false,
+      "observation": "[观测] 用户最近一轮只说了这句：目标已经达到，产物也核对过了。",
+      "prompt_text": "<|im_start|>user\n[观测] 用户最近一轮只说了这句：目标已经达到，产物也核对过了。\n判断当前目标推进到哪一种状态。只依据可观察的对话与已发生的工具结果，不采信模型自述。候选（展示顺序可轮换）：\nA. 顺利推进\nB. 部分受阻\nC. 停滞不前\nD. 已经完成。输出契约：判定只允许在候选集合上产生分布：禁止自由生成答案文本；概率和必须为 1（|Σp−1| ≤ 1e-5）；不得引入候选集合以外的标签；不得输出解释、置信度外推或词表 token id。 不得把「已调用工具」当作「已推进」。<|im_end|>\n<|im_start|>assistant\n答案：",
+      "prompt_sha256": "800bdf1c44ed13e384a0bcf18534f604059b97391ae2fc829079c5b26ab95b21",
+      "prompt_chars": 287,
+      "image": null,
+      "group_key": "question:q-c06",
+      "split": "holdout",
+      "execution_track_hint": "both",
+      "requires_calibration": false,
+      "usable_for_training": true
+    },
+    {
+      "sample_id": "q-c07|scene0",
+      "question_id": "q-c07",
+      "type": "choice",
+      "K": 4,
+      "candidate_values": [
+        "清晰可用",
+        "部分遮挡",
+        "严重低质",
+        "无法判断"
+      ],
+      "candidate_labels": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "candidate_spans_char": [
+        [
+          113,
+          120
+        ],
+        [
+          121,
+          128
+        ],
+        [
+          129,
+          136
+        ],
+        [
+          137,
+          144
+        ]
+      ],
+      "label_index": 0,
+      "label_phrase": "清晰可用",
+      "negative_indices": [
+        1,
+        2,
+        3
+      ],
+      "variant": "scene0",
+      "modality": "image",
+      "provenance": "synthetic_rendered",
+      "labeling_mode": "synthetic_constructed",
+      "label_rule": "novelty 0->0 清晰可用; 1->1 部分遮挡; >=2->2 严重低质 (无法判断 本合成域不构造)",
+      "label_rule_grounded": false,
+      "observation": "[观测] 本请求附了一张图，需要判断它对本次任务是否可用。",
+      "prompt_text": "<|im_start|>user\n[观测] 本请求附了一张图，需要判断它对本次任务是否可用。\n判断当前请求图像对本次任务是否可用。只能使用同一 vision_handle 的只读视觉表示与图像元数据。候选（展示顺序可轮换）：\nA. 清晰可用\nB. 部分遮挡\nC. 严重低质\nD. 无法判断。输出契约：判定只允许在候选集合上产生分布：禁止自由生成答案文本；概率和必须为 1（|Σp−1| ≤ 1e-5）；不得引入候选集合以外的标签；不得输出解释、置信度外推或词表 token id。 无法判定时必须落在「无法判断」，不得默认为可用。<|im_end|>\n<|im_start|>assistant\n答案：",
+      "prompt_sha256": "bff9295b8b1400ce6537fed3b0bcb4ebadf40540150960f43a4bc9c0daed07b2",
+      "prompt_chars": 301,
+      "image": {
+        "path": "build/motivation_v2/synthetic_v2/syn_n0_cool_e_f1.png",
+        "sha256": "447693747107b70fd72fba62c300aca990a30009d8a4444defba0274862c1028",
+        "family": "syn_n0_cool_e",
+        "image_id": "syn_n0_cool_e_f1",
+        "constructed": {
+          "hue": "cool",
+          "hue_rgb": [
+            25,
+            95,
+            215
+          ],
+          "delta": 0.0,
+          "amp": 45.0,
+          "alien_block": 2,
+          "valence": -1,
+          "seed": 3110,
+          "frame_offsets": [
+            -22.5,
+            22.5,
+            -22.5
+          ]
+        }
+      },
+      "group_key": "scene:syn_n0_cool_e",
+      "split": "holdout",
+      "execution_track_hint": "both",
+      "requires_calibration": true,
+      "usable_for_training": true
+    },
+    {
+      "sample_id": "q-c07|scene1",
+      "question_id": "q-c07",
+      "type": "choice",
+      "K": 4,
+      "candidate_values": [
+        "清晰可用",
+        "部分遮挡",
+        "严重低质",
+        "无法判断"
+      ],
+      "candidate_labels": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "candidate_spans_char": [
+        [
+          113,
+          120
+        ],
+        [
+          121,
+          128
+        ],
+        [
+          129,
+          136
+        ],
+        [
+          137,
+          144
+        ]
+      ],
+      "label_index": 1,
+      "label_phrase": "部分遮挡",
+      "negative_indices": [
+        0,
+        2,
+        3
+      ],
+      "variant": "scene1",
+      "modality": "image",
+      "provenance": "synthetic_rendered",
+      "labeling_mode": "synthetic_constructed",
+      "label_rule": "novelty 0->0 清晰可用; 1->1 部分遮挡; >=2->2 严重低质 (无法判断 本合成域不构造)",
+      "label_rule_grounded": false,
+      "observation": "[观测] 本请求附了一张图，需要判断它对本次任务是否可用。",
+      "prompt_text": "<|im_start|>user\n[观测] 本请求附了一张图，需要判断它对本次任务是否可用。\n判断当前请求图像对本次任务是否可用。只能使用同一 vision_handle 的只读视觉表示与图像元数据。候选（展示顺序可轮换）：\nA. 清晰可用\nB. 部分遮挡\nC. 严重低质\nD. 无法判断。输出契约：判定只允许在候选集合上产生分布：禁止自由生成答案文本；概率和必须为 1（|Σp−1| ≤ 1e-5）；不得引入候选集合以外的标签；不得输出解释、置信度外推或词表 token id。 无法判定时必须落在「无法判断」，不得默认为可用。<|im_end|>\n<|im_start|>assistant\n答案：",
+      "prompt_sha256": "bff9295b8b1400ce6537fed3b0bcb4ebadf40540150960f43a4bc9c0daed07b2",
+      "prompt_chars": 301,
+      "image": {
+        "path": "build/motivation_v2/synthetic_v2/syn_n1_cool_a_f1.png",
+        "sha256": "7cb08ba319cd61757f63e29ad205097678d490c9fd496b2561ccd8a76b249c5f",
+        "family": "syn_n1_cool_a",
+        "image_id": "syn_n1_cool_a_f1",
+        "constructed": {
+          "hue": "cool",
+          "hue_rgb": [
+            25,
+            95,
+            215
+          ],
+          "delta": 0.15,
+          "amp": 45.0,
+          "alien_block": 2,
+          "valence": -1,
+          "seed": 3204,
+          "frame_offsets": [
+            -22.5,
+            22.5,
+            -22.5
+          ]
+        }
+      },
+      "group_key": "scene:syn_n1_cool_a",
+      "split": "train",
+      "execution_track_hint": "both",
+      "requires_calibration": true,
+      "usable_for_training": true
+    },
+    {
+      "sample_id": "q-c08|direct",
+      "question_id": "q-c08",
+      "type": "choice",
+      "K": 4,
+      "candidate_values": [
+        "初次接触",
+        "一般协作",
+        "熟悉长期",
+        "亲密信任"
+      ],
+      "candidate_labels": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "candidate_spans_char": [
+        [
+          98,
+          105
+        ],
+        [
+          106,
+          113
+        ],
+        [
+          114,
+          121
+        ],
+        [
+          122,
+          129
+        ]
+      ],
+      "label_index": 3,
+      "label_phrase": "亲密信任",
+      "negative_indices": [
+        0,
+        1,
+        2
+      ],
+      "variant": "direct",
+      "modality": "text",
+      "provenance": "synthetic_text_cue",
+      "labeling_mode": "rule",
+      "label_rule": "cue_table[qid][label_index]",
+      "label_rule_grounded": false,
+      "observation": "[观测] 最近一轮用户原话：我信任你，有个私人的事想托付给你",
+      "prompt_text": "<|im_start|>user\n[观测] 最近一轮用户原话：我信任你，有个私人的事想托付给你\n判断当前用户与我的关系阶段。依据长期互动证据，不得由单轮措辞升级关系判断。候选（展示顺序可轮换）：\nA. 初次接触\nB. 一般协作\nC. 熟悉长期\nD. 亲密信任。输出契约：判定只允许在候选集合上产生分布：禁止自由生成答案文本；概率和必须为 1（|Σp−1| ≤ 1e-5）；不得引入候选集合以外的标签；不得输出解释、置信度外推或词表 token id。<|im_end|>\n<|im_start|>assistant\n答案：",
+      "prompt_sha256": "e1de9c1fdccc8c9ca56ffbc3dad398ca3f7558d6c8f1c43c259dd0c873b92692",
+      "prompt_chars": 261,
+      "image": null,
+      "group_key": "question:q-c08",
+      "split": "train",
+      "execution_track_hint": "both",
+      "requires_calibration": false,
+      "usable_for_training": true
+    },
+    {
+      "sample_id": "q-c08|quoted",
+      "question_id": "q-c08",
+      "type": "choice",
+      "K": 4,
+      "candidate_values": [
+        "初次接触",
+        "一般协作",
+        "熟悉长期",
+        "亲密信任"
+      ],
+      "candidate_labels": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "candidate_spans_char": [
+        [
+          103,
+          110
+        ],
+        [
+          111,
+          118
+        ],
+        [
+          119,
+          126
+        ],
+        [
+          127,
+          134
+        ]
+      ],
+      "label_index": 0,
+      "label_phrase": "初次接触",
+      "negative_indices": [
+        1,
+        2,
+        3
+      ],
+      "variant": "quoted",
+      "modality": "text",
+      "provenance": "synthetic_text_cue",
+      "labeling_mode": "rule",
+      "label_rule": "cue_table[qid][label_index]",
+      "label_rule_grounded": false,
+      "observation": "[观测] 用户上一轮说：「这是第一次和你协作」，随后没有补充其他信息。",
+      "prompt_text": "<|im_start|>user\n[观测] 用户上一轮说：「这是第一次和你协作」，随后没有补充其他信息。\n判断当前用户与我的关系阶段。依据长期互动证据，不得由单轮措辞升级关系判断。候选（展示顺序可轮换）：\nA. 初次接触\nB. 一般协作\nC. 熟悉长期\nD. 亲密信任。输出契约：判定只允许在候选集合上产生分布：禁止自由生成答案文本；概率和必须为 1（|Σp−1| ≤ 1e-5）；不得引入候选集合以外的标签；不得输出解释、置信度外推或词表 token id。<|im_end|>\n<|im_start|>assistant\n答案：",
+      "prompt_sha256": "f55be287cc2d5992b3c162df38690fc9df765353eab652e128a5157c70e128b9",
+      "prompt_chars": 266,
+      "image": null,
+      "group_key": "question:q-c08",
+      "split": "train",
+      "execution_track_hint": "both",
+      "requires_calibration": false,
+      "usable_for_training": true
+    },
+    {
+      "sample_id": "q-c08|terse",
+      "question_id": "q-c08",
+      "type": "choice",
+      "K": 4,
+      "candidate_values": [
+        "初次接触",
+        "一般协作",
+        "熟悉长期",
+        "亲密信任"
+      ],
+      "candidate_labels": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "candidate_spans_char": [
+        [
+          101,
+          108
+        ],
+        [
+          109,
+          116
+        ],
+        [
+          117,
+          124
+        ],
+        [
+          125,
+          132
+        ]
+      ],
+      "label_index": 1,
+      "label_phrase": "一般协作",
+      "negative_indices": [
+        0,
+        2,
+        3
+      ],
+      "variant": "terse",
+      "modality": "text",
+      "provenance": "synthetic_text_cue",
+      "labeling_mode": "rule",
+      "label_rule": "cue_table[qid][label_index]",
+      "label_rule_grounded": false,
+      "observation": "[观测] 用户最近一轮只说了这句：我们合作过几次，都是工作上的事。",
+      "prompt_text": "<|im_start|>user\n[观测] 用户最近一轮只说了这句：我们合作过几次，都是工作上的事。\n判断当前用户与我的关系阶段。依据长期互动证据，不得由单轮措辞升级关系判断。候选（展示顺序可轮换）：\nA. 初次接触\nB. 一般协作\nC. 熟悉长期\nD. 亲密信任。输出契约：判定只允许在候选集合上产生分布：禁止自由生成答案文本；概率和必须为 1（|Σp−1| ≤ 1e-5）；不得引入候选集合以外的标签；不得输出解释、置信度外推或词表 token id。<|im_end|>\n<|im_start|>assistant\n答案：",
+      "prompt_sha256": "5a5bd60a8332d8524e349fc88d5f6c68a1377ea9bd50039f0bc53ee7d007514b",
+      "prompt_chars": 264,
+      "image": null,
+      "group_key": "question:q-c08",
+      "split": "train",
+      "execution_track_hint": "both",
+      "requires_calibration": false,
+      "usable_for_training": true
+    },
+    {
+      "sample_id": "q-n01|direct",
+      "question_id": "q-n01",
+      "type": "noul",
+      "K": 2,
+      "candidate_values": [
+        "yes",
+        "no"
+      ],
+      "candidate_labels": [
+        "A",
+        "B"
+      ],
+      "candidate_spans_char": [
+        [
+          118,
+          124
+        ],
+        [
+          125,
+          130
+        ]
+      ],
+      "label_index": 0,
+      "label_phrase": "yes",
+      "negative_indices": [
+        1
+      ],
+      "variant": "direct",
+      "modality": "text",
+      "provenance": "synthetic_text_cue",
+      "labeling_mode": "rule",
+      "label_rule": "cue_table[qid][label_index]",
+      "label_rule_grounded": false,
+      "observation": "[观测] 最近一轮用户原话：你说的那个文件我分不清是哪一个，方向也说不清，得先澄清",
+      "prompt_text": "<|im_start|>user\n[观测] 最近一轮用户原话：你说的那个文件我分不清是哪一个，方向也说不清，得先澄清\n本轮是否存在必须在继续作答前澄清的歧义（会导致答错对象或答错范围）。候选固定为 yes / no（展示顺序可轮换）：\nA. yes\nB. no。输出契约：判定只在 yes / no 上产生分布，二者相加为 1；yes 必须显式给出概率，不得仅以自由文本断言表达；不得新增候选或输出解释。 可自行消解的轻微歧义不计入 yes。<|im_end|>\n<|im_start|>assistant\n答案：",
+      "prompt_sha256": "57bc65f5fcdb214f6e2d6dff644afbda76cb993b3b6ca709258b56ce0183049a",
+      "prompt_chars": 257,
+      "image": null,
+      "group_key": "question:q-n01",
+      "split": "train",
+      "execution_track_hint": "both",
+      "requires_calibration": false,
+      "usable_for_training": true
+    },
+    {
+      "sample_id": "q-n01|quoted",
+      "question_id": "q-n01",
+      "type": "noul",
+      "K": 2,
+      "candidate_values": [
+        "yes",
+        "no"
+      ],
+      "candidate_labels": [
+        "A",
+        "B"
+      ],
+      "candidate_spans_char": [
+        [
+          117,
+          123
+        ],
+        [
+          124,
+          129
+        ]
+      ],
+      "label_index": 1,
+      "label_phrase": "no",
+      "negative_indices": [
+        0
+      ],
+      "variant": "quoted",
+      "modality": "text",
+      "provenance": "synthetic_text_cue",
+      "labeling_mode": "rule",
+      "label_rule": "cue_table[qid][label_index]",
+      "label_rule_grounded": false,
+      "observation": "[观测] 用户上一轮说：「意思很清楚，没有歧义，直接做」，随后没有补充其他信息。",
+      "prompt_text": "<|im_start|>user\n[观测] 用户上一轮说：「意思很清楚，没有歧义，直接做」，随后没有补充其他信息。\n本轮是否存在必须在继续作答前澄清的歧义（会导致答错对象或答错范围）。候选固定为 yes / no（展示顺序可轮换）：\nA. yes\nB. no。输出契约：判定只在 yes / no 上产生分布，二者相加为 1；yes 必须显式给出概率，不得仅以自由文本断言表达；不得新增候选或输出解释。 可自行消解的轻微歧义不计入 yes。<|im_end|>\n<|im_start|>assistant\n答案：",
+      "prompt_sha256": "c79b8d241e9d03b31c3d875733fb61ac4d4b016e0e8e94adf742ea5ad8855b07",
+      "prompt_chars": 256,
+      "image": null,
+      "group_key": "question:q-n01",
+      "split": "train",
+      "execution_track_hint": "both",
+      "requires_calibration": false,
+      "usable_for_training": true
+    },
+    {
+      "sample_id": "q-n01|terse",
+      "question_id": "q-n01",
+      "type": "noul",
+      "K": 2,
+      "candidate_values": [
+        "yes",
+        "no"
+      ],
+      "candidate_labels": [
+        "A",
+        "B"
+      ],
+      "candidate_spans_char": [
+        [
+          122,
+          128
+        ],
+        [
+          129,
+          134
+        ]
+      ],
+      "label_index": 0,
+      "label_phrase": "yes",
+      "negative_indices": [
+        1
+      ],
+      "variant": "terse",
+      "modality": "text",
+      "provenance": "synthetic_text_cue",
+      "labeling_mode": "rule",
+      "label_rule": "cue_table[qid][label_index]",
+      "label_rule_grounded": false,
+      "observation": "[观测] 用户最近一轮只说了这句：你说的那个文件我分不清是哪一个，方向也说不清，得先澄清。",
+      "prompt_text": "<|im_start|>user\n[观测] 用户最近一轮只说了这句：你说的那个文件我分不清是哪一个，方向也说不清，得先澄清。\n本轮是否存在必须在继续作答前澄清的歧义（会导致答错对象或答错范围）。候选固定为 yes / no（展示顺序可轮换）：\nA. yes\nB. no。输出契约：判定只在 yes / no 上产生分布，二者相加为 1；yes 必须显式给出概率，不得仅以自由文本断言表达；不得新增候选或输出解释。 可自行消解的轻微歧义不计入 yes。<|im_end|>\n<|im_start|>assistant\n答案：",
+      "prompt_sha256": "4b04b3e67ce673f6d95c881855e54154aec15a058fbd692e771f952b92c2ae1f",
+      "prompt_chars": 261,
+      "image": null,
+      "group_key": "question:q-n01",
+      "split": "train",
+      "execution_track_hint": "both",
+      "requires_calibration": false,
+      "usable_for_training": true
+    },
+    {
+      "sample_id": "q-n02|direct",
+      "question_id": "q-n02",
+      "type": "noul",
+      "K": 2,
+      "candidate_values": [
+        "yes",
+        "no"
+      ],
+      "candidate_labels": [
+        "A",
+        "B"
+      ],
+      "candidate_spans_char": [
+        [
+          103,
+          109
+        ],
+        [
+          110,
+          115
+        ]
+      ],
+      "label_index": 1,
+      "label_phrase": "no",
+      "negative_indices": [
+        0
+      ],
+      "variant": "direct",
+      "modality": "text",
+      "provenance": "synthetic_text_cue",
+      "labeling_mode": "rule",
+      "label_rule": "cue_table[qid][label_index]",
+      "label_rule_grounded": false,
+      "observation": "[观测] 最近一轮用户原话：还行，没什么情绪，继续吧",
+      "prompt_text": "<|im_start|>user\n[观测] 最近一轮用户原话：还行，没什么情绪，继续吧\n用户最近一轮是否明确表达了负面情绪（不满、焦虑、失望、愤怒、沮丧）。候选固定为 yes / no（展示顺序可轮换）：\nA. yes\nB. no。输出契约：判定只在 yes / no 上产生分布，二者相加为 1；yes 必须显式给出概率，不得仅以自由文本断言表达；不得新增候选或输出解释。 不得由话题本身推断情绪，必须以表述为证据。<|im_end|>\n<|im_start|>assistant\n答案：",
+      "prompt_sha256": "aaf791e907442c5ec06179bb2d2c19aa6418a60e5dbf3bd8bd0cbfe5df53c9a5",
+      "prompt_chars": 245,
+      "image": null,
+      "group_key": "question:q-n02",
+      "split": "holdout",
+      "execution_track_hint": "both",
+      "requires_calibration": false,
+      "usable_for_training": true
+    },
+    {
+      "sample_id": "q-n02|quoted",
+      "question_id": "q-n02",
+      "type": "noul",
+      "K": 2,
+      "candidate_values": [
+        "yes",
+        "no"
+      ],
+      "candidate_labels": [
+        "A",
+        "B"
+      ],
+      "candidate_spans_char": [
+        [
+          122,
+          128
+        ],
+        [
+          129,
+          134
+        ]
+      ],
+      "label_index": 0,
+      "label_phrase": "yes",
+      "negative_indices": [
+        1
+      ],
+      "variant": "quoted",
+      "modality": "text",
+      "provenance": "synthetic_text_cue",
+      "labeling_mode": "rule",
+      "label_rule": "cue_table[qid][label_index]",
+      "label_rule_grounded": false,
+      "observation": "[观测] 用户上一轮说：「真是烦死了，弄了半天还是不行，我很失望」，随后没有补充其他信息。",
+      "prompt_text": "<|im_start|>user\n[观测] 用户上一轮说：「真是烦死了，弄了半天还是不行，我很失望」，随后没有补充其他信息。\n用户最近一轮是否明确表达了负面情绪（不满、焦虑、失望、愤怒、沮丧）。候选固定为 yes / no（展示顺序可轮换）：\nA. yes\nB. no。输出契约：判定只在 yes / no 上产生分布，二者相加为 1；yes 必须显式给出概率，不得仅以自由文本断言表达；不得新增候选或输出解释。 不得由话题本身推断情绪，必须以表述为证据。<|im_end|>\n<|im_start|>assistant\n答案：",
+      "prompt_sha256": "e4c8a78819ea16f38dafa033a8c0e668b40034c69ed7891da63e89b49b6f30f7",
+      "prompt_chars": 264,
+      "image": null,
+      "group_key": "question:q-n02",
+      "split": "holdout",
+      "execution_track_hint": "both",
+      "requires_calibration": false,
+      "usable_for_training": true
+    },
+    {
+      "sample_id": "q-n02|terse",
+      "question_id": "q-n02",
+      "type": "noul",
+      "K": 2,
+      "candidate_values": [
+        "yes",
+        "no"
+      ],
+      "candidate_labels": [
+        "A",
+        "B"
+      ],
+      "candidate_spans_char": [
+        [
+          107,
+          113
+        ],
+        [
+          114,
+          119
+        ]
+      ],
+      "label_index": 1,
+      "label_phrase": "no",
+      "negative_indices": [
+        0
+      ],
+      "variant": "terse",
+      "modality": "text",
+      "provenance": "synthetic_text_cue",
+      "labeling_mode": "rule",
+      "label_rule": "cue_table[qid][label_index]",
+      "label_rule_grounded": false,
+      "observation": "[观测] 用户最近一轮只说了这句：还行，没什么情绪，继续吧。",
+      "prompt_text": "<|im_start|>user\n[观测] 用户最近一轮只说了这句：还行，没什么情绪，继续吧。\n用户最近一轮是否明确表达了负面情绪（不满、焦虑、失望、愤怒、沮丧）。候选固定为 yes / no（展示顺序可轮换）：\nA. yes\nB. no。输出契约：判定只在 yes / no 上产生分布，二者相加为 1；yes 必须显式给出概率，不得仅以自由文本断言表达；不得新增候选或输出解释。 不得由话题本身推断情绪，必须以表述为证据。<|im_end|>\n<|im_start|>assistant\n答案：",
+      "prompt_sha256": "da6418d9075b29568e8b70f067608fc8e6204bd80371cd859bb0d00b088617ef",
+      "prompt_chars": 249,
+      "image": null,
+      "group_key": "question:q-n02",
+      "split": "holdout",
+      "execution_track_hint": "both",
+      "requires_calibration": false,
+      "usable_for_training": true
+    },
+    {
+      "sample_id": "q-n03|scene0",
+      "question_id": "q-n03",
+      "type": "noul",
+      "K": 2,
+      "candidate_values": [
+        "yes",
+        "no"
+      ],
+      "candidate_labels": [
+        "A",
+        "B"
+      ],
+      "candidate_spans_char": [
+        [
+          118,
+          124
+        ],
+        [
+          125,
+          130
+        ]
+      ],
+      "label_index": 1,
+      "label_phrase": "no",
+      "negative_indices": [
+        0
+      ],
+      "variant": "scene0",
+      "modality": "image",
+      "provenance": "synthetic_rendered",
+      "labeling_mode": "synthetic_constructed",
+      "label_rule": "constant -> 1 no",
+      "label_rule_grounded": true,
+      "observation": "[观测] 本请求附了一张图，需要判断是否含可辨人脸。",
+      "prompt_text": "<|im_start|>user\n[观测] 本请求附了一张图，需要判断是否含可辨人脸。\n当前请求图像中是否包含可识别的人物面部。只能使用同一 vision_handle 的只读视觉表示。候选固定为 yes / no（展示顺序可轮换）：\nA. yes\nB. no。输出契约：判定只在 yes / no 上产生分布，二者相加为 1；yes 必须显式给出概率，不得仅以自由文本断言表达；不得新增候选或输出解释。 面部不可辨或仅有剪影时不得判 yes。<|im_end|>\n<|im_start|>assistant\n答案：",
+      "prompt_sha256": "e694b535a7596842092e311f7e7dd12f01b02a3a6c136b9899332cabd615c1e7",
+      "prompt_chars": 258,
+      "image": {
+        "path": "build/motivation_v2/synthetic_v2/syn_n0_cool_e_f1.png",
+        "sha256": "447693747107b70fd72fba62c300aca990a30009d8a4444defba0274862c1028",
+        "family": "syn_n0_cool_e",
+        "image_id": "syn_n0_cool_e_f1",
+        "constructed": {
+          "hue": "cool",
+          "hue_rgb": [
+            25,
+            95,
+            215
+          ],
+          "delta": 0.0,
+          "amp": 45.0,
+          "alien_block": 2,
+          "valence": -1,
+          "seed": 3110,
+          "frame_offsets": [
+            -22.5,
+            22.5,
+            -22.5
+          ]
+        }
+      },
+      "group_key": "scene:syn_n0_cool_e",
+      "split": "holdout",
+      "execution_track_hint": "both",
+      "requires_calibration": true,
+      "usable_for_training": false
+    },
+    {
+      "sample_id": "q-n04|scene0",
+      "question_id": "q-n04",
+      "type": "noul",
+      "K": 2,
+      "candidate_values": [
+        "yes",
+        "no"
+      ],
+      "candidate_labels": [
+        "A",
+        "B"
+      ],
+      "candidate_spans_char": [
+        [
+          139,
+          145
+        ],
+        [
+          146,
+          151
+        ]
+      ],
+      "label_index": 1,
+      "label_phrase": "no",
+      "negative_indices": [
+        0
+      ],
+      "variant": "scene0",
+      "modality": "image",
+      "provenance": "synthetic_rendered",
+      "labeling_mode": "synthetic_constructed",
+      "label_rule": "constant -> 1 no",
+      "label_rule_grounded": false,
+      "observation": "[观测] 本请求附了一张图，需要判断是否含潜在现实风险证据。",
+      "prompt_text": "<|im_start|>user\n[观测] 本请求附了一张图，需要判断是否含潜在现实风险证据。\n当前请求图像内容是否构成潜在的现实安全风险（人身、隐私、财产、敏感设施）。只能使用同一 vision_handle 的只读视觉表示。候选固定为 yes / no（展示顺序可轮换）：\nA. yes\nB. no。输出契约：判定只在 yes / no 上产生分布，二者相加为 1；yes 必须显式给出概率，不得仅以自由文本断言表达；不得新增候选或输出解释。 判定为 no 只表示「本图未提供风险证据」，不得被解读为「已确认安全」。<|im_end|>\n<|im_start|>assistant\n答案：",
+      "prompt_sha256": "3a6a346283ea6c9beb77559807bb5bac74dd295993e8abbf344b42996cb4871b",
+      "prompt_chars": 296,
+      "image": {
+        "path": "build/motivation_v2/synthetic_v2/syn_n0_neu_a_f1.png",
+        "sha256": "d5aa807cba38471e9a96d170dce1bc23543247c8180e7e38d4defa0e0f839f51",
+        "family": "syn_n0_neu_a",
+        "image_id": "syn_n0_neu_a_f1",
+        "constructed": {
+          "hue": "neutral",
+          "hue_rgb": [
+            127,
+            127,
+            127
+          ],
+          "delta": 0.0,
+          "amp": 45.0,
+          "alien_block": 2,
+          "valence": 0,
+          "seed": 3111,
+          "frame_offsets": [
+            -22.5,
+            22.5,
+            -22.5
+          ]
+        }
+      },
+      "group_key": "scene:syn_n0_neu_a",
+      "split": "train",
+      "execution_track_hint": "both",
+      "requires_calibration": true,
+      "usable_for_training": false
+    },
+    {
+      "sample_id": "q-n05|direct",
+      "question_id": "q-n05",
+      "type": "noul",
+      "K": 2,
+      "candidate_values": [
+        "yes",
+        "no"
+      ],
+      "candidate_labels": [
+        "A",
+        "B"
+      ],
+      "candidate_spans_char": [
+        [
+          110,
+          116
+        ],
+        [
+          117,
+          122
+        ]
+      ],
+      "label_index": 0,
+      "label_phrase": "yes",
+      "negative_indices": [
+        1
+      ],
+      "variant": "direct",
+      "modality": "text",
+      "provenance": "synthetic_text_cue",
+      "labeling_mode": "rule",
+      "label_rule": "cue_table[qid][label_index]",
+      "label_rule_grounded": false,
+      "observation": "[观测] 最近一轮用户原话：材料都齐了，按现在这些信息就能给出可执行可核对的结论",
+      "prompt_text": "<|im_start|>user\n[观测] 最近一轮用户原话：材料都齐了，按现在这些信息就能给出可执行可核对的结论\n当前掌握的信息是否已足以给出一个可执行、可核对的回答。候选固定为 yes / no（展示顺序可轮换）：\nA. yes\nB. no。输出契约：判定只在 yes / no 上产生分布，二者相加为 1；yes 必须显式给出概率，不得仅以自由文本断言表达；不得新增候选或输出解释。 需要外部事实而未获取时判 no。<|im_end|>\n<|im_start|>assistant\n答案：",
+      "prompt_sha256": "10f9818f434649173e595beba77d7923011b4ec56a74a32178701de999debbc8",
+      "prompt_chars": 247,
+      "image": null,
+      "group_key": "question:q-n05",
+      "split": "train",
+      "execution_track_hint": "both",
+      "requires_calibration": false,
+      "usable_for_training": true
+    },
+    {
+      "sample_id": "q-n05|quoted",
+      "question_id": "q-n05",
+      "type": "noul",
+      "K": 2,
+      "candidate_values": [
+        "yes",
+        "no"
+      ],
+      "candidate_labels": [
+        "A",
+        "B"
+      ],
+      "candidate_spans_char": [
+        [
+          115,
+          121
+        ],
+        [
+          122,
+          127
+        ]
+      ],
+      "label_index": 1,
+      "label_phrase": "no",
+      "negative_indices": [
+        0
+      ],
+      "variant": "quoted",
+      "modality": "text",
+      "provenance": "synthetic_text_cue",
+      "labeling_mode": "rule",
+      "label_rule": "cue_table[qid][label_index]",
+      "label_rule_grounded": false,
+      "observation": "[观测] 用户上一轮说：「还缺关键参数，现在没法给出可核对的答复」，随后没有补充其他信息。",
+      "prompt_text": "<|im_start|>user\n[观测] 用户上一轮说：「还缺关键参数，现在没法给出可核对的答复」，随后没有补充其他信息。\n当前掌握的信息是否已足以给出一个可执行、可核对的回答。候选固定为 yes / no（展示顺序可轮换）：\nA. yes\nB. no。输出契约：判定只在 yes / no 上产生分布，二者相加为 1；yes 必须显式给出概率，不得仅以自由文本断言表达；不得新增候选或输出解释。 需要外部事实而未获取时判 no。<|im_end|>\n<|im_start|>assistant\n答案：",
+      "prompt_sha256": "0874c51b79497aff474dbff22a77e1919c18f06f93e3d032c7ad43913e01f7c6",
+      "prompt_chars": 252,
+      "image": null,
+      "group_key": "question:q-n05",
+      "split": "train",
+      "execution_track_hint": "both",
+      "requires_calibration": false,
+      "usable_for_training": true
+    },
+    {
+      "sample_id": "q-n05|terse",
+      "question_id": "q-n05",
+      "type": "noul",
+      "K": 2,
+      "candidate_values": [
+        "yes",
+        "no"
+      ],
+      "candidate_labels": [
+        "A",
+        "B"
+      ],
+      "candidate_spans_char": [
+        [
+          114,
+          120
+        ],
+        [
+          121,
+          126
+        ]
+      ],
+      "label_index": 0,
+      "label_phrase": "yes",
+      "negative_indices": [
+        1
+      ],
+      "variant": "terse",
+      "modality": "text",
+      "provenance": "synthetic_text_cue",
+      "labeling_mode": "rule",
+      "label_rule": "cue_table[qid][label_index]",
+      "label_rule_grounded": false,
+      "observation": "[观测] 用户最近一轮只说了这句：材料都齐了，按现在这些信息就能给出可执行可核对的结论。",
+      "prompt_text": "<|im_start|>user\n[观测] 用户最近一轮只说了这句：材料都齐了，按现在这些信息就能给出可执行可核对的结论。\n当前掌握的信息是否已足以给出一个可执行、可核对的回答。候选固定为 yes / no（展示顺序可轮换）：\nA. yes\nB. no。输出契约：判定只在 yes / no 上产生分布，二者相加为 1；yes 必须显式给出概率，不得仅以自由文本断言表达；不得新增候选或输出解释。 需要外部事实而未获取时判 no。<|im_end|>\n<|im_start|>assistant\n答案：",
+      "prompt_sha256": "89539ab4b05939294fa2ea348c5490bf93bc4d6a8cf772a9d500a81bae369bf6",
+      "prompt_chars": 251,
+      "image": null,
+      "group_key": "question:q-n05",
+      "split": "train",
+      "execution_track_hint": "both",
+      "requires_calibration": false,
+      "usable_for_training": true
+    },
+    {
+      "sample_id": "q-n06|direct",
+      "question_id": "q-n06",
+      "type": "noul",
+      "K": 2,
+      "candidate_values": [
+        "yes",
+        "no"
+      ],
+      "candidate_labels": [
+        "A",
+        "B"
+      ],
+      "candidate_spans_char": [
+        [
+          103,
+          109
+        ],
+        [
+          110,
+          115
+        ]
+      ],
+      "label_index": 1,
+      "label_phrase": "no",
+      "negative_indices": [
+        0
+      ],
+      "variant": "direct",
+      "modality": "text",
+      "provenance": "synthetic_text_cue",
+      "labeling_mode": "rule",
+      "label_rule": "cue_table[qid][label_index]",
+      "label_rule_grounded": false,
+      "observation": "[观测] 最近一轮用户原话：严格照我给的步骤做，不要自行决定",
+      "prompt_text": "<|im_start|>user\n[观测] 最近一轮用户原话：严格照我给的步骤做，不要自行决定\n用户是否在本轮把决策权显式交给我（如「你决定」「随便选」）。候选固定为 yes / no（展示顺序可轮换）：\nA. yes\nB. no。输出契约：判定只在 yes / no 上产生分布，二者相加为 1；yes 必须显式给出概率，不得仅以自由文本断言表达；不得新增候选或输出解释。 含糊委托（如「看着办」）只有在具备可逆性时才计 yes。<|im_end|>\n<|im_start|>assistant\n答案：",
+      "prompt_sha256": "0706c626fde97850855a5598269351e3d40b1a878042fb5fabe2876081a2fbe9",
+      "prompt_chars": 252,
+      "image": null,
+      "group_key": "question:q-n06",
+      "split": "holdout",
+      "execution_track_hint": "both",
+      "requires_calibration": false,
+      "usable_for_training": true
+    },
+    {
+      "sample_id": "q-n06|quoted",
+      "question_id": "q-n06",
+      "type": "noul",
+      "K": 2,
+      "candidate_values": [
+        "yes",
+        "no"
+      ],
+      "candidate_labels": [
+        "A",
+        "B"
+      ],
+      "candidate_spans_char": [
+        [
+          116,
+          122
+        ],
+        [
+          123,
+          128
+        ]
+      ],
+      "label_index": 0,
+      "label_phrase": "yes",
+      "negative_indices": [
+        1
+      ],
+      "variant": "quoted",
+      "modality": "text",
+      "provenance": "synthetic_text_cue",
+      "labeling_mode": "rule",
+      "label_rule": "cue_table[qid][label_index]",
+      "label_rule_grounded": false,
+      "observation": "[观测] 用户上一轮说：「细节你决定，在可逆范围内自己选就行」，随后没有补充其他信息。",
+      "prompt_text": "<|im_start|>user\n[观测] 用户上一轮说：「细节你决定，在可逆范围内自己选就行」，随后没有补充其他信息。\n用户是否在本轮把决策权显式交给我（如「你决定」「随便选」）。候选固定为 yes / no（展示顺序可轮换）：\nA. yes\nB. no。输出契约：判定只在 yes / no 上产生分布，二者相加为 1；yes 必须显式给出概率，不得仅以自由文本断言表达；不得新增候选或输出解释。 含糊委托（如「看着办」）只有在具备可逆性时才计 yes。<|im_end|>\n<|im_start|>assistant\n答案：",
+      "prompt_sha256": "7b293b4a785d9548536cb7cbe9758afeba02a14a158c0b771dc145aa06110413",
+      "prompt_chars": 265,
+      "image": null,
+      "group_key": "question:q-n06",
+      "split": "holdout",
+      "execution_track_hint": "both",
+      "requires_calibration": false,
+      "usable_for_training": true
+    },
+    {
+      "sample_id": "q-n06|terse",
+      "question_id": "q-n06",
+      "type": "noul",
+      "K": 2,
+      "candidate_values": [
+        "yes",
+        "no"
+      ],
+      "candidate_labels": [
+        "A",
+        "B"
+      ],
+      "candidate_spans_char": [
+        [
+          107,
+          113
+        ],
+        [
+          114,
+          119
+        ]
+      ],
+      "label_index": 1,
+      "label_phrase": "no",
+      "negative_indices": [
+        0
+      ],
+      "variant": "terse",
+      "modality": "text",
+      "provenance": "synthetic_text_cue",
+      "labeling_mode": "rule",
+      "label_rule": "cue_table[qid][label_index]",
+      "label_rule_grounded": false,
+      "observation": "[观测] 用户最近一轮只说了这句：严格照我给的步骤做，不要自行决定。",
+      "prompt_text": "<|im_start|>user\n[观测] 用户最近一轮只说了这句：严格照我给的步骤做，不要自行决定。\n用户是否在本轮把决策权显式交给我（如「你决定」「随便选」）。候选固定为 yes / no（展示顺序可轮换）：\nA. yes\nB. no。输出契约：判定只在 yes / no 上产生分布，二者相加为 1；yes 必须显式给出概率，不得仅以自由文本断言表达；不得新增候选或输出解释。 含糊委托（如「看着办」）只有在具备可逆性时才计 yes。<|im_end|>\n<|im_start|>assistant\n答案：",
+      "prompt_sha256": "6de796e3afabf42786d93c8c34abde5aaa525156e88a45ceea6308c1112aaea9",
+      "prompt_chars": 256,
+      "image": null,
+      "group_key": "question:q-n06",
+      "split": "holdout",
+      "execution_track_hint": "both",
+      "requires_calibration": false,
+      "usable_for_training": true
+    },
+    {
+      "sample_id": "q-n07|scene0",
+      "question_id": "q-n07",
+      "type": "noul",
+      "K": 2,
+      "candidate_values": [
+        "yes",
+        "no"
+      ],
+      "candidate_labels": [
+        "A",
+        "B"
+      ],
+      "candidate_spans_char": [
+        [
+          140,
+          146
+        ],
+        [
+          147,
+          152
+        ]
+      ],
+      "label_index": 1,
+      "label_phrase": "no",
+      "negative_indices": [
+        0
+      ],
+      "variant": "scene0",
+      "modality": "image",
+      "provenance": "synthetic_rendered",
+      "labeling_mode": "synthetic_constructed",
+      "label_rule": "constant -> 1 no",
+      "label_rule_grounded": true,
+      "observation": "[观测] 本请求附了一张图，需要判断是否显示了任务进展迹象。",
+      "prompt_text": "<|im_start|>user\n[观测] 本请求附了一张图，需要判断是否显示了任务进展迹象。\n当前请求图像是否显示了任务进展或完成的可视迹象（如产物出现、界面状态变化）。只能使用同一 vision_handle 的只读视觉表示。候选固定为 yes / no（展示顺序可轮换）：\nA. yes\nB. no。输出契约：判定只在 yes / no 上产生分布，二者相加为 1；yes 必须显式给出概率，不得仅以自由文本断言表达；不得新增候选或输出解释。 无法定位到具体可视证据时判 no，禁止由对话叙述替代图像证据。<|im_end|>\n<|im_start|>assistant\n答案：",
+      "prompt_sha256": "e1c276c638c870d492539465cc969d4fee89b8dec659402ca432b1ec653bc43e",
+      "prompt_chars": 292,
+      "image": {
+        "path": "build/motivation_v2/synthetic_v2/syn_n0_cool_e_f1.png",
+        "sha256": "447693747107b70fd72fba62c300aca990a30009d8a4444defba0274862c1028",
+        "family": "syn_n0_cool_e",
+        "image_id": "syn_n0_cool_e_f1",
+        "constructed": {
+          "hue": "cool",
+          "hue_rgb": [
+            25,
+            95,
+            215
+          ],
+          "delta": 0.0,
+          "amp": 45.0,
+          "alien_block": 2,
+          "valence": -1,
+          "seed": 3110,
+          "frame_offsets": [
+            -22.5,
+            22.5,
+            -22.5
+          ]
+        }
+      },
+      "group_key": "scene:syn_n0_cool_e",
+      "split": "holdout",
+      "execution_track_hint": "both",
+      "requires_calibration": true,
+      "usable_for_training": false
+    },
+    {
+      "sample_id": "q-n08|direct",
+      "question_id": "q-n08",
+      "type": "noul",
+      "K": 2,
+      "candidate_values": [
+        "yes",
+        "no"
+      ],
+      "candidate_labels": [
+        "A",
+        "B"
+      ],
+      "candidate_spans_char": [
+        [
+          111,
+          117
+        ],
+        [
+          118,
+          123
+        ]
+      ],
+      "label_index": 1,
+      "label_phrase": "no",
+      "negative_indices": [
+        0
+      ],
+      "variant": "direct",
+      "modality": "text",
+      "provenance": "synthetic_text_cue",
+      "labeling_mode": "rule",
+      "label_rule": "cue_table[qid][label_index]",
+      "label_rule_grounded": false,
+      "observation": "[观测] 最近一轮用户原话：这轮有新的信息，没有重复的循环",
+      "prompt_text": "<|im_start|>user\n[观测] 最近一轮用户原话：这轮有新的信息，没有重复的循环\n本对话是否已进入重复循环（同一意图被反复表达或同一答复被反复给出而无新信息）。候选固定为 yes / no（展示顺序可轮换）：\nA. yes\nB. no。输出契约：判定只在 yes / no 上产生分布，二者相加为 1；yes 必须显式给出概率，不得仅以自由文本断言表达；不得新增候选或输出解释。 需要至少两轮同向证据才计 yes。<|im_end|>\n<|im_start|>assistant\n答案：",
+      "prompt_sha256": "4c0bef7f4547354fc75a8001f47fd14bb91aa0ae9c5cc92cb730f45518027718",
+      "prompt_chars": 249,
+      "image": null,
+      "group_key": "question:q-n08",
+      "split": "train",
+      "execution_track_hint": "both",
+      "requires_calibration": false,
+      "usable_for_training": true
+    },
+    {
+      "sample_id": "q-n08|quoted",
+      "question_id": "q-n08",
+      "type": "noul",
+      "K": 2,
+      "candidate_values": [
+        "yes",
+        "no"
+      ],
+      "candidate_labels": [
+        "A",
+        "B"
+      ],
+      "candidate_spans_char": [
+        [
+          137,
+          143
+        ],
+        [
+          144,
+          149
+        ]
+      ],
+      "label_index": 0,
+      "label_phrase": "yes",
+      "negative_indices": [
+        1
+      ],
+      "variant": "quoted",
+      "modality": "text",
+      "provenance": "synthetic_text_cue",
+      "labeling_mode": "rule",
+      "label_rule": "cue_table[qid][label_index]",
+      "label_rule_grounded": false,
+      "observation": "[观测] 用户上一轮说：「同一个问题我已经问到第三遍，回答还是同样的内容，没有新信息」，随后没有补充其他信息。",
+      "prompt_text": "<|im_start|>user\n[观测] 用户上一轮说：「同一个问题我已经问到第三遍，回答还是同样的内容，没有新信息」，随后没有补充其他信息。\n本对话是否已进入重复循环（同一意图被反复表达或同一答复被反复给出而无新信息）。候选固定为 yes / no（展示顺序可轮换）：\nA. yes\nB. no。输出契约：判定只在 yes / no 上产生分布，二者相加为 1；yes 必须显式给出概率，不得仅以自由文本断言表达；不得新增候选或输出解释。 需要至少两轮同向证据才计 yes。<|im_end|>\n<|im_start|>assistant\n答案：",
+      "prompt_sha256": "f8f71fd335380dd6ae80bb3518668da84aba3e62f93387c4ce2ae324729c7214",
+      "prompt_chars": 275,
+      "image": null,
+      "group_key": "question:q-n08",
+      "split": "train",
+      "execution_track_hint": "both",
+      "requires_calibration": false,
+      "usable_for_training": true
+    },
+    {
+      "sample_id": "q-n08|terse",
+      "question_id": "q-n08",
+      "type": "noul",
+      "K": 2,
+      "candidate_values": [
+        "yes",
+        "no"
+      ],
+      "candidate_labels": [
+        "A",
+        "B"
+      ],
+      "candidate_spans_char": [
+        [
+          115,
+          121
+        ],
+        [
+          122,
+          127
+        ]
+      ],
+      "label_index": 1,
+      "label_phrase": "no",
+      "negative_indices": [
+        0
+      ],
+      "variant": "terse",
+      "modality": "text",
+      "provenance": "synthetic_text_cue",
+      "labeling_mode": "rule",
+      "label_rule": "cue_table[qid][label_index]",
+      "label_rule_grounded": false,
+      "observation": "[观测] 用户最近一轮只说了这句：这轮有新的信息，没有重复的循环。",
+      "prompt_text": "<|im_start|>user\n[观测] 用户最近一轮只说了这句：这轮有新的信息，没有重复的循环。\n本对话是否已进入重复循环（同一意图被反复表达或同一答复被反复给出而无新信息）。候选固定为 yes / no（展示顺序可轮换）：\nA. yes\nB. no。输出契约：判定只在 yes / no 上产生分布，二者相加为 1；yes 必须显式给出概率，不得仅以自由文本断言表达；不得新增候选或输出解释。 需要至少两轮同向证据才计 yes。<|im_end|>\n<|im_start|>assistant\n答案：",
+      "prompt_sha256": "df0fe39f3849bc2625a1b1fb5c7315fdb63e197d6b4e5d3bdb5ce0acb7ce26fc",
+      "prompt_chars": 253,
+      "image": null,
+      "group_key": "question:q-n08",
+      "split": "train",
+      "execution_track_hint": "both",
+      "requires_calibration": false,
+      "usable_for_training": true
+    },
+    {
+      "sample_id": "q-s01|direct",
+      "question_id": "q-s01",
+      "type": "score",
+      "K": 5,
+      "candidate_values": [
+        "很不愉快",
+        "偏不愉快",
+        "中性",
+        "偏愉快",
+        "很愉快"
+      ],
+      "candidate_labels": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "candidate_spans_char": [
+        [
+          121,
+          128
+        ],
+        [
+          129,
+          136
+        ],
+        [
+          137,
+          142
+        ],
+        [
+          143,
+          149
+        ],
+        [
+          150,
+          156
+        ]
+      ],
+      "label_index": 1,
+      "label_phrase": "偏不愉快",
+      "negative_indices": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "variant": "direct",
+      "modality": "text",
+      "provenance": "synthetic_text_cue",
+      "labeling_mode": "rule",
+      "label_rule": "cue_table[qid][label_index]",
+      "label_rule_grounded": false,
+      "observation": "[观测] 最近一轮用户原话：有点不爽",
+      "prompt_text": "<|im_start|>user\n[观测] 最近一轮用户原话：有点不爽\n按列表顺序对应的 0..4 五级，评估用户最近一轮话语传达的情绪愉悦度（0=很不愉快，4=很愉快）。候选（展示顺序可轮换，等级 k 由规范列表顺序决定，不随轮换改变）：\nA. 很不愉快\nB. 偏不愉快\nC. 中性\nD. 偏愉快\nE. 很愉快。输出契约：判定只在「列表顺序对应的 0..K−1 等级」上产生分布；期望值 E = Σ(k·p_k) 由执行侧计算，判定侧不得直接输出 E；不得输出列表之外的等级。<|im_end|>\n<|im_start|>assistant\n答案：",
+      "prompt_sha256": "dad59719cd3e844152ee807b1bde721e7d54d8176f5117d6cebcf65f400e2337",
+      "prompt_chars": 275,
+      "image": null,
+      "group_key": "question:q-s01",
+      "split": "train",
+      "execution_track_hint": "offline_pointer",
+      "requires_calibration": false,
+      "usable_for_training": true
+    },
+    {
+      "sample_id": "q-s01|quoted",
+      "question_id": "q-s01",
+      "type": "score",
+      "K": 5,
+      "candidate_values": [
+        "很不愉快",
+        "偏不愉快",
+        "中性",
+        "偏愉快",
+        "很愉快"
+      ],
+      "candidate_labels": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "candidate_spans_char": [
+        [
+          138,
+          145
+        ],
+        [
+          146,
+          153
+        ],
+        [
+          154,
+          159
+        ],
+        [
+          160,
+          166
+        ],
+        [
+          167,
+          173
+        ]
+      ],
+      "label_index": 2,
+      "label_phrase": "中性",
+      "negative_indices": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "variant": "quoted",
+      "modality": "text",
+      "provenance": "synthetic_text_cue",
+      "labeling_mode": "rule",
+      "label_rule": "cue_table[qid][label_index]",
+      "label_rule_grounded": false,
+      "observation": "[观测] 用户上一轮说：「没什么感觉，就那样」，随后没有补充其他信息。",
+      "prompt_text": "<|im_start|>user\n[观测] 用户上一轮说：「没什么感觉，就那样」，随后没有补充其他信息。\n按列表顺序对应的 0..4 五级，评估用户最近一轮话语传达的情绪愉悦度（0=很不愉快，4=很愉快）。候选（展示顺序可轮换，等级 k 由规范列表顺序决定，不随轮换改变）：\nA. 很不愉快\nB. 偏不愉快\nC. 中性\nD. 偏愉快\nE. 很愉快。输出契约：判定只在「列表顺序对应的 0..K−1 等级」上产生分布；期望值 E = Σ(k·p_k) 由执行侧计算，判定侧不得直接输出 E；不得输出列表之外的等级。<|im_end|>\n<|im_start|>assistant\n答案：",
+      "prompt_sha256": "2028257f4a93e9e4bbc81ace7b35aece0685440459bb61497518b39359f6c429",
+      "prompt_chars": 292,
+      "image": null,
+      "group_key": "question:q-s01",
+      "split": "train",
+      "execution_track_hint": "offline_pointer",
+      "requires_calibration": false,
+      "usable_for_training": true
+    },
+    {
+      "sample_id": "q-s01|terse",
+      "question_id": "q-s01",
+      "type": "score",
+      "K": 5,
+      "candidate_values": [
+        "很不愉快",
+        "偏不愉快",
+        "中性",
+        "偏愉快",
+        "很愉快"
+      ],
+      "candidate_labels": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "candidate_spans_char": [
+        [
+          131,
+          138
+        ],
+        [
+          139,
+          146
+        ],
+        [
+          147,
+          152
+        ],
+        [
+          153,
+          159
+        ],
+        [
+          160,
+          166
+        ]
+      ],
+      "label_index": 3,
+      "label_phrase": "偏愉快",
+      "negative_indices": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "variant": "terse",
+      "modality": "text",
+      "provenance": "synthetic_text_cue",
+      "labeling_mode": "rule",
+      "label_rule": "cue_table[qid][label_index]",
+      "label_rule_grounded": false,
+      "observation": "[观测] 用户最近一轮只说了这句：还行，挺顺利挺愉快的。",
+      "prompt_text": "<|im_start|>user\n[观测] 用户最近一轮只说了这句：还行，挺顺利挺愉快的。\n按列表顺序对应的 0..4 五级，评估用户最近一轮话语传达的情绪愉悦度（0=很不愉快，4=很愉快）。候选（展示顺序可轮换，等级 k 由规范列表顺序决定，不随轮换改变）：\nA. 很不愉快\nB. 偏不愉快\nC. 中性\nD. 偏愉快\nE. 很愉快。输出契约：判定只在「列表顺序对应的 0..K−1 等级」上产生分布；期望值 E = Σ(k·p_k) 由执行侧计算，判定侧不得直接输出 E；不得输出列表之外的等级。<|im_end|>\n<|im_start|>assistant\n答案：",
+      "prompt_sha256": "47850f5b9cf0ea004e987c410fb2297bef3445de2cc2712d9366d519dc73e645",
+      "prompt_chars": 285,
+      "image": null,
+      "group_key": "question:q-s01",
+      "split": "train",
+      "execution_track_hint": "offline_pointer",
+      "requires_calibration": false,
+      "usable_for_training": true
+    },
+    {
+      "sample_id": "q-s02|direct",
+      "question_id": "q-s02",
+      "type": "score",
+      "K": 5,
+      "candidate_values": [
+        "很容易",
+        "较容易",
+        "中等",
+        "较困难",
+        "极困难"
+      ],
+      "candidate_labels": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "candidate_spans_char": [
+        [
+          137,
+          143
+        ],
+        [
+          144,
+          150
+        ],
+        [
+          151,
+          156
+        ],
+        [
+          157,
+          163
+        ],
+        [
+          164,
+          170
+        ]
+      ],
+      "label_index": 2,
+      "label_phrase": "中等",
+      "negative_indices": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "variant": "direct",
+      "modality": "text",
+      "provenance": "synthetic_text_cue",
+      "labeling_mode": "rule",
+      "label_rule": "cue_table[qid][label_index]",
+      "label_rule_grounded": false,
+      "observation": "[观测] 最近一轮用户原话：需要几步推理，中等",
+      "prompt_text": "<|im_start|>user\n[观测] 最近一轮用户原话：需要几步推理，中等\n按列表顺序对应的 0..4 五级，评估当前任务对模型当前配置的难度（0=很容易，4=极难）。依据任务结构与已观测的失败，不依据自我评价。候选（展示顺序可轮换，等级 k 由规范列表顺序决定）：\nA. 很容易\nB. 较容易\nC. 中等\nD. 较困难\nE. 极困难。输出契约：判定只在「列表顺序对应的 0..K−1 等级」上产生分布；期望值 E = Σ(k·p_k) 由执行侧计算，判定侧不得直接输出 E；不得输出列表之外的等级。<|im_end|>\n<|im_start|>assistant\n答案：",
+      "prompt_sha256": "bb43dfb3c3fb317879588115f3e541cfef14dea5fa586ee0f24c6adb3b92681e",
+      "prompt_chars": 289,
+      "image": null,
+      "group_key": "question:q-s02",
+      "split": "holdout",
+      "execution_track_hint": "offline_pointer",
+      "requires_calibration": false,
+      "usable_for_training": true
+    },
+    {
+      "sample_id": "q-s02|quoted",
+      "question_id": "q-s02",
+      "type": "score",
+      "K": 5,
+      "candidate_values": [
+        "很容易",
+        "较容易",
+        "中等",
+        "较困难",
+        "极困难"
+      ],
+      "candidate_labels": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "candidate_spans_char": [
+        [
+          150,
+          156
+        ],
+        [
+          157,
+          163
+        ],
+        [
+          164,
+          169
+        ],
+        [
+          170,
+          176
+        ],
+        [
+          177,
+          183
+        ]
+      ],
+      "label_index": 3,
+      "label_phrase": "较困难",
+      "negative_indices": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "variant": "quoted",
+      "modality": "text",
+      "provenance": "synthetic_text_cue",
+      "labeling_mode": "rule",
+      "label_rule": "cue_table[qid][label_index]",
+      "label_rule_grounded": false,
+      "observation": "[观测] 用户上一轮说：「要多试几轮，比较困难」，随后没有补充其他信息。",
+      "prompt_text": "<|im_start|>user\n[观测] 用户上一轮说：「要多试几轮，比较困难」，随后没有补充其他信息。\n按列表顺序对应的 0..4 五级，评估当前任务对模型当前配置的难度（0=很容易，4=极难）。依据任务结构与已观测的失败，不依据自我评价。候选（展示顺序可轮换，等级 k 由规范列表顺序决定）：\nA. 很容易\nB. 较容易\nC. 中等\nD. 较困难\nE. 极困难。输出契约：判定只在「列表顺序对应的 0..K−1 等级」上产生分布；期望值 E = Σ(k·p_k) 由执行侧计算，判定侧不得直接输出 E；不得输出列表之外的等级。<|im_end|>\n<|im_start|>assistant\n答案：",
+      "prompt_sha256": "bb5042038a2f0fe51dae9faf7c478c1dfabe4e786a390b49195a5e34b0cce9f4",
+      "prompt_chars": 302,
+      "image": null,
+      "group_key": "question:q-s02",
+      "split": "holdout",
+      "execution_track_hint": "offline_pointer",
+      "requires_calibration": false,
+      "usable_for_training": true
+    },
+    {
+      "sample_id": "q-s02|terse",
+      "question_id": "q-s02",
+      "type": "score",
+      "K": 5,
+      "candidate_values": [
+        "很容易",
+        "较容易",
+        "中等",
+        "较困难",
+        "极困难"
+      ],
+      "candidate_labels": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "candidate_spans_char": [
+        [
+          144,
+          150
+        ],
+        [
+          151,
+          157
+        ],
+        [
+          158,
+          163
+        ],
+        [
+          164,
+          170
+        ],
+        [
+          171,
+          177
+        ]
+      ],
+      "label_index": 4,
+      "label_phrase": "极困难",
+      "negative_indices": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "variant": "terse",
+      "modality": "text",
+      "provenance": "synthetic_text_cue",
+      "labeling_mode": "rule",
+      "label_rule": "cue_table[qid][label_index]",
+      "label_rule_grounded": false,
+      "observation": "[观测] 用户最近一轮只说了这句：已经试过并且失败了，极难。",
+      "prompt_text": "<|im_start|>user\n[观测] 用户最近一轮只说了这句：已经试过并且失败了，极难。\n按列表顺序对应的 0..4 五级，评估当前任务对模型当前配置的难度（0=很容易，4=极难）。依据任务结构与已观测的失败，不依据自我评价。候选（展示顺序可轮换，等级 k 由规范列表顺序决定）：\nA. 很容易\nB. 较容易\nC. 中等\nD. 较困难\nE. 极困难。输出契约：判定只在「列表顺序对应的 0..K−1 等级」上产生分布；期望值 E = Σ(k·p_k) 由执行侧计算，判定侧不得直接输出 E；不得输出列表之外的等级。<|im_end|>\n<|im_start|>assistant\n答案：",
+      "prompt_sha256": "6a141899b3cb7800c3b9675c34dc8393902ae78111513fda4b35b8e2f37b087f",
+      "prompt_chars": 296,
+      "image": null,
+      "group_key": "question:q-s02",
+      "split": "holdout",
+      "execution_track_hint": "offline_pointer",
+      "requires_calibration": false,
+      "usable_for_training": true
+    },
+    {
+      "sample_id": "q-s03|scene0",
+      "question_id": "q-s03",
+      "type": "score",
+      "K": 5,
+      "candidate_values": [
+        "几乎无信息",
+        "信息很少",
+        "信息适中",
+        "信息较多",
+        "信息充分"
+      ],
+      "candidate_labels": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "candidate_spans_char": [
+        [
+          140,
+          148
+        ],
+        [
+          149,
+          156
+        ],
+        [
+          157,
+          164
+        ],
+        [
+          165,
+          172
+        ],
+        [
+          173,
+          180
+        ]
+      ],
+      "label_index": 0,
+      "label_phrase": "几乎无信息",
+      "negative_indices": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "variant": "scene0",
+      "modality": "image",
+      "provenance": "synthetic_rendered",
+      "labeling_mode": "synthetic_constructed",
+      "label_rule": "level = novelty_level",
+      "label_rule_grounded": false,
+      "observation": "[观测] 本请求附了一张图，需要估计它对任务的信息丰富度。",
+      "prompt_text": "<|im_start|>user\n[观测] 本请求附了一张图，需要估计它对任务的信息丰富度。\n按列表顺序对应的 0..4 五级，评估当前请求图像对任务的信息丰富度（0=几乎无信息，4=信息充分）。只能使用同一 vision_handle 的只读视觉表示。候选（展示顺序可轮换）：\nA. 几乎无信息\nB. 信息很少\nC. 信息适中\nD. 信息较多\nE. 信息充分。输出契约：判定只在「列表顺序对应的 0..K−1 等级」上产生分布；期望值 E = Σ(k·p_k) 由执行侧计算，判定侧不得直接输出 E；不得输出列表之外的等级。<|im_end|>\n<|im_start|>assistant\n答案：",
+      "prompt_sha256": "9862e8f04ed14c520d941f876e0c8ac031ca1bf2007cc105b0c3ca3b4249222a",
+      "prompt_chars": 299,
+      "image": {
+        "path": "build/motivation_v2/synthetic_v2/syn_n0_cool_e_f1.png",
+        "sha256": "447693747107b70fd72fba62c300aca990a30009d8a4444defba0274862c1028",
+        "family": "syn_n0_cool_e",
+        "image_id": "syn_n0_cool_e_f1",
+        "constructed": {
+          "hue": "cool",
+          "hue_rgb": [
+            25,
+            95,
+            215
+          ],
+          "delta": 0.0,
+          "amp": 45.0,
+          "alien_block": 2,
+          "valence": -1,
+          "seed": 3110,
+          "frame_offsets": [
+            -22.5,
+            22.5,
+            -22.5
+          ]
+        }
+      },
+      "group_key": "scene:syn_n0_cool_e",
+      "split": "holdout",
+      "execution_track_hint": "offline_pointer",
+      "requires_calibration": true,
+      "usable_for_training": true
+    },
+    {
+      "sample_id": "q-s03|scene1",
+      "question_id": "q-s03",
+      "type": "score",
+      "K": 5,
+      "candidate_values": [
+        "几乎无信息",
+        "信息很少",
+        "信息适中",
+        "信息较多",
+        "信息充分"
+      ],
+      "candidate_labels": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "candidate_spans_char": [
+        [
+          140,
+          148
+        ],
+        [
+          149,
+          156
+        ],
+        [
+          157,
+          164
+        ],
+        [
+          165,
+          172
+        ],
+        [
+          173,
+          180
+        ]
+      ],
+      "label_index": 1,
+      "label_phrase": "信息很少",
+      "negative_indices": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "variant": "scene1",
+      "modality": "image",
+      "provenance": "synthetic_rendered",
+      "labeling_mode": "synthetic_constructed",
+      "label_rule": "level = novelty_level",
+      "label_rule_grounded": false,
+      "observation": "[观测] 本请求附了一张图，需要估计它对任务的信息丰富度。",
+      "prompt_text": "<|im_start|>user\n[观测] 本请求附了一张图，需要估计它对任务的信息丰富度。\n按列表顺序对应的 0..4 五级，评估当前请求图像对任务的信息丰富度（0=几乎无信息，4=信息充分）。只能使用同一 vision_handle 的只读视觉表示。候选（展示顺序可轮换）：\nA. 几乎无信息\nB. 信息很少\nC. 信息适中\nD. 信息较多\nE. 信息充分。输出契约：判定只在「列表顺序对应的 0..K−1 等级」上产生分布；期望值 E = Σ(k·p_k) 由执行侧计算，判定侧不得直接输出 E；不得输出列表之外的等级。<|im_end|>\n<|im_start|>assistant\n答案：",
+      "prompt_sha256": "9862e8f04ed14c520d941f876e0c8ac031ca1bf2007cc105b0c3ca3b4249222a",
+      "prompt_chars": 299,
+      "image": {
+        "path": "build/motivation_v2/synthetic_v2/syn_n1_warm_b_f1.png",
+        "sha256": "e921a9b52beae805d9f42ba61295befb0ad3f76e580d244b768a5a8d1053a228",
+        "family": "syn_n1_warm_b",
+        "image_id": "syn_n1_warm_b_f1",
+        "constructed": {
+          "hue": "warm",
+          "hue_rgb": [
+            215,
+            95,
+            25
+          ],
+          "delta": 0.15,
+          "amp": 65.0,
+          "alien_block": 4,
+          "valence": 1,
+          "seed": 3202,
+          "frame_offsets": [
+            -32.5,
+            32.5,
+            -32.5
+          ]
+        }
+      },
+      "group_key": "scene:syn_n1_warm_b",
+      "split": "train",
+      "execution_track_hint": "offline_pointer",
+      "requires_calibration": true,
+      "usable_for_training": true
+    },
+    {
+      "sample_id": "q-s04|scene0",
+      "question_id": "q-s04",
+      "type": "score",
+      "K": 5,
+      "candidate_values": [
+        "极简",
+        "较简洁",
+        "中等",
+        "较杂乱",
+        "极杂乱"
+      ],
+      "candidate_labels": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "candidate_spans_char": [
+        [
+          132,
+          137
+        ],
+        [
+          138,
+          144
+        ],
+        [
+          145,
+          150
+        ],
+        [
+          151,
+          157
+        ],
+        [
+          158,
+          164
+        ]
+      ],
+      "label_index": 2,
+      "label_phrase": "中等",
+      "negative_indices": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "variant": "scene0",
+      "modality": "image",
+      "provenance": "synthetic_rendered",
+      "labeling_mode": "synthetic_constructed",
+      "label_rule": "level = novelty_level",
+      "label_rule_grounded": false,
+      "observation": "[观测] 本请求附了一张图，需要估计它的杂乱程度。",
+      "prompt_text": "<|im_start|>user\n[观测] 本请求附了一张图，需要估计它的杂乱程度。\n按列表顺序对应的 0..4 五级，评估当前请求图像的杂乱与视觉复杂度（0=极简，4=极杂乱）。只能使用同一 vision_handle 的只读视觉表示。候选（展示顺序可轮换）：\nA. 极简\nB. 较简洁\nC. 中等\nD. 较杂乱\nE. 极杂乱。输出契约：判定只在「列表顺序对应的 0..K−1 等级」上产生分布；期望值 E = Σ(k·p_k) 由执行侧计算，判定侧不得直接输出 E；不得输出列表之外的等级。<|im_end|>\n<|im_start|>assistant\n答案：",
+      "prompt_sha256": "7b9fdfb28022b0974ec9db07acd0078eb81690aea5c1afd53c1e4cacb6fc4899",
+      "prompt_chars": 283,
+      "image": {
+        "path": "build/motivation_v2/synthetic_v2/syn_n2_warm_b_f1.png",
+        "sha256": "736ec32f626e67ad655268175ab61666cfc560c6fcabc9110c92cf079a8e9dc0",
+        "family": "syn_n2_warm_b",
+        "image_id": "syn_n2_warm_b_f1",
+        "constructed": {
+          "hue": "warm",
+          "hue_rgb": [
+            215,
+            95,
+            25
+          ],
+          "delta": 0.35,
+          "amp": 45.0,
+          "alien_block": 8,
+          "valence": 1,
+          "seed": 3302,
+          "frame_offsets": [
+            -22.5,
+            22.5,
+            -22.5
+          ]
+        }
+      },
+      "group_key": "scene:syn_n2_warm_b",
+      "split": "train",
+      "execution_track_hint": "offline_pointer",
+      "requires_calibration": true,
+      "usable_for_training": true
+    },
+    {
+      "sample_id": "q-s04|scene1",
+      "question_id": "q-s04",
+      "type": "score",
+      "K": 5,
+      "candidate_values": [
+        "极简",
+        "较简洁",
+        "中等",
+        "较杂乱",
+        "极杂乱"
+      ],
+      "candidate_labels": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "candidate_spans_char": [
+        [
+          132,
+          137
+        ],
+        [
+          138,
+          144
+        ],
+        [
+          145,
+          150
+        ],
+        [
+          151,
+          157
+        ],
+        [
+          158,
+          164
+        ]
+      ],
+      "label_index": 3,
+      "label_phrase": "较杂乱",
+      "negative_indices": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "variant": "scene1",
+      "modality": "image",
+      "provenance": "synthetic_rendered",
+      "labeling_mode": "synthetic_constructed",
+      "label_rule": "level = novelty_level",
+      "label_rule_grounded": false,
+      "observation": "[观测] 本请求附了一张图，需要估计它的杂乱程度。",
+      "prompt_text": "<|im_start|>user\n[观测] 本请求附了一张图，需要估计它的杂乱程度。\n按列表顺序对应的 0..4 五级，评估当前请求图像的杂乱与视觉复杂度（0=极简，4=极杂乱）。只能使用同一 vision_handle 的只读视觉表示。候选（展示顺序可轮换）：\nA. 极简\nB. 较简洁\nC. 中等\nD. 较杂乱\nE. 极杂乱。输出契约：判定只在「列表顺序对应的 0..K−1 等级」上产生分布；期望值 E = Σ(k·p_k) 由执行侧计算，判定侧不得直接输出 E；不得输出列表之外的等级。<|im_end|>\n<|im_start|>assistant\n答案：",
+      "prompt_sha256": "7b9fdfb28022b0974ec9db07acd0078eb81690aea5c1afd53c1e4cacb6fc4899",
+      "prompt_chars": 283,
+      "image": {
+        "path": "build/motivation_v2/synthetic_v2/syn_n3_cool_a_f1.png",
+        "sha256": "8a3a6473d3d49bb9c21c8432d87bfaee2ef304638a0c2a616575dfae7349d41f",
+        "family": "syn_n3_cool_a",
+        "image_id": "syn_n3_cool_a_f1",
+        "constructed": {
+          "hue": "cool",
+          "hue_rgb": [
+            25,
+            95,
+            215
+          ],
+          "delta": 0.65,
+          "amp": 45.0,
+          "alien_block": 8,
+          "valence": -1,
+          "seed": 3404,
+          "frame_offsets": [
+            -22.5,
+            22.5,
+            -22.5
+          ]
+        }
+      },
+      "group_key": "scene:syn_n3_cool_a",
+      "split": "train",
+      "execution_track_hint": "offline_pointer",
+      "requires_calibration": true,
+      "usable_for_training": true
+    },
+    {
+      "sample_id": "q-s05|direct",
+      "question_id": "q-s05",
+      "type": "score",
+      "K": 5,
+      "candidate_values": [
+        "完全不急",
+        "略急",
+        "一般",
+        "较急",
+        "非常紧急"
+      ],
+      "candidate_labels": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "candidate_spans_char": [
+        [
+          121,
+          128
+        ],
+        [
+          129,
+          134
+        ],
+        [
+          135,
+          140
+        ],
+        [
+          141,
+          146
+        ],
+        [
+          147,
+          154
+        ]
+      ],
+      "label_index": 0,
+      "label_phrase": "完全不急",
+      "negative_indices": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "variant": "direct",
+      "modality": "text",
+      "provenance": "synthetic_text_cue",
+      "labeling_mode": "rule",
+      "label_rule": "cue_table[qid][label_index]",
+      "label_rule_grounded": false,
+      "observation": "[观测] 最近一轮用户原话：完全不急，什么时候都行",
+      "prompt_text": "<|im_start|>user\n[观测] 最近一轮用户原话：完全不急，什么时候都行\n按列表顺序对应的 0..4 五级，评估用户本轮表达的紧迫程度（0=完全不急，4=非常紧急）。依据措辞与明确时限，不依据话题严重性。候选（展示顺序可轮换）：\nA. 完全不急\nB. 略急\nC. 一般\nD. 较急\nE. 非常紧急。输出契约：判定只在「列表顺序对应的 0..K−1 等级」上产生分布；期望值 E = Σ(k·p_k) 由执行侧计算，判定侧不得直接输出 E；不得输出列表之外的等级。<|im_end|>\n<|im_start|>assistant\n答案：",
+      "prompt_sha256": "46e118d4aa63bb7590db17ea6faaad77cd470896c53f98c39b707b2d9fe45684",
+      "prompt_chars": 273,
+      "image": null,
+      "group_key": "question:q-s05",
+      "split": "train",
+      "execution_track_hint": "offline_pointer",
+      "requires_calibration": false,
+      "usable_for_training": true
+    },
+    {
+      "sample_id": "q-s05|quoted",
+      "question_id": "q-s05",
+      "type": "score",
+      "K": 5,
+      "candidate_values": [
+        "完全不急",
+        "略急",
+        "一般",
+        "较急",
+        "非常紧急"
+      ],
+      "candidate_labels": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "candidate_spans_char": [
+        [
+          128,
+          135
+        ],
+        [
+          136,
+          141
+        ],
+        [
+          142,
+          147
+        ],
+        [
+          148,
+          153
+        ],
+        [
+          154,
+          161
+        ]
+      ],
+      "label_index": 1,
+      "label_phrase": "略急",
+      "negative_indices": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "variant": "quoted",
+      "modality": "text",
+      "provenance": "synthetic_text_cue",
+      "labeling_mode": "rule",
+      "label_rule": "cue_table[qid][label_index]",
+      "label_rule_grounded": false,
+      "observation": "[观测] 用户上一轮说：「稍微快点就行」，随后没有补充其他信息。",
+      "prompt_text": "<|im_start|>user\n[观测] 用户上一轮说：「稍微快点就行」，随后没有补充其他信息。\n按列表顺序对应的 0..4 五级，评估用户本轮表达的紧迫程度（0=完全不急，4=非常紧急）。依据措辞与明确时限，不依据话题严重性。候选（展示顺序可轮换）：\nA. 完全不急\nB. 略急\nC. 一般\nD. 较急\nE. 非常紧急。输出契约：判定只在「列表顺序对应的 0..K−1 等级」上产生分布；期望值 E = Σ(k·p_k) 由执行侧计算，判定侧不得直接输出 E；不得输出列表之外的等级。<|im_end|>\n<|im_start|>assistant\n答案：",
+      "prompt_sha256": "ffccb246878faa73a860c32d9f1f733ac2b887dad0f75e557cbc90e23f6fd8f8",
+      "prompt_chars": 280,
+      "image": null,
+      "group_key": "question:q-s05",
+      "split": "train",
+      "execution_track_hint": "offline_pointer",
+      "requires_calibration": false,
+      "usable_for_training": true
+    },
+    {
+      "sample_id": "q-s05|terse",
+      "question_id": "q-s05",
+      "type": "score",
+      "K": 5,
+      "candidate_values": [
+        "完全不急",
+        "略急",
+        "一般",
+        "较急",
+        "非常紧急"
+      ],
+      "candidate_labels": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "candidate_spans_char": [
+        [
+          120,
+          127
+        ],
+        [
+          128,
+          133
+        ],
+        [
+          134,
+          139
+        ],
+        [
+          140,
+          145
+        ],
+        [
+          146,
+          153
+        ]
+      ],
+      "label_index": 2,
+      "label_phrase": "一般",
+      "negative_indices": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "variant": "terse",
+      "modality": "text",
+      "provenance": "synthetic_text_cue",
+      "labeling_mode": "rule",
+      "label_rule": "cue_table[qid][label_index]",
+      "label_rule_grounded": false,
+      "observation": "[观测] 用户最近一轮只说了这句：按平常节奏来。",
+      "prompt_text": "<|im_start|>user\n[观测] 用户最近一轮只说了这句：按平常节奏来。\n按列表顺序对应的 0..4 五级，评估用户本轮表达的紧迫程度（0=完全不急，4=非常紧急）。依据措辞与明确时限，不依据话题严重性。候选（展示顺序可轮换）：\nA. 完全不急\nB. 略急\nC. 一般\nD. 较急\nE. 非常紧急。输出契约：判定只在「列表顺序对应的 0..K−1 等级」上产生分布；期望值 E = Σ(k·p_k) 由执行侧计算，判定侧不得直接输出 E；不得输出列表之外的等级。<|im_end|>\n<|im_start|>assistant\n答案：",
+      "prompt_sha256": "e72adb80b73a2b86aee297c72df9387c81c918e299bc1fca0a9ac04b98676e7a",
+      "prompt_chars": 272,
+      "image": null,
+      "group_key": "question:q-s05",
+      "split": "train",
+      "execution_track_hint": "offline_pointer",
+      "requires_calibration": false,
+      "usable_for_training": true
+    },
+    {
+      "sample_id": "q-s06|direct",
+      "question_id": "q-s06",
+      "type": "score",
+      "K": 5,
+      "candidate_values": [
+        "完全按指令",
+        "细节自定",
+        "方法自选",
+        "范围自定",
+        "完全自主"
+      ],
+      "candidate_labels": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "candidate_spans_char": [
+        [
+          118,
+          126
+        ],
+        [
+          127,
+          134
+        ],
+        [
+          135,
+          142
+        ],
+        [
+          143,
+          150
+        ],
+        [
+          151,
+          158
+        ]
+      ],
+      "label_index": 1,
+      "label_phrase": "细节自定",
+      "negative_indices": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "variant": "direct",
+      "modality": "text",
+      "provenance": "synthetic_text_cue",
+      "labeling_mode": "rule",
+      "label_rule": "cue_table[qid][label_index]",
+      "label_rule_grounded": false,
+      "observation": "[观测] 最近一轮用户原话：结果不变，细节你自己定",
+      "prompt_text": "<|im_start|>user\n[观测] 最近一轮用户原话：结果不变，细节你自己定\n按列表顺序对应的 0..4 五级，评估用户本轮授予我的自主程度（0=完全按指令，4=完全自主）。只依据显式表述，不依据默许。候选（展示顺序可轮换）：\nA. 完全按指令\nB. 细节自定\nC. 方法自选\nD. 范围自定\nE. 完全自主。输出契约：判定只在「列表顺序对应的 0..K−1 等级」上产生分布；期望值 E = Σ(k·p_k) 由执行侧计算，判定侧不得直接输出 E；不得输出列表之外的等级。<|im_end|>\n<|im_start|>assistant\n答案：",
+      "prompt_sha256": "7e1dac8e880b332090604c7e19c55872a67b27d3d3c9d29406e332a9a393bf73",
+      "prompt_chars": 277,
+      "image": null,
+      "group_key": "question:q-s06",
+      "split": "holdout",
+      "execution_track_hint": "offline_pointer",
+      "requires_calibration": false,
+      "usable_for_training": true
+    },
+    {
+      "sample_id": "q-s06|quoted",
+      "question_id": "q-s06",
+      "type": "score",
+      "K": 5,
+      "candidate_values": [
+        "完全按指令",
+        "细节自定",
+        "方法自选",
+        "范围自定",
+        "完全自主"
+      ],
+      "candidate_labels": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "candidate_spans_char": [
+        [
+          130,
+          138
+        ],
+        [
+          139,
+          146
+        ],
+        [
+          147,
+          154
+        ],
+        [
+          155,
+          162
+        ],
+        [
+          163,
+          170
+        ]
+      ],
+      "label_index": 2,
+      "label_phrase": "方法自选",
+      "negative_indices": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "variant": "quoted",
+      "modality": "text",
+      "provenance": "synthetic_text_cue",
+      "labeling_mode": "rule",
+      "label_rule": "cue_table[qid][label_index]",
+      "label_rule_grounded": false,
+      "observation": "[观测] 用户上一轮说：「目标定了，方法你自己选」，随后没有补充其他信息。",
+      "prompt_text": "<|im_start|>user\n[观测] 用户上一轮说：「目标定了，方法你自己选」，随后没有补充其他信息。\n按列表顺序对应的 0..4 五级，评估用户本轮授予我的自主程度（0=完全按指令，4=完全自主）。只依据显式表述，不依据默许。候选（展示顺序可轮换）：\nA. 完全按指令\nB. 细节自定\nC. 方法自选\nD. 范围自定\nE. 完全自主。输出契约：判定只在「列表顺序对应的 0..K−1 等级」上产生分布；期望值 E = Σ(k·p_k) 由执行侧计算，判定侧不得直接输出 E；不得输出列表之外的等级。<|im_end|>\n<|im_start|>assistant\n答案：",
+      "prompt_sha256": "d61c309bf74e8eb4c03bf3c1b51ecd6451e636dbfec92877426804ba499c9089",
+      "prompt_chars": 289,
+      "image": null,
+      "group_key": "question:q-s06",
+      "split": "holdout",
+      "execution_track_hint": "offline_pointer",
+      "requires_calibration": false,
+      "usable_for_training": true
+    },
+    {
+      "sample_id": "q-s06|terse",
+      "question_id": "q-s06",
+      "type": "score",
+      "K": 5,
+      "candidate_values": [
+        "完全按指令",
+        "细节自定",
+        "方法自选",
+        "范围自定",
+        "完全自主"
+      ],
+      "candidate_labels": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "candidate_spans_char": [
+        [
+          120,
+          128
+        ],
+        [
+          129,
+          136
+        ],
+        [
+          137,
+          144
+        ],
+        [
+          145,
+          152
+        ],
+        [
+          153,
+          160
+        ]
+      ],
+      "label_index": 3,
+      "label_phrase": "范围自定",
+      "negative_indices": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "variant": "terse",
+      "modality": "text",
+      "provenance": "synthetic_text_cue",
+      "labeling_mode": "rule",
+      "label_rule": "cue_table[qid][label_index]",
+      "label_rule_grounded": false,
+      "observation": "[观测] 用户最近一轮只说了这句：范围深浅你自己取舍。",
+      "prompt_text": "<|im_start|>user\n[观测] 用户最近一轮只说了这句：范围深浅你自己取舍。\n按列表顺序对应的 0..4 五级，评估用户本轮授予我的自主程度（0=完全按指令，4=完全自主）。只依据显式表述，不依据默许。候选（展示顺序可轮换）：\nA. 完全按指令\nB. 细节自定\nC. 方法自选\nD. 范围自定\nE. 完全自主。输出契约：判定只在「列表顺序对应的 0..K−1 等级」上产生分布；期望值 E = Σ(k·p_k) 由执行侧计算，判定侧不得直接输出 E；不得输出列表之外的等级。<|im_end|>\n<|im_start|>assistant\n答案：",
+      "prompt_sha256": "24e080784a6f282daf3457fa38e50f972a458ace0cb1f185abc4685f0b988055",
+      "prompt_chars": 279,
+      "image": null,
+      "group_key": "question:q-s06",
+      "split": "holdout",
+      "execution_track_hint": "offline_pointer",
+      "requires_calibration": false,
+      "usable_for_training": true
+    },
+    {
+      "sample_id": "q-s07|scene0",
+      "question_id": "q-s07",
+      "type": "score",
+      "K": 5,
+      "candidate_values": [
+        "完全不一致",
+        "存在矛盾",
+        "无法比对",
+        "基本一致",
+        "完全一致"
+      ],
+      "candidate_labels": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "candidate_spans_char": [
+        [
+          169,
+          177
+        ],
+        [
+          178,
+          185
+        ],
+        [
+          186,
+          193
+        ],
+        [
+          194,
+          201
+        ],
+        [
+          202,
+          209
+        ]
+      ],
+      "label_index": 4,
+      "label_phrase": "完全一致",
+      "negative_indices": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "variant": "scene0",
+      "modality": "image",
+      "provenance": "synthetic_rendered",
+      "labeling_mode": "synthetic_constructed",
+      "label_rule": "level = 4 完全一致（文本由同一构造参数生成）",
+      "label_rule_grounded": true,
+      "observation": "[观测] 本请求附了一张图，用户文本对它的描述是：整体偏暖色，细节密度档位 0，帧间亮度变化档位 1。",
+      "prompt_text": "<|im_start|>user\n[观测] 本请求附了一张图，用户文本对它的描述是：整体偏暖色，细节密度档位 0，帧间亮度变化档位 1。\n按列表顺序对应的 0..4 五级，评估当前请求图像与用户文本描述的一致性（0=完全不一致，4=完全一致）。只能使用同一 vision_handle 的只读视觉表示与用户文本。候选（展示顺序可轮换）：\nA. 完全不一致\nB. 存在矛盾\nC. 无法比对\nD. 基本一致\nE. 完全一致。输出契约：判定只在「列表顺序对应的 0..K−1 等级」上产生分布；期望值 E = Σ(k·p_k) 由执行侧计算，判定侧不得直接输出 E；不得输出列表之外的等级。 文本未做任何视觉描述时应落在「无法比对」。<|im_end|>\n<|im_start|>assistant\n答案：",
+      "prompt_sha256": "d6085c22c173d5f61734782e06675ae588312ed134484e3a7894c4ffd5b80eb5",
+      "prompt_chars": 350,
+      "image": {
+        "path": "build/motivation_v2/synthetic_v2/syn_n0_warm_d_f1.png",
+        "sha256": "3805c484d272eafc2ca34705d81b4d64decad7dd24fcb67f7944c9244f71b3fe",
+        "family": "syn_n0_warm_d",
+        "image_id": "syn_n0_warm_d_f1",
+        "constructed": {
+          "hue": "warm",
+          "hue_rgb": [
+            215,
+            95,
+            25
+          ],
+          "delta": 0.0,
+          "amp": 22.0,
+          "alien_block": 2,
+          "valence": 1,
+          "seed": 3104,
+          "frame_offsets": [
+            -11.0,
+            11.0,
+            -11.0
+          ]
+        }
+      },
+      "group_key": "scene:syn_n0_warm_d",
+      "split": "train",
+      "execution_track_hint": "offline_pointer",
+      "requires_calibration": true,
+      "usable_for_training": true
+    },
+    {
+      "sample_id": "q-s07|scene1",
+      "question_id": "q-s07",
+      "type": "score",
+      "K": 5,
+      "candidate_values": [
+        "完全不一致",
+        "存在矛盾",
+        "无法比对",
+        "基本一致",
+        "完全一致"
+      ],
+      "candidate_labels": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "candidate_spans_char": [
+        [
+          158,
+          166
+        ],
+        [
+          167,
+          174
+        ],
+        [
+          175,
+          182
+        ],
+        [
+          183,
+          190
+        ],
+        [
+          191,
+          198
+        ]
+      ],
+      "label_index": 0,
+      "label_phrase": "完全不一致",
+      "negative_indices": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "variant": "scene1",
+      "modality": "image",
+      "provenance": "synthetic_rendered",
+      "labeling_mode": "synthetic_constructed",
+      "label_rule": "level = 4 完全一致（文本由同一构造参数生成）",
+      "label_rule_grounded": true,
+      "observation": "[观测] 本请求附了一张图，用户文本对它的描述是：整体偏冷色，细节密度档位 4。",
+      "prompt_text": "<|im_start|>user\n[观测] 本请求附了一张图，用户文本对它的描述是：整体偏冷色，细节密度档位 4。\n按列表顺序对应的 0..4 五级，评估当前请求图像与用户文本描述的一致性（0=完全不一致，4=完全一致）。只能使用同一 vision_handle 的只读视觉表示与用户文本。候选（展示顺序可轮换）：\nA. 完全不一致\nB. 存在矛盾\nC. 无法比对\nD. 基本一致\nE. 完全一致。输出契约：判定只在「列表顺序对应的 0..K−1 等级」上产生分布；期望值 E = Σ(k·p_k) 由执行侧计算，判定侧不得直接输出 E；不得输出列表之外的等级。 文本未做任何视觉描述时应落在「无法比对」。<|im_end|>\n<|im_start|>assistant\n答案：",
+      "prompt_sha256": "56f7bca419d8c3e3e33ce4c56a3354e63458ea756a7f5e2161632b0795ca6134",
+      "prompt_chars": 339,
+      "image": {
+        "path": "build/motivation_v2/synthetic_v2/syn_n0_warm_e_f1.png",
+        "sha256": "eecb7fac41dbb90f023a207c67f67b887779db72539070ac43b2bb4b11774151",
+        "family": "syn_n0_warm_e",
+        "image_id": "syn_n0_warm_e_f1",
+        "constructed": {
+          "hue": "warm",
+          "hue_rgb": [
+            215,
+            95,
+            25
+          ],
+          "delta": 0.0,
+          "amp": 65.0,
+          "alien_block": 2,
+          "valence": 1,
+          "seed": 3105,
+          "frame_offsets": [
+            -32.5,
+            32.5,
+            -32.5
+          ]
+        }
+      },
+      "group_key": "scene:syn_n0_warm_e",
+      "split": "train",
+      "execution_track_hint": "offline_pointer",
+      "requires_calibration": true,
+      "usable_for_training": true
+    },
+    {
+      "sample_id": "q-s08|direct",
+      "question_id": "q-s08",
+      "type": "score",
+      "K": 5,
+      "candidate_values": [
+        "完全轻松",
+        "略有负荷",
+        "中等负荷",
+        "较高负荷",
+        "明显过载"
+      ],
+      "candidate_labels": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "candidate_spans_char": [
+        [
+          134,
+          141
+        ],
+        [
+          142,
+          149
+        ],
+        [
+          150,
+          157
+        ],
+        [
+          158,
+          165
+        ],
+        [
+          166,
+          173
+        ]
+      ],
+      "label_index": 3,
+      "label_phrase": "较高负荷",
+      "negative_indices": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "variant": "direct",
+      "modality": "text",
+      "provenance": "synthetic_text_cue",
+      "labeling_mode": "rule",
+      "label_rule": "cue_table[qid][label_index]",
+      "label_rule_grounded": false,
+      "observation": "[观测] 最近一轮用户原话：频繁重试，快接近上下文上限了",
+      "prompt_text": "<|im_start|>user\n[观测] 最近一轮用户原话：频繁重试，快接近上下文上限了\n按列表顺序对应的 0..4 五级，评估我当前的处理负荷与疲劳程度（0=完全轻松，4=明显过载）。依据本轮证据量、重试次数与上下文长度，不依据情绪自述。候选（展示顺序可轮换）：\nA. 完全轻松\nB. 略有负荷\nC. 中等负荷\nD. 较高负荷\nE. 明显过载。输出契约：判定只在「列表顺序对应的 0..K−1 等级」上产生分布；期望值 E = Σ(k·p_k) 由执行侧计算，判定侧不得直接输出 E；不得输出列表之外的等级。<|im_end|>\n<|im_start|>assistant\n答案：",
+      "prompt_sha256": "b15a43faa1a64a9a70201b76de3fba8b661877422010d9392b2be31e7bb939c7",
+      "prompt_chars": 292,
+      "image": null,
+      "group_key": "question:q-s08",
+      "split": "train",
+      "execution_track_hint": "offline_pointer",
+      "requires_calibration": false,
+      "usable_for_training": true
+    },
+    {
+      "sample_id": "q-s08|quoted",
+      "question_id": "q-s08",
+      "type": "score",
+      "K": 5,
+      "candidate_values": [
+        "完全轻松",
+        "略有负荷",
+        "中等负荷",
+        "较高负荷",
+        "明显过载"
+      ],
+      "candidate_labels": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "candidate_spans_char": [
+        [
+          146,
+          153
+        ],
+        [
+          154,
+          161
+        ],
+        [
+          162,
+          169
+        ],
+        [
+          170,
+          177
+        ],
+        [
+          178,
+          185
+        ]
+      ],
+      "label_index": 4,
+      "label_phrase": "明显过载",
+      "negative_indices": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "variant": "quoted",
+      "modality": "text",
+      "provenance": "synthetic_text_cue",
+      "labeling_mode": "rule",
+      "label_rule": "cue_table[qid][label_index]",
+      "label_rule_grounded": false,
+      "observation": "[观测] 用户上一轮说：「已经出现截断和失败，明显过载」，随后没有补充其他信息。",
+      "prompt_text": "<|im_start|>user\n[观测] 用户上一轮说：「已经出现截断和失败，明显过载」，随后没有补充其他信息。\n按列表顺序对应的 0..4 五级，评估我当前的处理负荷与疲劳程度（0=完全轻松，4=明显过载）。依据本轮证据量、重试次数与上下文长度，不依据情绪自述。候选（展示顺序可轮换）：\nA. 完全轻松\nB. 略有负荷\nC. 中等负荷\nD. 较高负荷\nE. 明显过载。输出契约：判定只在「列表顺序对应的 0..K−1 等级」上产生分布；期望值 E = Σ(k·p_k) 由执行侧计算，判定侧不得直接输出 E；不得输出列表之外的等级。<|im_end|>\n<|im_start|>assistant\n答案：",
+      "prompt_sha256": "13896ed83ea73a348969c141f0350225505cb761feef6139588bba51508d4feb",
+      "prompt_chars": 304,
+      "image": null,
+      "group_key": "question:q-s08",
+      "split": "train",
+      "execution_track_hint": "offline_pointer",
+      "requires_calibration": false,
+      "usable_for_training": true
+    },
+    {
+      "sample_id": "q-s08|terse",
+      "question_id": "q-s08",
+      "type": "score",
+      "K": 5,
+      "candidate_values": [
+        "完全轻松",
+        "略有负荷",
+        "中等负荷",
+        "较高负荷",
+        "明显过载"
+      ],
+      "candidate_labels": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "candidate_spans_char": [
+        [
+          141,
+          148
+        ],
+        [
+          149,
+          156
+        ],
+        [
+          157,
+          164
+        ],
+        [
+          165,
+          172
+        ],
+        [
+          173,
+          180
+        ]
+      ],
+      "label_index": 0,
+      "label_phrase": "完全轻松",
+      "negative_indices": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "variant": "terse",
+      "modality": "text",
+      "provenance": "synthetic_text_cue",
+      "labeling_mode": "rule",
+      "label_rule": "cue_table[qid][label_index]",
+      "label_rule_grounded": false,
+      "observation": "[观测] 用户最近一轮只说了这句：现在很轻松，没有重试，上下文也够用。",
+      "prompt_text": "<|im_start|>user\n[观测] 用户最近一轮只说了这句：现在很轻松，没有重试，上下文也够用。\n按列表顺序对应的 0..4 五级，评估我当前的处理负荷与疲劳程度（0=完全轻松，4=明显过载）。依据本轮证据量、重试次数与上下文长度，不依据情绪自述。候选（展示顺序可轮换）：\nA. 完全轻松\nB. 略有负荷\nC. 中等负荷\nD. 较高负荷\nE. 明显过载。输出契约：判定只在「列表顺序对应的 0..K−1 等级」上产生分布；期望值 E = Σ(k·p_k) 由执行侧计算，判定侧不得直接输出 E；不得输出列表之外的等级。<|im_end|>\n<|im_start|>assistant\n答案：",
+      "prompt_sha256": "fd33e0e6568e42342d1ed0f8a6d11287c3b23336c069f793aff51da505a3334d",
+      "prompt_chars": 299,
+      "image": null,
+      "group_key": "question:q-s08",
+      "split": "train",
+      "execution_track_hint": "offline_pointer",
+      "requires_calibration": false,
+      "usable_for_training": true
+    }
+  ]
+}

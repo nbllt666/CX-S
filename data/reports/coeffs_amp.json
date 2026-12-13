@@ -1,0 +1,9 @@
+{
+  "kappa": 1.0,
+  "dirs": {
+    "valence_pos": {"alpha_norm": 0.05, "g_raw": 1.6},
+    "calm": {"alpha_norm": 0.035, "g_raw": 0.55},
+    "custom_serene_pos": {"alpha_norm": 0.25, "g_raw": 1.0},
+    "custom_serene_neg": {"alpha_norm": 0.25, "g_raw": 1.0}
+  }
+}

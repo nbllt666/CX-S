@@ -1,0 +1,217 @@
+{
+  "schema": "motivation_v2.t1_status/1",
+  "change_id": "implement-motivation-affect-engine",
+  "task": "T1",
+  "generated_on": "2026-12-12",
+  "generated_by": "证据核对轮（未新增长时间下载、未启动重型实验、未修改源码/public/模型配置/二进制）",
+  "report": ".trae/documents/20261212_模块0_动机v2_T1探针.md",
+  "overall_status": "未闭合",
+  "evidence_root": "data/reports/motivation_v2/",
+  "status_values": ["available", "blocked", "当前不可判定"],
+  "items": [
+    {
+      "id": "T1-01",
+      "name": "35B原生权重可获取性",
+      "status": "blocked",
+      "summary": "来源、许可证与逐文件 SHA 均已取得，但本地下载在分片 16/26 中断，仅 60.3% 到位；HF 直连与 xet 速度不可用。",
+      "evidence": [
+        "data/reports/motivation_v2/qwen36_native_artifacts.json: 26 分片, weight_size_sum=71903776776, SHA 来自 ModelScope API 元数据",
+        "data/reports/motivation_v2/native_download.log: L1 START files=26; L3-L31 OK 分片1-15; L32 仅 GET model-00016 后无 OK",
+        "data/models/motivation_v2/native-bf16/: 15 完整分片 + model-00016-of-00026.safetensors.part(2761388032B), 合计 43371435448B",
+        "data/reports/motivation_v2/qwen36_config_hf_pinned.json: Qwen3_5MoeForConditionalGeneration, hidden 2048, 40 layers, vision depth 27 / width 1152",
+        "data/reports/motivation_v2/network_probe.txt: HF curl(35) reset; 镜像 HTTP 200; ModelScope HTTP 200",
+        "data/reports/motivation_v2/download_probe.txt: HF xet 35s/4747283B, speed_Bps=135585",
+        "data/reports/motivation_v2/windows_disks.json: C: free=481190760448",
+        "data/models/manifest.json: Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf sha256=55983c5a75a1ab969824077b3bb3de4146e82a9234072b48ad4e8f92ad3fe9f1"
+      ],
+      "unblock_condition": "完成分片 16-26 下载并逐文件复算 SHA256；或由人类显式改判以本机 UD-Q4_K_XL.gguf 作为 T1 与首版真机基线（价值判断，须人类裁决并同步修改 spec 口径）。",
+      "blocked_by": "网络带宽/稳定性 + 未完成下载"
+    },
+    {
+      "id": "T1-02",
+      "name": "视觉制品与SHA",
+      "status": "available",
+      "summary": "mmproj 本地复算 SHA 一致，三个 mmproj 变体与原生视觉分片 SHA 均有记录，预处理配置齐备。",
+      "evidence": [
+        "data/reports/motivation_v2/mmproj_download.log: expected_size=899283584 actual_size=899283584 sha256=71f3cbc1f7cc0f30d09d41cfa924c0060827ebc33bf15ace7e86661e856f0160",
+        "data/models/motivation_v2/mmproj-F16.gguf: 899283584 B",
+        "data/reports/motivation_v2/metadata_parse.txt: mmproj-BF16 902822528 / da63cb47a76763c712393f8a017070188a304fa39f8aeea6edc629ed7b975cfa; F32 1786305152 / 2c52a4ccbc8f0fdb716fb526bfee9506ed0092b2e6dc5d593759f7d200146663",
+        "data/reports/motivation_v2/vision_internal_tap_repeat.json: model_revision_hf=345d467b117d1fd5eda9b879a5988de9ae5f47a7, visual_shards=[model-00001,model-00002], visual_key_count=333, load_state_missing=[]",
+        "data/models/motivation_v2/visual-processor/preprocessor_config.json: 390 B, sha256=27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
+        "data/reports/motivation_v2/vision_sve_repeat.json: header [826627667,240,20,12,2048], 491520 floats, 1966100 B"
+      ],
+      "unblock_condition": "无（已 available）。遗留：mmproj 与引擎 --vision 路径的绑定关系无证据，需在 T10 补。",
+      "blocked_by": null
+    },
+    {
+      "id": "T1-03",
+      "name": "内部ViT tap",
+      "status": "available",
+      "summary": "28 个 hidden states（block_00..block_26 + pre-merger + pooler）两次运行 cos≈1 / NRMSE=0，且与 SVE/投影输出显式区分。",
+      "evidence": [
+        "data/reports/motivation_v2/vision_internal_tap_repeat.json: output_hidden_states_count=28; layers block_00..block_26 shape [960,1152] cos 0.9999999999999998~1.0000000000000002 nrmse 0.0",
+        "data/reports/motivation_v2/vision_internal_tap_repeat.json refs: block_12 sha256=8876adfdd8b5a002e3304ee97b6f752c6848cd2008e0c6fe7b906aa2e52d01ff; block_26 sha256=883b8a94f9b5d2b3296c0c759df322c1b62c16e29ffa01ba4459b33ccf698582",
+        "data/reports/motivation_v2/vision_tap_block12_runA.f32 / vision_tap_block26_runA.f32: float32 [960,1152] 张量落盘",
+        "data/reports/motivation_v2/vision_sve_repeat.json: source=CPU SVE projected output, NOT ViT internal hidden",
+        "data/reports/motivation_v2/vision_internal_tap_repeat.json: interpretation='ViT block residual output BEFORE post norm/merger; not SVE/projected, not LLM hidden'"
+      ],
+      "unblock_condition": "无（tap 本身 available）。AC-5 整体闭合仍需：引擎内置 tap（非独立 PyTorch 装载）、强制 CUDA 确定性开关、完整 35B 文本+视觉权重指纹。",
+      "blocked_by": null,
+      "ac5_closed": false,
+      "ac5_gap": ["tap 来源为独立 PyTorch 视觉塔（source_class 明示 NOT full 35B text model load）", "确定性 CUDA 开关未强制", "文本侧 26 分片未齐，无法给出完整模型指纹"]
+    },
+    {
+      "id": "T1-04",
+      "name": "choice-token头",
+      "status": "available",
+      "summary": "真实引擎可 dump last-token 全词表 logits，候选 A-D 与 ' A'-' D' 的 float64 概率和误差 ≤2e-16，优于 AC-12 的 1e-5。",
+      "evidence": [
+        "data/reports/motivation_v2/q4_choice_run.txt: L1 ids_len=233; L3 gen: 32; L4 prompt 44 tokens in 358.2 ms; L6 命令含 --dump-full-logits; L29 Exit status: 0",
+        "data/reports/motivation_v2/q4_choice_probs.json: bare_A-D ids [32,33,34,35] logits [21.602203369140625,14.159208297729492,12.238667488098145,10.978254318237305] sum=0.9999999999999998",
+        "data/reports/motivation_v2/q4_choice_probs.json: space_A-D ids [357,417,351,414] sum=1.0000000000000002; logits_sha256=e8505420d6c9654a8683feec969d91b3d685a8a47646604056c880efcf1f6420",
+        "data/reports/motivation_v2/q4_choice_logits.f32: 993280 B",
+        "data/reports/motivation_v2/choice_prompt.json: candidate_encodings A=32 B=33 C=34 D=35 / ' A'=357 ..."
+      ],
+      "unblock_condition": "无（能力级 available）。AC-12 闭合仍需：BF16 或人类改判的基线模型 + 24 问协议（Choice/Noul/Score 各≥4、图像问≥6）+ 同一 vision_handle 计数 + 候选顺序轮换。",
+      "blocked_by": null,
+      "ac12_closed": false,
+      "ac12_gap": ["模型为 UD-Q4_K_XL GGUF 非 BF16", "仅 1 个 trivial 文本问题，无图像", "24 问协议/Score 期望 E/Noul yes 概率/顺序轮换/vision_handle 计数均无证据"]
+    },
+    {
+      "id": "T1-05",
+      "name": "Pointer/Score头",
+      "status": "当前不可判定",
+      "summary": "只有随机初始化头的结构与资源数字；头结构调研脚本两次失败未产出结论；未接入 35B 真实残差、无引擎侧 readout。",
+      "evidence": [
+        "data/reports/motivation_v2/head_random_resource.json: source='random initialization; structure/resource only; no accuracy meaning'; d=2048 dp=256; device_count_visible=1; p50 0.406-1.019 ms; p95 0.460-1.657 ms; peak alloc 11.74-14.14 MB",
+        "data/reports/motivation_v2/head_random_resource.json analytic: pointer_qk_params=1049088; lm_head_params=508559360; K 候选 32768 FLOPs/行 vs 全词表 1017118720",
+        "data/reports/motivation_v2/head_resource_console.log: 与 head_random_resource.json 内容完全相同的重复副本",
+        "data/reports/motivation_v2/jevany_heads_survey.txt: 失败记录 FileNotFoundError .../jevany_readout.py.json（无结论产出）",
+        "data/reports/motivation_v2/jevany_tree_probe.txt: 失败记录 TypeError('str.join() takes exactly one argument (0 given)')",
+        "data/reports/motivation_v2/jevany_jevany_checkpoint.py / jevany_jevany_model.py / jevany_jevany_backbones.py / jevany_LICENSE / jevany_NOTICE: 参考源码已落地",
+        "data/reports/motivation_v2/jevany_tree.json: sha 35877c0252136e88c0d0ef1ba0b82e621835515f"
+      ],
+      "unblock_condition": "把随机头接入 35B 真实隐藏态并给出引擎侧 readout 点位、与 STEER 补丁冲突分析与双卡显存占用；或人类接受仅随机头资源结论作为 HUMAN-HEAD-FREEZE 的输入。",
+      "blocked_by": "缺 35B 残差接入 + 引擎侧 readout 实现 + 头结构调研未完成"
+    },
+    {
+      "id": "T1-06",
+      "name": "首token（采样/T行/CX-S转发/t4/t5/t6）",
+      "status": "当前不可判定",
+      "summary": "采样与 T 行为推断级/行级证据；CX-S 转发、t5 时间戳、t6 缓冲边界均无证据；t4 有反向迹象。",
+      "sub_items": {
+        "采样": {"status": "available", "note": "生成前采样为源码阅读推断（classification 字段），非引擎埋点"},
+        "T行": {"status": "available", "evidence": "q36_timing_events.json: 58.420688 T 248068 / 58.464393 T 198 / 58.503633 T 8160 / 58.538380 T 579; first_to_second_T_ms=43.705"},
+        "PP行（t5近似）": {"status": "available", "evidence": "q36_timing_events.json: 58.260581 PP 9 9 193 46.8"},
+        "CX-S转发": {"status": "当前不可判定", "note": "无证据：本轮为裸行协议直连引擎，cmd 中无 cx_serve"},
+        "t4": {"status": "当前不可判定", "note": "有反向迹象：STEER_OK 9002 晚于 DONE (58.539151 > 58.538726)"},
+        "t5": {"status": "当前不可判定", "note": "无引擎侧 t5 时间戳，只能用 PP/首个 T 近似"},
+        "t6": {"status": "当前不可判定", "note": "无证据：无客户端观测、无受控缓冲边界日志"}
+      },
+      "evidence": [
+        "data/reports/motivation_v2/q36_timing_events.json events: READY 58.064292 / STEER 9001 58.064497 / GEN 58.065947 / STEER 9002 58.116269 / PP 58.260581 / T 58.420688 / DONE 58.538726 / STEER_OK 9002 58.539151",
+        "data/reports/motivation_v2/q36_geni_stderr.log: L9 '1 picture(s), 240 rows, text after them at cell + -220'; L10 'prompt 265 tokens in 1579.1 ms (167.8 tok/s), 8 generated in 228.9 ms (34.9 tok/s)'",
+        "data/reports/motivation_v2/q36_geni_stdout.log: gen: 105128 5205 129710 5205 112761 248046 198 248044 (8 token)",
+        "data/reports/motivation_v2/q36_geni_stderr.log: L7 '--steer-vectors not given: STEER lines are refused and the engine runs identically'（该 run 无注入能力）"
+      ],
+      "unblock_condition": "经 cx_serve 发起同一请求并同时记录引擎侧 t4/t5 与客户端 t6 单调时间戳；引擎需提供受控缓冲边界事件。",
+      "blocked_by": "无 CX-S 转发层参与 + 引擎无 t4/t5/t6 埋点"
+    },
+    {
+      "id": "T1-07",
+      "name": "请求级binding",
+      "status": "当前不可判定",
+      "summary": "唯一证据显示第二轮 STEER 的 OK 在本轮 DONE 之后到达，无法证明 t4<t5，反而显示应答与生成时序解耦。",
+      "evidence": [
+        "data/reports/motivation_v2/q36_timing_events.json: post_gen_steer_ok_after_done=true",
+        "data/reports/motivation_v2/q36_timing_events.json: STEER 9002 send at 58.116269, DONE at 58.538726, STEER_OK 9002 at 58.539151",
+        "data/reports/motivation_v2/q36_timing_events.json: steer_ok_times=[58.065787, 58.539151]"
+      ],
+      "unblock_condition": "引擎在首 decode kernel 前返回带单调时间戳的 per-request bind ack（可证明 t4<t5），或按 T9 实现请求级绑定原语。",
+      "blocked_by": "当前引擎 STEER 应答可滞后到本轮生成结束之后",
+      "negative_indication": true
+    },
+    {
+      "id": "T1-08",
+      "name": "私有GDN/conv/KV",
+      "status": "当前不可判定",
+      "summary": "仅有单 session 的 GDN/conv/KV 分配参数日志；无第二判定分支 session、无主状态前后哈希、无串扰测试。",
+      "evidence": [
+        "data/reports/motivation_v2/q36_timing_events.json: 'GDN checkpoints: 4 per session x 62.82 MiB pinned host (251.28 MiB in all for 1) every 4096 tokens; 30 GDN layers, conv 98304 B + S 2097152 B + hlast 8192 B each'",
+        "data/reports/motivation_v2/q36_timing_events.json: 'context 512 cells, prompt chunk 512, MTP block loaded, K / V cache --kv fp8 (int8) (1.02 KiB per token, per attention layer), 12.96 GiB of VRAM free'",
+        "data/reports/motivation_v2/qwen36_config_hf_pinned.json: 40 layers, 30 linear_attention + 10 full_attention, linear_conv_kernel_dim=4, linear_num_key_heads=16/value_heads=32/head_dim=128",
+        "configs/models/qwen36_wsl.yaml: L48 n_streams: 1"
+      ],
+      "unblock_condition": "新增第二条判定分支 session 并给出：主状态前后哈希一致、判定分支 GDN/conv/KV 私有、独立 stream 或串行关系实测、无串扰证据。",
+      "blocked_by": "缺判定分支实现与隔离测试"
+    },
+    {
+      "id": "T1-09",
+      "name": "双20GB资源",
+      "status": "available",
+      "summary": "双 RTX 3080 20480 MiB + 128 GiB RAM + 481 GB 空盘已核实，Q4 GGUF 单卡路径已实测；BF16 双卡承载无证据。",
+      "evidence": [
+        "nvidia-smi --query-gpu=(本轮只读核实): 0, RTX 3080, 20480 MiB, 1195 MiB 已用; 1, RTX 3080, 20480 MiB, 12 MiB 已用",
+        "data/reports/motivation_v2/windows_memory.json: TotalPhysicalMemory=137334923264, NumberOfLogicalProcessors=32",
+        "data/reports/motivation_v2/windows_disks.json: C: free=481190760448",
+        "data/reports/motivation_v2/download_probe.txt: CPU Xeon E5-2697A v4, 32 threads",
+        "data/reports/motivation_v2/q36_geni_stderr.log: L2 753 tensors, 4.40 GiB on the GPU in 8.1 s; L5 12.96 GiB VRAM free; L6 hybrid experts 94/256 in VRAM 6.88 GiB + pinned host 18.75 GiB, 45.3 s",
+        "data/reports/motivation_v2/q36_geni_stderr.log: L21 Maximum resident set size 43825892 KB; L16 wall clock 1:04.08"
+      ],
+      "unblock_condition": "无（硬件与 Q4 路径 available）。未闭合：BF16 71.9GB 在双卡 + 128GB RAM 上的实际加载方式与判定分支余量未测。",
+      "blocked_by": null,
+      "sub_items": {
+        "双卡存在性": {"status": "available", "note": "2 x 20480 MiB 已核实"},
+        "RAM/磁盘": {"status": "available", "note": "128 GiB / 481 GB free"},
+        "Q4 GGUF 单卡实测": {"status": "available", "note": "43.8 GB peak RSS, 6.88 GiB VRAM 专家 + 18.75 GiB pinned host"},
+        "BF16 双卡承载": {"status": "当前不可判定", "note": "权重未下完，无加载实测"}
+      }
+    },
+    {
+      "id": "T1-10",
+      "name": "AC-14 一次视觉编码与 join 时间线",
+      "status": "当前不可判定",
+      "summary": "vision_encode_calls 计数、20 轮正常样本、join_deadline=t2+100ms、主状态哈希、迟到/取消绑定测试全部无证据。",
+      "evidence": [
+        "data/reports/motivation_v2/ 下无任何 vision_encode_calls / 20 轮 / join 时间线产物",
+        "data/reports/motivation_v2/q36_timing_events.json 仅单次 9-token 会话，非 20 轮分组"
+      ],
+      "unblock_condition": "按 AC-14 执行 20 轮正常 + 4 轮判定超时 + 2 轮判定视觉失败 + 2 轮主视觉失败 + 4 轮长 prefill + 5 轮取消迟到 + 2 组 A/B 交错，并落盘分组原始时间线。",
+      "blocked_by": "需 T9/T10 实现后才能测"
+    }
+  ],
+  "prior_claim_scope": {
+    "proven": [
+      "引擎主分支可装载并消费 240 行 SVE（'1 picture(s), 240 rows'）",
+      "265 token 提示 prefill 1579.1 ms，生成 8 token（gen: 行 8 个 id）",
+      "引擎可 dump 全词表 logits 并做候选 float64 归一化",
+      "双 RTX 3080 20GB + 128GB RAM 存在且可跑 UD-Q4_K_XL GGUF"
+    ],
+    "not_proven": [
+      "35B BF16 加载",
+      "ViT 内部 tap 属于引擎能力",
+      "两种判定头在 35B 真机可用",
+      "首 token 时序 t4/t5/t6",
+      "请求级 binding",
+      "私有 GDN/conv/KV 隔离",
+      "任何 STEER 注入行为（该 GENI run 未给 --steer-vectors，引擎自述 STEER lines are refused）"
+    ]
+  },
+  "artifacts_created": [
+    ".trae/documents/20261212_模块0_动机v2_T1探针.md",
+    "data/reports/motivation_v2/t1_status.json"
+  ],
+  "untouched": [
+    "业务源码 (cx_steer/ cx_serve/ cx_calib/ tools/ tests/)",
+    "public/",
+    "configs/models/qwen36_wsl.yaml 及全部模型配置",
+    "build/engine/* 与任何二进制",
+    "data/models/ 下任何模型文件"
+  ],
+  "notes": [
+    "q36_geni_run.txt 与 wsl_environment.txt 为编码损坏（UTF-16 被按单字节读取），引用应以 q36_geni_stderr.log / q36_geni_stdout.log 为准。",
+    "那一次 GENI 跑通使用了 --max-context 512 --chunk 512 --fixed-experts 且未给 --steer-vectors，与 configs/models/qwen36_wsl.yaml（max-context 2048、无 --fixed-experts）不同档，引用时须标注。",
+    "head_resource_console.log 与 head_random_resource.json 内容完全相同，属重复副本，不构成第二次独立测量。",
+    "当前 subagent 上下文无法拉起 GN-004，请主线程在合适时机对本产出执行 GN-004 审查或人工替代审查。"
+  ]
+}

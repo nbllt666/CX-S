@@ -1,0 +1,36 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://cx-s.local/public/schema/gain_audit_entry.schema.json",
+  "title": "GainAuditEntry",
+  "description": "POST /v1/admin/steer/gain 与启动 override 回放的逐行审计（JSONL 每行一个对象）。历史行允许缺少新字段。",
+  "type": "object",
+  "required": ["ts", "source"],
+  "additionalProperties": true,
+  "properties": {
+    "ts": {"type": "number", "description": "Unix 时间戳（秒）"},
+    "source": {"type": "string", "description": "请求来源；启动回放固定为 startup"},
+    "rejected": {"type": ["boolean", "null"], "description": "2026-12-05 硬化后必有；旧行缺失表示历史未知"},
+    "error_code": {
+      "type": ["string", "null"],
+      "description": "拒绝/错误码；成功行可为 null。已知：a10_violation / a10_unavailable / unknown_direction / invalid_gain"
+    },
+    "message": {"type": "string"},
+    "old": {"type": "object"},
+    "new": {"type": "object"},
+    "applied": {"type": ["object", "null"], "description": "实际生效的增益快照；历史行也是对象"},
+    "a10_dump": {"type": ["string", "null"], "description": "本次复算实际使用的 dump 目录"},
+    "a10_ratio": {"type": ["number", "null"]},
+    "a10_ratio_pre": {"type": ["number", "null"]},
+    "a10_lambda_min": {"type": ["number", "null"]},
+    "a10_lambda_ratio": {"type": ["number", "null"]},
+    "a10_reason": {"type": "string"},
+    "a10_skipped": {"type": ["boolean", "null"]},
+    "fields": {"type": "array", "items": {"type": "string"}}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"rejected": {"const": true}}, "required": ["rejected"]},
+      "then": {"required": ["error_code", "message"]}
+    }
+  ]
+}

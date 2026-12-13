@@ -1,0 +1,120 @@
+{
+  "before_gain": {
+    "status": 200,
+    "applied": true,
+    "units": 2,
+    "layers": 1,
+    "degraded": false,
+    "degraded_reason": null
+  },
+  "gain": {
+    "status": 200,
+    "body": {
+      "applied": {
+        "kappa": 0.8,
+        "alpha_norm": {
+          "valence_pos": 0.05,
+          "calm": 0.035,
+          "custom_serene_pos": 0.08,
+          "custom_serene_neg": 0.05
+        },
+        "g_raw": {
+          "valence_pos": 1.6,
+          "calm": 0.55,
+          "custom_serene_pos": 1.0,
+          "custom_serene_neg": 1.0
+        },
+        "epsilon": {
+          "custom_default": {
+            "GDN": 0.05,
+            "QSA": 0.07
+          }
+        }
+      },
+      "a10_ratio": 0.012591959614092638,
+      "a10_ratio_pre": 0.18448537525198927,
+      "a10_lambda_min": 0.0674584798959963,
+      "a10_lambda_ratio": 0.9636925699428043,
+      "a10_skipped": false,
+      "a10_dump": "C:\\CX-S\\data\\generated\\directions\\serene_20261205193635\\.dump"
+    }
+  },
+  "after_gain": {
+    "status": 200,
+    "applied": false,
+    "units": 0,
+    "layers": 0,
+    "degraded": true,
+    "degraded_reason": null
+  },
+  "all39_layers": {
+    "status": 200,
+    "applied": false,
+    "units": 0,
+    "layers": 0,
+    "degraded": true,
+    "degraded_reason": null
+  },
+  "no_steer": {
+    "status": 400,
+    "body": {
+      "error": {
+        "code": "contract_error",
+        "message": "缺少顶层 steer 字段（每轮必须显式下发；steer 嵌套在 sampling 等子对象里不认）"
+      }
+    }
+  },
+  "unknown_dir": {
+    "status": 400,
+    "body": {
+      "error": {
+        "code": "contract_error",
+        "message": "steer.layers[0].dirs[0] 未知方向 id: 'nope_dir'"
+      }
+    }
+  },
+  "coeff_override_std": {
+    "status": 400,
+    "body": {
+      "error": {
+        "code": "contract_error",
+        "message": "steer.layers[0].dirs[0] 出现系数/覆写类字段 'coeff_override'（标准链路禁止 ['alpha_norm', 'g_raw', 'alpha_abs', 'g', 'kappa', 'coeff_override', 'mode', 'k_add', 'opposite', 'opposite_id']；系数由 decider → mapping_GA → SteerCompiler 服务端闭环合成）"
+      }
+    }
+  },
+  "get_gain": {
+    "status": 200,
+    "body": {
+      "override": {
+        "alpha_norm": {
+          "custom_serene_pos": 0.08
+        }
+      },
+      "applied": {
+        "kappa": 0.8,
+        "alpha_norm": {
+          "valence_pos": 0.05,
+          "calm": 0.035,
+          "custom_serene_pos": 0.08,
+          "custom_serene_neg": 0.05
+        },
+        "g_raw": {
+          "valence_pos": 1.6,
+          "calm": 0.55,
+          "custom_serene_pos": 1.0,
+          "custom_serene_neg": 1.0
+        },
+        "epsilon": {
+          "custom_default": {
+            "GDN": 0.05,
+            "QSA": 0.07
+          }
+        }
+      }
+    }
+  },
+  "debug_off": {
+    "status": 404,
+    "body": {}
+  }
+}

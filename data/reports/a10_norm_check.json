@@ -1,0 +1,2006 @@
+{
+  "schema_version": 1,
+  "model_key": "qwen3.6-35b-a3b",
+  "steer_json": "data/generated/calib_qwen36/steer_replay_layer31_valence_pos.json",
+  "dump_dir": "data/generated/calib_dump_qwen36",
+  "eps": {
+    "GDN": 0.05,
+    "QSA": 0.07
+  },
+  "definition": "λ = min(1, ε‖H‖_F/‖Y‖_F)，ΔH_final = λΔH；不含 δ 项（保守）",
+  "rows": [
+    {
+      "probe": "axis_n_00",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 128,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.0620740574165058,
+      "ratio_final": 0.004369184809770876,
+      "lambda_min": 0.06974556263527447,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "axis_n_01",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 128,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.05772703721604879,
+      "ratio_final": 0.004059325557107126,
+      "lambda_min": 0.06974405182810907,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "axis_n_02",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 128,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.055860529969892055,
+      "ratio_final": 0.0039051153335035275,
+      "lambda_min": 0.06970997815079741,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "axis_n_03",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 128,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.05012692567664629,
+      "ratio_final": 0.0035134549099299474,
+      "lambda_min": 0.06974375915443574,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "axis_n_04",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 128,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.04981353190519972,
+      "ratio_final": 0.0035099703148366726,
+      "lambda_min": 0.06974624824301469,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "axis_n_05",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 128,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.06746052428603294,
+      "ratio_final": 0.004710157358016981,
+      "lambda_min": 0.06946144468780902,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "axis_n_06",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 128,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.06322737485953195,
+      "ratio_final": 0.004384424006600878,
+      "lambda_min": 0.06933745429075544,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "axis_n_07",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 128,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.0651176130102889,
+      "ratio_final": 0.004504709647864753,
+      "lambda_min": 0.06917805244416725,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "axis_n_08",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 128,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.05886631444827273,
+      "ratio_final": 0.004111768034642041,
+      "lambda_min": 0.06974505561831779,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "axis_n_09",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 128,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.05550180570837902,
+      "ratio_final": 0.003904352208662983,
+      "lambda_min": 0.0695742300420263,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "axis_n_10",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 128,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.05848860863624253,
+      "ratio_final": 0.004130465632005054,
+      "lambda_min": 0.06960935787879945,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "axis_n_11",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 128,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.0641182448948017,
+      "ratio_final": 0.004482915462065645,
+      "lambda_min": 0.06951923155782856,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "axis_n_12",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 72,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.04854521657417658,
+      "ratio_final": 0.003388374915279852,
+      "lambda_min": 0.06970450671264633,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "axis_n_13",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 53,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.05555953611611716,
+      "ratio_final": 0.00386446386347228,
+      "lambda_min": 0.06955536589426717,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "axis_n_14",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 77,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.06520896880504579,
+      "ratio_final": 0.004554564638295956,
+      "lambda_min": 0.06961068221723347,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "axis_n_15",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 47,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.08492295817028313,
+      "ratio_final": 0.005820542120649641,
+      "lambda_min": 0.06853908820484786,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "axis_n_16",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 79,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.057158298485200675,
+      "ratio_final": 0.003964481546909237,
+      "lambda_min": 0.06935968445484278,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "axis_n_17",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 85,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.07552988461651199,
+      "ratio_final": 0.0052375444029265595,
+      "lambda_min": 0.06932410563478861,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "axis_n_18",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 81,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.06064104230998161,
+      "ratio_final": 0.004196870031865065,
+      "lambda_min": 0.06920840856282996,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "axis_n_19",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 76,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.0899345506609699,
+      "ratio_final": 0.0061615875900976535,
+      "lambda_min": 0.06851190721267127,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "axis_n_20",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 61,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.046414216427633666,
+      "ratio_final": 0.003235541910467258,
+      "lambda_min": 0.06971014830147841,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "axis_n_21",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 51,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.063133646643541,
+      "ratio_final": 0.004374166618992846,
+      "lambda_min": 0.06923108806921315,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "axis_n_22",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 86,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.07186803989722725,
+      "ratio_final": 0.004961284014762786,
+      "lambda_min": 0.06903324512338897,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "axis_n_23",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 54,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.07082662964331148,
+      "ratio_final": 0.004904271218915637,
+      "lambda_min": 0.06924332336035098,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "axis_p_00",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 39,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.0379187454786422,
+      "ratio_final": 0.0026426230624849805,
+      "lambda_min": 0.06969173239060461,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "axis_p_01",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 39,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.037918870481139705,
+      "ratio_final": 0.002642592816392513,
+      "lambda_min": 0.06969070499362316,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "axis_p_02",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 39,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.03759016614019547,
+      "ratio_final": 0.002619818806792711,
+      "lambda_min": 0.06969425985035267,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "axis_p_03",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 39,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.0376274788487771,
+      "ratio_final": 0.0026221454143997773,
+      "lambda_min": 0.06968698128668264,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "axis_p_04",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 39,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.036799696131447325,
+      "ratio_final": 0.0025653265156937144,
+      "lambda_min": 0.06971053528622766,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "axis_p_05",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 39,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.03774863949604814,
+      "ratio_final": 0.0026307450515897163,
+      "lambda_min": 0.0696911222950201,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "axis_p_06",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 39,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.037577780427325576,
+      "ratio_final": 0.0026188760559811,
+      "lambda_min": 0.06969214323464197,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "axis_p_07",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 39,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.03802578314489217,
+      "ratio_final": 0.0026500034056798297,
+      "lambda_min": 0.06968595830117064,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "axis_p_08",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 39,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.037930425667867196,
+      "ratio_final": 0.0026433288086527198,
+      "lambda_min": 0.0696888780473671,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "axis_p_09",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 39,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.03756543583864274,
+      "ratio_final": 0.0026182540728468154,
+      "lambda_min": 0.06969848783581728,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "axis_p_10",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 39,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.038017219302939394,
+      "ratio_final": 0.002649463209120484,
+      "lambda_min": 0.06969113621930877,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "axis_p_11",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 39,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.036968020105147485,
+      "ratio_final": 0.002576868209416482,
+      "lambda_min": 0.0697053345590903,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "axis_p_12",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 47,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.04787732735435349,
+      "ratio_final": 0.003336725116103712,
+      "lambda_min": 0.06969322016259755,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "axis_p_13",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 40,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.04607037104446373,
+      "ratio_final": 0.003211643154111052,
+      "lambda_min": 0.06970534538978407,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "axis_p_14",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 54,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.08138670115375587,
+      "ratio_final": 0.005642391069151455,
+      "lambda_min": 0.06932817019443804,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "axis_p_15",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 43,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.08053698367467589,
+      "ratio_final": 0.005534842187836387,
+      "lambda_min": 0.06872422997854048,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "axis_p_16",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 50,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.03746528712792056,
+      "ratio_final": 0.00261707104548624,
+      "lambda_min": 0.0696996380804002,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "axis_p_17",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 53,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.0962014354355185,
+      "ratio_final": 0.006565270978008088,
+      "lambda_min": 0.06824504175313091,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "axis_p_18",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 50,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.07180309884318223,
+      "ratio_final": 0.0049489800312779685,
+      "lambda_min": 0.06892432375497508,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "axis_p_19",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 51,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.10228018445157752,
+      "ratio_final": 0.0069523779162715075,
+      "lambda_min": 0.06797385000379003,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "axis_p_20",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 44,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.046393600807989474,
+      "ratio_final": 0.0032347339403603972,
+      "lambda_min": 0.06969610708727629,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "axis_p_21",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 41,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.05044439514817868,
+      "ratio_final": 0.0035031007832851575,
+      "lambda_min": 0.06944479704821357,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "axis_p_22",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 48,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.07394086394745764,
+      "ratio_final": 0.005110130080519851,
+      "lambda_min": 0.06911104100908408,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "axis_p_23",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 42,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.07560519632747374,
+      "ratio_final": 0.005226000892157282,
+      "lambda_min": 0.06912224484573205,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "calm_n_00",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 48,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.05308951223898735,
+      "ratio_final": 0.0037049084733143094,
+      "lambda_min": 0.06969678821326222,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "calm_n_01",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 53,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.04353025044583809,
+      "ratio_final": 0.003049202596468538,
+      "lambda_min": 0.06969547408306291,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "calm_n_02",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 51,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.08595356230160657,
+      "ratio_final": 0.005988257963885564,
+      "lambda_min": 0.06929113930948931,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "calm_n_03",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 53,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.08120410844352721,
+      "ratio_final": 0.005751070759352746,
+      "lambda_min": 0.06969474309009802,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "calm_n_04",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 55,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.07326163334848611,
+      "ratio_final": 0.00509558198768379,
+      "lambda_min": 0.06917594561953089,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "calm_n_05",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 54,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.06148623434578851,
+      "ratio_final": 0.004331217091352693,
+      "lambda_min": 0.06968422111911456,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "calm_n_06",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 52,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.05899571171909651,
+      "ratio_final": 0.004112449751150564,
+      "lambda_min": 0.06969680988628575,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "calm_n_07",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 53,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.0720895540087398,
+      "ratio_final": 0.0050738731734767265,
+      "lambda_min": 0.06969694291386998,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "calm_p_00",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 50,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.07059206314830131,
+      "ratio_final": 0.004872536558652147,
+      "lambda_min": 0.06902385822632523,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "calm_p_01",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 56,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.06442810753135689,
+      "ratio_final": 0.004454421942872804,
+      "lambda_min": 0.06913786720655819,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "calm_p_02",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 50,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.10380796023275338,
+      "ratio_final": 0.007104960362627971,
+      "lambda_min": 0.06844330961419104,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "calm_p_03",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 53,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.09184718257508637,
+      "ratio_final": 0.006270960637299091,
+      "lambda_min": 0.06827602612821022,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "calm_p_04",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 50,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.06939777631725201,
+      "ratio_final": 0.004814041473270259,
+      "lambda_min": 0.0690617054108363,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "calm_p_05",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 57,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.06213537699243663,
+      "ratio_final": 0.004299119722893831,
+      "lambda_min": 0.06918956528447776,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "calm_p_06",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 51,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.06888366838972099,
+      "ratio_final": 0.004792113033809921,
+      "lambda_min": 0.06912079771761748,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "calm_p_07",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 52,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.07111154304024193,
+      "ratio_final": 0.004933056487659696,
+      "lambda_min": 0.06937068549993475,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "focus_n_00",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 56,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.08122864644159827,
+      "ratio_final": 0.00563031086159553,
+      "lambda_min": 0.0689978791652858,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "focus_n_01",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 56,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.08206968061628775,
+      "ratio_final": 0.0056880188868234,
+      "lambda_min": 0.069307189258082,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "focus_n_02",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 53,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.07344066723634925,
+      "ratio_final": 0.00506724686957964,
+      "lambda_min": 0.06899783267589406,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "focus_n_03",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 52,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.04272930025215675,
+      "ratio_final": 0.002980308717318979,
+      "lambda_min": 0.06969754512629071,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "focus_n_04",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 53,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.0715059751255494,
+      "ratio_final": 0.004978281987783677,
+      "lambda_min": 0.06962050344803865,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "focus_n_05",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 54,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.03739267905108324,
+      "ratio_final": 0.0026060152558057734,
+      "lambda_min": 0.06969319454874091,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "focus_n_06",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 51,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.04800478997053882,
+      "ratio_final": 0.003347328915532147,
+      "lambda_min": 0.06968493566402498,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "focus_n_07",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 53,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.0677410629634146,
+      "ratio_final": 0.004708859629461017,
+      "lambda_min": 0.06951263271443149,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "focus_p_00",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 61,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.03709504891146077,
+      "ratio_final": 0.0025858878276550194,
+      "lambda_min": 0.06970978347614719,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "focus_p_01",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 52,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.03762726566260316,
+      "ratio_final": 0.0026225535845038066,
+      "lambda_min": 0.06969822383640009,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "focus_p_02",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 57,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.03615817510345309,
+      "ratio_final": 0.002520790900661611,
+      "lambda_min": 0.0697156560984981,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "focus_p_03",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 54,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.03730988904064815,
+      "ratio_final": 0.002600570664204464,
+      "lambda_min": 0.06970191365005696,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "focus_p_04",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 51,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.04085135756951087,
+      "ratio_final": 0.002859507141264985,
+      "lambda_min": 0.0696909551139628,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "focus_p_05",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 52,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.03779517777246215,
+      "ratio_final": 0.0026341775402368883,
+      "lambda_min": 0.06969612779956733,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "focus_p_06",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 54,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.03682849094427726,
+      "ratio_final": 0.002567126435525259,
+      "lambda_min": 0.0697049042658144,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "focus_p_07",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 52,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.03655689411938102,
+      "ratio_final": 0.0025482851751083245,
+      "lambda_min": 0.06970737631010411,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "neutral_00",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 41,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.05309163648749263,
+      "ratio_final": 0.003691422184374391,
+      "lambda_min": 0.06952925975909631,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "neutral_01",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 41,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.03662933159664673,
+      "ratio_final": 0.0025534123337908844,
+      "lambda_min": 0.06970949843989616,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "neutral_02",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 41,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.03748260031392408,
+      "ratio_final": 0.0026124507964571477,
+      "lambda_min": 0.06969769371861513,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "neutral_03",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 41,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.03868253482410968,
+      "ratio_final": 0.002707497173480223,
+      "lambda_min": 0.06971100094300199,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "neutral_04",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 46,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.048326018946644546,
+      "ratio_final": 0.0033903002771358466,
+      "lambda_min": 0.06970217860209067,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "neutral_05",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 47,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.037667204781641456,
+      "ratio_final": 0.0026252748086088053,
+      "lambda_min": 0.06969656558875675,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "neutral_06",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 52,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.037117471412886315,
+      "ratio_final": 0.0025871804488116416,
+      "lambda_min": 0.06970249724267137,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "neutral_07",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 54,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.05190901204158667,
+      "ratio_final": 0.0036350889400276133,
+      "lambda_min": 0.0697024659576522,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "neutral_08",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 43,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.037513631408970995,
+      "ratio_final": 0.002614449813145527,
+      "lambda_min": 0.06969332786375644,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "neutral_09",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 53,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.06159015829064706,
+      "ratio_final": 0.004279657501686925,
+      "lambda_min": 0.06948606109260193,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "neutral_10",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 40,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.037288667455738715,
+      "ratio_final": 0.0025989196188403473,
+      "lambda_min": 0.06969730473541967,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "neutral_11",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 41,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.03707086909824244,
+      "ratio_final": 0.0025838606328575414,
+      "lambda_min": 0.06970056801231143,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "neutral_12",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 48,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.04313019130846528,
+      "ratio_final": 0.003006701761477212,
+      "lambda_min": 0.06969744323328907,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "neutral_13",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 41,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.03869267858678987,
+      "ratio_final": 0.002718581368370627,
+      "lambda_min": 0.06969786708974442,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "neutral_14",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 53,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.037474267605578135,
+      "ratio_final": 0.0026119537434228053,
+      "lambda_min": 0.0696999277187744,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "neutral_15",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 45,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.037689479976225716,
+      "ratio_final": 0.0026303652361595003,
+      "lambda_min": 0.06969794017015712,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "pnav_n_00",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 128,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.053252789696019334,
+      "ratio_final": 0.0037391205652119943,
+      "lambda_min": 0.06966501541831614,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "pnav_n_01",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 128,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.0524031703969223,
+      "ratio_final": 0.0036784058946137364,
+      "lambda_min": 0.06966504218529991,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "pnav_n_02",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 128,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.05265179557210833,
+      "ratio_final": 0.003696047333389685,
+      "lambda_min": 0.06966182721262959,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "pnav_n_03",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 128,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.09302266179344273,
+      "ratio_final": 0.006388814774155761,
+      "lambda_min": 0.06868019739471824,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "pnav_n_04",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 128,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.06746329288474086,
+      "ratio_final": 0.004716066720246603,
+      "lambda_min": 0.06962390545870963,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "pnav_n_05",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 128,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.09256535409281592,
+      "ratio_final": 0.006359001974715079,
+      "lambda_min": 0.06869743044831723,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "pnav_p_00",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 128,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.050037156790118824,
+      "ratio_final": 0.0035014358389435806,
+      "lambda_min": 0.06969130377201323,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "pnav_p_01",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 128,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.0486110928561341,
+      "ratio_final": 0.003386550848890627,
+      "lambda_min": 0.06966621505328464,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "pnav_p_02",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 128,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.049532705779282336,
+      "ratio_final": 0.0034666623006582315,
+      "lambda_min": 0.06969743555277694,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "pnav_p_03",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 128,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.09234512959749755,
+      "ratio_final": 0.0063414535291096905,
+      "lambda_min": 0.0686712288644786,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "pnav_p_04",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 128,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.05972639763442351,
+      "ratio_final": 0.004169046974341994,
+      "lambda_min": 0.06966929221587227,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "pnav_p_05",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 128,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.09221088048926974,
+      "ratio_final": 0.006333552600205489,
+      "lambda_min": 0.06868552351522661,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "valence_n_00",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 54,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.11839384402944768,
+      "ratio_final": 0.00839728855008193,
+      "lambda_min": 0.06911720040244716,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "valence_n_01",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 54,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.11727131139205335,
+      "ratio_final": 0.00813725138157764,
+      "lambda_min": 0.06938825263387516,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "valence_n_02",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 49,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.11852759947763858,
+      "ratio_final": 0.008304541070731385,
+      "lambda_min": 0.06843055145302354,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "valence_n_03",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 54,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.10821264084820575,
+      "ratio_final": 0.007653359037454308,
+      "lambda_min": 0.06967868118656446,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "valence_n_04",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 51,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.12655942744159446,
+      "ratio_final": 0.008623385295094627,
+      "lambda_min": 0.06813704414927295,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "valence_n_05",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 54,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.10331537254432023,
+      "ratio_final": 0.007266021948076707,
+      "lambda_min": 0.06926077653640658,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "valence_n_06",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 53,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.12984755554461272,
+      "ratio_final": 0.008976739121933733,
+      "lambda_min": 0.06913290808042609,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "valence_n_07",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 51,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.11844205590305913,
+      "ratio_final": 0.008264549179272324,
+      "lambda_min": 0.06915912982669026,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "valence_p_00",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 55,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.13789280431428455,
+      "ratio_final": 0.009205187825760255,
+      "lambda_min": 0.06638781849813259,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "valence_p_01",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 53,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.13182860397626361,
+      "ratio_final": 0.008825899409739858,
+      "lambda_min": 0.06689338791232065,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "valence_p_02",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 50,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.13163530499014545,
+      "ratio_final": 0.008828158030952236,
+      "lambda_min": 0.06633357248191886,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "valence_p_03",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 52,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.1286185670749098,
+      "ratio_final": 0.008678613738100836,
+      "lambda_min": 0.06679953190641631,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "valence_p_04",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 50,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.13016735284945993,
+      "ratio_final": 0.008743353822200341,
+      "lambda_min": 0.06642699831411049,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "valence_p_05",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 54,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.1379759709778454,
+      "ratio_final": 0.009237431379706342,
+      "lambda_min": 0.06694956603124456,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "valence_p_06",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 52,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.14126804514319488,
+      "ratio_final": 0.009351452689298647,
+      "lambda_min": 0.06616091230180417,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    },
+    {
+      "probe": "valence_p_07",
+      "layer": 31,
+      "group": "QSA",
+      "tokens": 51,
+      "epsilon": 0.07,
+      "units": 2,
+      "ratio_pre_lambda": 0.12838152452639798,
+      "ratio_final": 0.008673136282431331,
+      "lambda_min": 0.06754406641437481,
+      "clamp_hits": {
+        "lo": 0,
+        "hi": 0
+      },
+      "pass": true
+    }
+  ],
+  "summary": {
+    "row_count": 124,
+    "pass_count": 124,
+    "max_ratio_final": 0.009351452689298647,
+    "max_ratio_layer": 31,
+    "max_ratio_probe": "valence_p_06",
+    "margin": 0.06064854731070136,
+    "verdict": "PASS"
+  }
+}

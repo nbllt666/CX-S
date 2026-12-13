@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "active": "serene_20261205193635",
+  "directions": [
+    {
+      "id": "serene_20261205193635",
+      "name": "serene",
+      "created_at": "2026-12-05T11:36:35+00:00",
+      "pos_count": 8,
+      "neg_count": 8,
+      "slot": 0,
+      "slot_neg": 1,
+      "layers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39
+      ],
+      "metrics": {
+        "d_prime": 2.546782743620912,
+        "auc": 0.97161865234375,
+        "cos_pos_neg": -1.0,
+        "tau_gdn": 2.3977238353275516,
+        "tau_qsa": 2.973221158655947,
+        "kl_max": 5.667099598419386e-06,
+        "top1_flips": 0
+      },
+      "dir": "data/generated/directions/serene_20261205193635",
+      "compat_sha256": "b87991885bf4552a362a2dc6c7001739a7d1d68014d9fc7128713204eff9c8ea",
+      "direction_ids": {
+        "pos": "custom_serene_pos",
+        "neg": "custom_serene_neg"
+      },
+      "job_id": "serene_20261205193635",
+      "report": "data/reports/custom_direction_serene_20261205193635.md"
+    }
+  ]
+}

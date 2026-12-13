@@ -1,0 +1,52 @@
+{
+  "scenario": "payload.appraisal_carriers",
+  "input": {
+    "event": {
+      "schema_version": 1,
+      "event_id": "evt-appraisal-carriers-1",
+      "cxo_agent_id": "agent-default",
+      "session_id": "session-1",
+      "turn_id": "turn-1",
+      "generation_round": 1,
+      "seq": 16,
+      "ts": "2026-12-12T12:00:04Z",
+      "type": "appraisal.created",
+      "privacy_class": "local_metadata",
+      "causation_id": null,
+      "evidence_refs": [{ "kind": "event", "ref": "evt-obs-text-1", "sha256": null }],
+      "state_version": 19,
+      "payload": {
+        "source": "independent_llm",
+        "degraded": false,
+        "reason": null,
+        "question_id": "q-goal-3",
+        "probabilities": { "positive": 0.4, "negative": 0.5, "neutral": 0.1 },
+        "probabilities_source": "model",
+        "confidence": 0.55,
+        "intent_created": true,
+        "episode_id": "episode-1",
+        "model_revision": "qwen3-4b-instruct@2026-11",
+        "head_version": "head-v1",
+        "prompt_version": "prompt-v3",
+        "calibration_version": null,
+        "control": 0.2,
+        "target_relevance": -0.4,
+        "goal_state": "hinder",
+        "need_relevance": { "autonomy": 0.6, "competence": 0.3 }
+      }
+    }
+  },
+  "expected": {
+    "error_code": null,
+    "http_status": 200,
+    "accepted": true,
+    "state_version_advanced_to": 19,
+    "payload_definition": "appraisalCreatedPayload（ext）",
+    "event_payload_union_accepts": true,
+    "source_projection": "independent_llm",
+    "optional_carriers": ["control", "target_relevance", "goal_state", "need_relevance"],
+    "goal_state_sign_consistent": true,
+    "need_relevance_keys_locked_to_eight_needs": true,
+    "legacy_payload_still_valid": true
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://cx-s.local/public/config_template/service.schema.json",
+  "title": "ServeServiceConfig",
+  "description": "configs/service.yaml 契约。缺失字段由 ServiceConfig 默认值补齐；extra=forbid。",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "host": {"type": "string", "default": "127.0.0.1", "minLength": 1},
+    "port": {"type": "integer", "minimum": 1, "maximum": 65535, "default": 8080},
+    "engine_timeout_s": {"type": "number", "exclusiveMinimum": 0, "default": 120},
+    "restart_max": {"type": "integer", "minimum": 0, "default": 3},
+    "audit_path": {"type": "string", "default": "data/reports/audit_logs.jsonl"},
+    "reports_dir": {"type": "string", "default": "data/reports"},
+    "debug_mode": {"type": "boolean", "default": false},
+    "admin_enabled": {"type": "boolean", "default": false, "description": "管理面默认关闭"},
+    "gain_require_a10": {"type": "boolean", "default": true, "description": "无法复算 A10 时默认 409"},
+    "a10_prefer_direction_dump": {"type": "boolean", "default": true},
+    "model_config_path": {"type": "string", "default": "configs/models/qwen4.yaml"}
+  },
+  "x-auto-fill": "缺失字段由 ServiceConfig 补齐；可由 CX_SERVE_<FIELD> 环境变量覆盖顶层字段。"
+}

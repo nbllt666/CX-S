@@ -1,0 +1,100 @@
+{
+  "generated_at": "2026-12-13T21:58:04+08:00",
+  "python": "3.14.4",
+  "python_executable": "C:\\Python314\\python.exe",
+  "contracts_root": "C:\\CX-S\\.trae\\specs\\implement-motivation-affect-engine\\contracts",
+  "network_policy": "proxy=http://127.0.0.1:9 + signature-scan(13 patterns)",
+  "total_elapsed_ms": 9299.6,
+  "steps": [
+    {
+      "name": "pytest_contract_drafts",
+      "title": "契约草稿 pytest",
+      "cmd": "C:\\Python314\\python.exe -m pytest -q C:\\CX-S\\.trae\\specs\\implement-motivation-affect-engine\\contracts\\fixtures\\test_contract_drafts.py",
+      "rc": 0,
+      "elapsed_ms": 2624.5,
+      "summary": "passed=56 failed=0 errors=0 skipped=0",
+      "status": "PASS",
+      "network_hits": [],
+      "reasons": []
+    },
+    {
+      "name": "pytest_golden",
+      "title": "golden 向量 pytest",
+      "cmd": "C:\\Python314\\python.exe -m pytest -q C:\\CX-S\\.trae\\specs\\implement-motivation-affect-engine\\contracts\\fixtures\\golden\\test_gen_golden.py",
+      "rc": 0,
+      "elapsed_ms": 1184.4,
+      "summary": "passed=57 failed=0 errors=0 skipped=0",
+      "status": "PASS",
+      "network_hits": [],
+      "reasons": []
+    },
+    {
+      "name": "pytest_bench",
+      "title": "bench 契约 pytest",
+      "cmd": "C:\\Python314\\python.exe -m pytest -q C:\\CX-S\\.trae\\specs\\implement-motivation-affect-engine\\contracts\\bench\\test_bench_contract.py",
+      "rc": 0,
+      "elapsed_ms": 3498.8,
+      "summary": "passed=14 failed=0 errors=0 skipped=0",
+      "status": "PASS",
+      "network_hits": [],
+      "reasons": []
+    },
+    {
+      "name": "check_root_dispatch",
+      "title": "根 oneOf 分流",
+      "cmd": "C:\\Python314\\python.exe C:\\CX-S\\.trae\\specs\\implement-motivation-affect-engine\\contracts\\fixtures\\check_root_dispatch.py",
+      "rc": 0,
+      "elapsed_ms": 648.0,
+      "summary": "failures=0 PASS行=16 branches=9",
+      "status": "PASS",
+      "network_hits": [],
+      "reasons": []
+    },
+    {
+      "name": "validate_scenarios",
+      "title": "mock 场景夹具",
+      "cmd": "C:\\Python314\\python.exe C:\\CX-S\\.trae\\specs\\implement-motivation-affect-engine\\contracts\\mock\\scenarios\\validate_scenarios.py",
+      "rc": 0,
+      "elapsed_ms": 446.1,
+      "summary": "failures=0 PASS行=31 files=18 indexed=18",
+      "status": "PASS",
+      "network_hits": [],
+      "reasons": []
+    },
+    {
+      "name": "validate_ext_scenarios",
+      "title": "ext 场景夹具",
+      "cmd": "C:\\Python314\\python.exe C:\\CX-S\\.trae\\specs\\implement-motivation-affect-engine\\contracts\\mock\\scenarios\\ext\\validate_ext_scenarios.py",
+      "rc": 0,
+      "elapsed_ms": 404.2,
+      "summary": "failures=0 PASS行=32 files=18 indexed=18 matched=41",
+      "status": "PASS",
+      "network_hits": [],
+      "reasons": []
+    },
+    {
+      "name": "validate_runtime_fixtures",
+      "title": "runtime 夹具",
+      "cmd": "C:\\Python314\\python.exe C:\\CX-S\\.trae\\specs\\implement-motivation-affect-engine\\contracts\\runtime\\runtime_fixtures\\validate_runtime_fixtures.py",
+      "rc": 0,
+      "elapsed_ms": 315.7,
+      "summary": "failures=0 PASS行=10 files=3",
+      "status": "PASS",
+      "network_hits": [],
+      "reasons": []
+    },
+    {
+      "name": "gen_golden_check",
+      "title": "golden hash 校验",
+      "cmd": "C:\\Python314\\python.exe C:\\CX-S\\.trae\\specs\\implement-motivation-affect-engine\\contracts\\fixtures\\golden\\gen_golden.py --check",
+      "rc": 0,
+      "elapsed_ms": 174.8,
+      "summary": "failures=0 PASS行=2",
+      "status": "PASS",
+      "network_hits": [],
+      "reasons": []
+    }
+  ],
+  "overall": "PASS",
+  "failures": []
+}

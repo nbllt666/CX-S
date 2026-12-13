@@ -1,0 +1,22 @@
+# Checklist
+
+- [x] 两个目标档案与 HF `config.json` 一致：`Qwen/Qwen3.6-35B-A3B`（40 层 / 2048 / 单流 / full-attn `[3..39]` / 256 专家×8 / 无 PLE / ctx 262144）与 `Qwen/Qwen4-35B-A3B`（40 层 / 2048 / 四流 hc_lowrank=256 / full-attn `[3..39]` / 256 专家×8 / PLE@2 + ngram 10M / ctx 1048576）
+- [x] `compat.json` 生成含 `hidden_size/num_layers/n_streams/full_attention_layer_indices/projection_path` 与五项哈希字段，任一不匹配抛 `CompatMismatch` 并降级恒等
+- [x] `tau_calib_meta_sha256` 作为第 4 项输入进 `assistant_axis_sha256`；meta 变化 → 哈希变化 → 重标触发，测试可证
+- [x] `omega_tilde_layer` 全 `num_layers` 行（含空行 uniform 哨兵）`Σ_s ω̃_s ≡ 1`、`ω̃_s ≥ 0`；单流模型退化为 `{1.0}`
+- [x] `SteerCompiler` 实现 Step 0–6：`group_resolved` 来自 `profile.layer_types`、κ 单次收缩、g_a 档 clamp 边界表、`write_weight[n_streams]`、A1–A4（derived B 豁免、`g_raw=NaN`）、审计字段齐备
+- [x] `clamp_step(3 参)` / `compose_step(7 参)` Python 位级镜像通过 golden 向量（含 `clamp_lo=−INF`、`clamp_hi=+INF`、`g=1`、`p_dev=p̄`）
+- [x] `compose_step` 的阻尼项按 `(g−1)(p_dev−p̄)` 实现（D4），测试拒绝 §5.3 推导式写法
+- [x] Step 8 堆叠运算满足 A10：`‖ΔH_final‖_F ≤ ε‖H‖_F` 在偏斜 `ω̃` 与 `τ>0` 下无条件成立；逐流 Projε / 逐流 cap 被测试拒绝
+- [x] τ 标定：`tau_g = max(0, p99(Q_g))`、GDN/QSA 分桶、`g_a` 三档覆盖、`tau_layer` 每层填充；`p99≤0 → τ=0 + triggerable=false`，且 τ=0 时 `q>0 ⇒ δ>0` 行为断言通过（D5）
+- [x] 审计：`clamp_side` 派生正确、`clamp_hit_sat = clamp_hit_neg + clamp_hit_pos + clamp_hit_both`、`clamp_hit_pos_upper = clamp_hit_pos + both档hit_hi`、`d_neg` 仅 `neg_finite` / `d_pos` 仅 `pos_finite`、`audit_truncated` 溢出不静默截断
+- [x] `steer_replay` 输出 17 字段 `replay_p_pre.jsonl`，两轮按 `g_a` 重算边界、`g≡g_a` 逐 bit、按 `unit_key` 分组；`κ≤0.2` / `g_a>0.8` / 扫描点<2 / `unit_role≠0` 均 fail-fast
+- [x] A9b ③a 使用 exact/tie-corrected 双边 KS（≥10000 次置换或无 scipy 时的确定性置换）、③b `> 0.1σ·|g−1|` 与 insufficient `≤` 互补
+- [x] `SteerAdapter`：顶层 `steer` 省略→400、系数类/mode/k_add/coeff_override（标准端点）→400、`layer_group` 覆写并双写审计、`steer_ack` 回显、`debug_mode=false` 时 `/v1/debug/steer` → 404
+- [x] 会话状态机：`COLD→READY→STEERED→POST_WRITE`、`DEGRADED` 恒等不阻塞、`state_epoch` 单调、`restore_calls=0`、preset 切换 8 轮 settle（`preset_switch_seq` / `switch_settle_rounds`）
+- [x] FastAPI 端到端：正常轮返回 `usage.steer_ack / ttft_breakdown_ms(basis=critical) / restore_calls=0`；400/404/降级路径均有测试
+- [x] CUDA 交付：单一 header 的 `scalar_step.hpp`、`steer_apply.cu`（Step 1–9、block 归约、1 必做 atomicMin + 1 条件 atomicAdd、审计 8B/unit/token、`MAX_STREAMS` 模板）、`steer_scalar_cuda_test.cu`（host/device 五输出逐 bit）；`tools/build_cuda.ps1` 明示禁 `--use_fast_math`、`-fmad=false`；静态检查测试通过
+- [x] 无硬编码：全部模块不含 48 / 2560 / 4 流魔法数（由 profile 注入；`tests/test_doc_invariants.py` 断言）
+- [x] `python -m pytest -q` 全绿（CUDA 编译测试因本机无 MSVC 宿主编译器按环境 skip，并在输出中说明）
+- [x] `python -m cx_steer.replay` 与 `python tools/make_demo_data.py` 可独立运行，产物落在 `data/`
+- [x] 工程自包含：无绝对路径依赖、无对 `C:\CX-O` 的运行时引用，可整体复制进 CX-O

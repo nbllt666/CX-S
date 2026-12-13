@@ -1,0 +1,440 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://cx-s.local/specs/implement-motivation-affect-engine/contracts/design/t10a_calibration_manifest.schema.json",
+  "title": "T10aVisualCalibrationManifest (draft-v1)",
+  "description": "视觉校准注册表条目（manifest）的机器可读形态草案。定位：让 visualEvidence.calibration_passed 不再是自封字段——该字段能否为 true，由服务端拿本 manifest 重算 8 条门槛后决定，manifest 本身由签发方 ed25519 签名。本文件是 design 目录下的工作草案，不具备契约效力；落 public/ 前需 GN-004 + HUMAN-CONTRACT-FREEZE [V] + s0601 + s0401。刻意不做跨目录 $ref（不引用 ../core/motivation_v2.schema.json）：跨目录相对 $ref 在分目录落盘后会失效（LANDING.md §5.1/§5.2 同源问题），因此 timestamp/unitInterval 在此内联声明。所有对象 additionalProperties=false；时间一律 RFC3339 UTC；数值必须有限（禁止 NaN/Infinity）。draft-07 无法表达跨字段大小比较，凡标注 x-invariants 的条目由运行期断言（与 visual_handle.schema.json 的既有做法一致）。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "manifest_version",
+    "registry_id",
+    "registry_version",
+    "fixture",
+    "issuer_id",
+    "issuer_role",
+    "key_id",
+    "key_scope",
+    "signature_algorithm",
+    "signature_value",
+    "signed_payload_sha256",
+    "issued_at",
+    "expires_at",
+    "revalidation_due_at",
+    "half_life_s",
+    "status",
+    "evaluation_set_version",
+    "evaluation_set_sha256",
+    "evaluation_set",
+    "sample_counts",
+    "thresholds",
+    "holdout_metrics",
+    "feature_bindings",
+    "fusion_bounds",
+    "runtime_fingerprint",
+    "dimension_status",
+    "domain_limit",
+    "claims"
+  ],
+  "properties": {
+    "manifest_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+$",
+      "description": "本 manifest 结构版本（语义版本 MAJOR.MINOR，无 PATCH）。改字段语义必须升 MAJOR，服务端遇到未知 MAJOR 直接判不通过。"
+    },
+    "registry_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "description": "标定记录唯一 ID（注册表主键）。吊销/追责以它为单位，不以 registry_version 为单位。"
+    },
+    "registry_version": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[a-z0-9][a-z0-9._:/-]*$",
+      "description": "注册表版本号，必须与 visualEvidence.calibration_registry_version 逐字节相等。fixture=true 时必须以 'fixture:' 开头（下方 allOf 强制），防止测试标定冒充生产。"
+    },
+    "supersedes": {
+      "type": ["string", "null"],
+      "maxLength": 128,
+      "description": "被本条取代的前驱 registry_version；null 表示首条。取代 != 吊销：被取代的条目仍可审计，但不再被服务端接受为新证据的签发依据。"
+    },
+    "fixture": {
+      "type": "boolean",
+      "default": false,
+      "description": "是否为测试夹具标定。true 的 manifest 在非 fixture 环境必须被拒（对齐 mock/scenarios/vision.calibrated.json 的 production_validator_must_reject）。"
+    },
+    "issuer_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "description": "签发方 ID。谁有资格出现在这里属未决项（design 文档 §8 D4），本 schema 只约束形状。"
+    },
+    "issuer_role": {
+      "enum": ["project_owner", "delegated_calibrator"],
+      "description": "签发方角色。delegated_calibrator 的授权链与可签发范围（是否可签 production key_scope）未冻结。"
+    },
+    "key_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "description": "验签公钥标识，必须在服务端公钥表中存在；未知 key_id 一律判不通过（不得回退到任一默认 key）。"
+    },
+    "key_scope": {
+      "enum": ["test_only", "production"],
+      "description": "密钥作用域。test_only 的签名在非 fixture 环境必须被拒；production 的 registry_version 不得带 fixture: 前缀。"
+    },
+    "signature_algorithm": {
+      "const": "ed25519",
+      "description": "首版只允许 ed25519。新增算法属 MINOR 变更，但服务端必须显式白名单，不得因未知算法而跳过验签。"
+    },
+    "signature_value": {
+      "type": "string",
+      "minLength": 32,
+      "maxLength": 512,
+      "pattern": "^[A-Za-z0-9+/=_-]+$",
+      "description": "签名字节（base64 或 hex）。对 canonical bytes 的签名，canonical 规则见 canonicalization.md §4（键排序、UTF-8、无空格分隔符、float32 舍入、-0.0→0.0、禁 NaN/Inf）。"
+    },
+    "signed_payload_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "被签名字节（本 manifest 去掉 signature_value 与 signed_payload_sha256 两个键后的 canonical bytes）的 sha256。服务端必须重算并比对，不得采信本字段自述。"
+    },
+    "issued_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "签发时刻（RFC3339 UTC）。"
+    },
+    "expires_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "标定记录有效期截止（RFC3339 UTC），粒度是天/周级，不是证据新鲜度。证据新鲜度由 visualEvidence.expires_at + half_life_s 另外约束，两者语义不同、不得混用。相等视为过期。"
+    },
+    "revalidation_due_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "下一次强制回归检查时刻（≤ expires_at）。到期未重跑回归，服务端按不通过处理（防止'签一次用一年'）。"
+    },
+    "half_life_s": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 30,
+      "description": "该标定下视觉证据的经验半衰期（秒）。上限 30 与 visualEvidence.half_life_s 上界一致；这是证据衰减参数，不是 manifest 有效期。"
+    },
+    "status": {
+      "enum": ["active", "revoked", "superseded"],
+      "default": "active",
+      "description": "注册表条目状态。只有 active 可用于置 calibration_passed=true；revoked 立即失效（含已签证据）；superseded 表示有新条目取代但仍可审计。"
+    },
+    "revoked_at": {
+      "type": ["string", "null"],
+      "format": "date-time",
+      "description": "吊销时刻；status=revoked 时必填。"
+    },
+    "revocation_reason": {
+      "type": ["string", "null"],
+      "maxLength": 512,
+      "description": "吊销原因（模型/权重变化、标注错误、指标回归、隐私问题等）；status=revoked 时必填。"
+    },
+    "evaluation_set_version": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "description": "评估集版本，必须与 visualEvidence.evaluation_set_version 逐字节相等。版本不匹配即判不通过（防止用旧指标为新证据背书）。"
+    },
+    "evaluation_set_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "评估集内容指纹（对排序后的 (content_sha256, label, split) 三元组做规范化后求 sha256）。仅改版本号不改内容、或改内容不改版本号，均被此字段与服务端比对拦下。"
+    },
+    "evaluation_set": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "评估集构建口径。",
+      "required": ["scene_count", "holdout_scene_count", "split_mode", "split_seed", "labeling_mode", "provenance_mix", "repeats_per_scene"],
+      "properties": {
+        "scene_count": {"type": "integer", "minimum": 1, "description": "固定场景总数（含留出集）。"},
+        "holdout_scene_count": {"type": "integer", "minimum": 1, "description": "留出场景数（按场景分组划分，禁止按帧划分造成同场景泄漏）。"},
+        "split_mode": {"enum": ["group_by_scene"], "description": "首版只允许按场景分组划分。"},
+        "split_seed": {"type": "integer", "minimum": 0, "description": "划分随机种子，必须与 evaluation_set_sha256 一同可复现。"},
+        "labeling_mode": {"enum": ["human", "rule", "human_corrected_weak"], "description": "human=人工标注；rule=确定性规则标注（合成场景）；human_corrected_weak=无标注时由规则出候选、人工只做修正形成的弱标签（不得用于宣称准确率）。"},
+        "provenance_mix": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 5,
+          "uniqueItems": true,
+          "items": {"enum": ["self_captured", "synthetic_rendered", "licensed_dataset", "public_domain", "internal_fixture"]},
+          "description": "来源构成。出现 licensed_dataset 时必须同时填 license_ids。"
+        },
+        "repeats_per_scene": {"type": "integer", "minimum": 1, "maximum": 10, "description": "每场景重复次数（AC-13 锚点 4 要求 ≥3）。"},
+        "license_ids": {
+          "type": "array",
+          "maxItems": 32,
+          "items": {"type": "string", "minLength": 1, "maxLength": 128},
+          "description": "第三方数据集许可证标识。无许可证来源不得进入评估集。"
+        },
+        "consent_ref": {
+          "type": ["string", "null"],
+          "maxLength": 256,
+          "description": "研究导出/单独授权凭据引用（FR-13：原始图像默认不持久化到数据集）。含人脸或可识别文本的场景必须非 null。"
+        },
+        "human_agreement_kappa": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "maximum": 1,
+          "description": "两人以上独立标注的 Cohen's kappa；labeling_mode!=human 时必须为 null。"
+        }
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"provenance_mix": {"contains": {"const": "licensed_dataset"}}}, "required": ["provenance_mix"]},
+          "then": {"required": ["license_ids"]}
+        },
+        {
+          "if": {"properties": {"labeling_mode": {"const": "human"}}, "required": ["labeling_mode"]},
+          "then": {"required": ["human_agreement_kappa"]}
+        }
+      ]
+    },
+    "sample_counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "实际参与标定的样本量。与 evaluation_set.scene_count 不一致时必须能由 exclude_reasons 解释，否则视为虚报。",
+      "required": ["total_scenes", "annotated_scenes", "holdout_scenes", "per_dimension"],
+      "properties": {
+        "total_scenes": {"type": "integer", "minimum": 0},
+        "annotated_scenes": {"type": "integer", "minimum": 0, "description": "真正有标签（人工或规则）的场景数；未标注场景不得计入。"},
+        "holdout_scenes": {"type": "integer", "minimum": 0},
+        "per_dimension": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["arousal", "novelty", "valence_direction"],
+          "properties": {
+            "arousal": {"type": "integer", "minimum": 0},
+            "novelty": {"type": "integer", "minimum": 0},
+            "valence_direction": {"type": "integer", "minimum": 0}
+          },
+          "description": "每维度有效标注场景数。任一维度低于门槛时该维度必须标 uncalibrated（见 dimension_status）。"
+        },
+        "exclude_reasons": {
+          "type": "object",
+          "additionalProperties": {"type": "integer", "minimum": 0},
+          "description": "被排除场景按原因计数（encode_failed / privacy / duplicate / single_frame_no_change 等）。"
+        }
+      }
+    },
+    "thresholds": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "本次标定所采用的通过阈值。必须与签入的服务端配置一致；改了阈值即产生新 registry_version（不允许事后放宽）。具体数值属未决项（design 文档 §8 D2），此处只约束形状。",
+      "required": ["min_total_scenes", "min_holdout_scenes", "min_scenes_per_dimension", "min_spearman_rho", "max_ece"],
+      "properties": {
+        "min_total_scenes": {"type": "integer", "minimum": 1},
+        "min_holdout_scenes": {"type": "integer", "minimum": 1},
+        "min_scenes_per_dimension": {"type": "integer", "minimum": 1},
+        "min_spearman_rho": {"type": "number", "minimum": 0, "maximum": 1},
+        "max_ece": {"type": "number", "minimum": 0, "maximum": 1},
+        "min_direction_agreement": {"type": "number", "minimum": 0, "maximum": 1},
+        "regression_tolerance": {"type": "number", "minimum": 0, "maximum": 1, "description": "定期回归允许的指标下降量；超出即吊销。"}
+      }
+    },
+    "holdout_metrics": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "留出集实测指标。本对象只允许放'一致性/校准'类指标，禁止出现 accuracy / precision / recall / F1 —— 无独立标注时宣称这些属 AC-13 明令禁止的行为。",
+      "required": ["scenes_evaluated", "arousal_spearman_rho", "novelty_spearman_rho", "valence_direction_agreement", "expected_calibration_error"],
+      "properties": {
+        "scenes_evaluated": {"type": "integer", "minimum": 0},
+        "arousal_spearman_rho": {"type": ["number", "null"], "minimum": -1, "maximum": 1},
+        "novelty_spearman_rho": {"type": ["number", "null"], "minimum": -1, "maximum": 1},
+        "valence_direction_agreement": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+        "expected_calibration_error": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+        "kendall_tau_novelty_arousal": {"type": ["number", "null"], "minimum": -1, "maximum": 1},
+        "loso_rho_std": {"type": ["number", "null"], "minimum": 0, "description": "留一场景交叉验证的 ρ 标准差，用于稳定性判断；不替代独立留出集指标。"}
+      }
+    },
+    "feature_bindings": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 8,
+      "description": "特征→维度的绑定清单。每个特征必须显式声明目标维度与角色，禁止'一个分数八个维度通用'。",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["feature_id", "source", "statistic", "target_dimension", "role", "enabled"],
+        "properties": {
+          "feature_id": {"enum": ["change_cos", "novelty_prototype", "temporal_ewma", "prototype_valence"]},
+          "source": {"enum": ["sve_mean_pool", "sve_row_norm", "hf_tap_block"]},
+          "tap_block": {"type": ["integer", "null"], "minimum": 0, "maximum": 26, "description": "仅 source=hf_tap_block 时非 null；该路径属离线取证（引擎侧无内置 tap），未获人类裁决前不得用于在线判定。"},
+          "statistic": {"enum": ["cosine_distance", "l2_distance", "robust_minmax_quantile", "ewma"]},
+          "target_dimension": {"enum": ["arousal", "novelty", "valence_direction"]},
+          "role": {"enum": ["level", "delta", "direction_evidence"], "description": "level=水平量；delta=帧间变化量；direction_evidence=只作方向证据（不得当情绪分类结果）。"},
+          "enabled": {"type": "boolean"},
+          "notes": {"type": ["string", "null"], "maxLength": 512}
+        },
+        "allOf": [
+          {
+            "if": {"properties": {"source": {"const": "hf_tap_block"}}, "required": ["source"]},
+            "then": {"required": ["tap_block"], "properties": {"tap_block": {"type": "integer"}}}
+          },
+          {
+            "if": {"properties": {"source": {"enum": ["sve_mean_pool", "sve_row_norm"]}}, "required": ["source"]},
+            "then": {"properties": {"tap_block": {"type": "null"}}}
+          }
+        ]
+      }
+    },
+    "fusion_bounds": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "本标定允许的最大融合权重。上界 0.20/0.30 与 visualEvidence 一致；draft-07 无跨字段比较，故用与 ext schema 相同的四档 if-then 阶梯（粒度 0.05），档位之间的精确比较由运行期断言。",
+      "required": ["visual_single_weight", "visual_total_weight"],
+      "properties": {
+        "visual_single_weight": {"type": "number", "exclusiveMinimum": 0, "maximum": 0.2},
+        "visual_total_weight": {"type": "number", "exclusiveMinimum": 0, "maximum": 0.3}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"visual_total_weight": {"maximum": 0.05}}, "required": ["visual_total_weight"]},
+          "then": {"properties": {"visual_single_weight": {"maximum": 0.05}}}
+        },
+        {
+          "if": {"properties": {"visual_total_weight": {"maximum": 0.1}}, "required": ["visual_total_weight"]},
+          "then": {"properties": {"visual_single_weight": {"maximum": 0.1}}}
+        },
+        {
+          "if": {"properties": {"visual_total_weight": {"maximum": 0.15}}, "required": ["visual_total_weight"]},
+          "then": {"properties": {"visual_single_weight": {"maximum": 0.15}}}
+        },
+        {
+          "if": {"properties": {"visual_total_weight": {"maximum": 0.2}}, "required": ["visual_total_weight"]},
+          "then": {"properties": {"visual_single_weight": {"maximum": 0.2}}}
+        }
+      ]
+    },
+    "runtime_fingerprint": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "本标定所绑定、且在验签时必须与当前运行期逐项比对的指纹。任一项变化即判不通过（模型/权重/编码器/预处理/tap/dtype 变化一律失效，见 design 文档 §6）。",
+      "required": ["model_sha256", "mmproj_sha256", "encoder_build_sha256", "preprocessing_path", "sve_n_embd", "dtype"],
+      "properties": {
+        "model_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$", "description": "主模型权重 sha256（Q4_K_XL 与 BF16 是不同指纹）。"},
+        "mmproj_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$", "description": "视觉塔 mmproj sha256。"},
+        "encoder_build_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$", "description": "strata-vision 编码器构建指纹。构建变化会导致 n_rows/nx/ny 漂移（D1：同图 240→260 行），故必须绑定。"},
+        "preprocessing_path": {"enum": ["cpp_smart_resize", "hf_image_processor"], "description": "预处理路径。C++ smart_resize 与 HF AutoImageProcessor 是两套数值路径，SVE 字节不可互认。"},
+        "sve_n_embd": {"type": "integer", "minimum": 1, "description": "SVE 行宽，当前档 2048。"},
+        "sve_n_rows_baseline": {"type": "integer", "minimum": 1, "description": "基准图（固定 640×384 副本）的实测行数，仅作指纹，不得当任何断言常量硬编码。"},
+        "tap_block": {"type": ["integer", "null"], "minimum": 0, "maximum": 26, "description": "若用到内部 tap，记录所用 block 号（0..26）；纯 SVE 路径为 null。"},
+        "dtype": {"enum": ["float32", "bf16", "fp16"], "description": "SVE 载荷 dtype。当前只有 float32；bf16/fp16 属 MAJOR 变更。"},
+        "device": {"enum": ["cpu", "cuda"], "description": "编码器运行设备；GPU 档未构建（U1），首版只能 cpu。"}
+      }
+    },
+    "dimension_status": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "逐维度标定结论。未达标维度必须显式为 uncalibrated，不得用'默认中性'或其它维度达标来兜底。",
+      "required": ["arousal", "novelty", "valence_direction"],
+      "properties": {
+        "arousal": {"enum": ["calibrated", "uncalibrated"]},
+        "novelty": {"enum": ["calibrated", "uncalibrated"]},
+        "valence_direction": {"enum": ["calibrated", "uncalibrated"]}
+      }
+    },
+    "domain_limit": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "本标定的适用域边界（必填，机器可读）。目的：让'这份 calibration_passed=true 在什么域上成立'成为可判定条款，而不是只写在报告正文里。服务端除 8 条门槛外必须先比对域（见 design 文档 §5.1 G0）：入站图像来源必须落在 valid_for 内，且不得命中 not_valid_for；generalization_claim 恒为 false（不得据此宣称跨域泛化）。",
+      "required": ["valid_for", "not_valid_for", "generalization_claim"],
+      "properties": {
+        "valid_for": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 8,
+          "uniqueItems": true,
+          "items": {"type": "string", "minLength": 1, "maxLength": 128},
+          "description": "该标定成立的来源域，取值须与 evaluation_set.provenance_mix 的词表对应（如 synthetic_rendered）；出现 valid_for 中不存在的来源时，该证据不得置 calibration_passed=true。"
+        },
+        "not_valid_for": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 16,
+          "uniqueItems": true,
+          "items": {"type": "string", "minLength": 1, "maxLength": 128},
+          "description": "显式排除的域（如 self_captured / licensed_dataset / 真实照片 / 生产 SVE 链路）。命中任一项即判不通过，不得以'部分相似'放行。"
+        },
+        "generalization_claim": {
+          "const": false,
+          "description": "跨域泛化声明开关，恒为 false：标定结论只在 valid_for 内成立，不得外推。改为 true 属 MAJOR（改变已冻结语义）。"
+        },
+        "statement": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "description": "人可读的域限制说明（与 valid_for / not_valid_for 同义，供报告引用；不得写入与两数组矛盾的表述）。"
+        }
+      }
+    },
+    "claims": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "本标定声明边界。accuracy_claimed 恒为 false：无独立标注时只报一致性与人工修正，不报准确率（AC-13）。",
+      "required": ["accuracy_claimed", "scope_note"],
+      "properties": {
+        "accuracy_claimed": {"const": false},
+        "scope_note": {"type": "string", "minLength": 1, "maxLength": 1024},
+        "prohibited_claims": {
+          "type": "array",
+          "maxItems": 8,
+          "items": {"type": "string", "minLength": 1, "maxLength": 128},
+          "description": "显式禁止的对外表述（如'视觉情绪识别准确率'/'视觉判定为中性'/'视觉驱动 STEER'）。"
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"fixture": {"const": true}}, "required": ["fixture"]},
+      "then": {
+        "properties": {
+          "registry_version": {"pattern": "^fixture:"},
+          "key_scope": {"const": "test_only"}
+        }
+      }
+    },
+    {
+      "if": {"properties": {"fixture": {"const": false}}, "required": ["fixture"]},
+      "then": {
+        "properties": {
+          "registry_version": {"not": {"pattern": "^fixture:"}},
+          "key_scope": {"const": "production"}
+        }
+      }
+    },
+    {
+      "if": {"properties": {"status": {"const": "revoked"}}, "required": ["status"]},
+      "then": {
+        "required": ["revoked_at", "revocation_reason"],
+        "properties": {
+          "revoked_at": {"type": "string"},
+          "revocation_reason": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    {
+      "if": {"properties": {"status": {"enum": ["active", "superseded"]}}, "required": ["status"]},
+      "then": {"properties": {"revoked_at": {"type": "null"}, "revocation_reason": {"type": "null"}}}
+    }
+  ],
+  "x-invariants": [
+    "issued_at < revalidation_due_at ≤ expires_at（RFC3339 解析后比较；draft-07 无法表达）",
+    "sample_counts.holdout_scenes == evaluation_set.holdout_scene_count",
+    "sample_counts.total_scenes ≤ evaluation_set.scene_count（超出即为虚报）",
+    "evaluation_set.holdout_scene_count ≥ thresholds.min_holdout_scenes 且 scene_count ≥ thresholds.min_total_scenes（否则不得置 calibration_passed=true）",
+    "sample_counts.per_dimension[x] ≥ thresholds.min_scenes_per_dimension ⇒ dimension_status[x] 才允许为 calibrated",
+    "holdout_metrics.expected_calibration_error ≤ thresholds.max_ece 且各 ρ ≥ thresholds.min_spearman_rho 才允许 dimension_status 为 calibrated",
+    "fusion_bounds.visual_single_weight ≤ fusion_bounds.visual_total_weight",
+    "signed_payload_sha256 == sha256(canonical(manifest 去掉 signature_value 与 signed_payload_sha256))，且 manifest 中任何被签字段改动都会导致重算不等",
+    "domain_limit.valid_for ⊆ evaluation_set.provenance_mix 的词表且非空；入站图像来源 ∈ domain_limit.valid_for 才允许置 calibration_passed=true，命中 domain_limit.not_valid_for 一律判不通过（域必须与图像来源匹配，见 design 文档 §5.1 G0）",
+    "status=revoked ⇒ 该 registry_version 及其签发的全部历史证据在服务端下一次校验时立即失效（含 in-flight）"
+  ]
+}

@@ -1,0 +1,1717 @@
+{
+  "created_at": "2026-12-12T14:55:51.3602946+08:00",
+  "note": "T0只读基线；不代表这些文件都将修改",
+  "count": 342,
+  "files": [
+    {
+      "path": "C:/CX-S/cx_steer/__init__.py",
+      "sha256": "7a3c16c96f7aef8df75ea6df715847986f3fb701017fd88b0e8fb3222f7d6761",
+      "bytes": 941
+    },
+    {
+      "path": "C:/CX-S/cx_steer/_atomic.py",
+      "sha256": "a5df5e758f28147d728ea8a64c03dc336fecb6f967e2c764a46a7f021d58e52c",
+      "bytes": 1132
+    },
+    {
+      "path": "C:/CX-S/cx_steer/a10.py",
+      "sha256": "7e7b7558232acea1a392929d063f091a53adf325d412e43e2bf8128f335bd0e8",
+      "bytes": 8778
+    },
+    {
+      "path": "C:/CX-S/cx_steer/adapter.py",
+      "sha256": "c1beab93733210e62d56ed0c6a09f65591202c2dc0e24ced08f91b738d1d4d52",
+      "bytes": 28779
+    },
+    {
+      "path": "C:/CX-S/cx_steer/api.py",
+      "sha256": "966ad1b4b7d33e6d6d6c393e341f2f116f72798b449cec0a4e823e27b2b82b52",
+      "bytes": 9781
+    },
+    {
+      "path": "C:/CX-S/cx_steer/audit.py",
+      "sha256": "4116670964a0d865a56038c72bd755510610e282e3af977ae62d6cdbf04b5742",
+      "bytes": 16692
+    },
+    {
+      "path": "C:/CX-S/cx_steer/calib.py",
+      "sha256": "651c25ea7eca7f8106ea5f0219d9604304cbc2a49f698816bd27f6e862ac43c2",
+      "bytes": 16481
+    },
+    {
+      "path": "C:/CX-S/cx_steer/canonical.py",
+      "sha256": "ae375ea9e2e085ec1b15c4fda3464a7d6fc2bde1b2f0ab6bc5e6441be9b20466",
+      "bytes": 2735
+    },
+    {
+      "path": "C:/CX-S/cx_steer/compat.py",
+      "sha256": "46071a02c8caa23b1d780d91a47a9d0d8be121b756c5d53bb8030ebddceebfc7",
+      "bytes": 10598
+    },
+    {
+      "path": "C:/CX-S/cx_steer/compiler.py",
+      "sha256": "1ff0aaddfec46c0cd47b2de7aa60ce9d751e48d5b7a608fdb03ae5912b775859",
+      "bytes": 23176
+    },
+    {
+      "path": "C:/CX-S/cx_steer/errors.py",
+      "sha256": "f3f05336330527f189760960029cacb8e7d593297d79e3a64e611571c1d79558",
+      "bytes": 960
+    },
+    {
+      "path": "C:/CX-S/cx_steer/ids.py",
+      "sha256": "5bf111ffc5eac144c06fbc4dbd09ad2b596d3da26df69f0db440b7c75dcf12a7",
+      "bytes": 6612
+    },
+    {
+      "path": "C:/CX-S/cx_steer/presets.py",
+      "sha256": "4acd6b1123ea328c8ad67406fd19be1be1d3b7e3b2a1028e9ce6faa503e1b907",
+      "bytes": 13774
+    },
+    {
+      "path": "C:/CX-S/cx_steer/probe.py",
+      "sha256": "8f4423d353b187bd5dc4e8402297c2556cb6196f113e83efdbd577175ababfa2",
+      "bytes": 17358
+    },
+    {
+      "path": "C:/CX-S/cx_steer/profiles.py",
+      "sha256": "75b0409f02bfbb6ecde9b75afa509d3ec003b8ff182590d442220387a022d8d0",
+      "bytes": 5947
+    },
+    {
+      "path": "C:/CX-S/cx_steer/replay.py",
+      "sha256": "9bc3e7439d8167dc0324e129963090af318ac9ae29a885b0f8446c43f2fead5b",
+      "bytes": 19326
+    },
+    {
+      "path": "C:/CX-S/cx_steer/scalar.py",
+      "sha256": "e9bf729cfb05a83a04033768061851a59c72a362cafff7d2aa49e60f25ec1d1b",
+      "bytes": 3888
+    },
+    {
+      "path": "C:/CX-S/cx_steer/session.py",
+      "sha256": "fb17b21b2b3e2213c953769416a2f4d0b3f2b1bc550e9ee02397c47f178bf04c",
+      "bytes": 7109
+    },
+    {
+      "path": "C:/CX-S/cx_steer/step8.py",
+      "sha256": "d6ec750954402b6dcd7a89e105ee041d6c33dacf7308a84949c848021143054d",
+      "bytes": 16914
+    },
+    {
+      "path": "C:/CX-S/cx_steer/types.py",
+      "sha256": "20b55aec842e7a7a0d1bc1625f33212438335fa23ce9fda2f7b23f2592afb1e8",
+      "bytes": 13158
+    },
+    {
+      "path": "C:/CX-S/cx_serve/backends/__init__.py",
+      "sha256": "99d7a84d66f305c65df2672163410609f430dd62ab42863a02bd6b78fe7afc8a",
+      "bytes": 476
+    },
+    {
+      "path": "C:/CX-S/cx_serve/backends/strata.py",
+      "sha256": "bf420cd8a4863a132665432e67338a55883814741b5ad9776c74f33d7278125f",
+      "bytes": 20756
+    },
+    {
+      "path": "C:/CX-S/cx_serve/backends/vllm.py",
+      "sha256": "a8509068ca1f72a083c3d7b0ff80d237b591d382769ac68f9735ec32d5f9e79b",
+      "bytes": 10025
+    },
+    {
+      "path": "C:/CX-S/cx_serve/engine/__init__.py",
+      "sha256": "db31f64a40c70561041ba1bded073360c8c3f60dd40dd7e3908e23c0f429ffe2",
+      "bytes": 867
+    },
+    {
+      "path": "C:/CX-S/cx_serve/engine/line_protocol.py",
+      "sha256": "c07680dc21b18d6e4d90af41790a82033700e7a96e04e1f1c8679b382196238c",
+      "bytes": 36485
+    },
+    {
+      "path": "C:/CX-S/cx_serve/engine/supervisor.py",
+      "sha256": "73090e573f077482cf4e944d842981a1d74789d2dadd1aa8c56b057a9452267e",
+      "bytes": 11353
+    },
+    {
+      "path": "C:/CX-S/cx_serve/__init__.py",
+      "sha256": "5c84fa9ad587728a7f092ec2612f01b39483a6f8c8fb89aae93ae06dc62fce58",
+      "bytes": 1193
+    },
+    {
+      "path": "C:/CX-S/cx_serve/__main__.py",
+      "sha256": "92380ae11cd1a1a5ab820e4619f16527329f63309cd76a105aa06aef06621f30",
+      "bytes": 11026
+    },
+    {
+      "path": "C:/CX-S/cx_serve/app.py",
+      "sha256": "fc10ddc14cf20a0c8fb41009a8a55529f67d62de5e2858b804f83a25c90e4afe",
+      "bytes": 66577
+    },
+    {
+      "path": "C:/CX-S/cx_serve/config.py",
+      "sha256": "73f6266b9b14076ec7694f4909cf4c94ee3172300c271d04224270fdf94566f7",
+      "bytes": 7973
+    },
+    {
+      "path": "C:/CX-S/cx_serve/steering.py",
+      "sha256": "9bee016f1a2bd99393fd51bedcbe6328e37d55f0455ecb5c580e6e4331924b79",
+      "bytes": 23093
+    },
+    {
+      "path": "C:/CX-S/cx_serve/types.py",
+      "sha256": "ea34e8b3061706b2f7c50b0ede83a06d20342819fa91c4f11bb8e2efd99484bd",
+      "bytes": 3098
+    },
+    {
+      "path": "C:/CX-S/cx_calib/routers/__init__.py",
+      "sha256": "a494ac3cc1e0a331a7d59eb9c309a20caef2ee0010e2f086df0aa231b02a40f3",
+      "bytes": 1710
+    },
+    {
+      "path": "C:/CX-S/cx_calib/routers/activate.py",
+      "sha256": "fc5010e32953fe0853e3a65a1b1ae45adab2b35e703b12b0ee183eea926111af",
+      "bytes": 2060
+    },
+    {
+      "path": "C:/CX-S/cx_calib/routers/directions.py",
+      "sha256": "210a078217158d53c494f87889a3fdcf583cc40e461a8135abb39845d0d74eb0",
+      "bytes": 1514
+    },
+    {
+      "path": "C:/CX-S/cx_calib/routers/health.py",
+      "sha256": "0c8314d4eac50ce22be003257dcb3235c89482633dc23192c553993a09aba9d9",
+      "bytes": 1099
+    },
+    {
+      "path": "C:/CX-S/cx_calib/routers/injection.py",
+      "sha256": "44c6ad4ce388da2db00a2f729937becea47a8c0751c2380d624711eb5ffd504d",
+      "bytes": 2772
+    },
+    {
+      "path": "C:/CX-S/cx_calib/routers/jobs.py",
+      "sha256": "1bacbc4e711f185a572335dead3fa906ef504d63207249bb04e1920bb1d4ebb2",
+      "bytes": 2256
+    },
+    {
+      "path": "C:/CX-S/cx_calib/routers/reports.py",
+      "sha256": "6ca8e5a9c97719aba62b975e5abc7f03790eff4d5c2094ad8b7eed7d3bbc040a",
+      "bytes": 1014
+    },
+    {
+      "path": "C:/CX-S/cx_calib/__init__.py",
+      "sha256": "15bb1b81fbeb5d11726e380b1c4d45ae442fd898b42f2ff1fc067e4e31da18c1",
+      "bytes": 1108
+    },
+    {
+      "path": "C:/CX-S/cx_calib/__main__.py",
+      "sha256": "c9eeba9b7b77893ad0a897d545a4216e030b45e7cafa86a3e793c9def9ac2425",
+      "bytes": 3034
+    },
+    {
+      "path": "C:/CX-S/cx_calib/activate.py",
+      "sha256": "b75166a0529e4c7c1d3fd21ae293f4e395e2e968123f6976921ceb7d410ec304",
+      "bytes": 12434
+    },
+    {
+      "path": "C:/CX-S/cx_calib/app.py",
+      "sha256": "473f27c1e8b93f2d42d25599964a95f47f52493e079145a97eec3845655fe5eb",
+      "bytes": 2756
+    },
+    {
+      "path": "C:/CX-S/cx_calib/config.py",
+      "sha256": "7be081d1d3a6cf15428af05733e465fca26723d37b455c83f36dda782ddb52f6",
+      "bytes": 6836
+    },
+    {
+      "path": "C:/CX-S/cx_calib/http_client.py",
+      "sha256": "b6883429a6eccd1abbbdf27ccbc6be8fb230092066609840e42422d2bb16475d",
+      "bytes": 4762
+    },
+    {
+      "path": "C:/CX-S/cx_calib/injection.py",
+      "sha256": "ed80e2f68bed5aaf82d6dc76c27c59be45268ec02ff154d2b8ddeb3802bd92fc",
+      "bytes": 1991
+    },
+    {
+      "path": "C:/CX-S/cx_calib/jobs.py",
+      "sha256": "d5856546ced031b90836392a03621f6e8daef054cafa4c7abbb1c78a7d554c09",
+      "bytes": 60323
+    },
+    {
+      "path": "C:/CX-S/cx_calib/probe_runner.py",
+      "sha256": "a208030eb375dd1705352e598b2f2e98caa6966daf84e4ea77c40778ba701307",
+      "bytes": 18871
+    },
+    {
+      "path": "C:/CX-S/cx_calib/registry.py",
+      "sha256": "4e67bac5d30625f70fb0a4bb66b1729a61f676373e643b5b80897204659059ce",
+      "bytes": 9932
+    },
+    {
+      "path": "C:/CX-S/cx_calib/reports.py",
+      "sha256": "07d34f5e82bf106c8905ea0dfc28e5129fce334fe748b5f0d95501fe140c95f4",
+      "bytes": 20669
+    },
+    {
+      "path": "C:/CX-S/cx_calib/state.py",
+      "sha256": "ea2a52c87fa97cbb8c29930cab33fa4c737a0ae12979700f04002052b07f5887",
+      "bytes": 1235
+    },
+    {
+      "path": "C:/CX-S/public/config_template/calibration_service.schema.json",
+      "sha256": "88f47af404a0408c68073da62b6b8f7dff654be1e885de0c3ff3c20d620072ef",
+      "bytes": 1469
+    },
+    {
+      "path": "C:/CX-S/public/config_template/service.schema.json",
+      "sha256": "f72731c34214a4dd14fedf80a9de896f87622f5a68946bab852e1dac63763a7d",
+      "bytes": 1349
+    },
+    {
+      "path": "C:/CX-S/public/interface_stub/cx_calib/app.pyi",
+      "sha256": "bdb340a6cfc85a453992f0627f62fafc4a65bf80ace1252e10b1d071601b3354",
+      "bytes": 215
+    },
+    {
+      "path": "C:/CX-S/public/interface_stub/cx_calib/config.pyi",
+      "sha256": "863e6bb8ec383a578205130c77320667bdec31abcfc4f064192bc3bb863b50f7",
+      "bytes": 732
+    },
+    {
+      "path": "C:/CX-S/public/interface_stub/cx_calib/jobs.pyi",
+      "sha256": "34f517f960a142b3e037cce8b397be7023d7ef1ff257cae500cb650deb849cfe",
+      "bytes": 1484
+    },
+    {
+      "path": "C:/CX-S/public/interface_stub/cx_calib/registry.pyi",
+      "sha256": "e80a6d1ee424f7d65c484f0c2ac582c57d732736cd976071cb8955fbbc0c0320",
+      "bytes": 642
+    },
+    {
+      "path": "C:/CX-S/public/interface_stub/cx_serve/__main__.pyi",
+      "sha256": "d7bc4803cf324db0950985309c3a776304ffec6b11feab76244c587dcd5e128c",
+      "bytes": 315
+    },
+    {
+      "path": "C:/CX-S/public/interface_stub/cx_serve/app.pyi",
+      "sha256": "9b338508b6a7cacd472ccb690a80f7828c61270fa9fc691491588241596a10fd",
+      "bytes": 493
+    },
+    {
+      "path": "C:/CX-S/public/interface_stub/cx_serve/config.pyi",
+      "sha256": "c1f36cae200e1953ea092bed67d560f708cd2402fb5db6465f45e39d5bd96fd2",
+      "bytes": 982
+    },
+    {
+      "path": "C:/CX-S/public/interface_stub/cx_steer/_atomic.pyi",
+      "sha256": "12ac0eb844bb952007f2c120e9ae5b5586543aeeb6e2ab5d6cdb1261c72c9577",
+      "bytes": 226
+    },
+    {
+      "path": "C:/CX-S/public/interface_stub/cx_steer/a10.pyi",
+      "sha256": "b8e634fdc17e3fa7f25e649804c3f1a22b9433e04c9bbd4a88d30d915bc72bfa",
+      "bytes": 676
+    },
+    {
+      "path": "C:/CX-S/public/interface_stub/cx_steer/profiles.pyi",
+      "sha256": "4c12c7be97eec8ee5d5ff0a9d03958dbc3c42366070d1ad0240df6f269492de5",
+      "bytes": 415
+    },
+    {
+      "path": "C:/CX-S/public/interface_stub/cx_steer/types.pyi",
+      "sha256": "021cf22220b37e654d7a86fc5d9d7e2114b6398b9ffddaf17693ca6e2167f46f",
+      "bytes": 793
+    },
+    {
+      "path": "C:/CX-S/public/schema/direction_job.schema.json",
+      "sha256": "c48bcd39dac0e64c16a9cce3538148fbfea3f1d291aa98b49602d9c9ef168589",
+      "bytes": 2722
+    },
+    {
+      "path": "C:/CX-S/public/schema/direction_registry.schema.json",
+      "sha256": "fe89236160332af70850dd15d522668f49f9a7e19bbb3ef75b4d39aac8ec0813",
+      "bytes": 1479
+    },
+    {
+      "path": "C:/CX-S/public/schema/gain_audit_entry.schema.json",
+      "sha256": "2c63c85469146a6c0ef3c350165d13faa1d3710309dd4f4b97d4f63b32cd2293",
+      "bytes": 1756
+    },
+    {
+      "path": "C:/CX-S/public/schema/probe_manifest.schema.json",
+      "sha256": "610ecc853e5ca9b29c2618251a5f1899600003c4b8db87dd78046e601c8412be",
+      "bytes": 2458
+    },
+    {
+      "path": "C:/CX-S/public/test_samples/direction_job.json",
+      "sha256": "097970872a2f3050e2c399f152f0815d6864d99a290f6c301730edcdb89fd1aa",
+      "bytes": 17522
+    },
+    {
+      "path": "C:/CX-S/public/test_samples/direction_registry.json",
+      "sha256": "d006b5c933a0bc2e9b08d05112ccfa809ef5873970c522bab3da8c997052ff05",
+      "bytes": 1485
+    },
+    {
+      "path": "C:/CX-S/public/test_samples/probe_manifest.json",
+      "sha256": "ac5885e2d17aea41cf951617d1a8e40a9a242792b382e8768baeb12d2f43f1f7",
+      "bytes": 2059
+    },
+    {
+      "path": "C:/CX-S/public/BASELINE.json",
+      "sha256": "f3c792b3611aa7b3c81cb8370cc41a227974939a40d78fe344395705e0cd9e97",
+      "bytes": 3177
+    },
+    {
+      "path": "C:/CX-S/configs/models/qwen36_wsl.yaml",
+      "sha256": "4793dfcfe1a9c58426249180e61c1034a212e092631dd574fd608f34d4cd0987",
+      "bytes": 1788
+    },
+    {
+      "path": "C:/CX-S/configs/models/qwen36.yaml",
+      "sha256": "48804c049678af36b573525d747c1c7fd5660cd593e77d2a4a1cf2f7e3785511",
+      "bytes": 1961
+    },
+    {
+      "path": "C:/CX-S/configs/models/qwen4_wsl.yaml",
+      "sha256": "80a984733d892cd11331a5bfdd1a302f153f53ab27f6588de78a187a64262385",
+      "bytes": 901
+    },
+    {
+      "path": "C:/CX-S/configs/models/qwen4.yaml",
+      "sha256": "b3f80ddbb06c731c343b59d20118f2d1160e6cfaeca3b1b4048cd17785481a61",
+      "bytes": 2198
+    },
+    {
+      "path": "C:/CX-S/configs/calibration_service.yaml",
+      "sha256": "fd8626b11ab5bb11cd0c1f93b56ea3391442b9f0fe01d35cc99765894727e0bf",
+      "bytes": 1612
+    },
+    {
+      "path": "C:/CX-S/configs/demo_coeffs.json",
+      "sha256": "5d745ab07ddc792f072f07fd64101162f664b90f3e467b0ccefd76fd689e209b",
+      "bytes": 262
+    },
+    {
+      "path": "C:/CX-S/configs/presets.json",
+      "sha256": "104915c190446b886a8734285cfdb9b1067eb2aa4a3aabe90be4268d35047034",
+      "bytes": 428
+    },
+    {
+      "path": "C:/CX-S/configs/service.yaml",
+      "sha256": "039067b24dccbd27e3e4da54714a79b666feef79a304c5b19cf15546a09e4161",
+      "bytes": 1234
+    },
+    {
+      "path": "C:/CX-S/tests/fixtures/scalar_golden.json",
+      "sha256": "07f7eb1fc463fe00ecc268e347681650dd6639a1770c7f76572a208f31a166f1",
+      "bytes": 13078
+    },
+    {
+      "path": "C:/CX-S/tests/fixtures/steer_apply_golden.json",
+      "sha256": "ab0d15dc03efbf5a484033b408bf92a61815b4ee14c79fa7014735dccdb0e2f3",
+      "bytes": 306693
+    },
+    {
+      "path": "C:/CX-S/tests/conftest.py",
+      "sha256": "2f65d36eeae8c97919d73f367cd08ffce3efeb0e1bbf1adb94699fb4682354a9",
+      "bytes": 726
+    },
+    {
+      "path": "C:/CX-S/tests/test_adapter.py",
+      "sha256": "ea3a040f2cb47556919ce4b102f803c8dd83a2d2c4fcdc9ab5568f241ac7b80f",
+      "bytes": 15300
+    },
+    {
+      "path": "C:/CX-S/tests/test_api.py",
+      "sha256": "236c0114c68f79d689b6a781c5cfce5bd2e55429014a4f3f7a552b2d740871c2",
+      "bytes": 9670
+    },
+    {
+      "path": "C:/CX-S/tests/test_audit.py",
+      "sha256": "a194fb1259231ec0656bef12a60c1c282eff41e26f65acdd2174b7f47dc07d1c",
+      "bytes": 9923
+    },
+    {
+      "path": "C:/CX-S/tests/test_calib.py",
+      "sha256": "e59c51bd55d9853ff96635bbfd5e860b486c637194be94634e398f25c22339b5",
+      "bytes": 12230
+    },
+    {
+      "path": "C:/CX-S/tests/test_calibrate_from_residuals.py",
+      "sha256": "f4c344084bb605ac6baf54dd362aef60b494b3ee4032a34aa9cf3f4b707ae847",
+      "bytes": 5715
+    },
+    {
+      "path": "C:/CX-S/tests/test_compat.py",
+      "sha256": "e15af14d2292eebfc3c59319edbc432fda489d38df79173d18b98b138b1d183e",
+      "bytes": 9136
+    },
+    {
+      "path": "C:/CX-S/tests/test_compiler.py",
+      "sha256": "ee872045a502fe6d992a19c6ced5d7cc2ad9eaf229dc95e0b47806006dd39c69",
+      "bytes": 20447
+    },
+    {
+      "path": "C:/CX-S/tests/test_cuda_contract.py",
+      "sha256": "05ee932a9135cd167bb229d67624a446165480707bfede280ac5ae36edc38dfa",
+      "bytes": 14295
+    },
+    {
+      "path": "C:/CX-S/tests/test_cx_calib_activate.py",
+      "sha256": "7c697db4d84ba74492958e0bddeee4206ba373539511c28db6d086710dae9f8e",
+      "bytes": 13168
+    },
+    {
+      "path": "C:/CX-S/tests/test_cx_calib_jobs.py",
+      "sha256": "669aa3591e8070cd07b7b452063e64c98d6da0713832f80dc90e27e74c38320a",
+      "bytes": 21519
+    },
+    {
+      "path": "C:/CX-S/tests/test_cx_calib_registry.py",
+      "sha256": "c6d270b268ebfb73a6743ec9eb5f649f4209ac0b30e409ca3aaa89285d9cfebb",
+      "bytes": 15072
+    },
+    {
+      "path": "C:/CX-S/tests/test_cx_calib_reports.py",
+      "sha256": "1922da2317d019358ac7b3815f7cb65965fdd53398b7b95d223a6e638c678e96",
+      "bytes": 10997
+    },
+    {
+      "path": "C:/CX-S/tests/test_doc_invariants.py",
+      "sha256": "d33bdeaf3100c82d6bb2cf9b27699a46ac06fb5b6014e8d9ad8478f14e15adec",
+      "bytes": 15778
+    },
+    {
+      "path": "C:/CX-S/tests/test_e2e_pipeline.py",
+      "sha256": "0c4649540895451c6cdd6c7bf08d9945addc6e0fcccf6ee329d42f36008b94f0",
+      "bytes": 26382
+    },
+    {
+      "path": "C:/CX-S/tests/test_engine_patch.py",
+      "sha256": "ae42c9811ced986fe479cba79368df09747c11606457987b509df294e297b823",
+      "bytes": 35587
+    },
+    {
+      "path": "C:/CX-S/tests/test_http_e2e.py",
+      "sha256": "b0621b5b22b95716cfa9b9815f13103aa9474d7847c478b2b2562203b1d79071",
+      "bytes": 13455
+    },
+    {
+      "path": "C:/CX-S/tests/test_ids.py",
+      "sha256": "87479d333f98319031a5628f9ac664cbc336ba22668e284df297407d69e4b386",
+      "bytes": 6139
+    },
+    {
+      "path": "C:/CX-S/tests/test_line_protocol.py",
+      "sha256": "0703c71bef1d34eb88fb7568ac8b2a30f3bb252e1931ee0d80286defa7ec7677",
+      "bytes": 21760
+    },
+    {
+      "path": "C:/CX-S/tests/test_presets.py",
+      "sha256": "b2c31e47bcef77c611df2d9eb659bd2cc86cf2d9ee56ec7ea20c8d449e8c49cf",
+      "bytes": 8448
+    },
+    {
+      "path": "C:/CX-S/tests/test_probe.py",
+      "sha256": "100041d94b9d4e7d8f70a8d735d9038e777519619324ba775a1cb9aba086b6a0",
+      "bytes": 8797
+    },
+    {
+      "path": "C:/CX-S/tests/test_profiles.py",
+      "sha256": "f06e48dd1e0c81c887b5c87dbb6c3c33bb6bd0f4afebd71d339b43644d38afcb",
+      "bytes": 3675
+    },
+    {
+      "path": "C:/CX-S/tests/test_q36_steer_integration.py",
+      "sha256": "fc4afc91dd65ea4754dc7fbef082efe5225427a742586eaeabf7299cd6370bd2",
+      "bytes": 24310
+    },
+    {
+      "path": "C:/CX-S/tests/test_q4lite_steer_integration.py",
+      "sha256": "9c0968e9b99787f673586fe885ca0b9ee006dc51a79225aabd72f6009612435a",
+      "bytes": 31368
+    },
+    {
+      "path": "C:/CX-S/tests/test_regression_fixes.py",
+      "sha256": "ef71c4bd9f0a3bc68849656e75ed07f3c82586610c08e5fa02e6f504278ac60b",
+      "bytes": 5254
+    },
+    {
+      "path": "C:/CX-S/tests/test_replay.py",
+      "sha256": "bd19cf23a4ddd24d75ed5a6b9b8c99687696ea56ac1ad72babff31a1bf9250fa",
+      "bytes": 13301
+    },
+    {
+      "path": "C:/CX-S/tests/test_scalar.py",
+      "sha256": "a79e9350da815e0b75d58a0a2019f83e60d18ea5185355e360ea67023cebc9a3",
+      "bytes": 5790
+    },
+    {
+      "path": "C:/CX-S/tests/test_serve_admin.py",
+      "sha256": "1a57aa38a5ae8083cd5330c4901d3c2b730a56626a01bfc2e4657e64c8d5279b",
+      "bytes": 31620
+    },
+    {
+      "path": "C:/CX-S/tests/test_serve_api.py",
+      "sha256": "5b8d9f0f0557264378938fcd9988577c95973954540557f45c06aa538b6518e6",
+      "bytes": 25812
+    },
+    {
+      "path": "C:/CX-S/tests/test_session.py",
+      "sha256": "8870ee349687732b03ccb9687c492e69dd6565016a06cfde1a6ab1ede79ebdec",
+      "bytes": 5733
+    },
+    {
+      "path": "C:/CX-S/tests/test_steering.py",
+      "sha256": "f404cb90c2fe3d2148435eec6473f8e29563027d9a917e1d60117cf86e1ed72d",
+      "bytes": 16980
+    },
+    {
+      "path": "C:/CX-S/tests/test_step8.py",
+      "sha256": "9e7149ed649fa28519c0dbef07a3d699dab9aec9008df15700794a01adc705e9",
+      "bytes": 13239
+    },
+    {
+      "path": "C:/CX-S/tests/test_supervisor.py",
+      "sha256": "71373af6fd717969b1a9dfad61fc3ab17e23f8389d0a45de9e3673775007d1d8",
+      "bytes": 6381
+    },
+    {
+      "path": "C:/CX-S/tests/test_tools.py",
+      "sha256": "b093e301f448ee1c0922feae46127df18f0a5255490847a26b099fd01737a489",
+      "bytes": 18265
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/autonomy/action/content/__init__.py",
+      "sha256": "4064581d185dc0233d7b0c6ab9220c63ce8e275a75beeb353217e06edd5fe31b",
+      "bytes": 194
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/autonomy/action/content/memory_actions.py",
+      "sha256": "ad30abc87297a25b551a643efc76e37cb9e653244be916a5234744955c0354fa",
+      "bytes": 5975
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/autonomy/action/live/__init__.py",
+      "sha256": "9f91f6e2be9f96fbd4326b1872d2fd8ab21dcd5ed56c7828cb0c01d189fd631e",
+      "bytes": 242
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/autonomy/action/live/streamer.py",
+      "sha256": "07fed8c0dcbb97ea3dd56420fb1345669883b3798b2108684407c94dc40a369a",
+      "bytes": 13653
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/autonomy/action/social/__init__.py",
+      "sha256": "9eb498225693cfea162ee884f41a201aa282b5d39437b9ca3a851abf1b99c640",
+      "bytes": 224
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/autonomy/action/social/poster.py",
+      "sha256": "720668f95d1b029e1142139f2063c195cc257e51a2d6ed46c351d9614cef5996",
+      "bytes": 11823
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/autonomy/action/__init__.py",
+      "sha256": "8b4c23907ef93e94c772635abb55f8bde71a1a7759cca6f5e87ab6cf75a07730",
+      "bytes": 201
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/autonomy/core/loop/__init__.py",
+      "sha256": "974a493a12364bfe6d56cfe95a45f75feafef134ee9903f5c74674474c596b38",
+      "bytes": 353
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/autonomy/core/loop/autonomy_engine.py",
+      "sha256": "ab6a729855e30a4be4190f02eaa7055c5ee280cb1be0162e8ad2fd9ad7fb8b6a",
+      "bytes": 45120
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/autonomy/core/motivation/__init__.py",
+      "sha256": "45c0440fd43b870eb35aeae0dd9ac0426a955fd56a9273ef3d24e298ca05b56c",
+      "bytes": 121
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/autonomy/core/motivation/state.py",
+      "sha256": "7f76492f8c3fe76bcb0cc5168a18329da18ae23f861cd739f0d58ed1feaf31b7",
+      "bytes": 13312
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/autonomy/core/planner/__init__.py",
+      "sha256": "083cc56012ec7b98f2c6342db0667c4357ec4919b8ddd7a5e53411290d3a454b",
+      "bytes": 351
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/autonomy/core/planner/action_planner.py",
+      "sha256": "95cd7aa35af33d7bac4fc317e9c38d90b8bcaad66691797b00943b9b4e30a318",
+      "bytes": 21987
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/autonomy/core/scheduler/__init__.py",
+      "sha256": "eea98ac5139133ffdd3cd2e77ab5103c44623506e36a66bc7d6d9ea8c28e6ffb",
+      "bytes": 850
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/autonomy/core/scheduler/circadian.py",
+      "sha256": "887aff74404ef53ac02c820175178f3880ea3f2cff3f4fb3b39e4ac01916fd9d",
+      "bytes": 5597
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/autonomy/core/__init__.py",
+      "sha256": "767bd9c68fa93bcdfdfa1fae63f224ca1494dcadf6e79919802a407f1e9a22c8",
+      "bytes": 227
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/autonomy/data/manager_state.json",
+      "sha256": "de8c01cf8ef8826517bca417dbd33b01aa4a20b32c77ded8d3f0d511c8639470",
+      "bytes": 369
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/autonomy/data/motivation_state.json",
+      "sha256": "355dfa2de8031a36d5c1e8892ea7287ced483f6d4770ccde77f76e3ea93386f6",
+      "bytes": 92
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/autonomy/data/physio_state.json",
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "bytes": 2
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/autonomy/data/token_ledger.json",
+      "sha256": "bb0d5c07de6a91fccb7381780258695d7d5ed7c2c934591ce963742364b15be9",
+      "bytes": 89
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/autonomy/dream/physio/__init__.py",
+      "sha256": "60790977e47cc71d8d09dc9282976ade2cf2d924566d007277ce308d1e049aa7",
+      "bytes": 308
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/autonomy/dream/physio/estimator.py",
+      "sha256": "d324ea33c7b15e364d34ceb654928de824a72006bcfffbc7f2e45229c8091d0a",
+      "bytes": 10759
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/autonomy/dream/physio/runtime.py",
+      "sha256": "eff125db586c7e412d2c7ed87bd806472d51d7efb0bf35a1388fea6e93179b08",
+      "bytes": 4903
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/autonomy/dream/physio/store.py",
+      "sha256": "0f7e62ce50dd29a03c1787e16f490159dee4cf9e717b51875e7fceea26e4d2c4",
+      "bytes": 5815
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/autonomy/dream/__init__.py",
+      "sha256": "ac4c428835286f696f58a426a3d2a927a5767bf7fe61ce9c297cad94536415f8",
+      "bytes": 246
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/autonomy/dream/buffer.py",
+      "sha256": "72975431603d04b92fb66b72c8039911a47c8c819cc88a04a0e3e5067afa4d5b",
+      "bytes": 11294
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/autonomy/dream/collector.py",
+      "sha256": "7e77acf7627706b6c5b1120238783167b35697f94ba2f90436e4da12bfa179a9",
+      "bytes": 10292
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/autonomy/dream/config.py",
+      "sha256": "e913b29e7ce9052f57f749de431d4f2fb69a8ee589e30148a5e3b9ae1becc698",
+      "bytes": 6030
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/autonomy/dream/confirmation.py",
+      "sha256": "9683d36f7490ae514811ae3919be378a429ae5d596c9ad301241dec10e320e8e",
+      "bytes": 10623
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/autonomy/dream/consolidator.py",
+      "sha256": "630cd9b23e31ce4b35874688b514cb11fefdccd5a5976b8d1754130c8c8148a0",
+      "bytes": 9252
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/autonomy/dream/engine.py",
+      "sha256": "27598604f0a7ccc90be98c49090e8f79476ddb0f5b9215dc7cbf4d35f23e5fbe",
+      "bytes": 34095
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/autonomy/dream/filter.py",
+      "sha256": "db0e66610000f18564e62595d9200132793c9e421bd470d6eaf0158feb2cccda",
+      "bytes": 4274
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/autonomy/dream/generator.py",
+      "sha256": "3ac0f90e21eb0885882efc0eda74e39f421691fa0e662c933dc12b40713a62a8",
+      "bytes": 9665
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/autonomy/dream/purge.py",
+      "sha256": "32680ed916169b0bc1a54c27f800729d67554630c6a9dc79cbe2365b459f4d49",
+      "bytes": 4853
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/autonomy/dream/sleep_sensor.py",
+      "sha256": "dc58ef378ff3d92bab87d41a296fa61b3bfc7a55edc1faa529b1bf1cafec85ef",
+      "bytes": 17601
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/autonomy/dream/summarizer.py",
+      "sha256": "8fd95c2d8435b05a0452303856ac6305250d68c6207fed573bbb88a562f8ba61",
+      "bytes": 14406
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/autonomy/dreamtalk/adapters/__init__.py",
+      "sha256": "8cdb74be81c88f21c864b0c6a20d7ecd9f65fe1e5d6b56f59d443c7c07a0dbc9",
+      "bytes": 933
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/autonomy/dreamtalk/adapters/events.py",
+      "sha256": "dcf150d3a91ea16b73d3c495852e9b768ca8d782f1c5eac52b40f4b19e5c2aec",
+      "bytes": 1349
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/autonomy/dreamtalk/adapters/llm.py",
+      "sha256": "dfa6c9be7dbd9c90443f52560749d2f6bad11074e9f7ee391ddf46882a56d40e",
+      "bytes": 7340
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/autonomy/dreamtalk/adapters/memory.py",
+      "sha256": "49edacb1879defe02ecbd142dec92fd255947dadacb687d49bbcb8b4d6c3bd5a",
+      "bytes": 3979
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/autonomy/dreamtalk/adapters/store.py",
+      "sha256": "ed6478ca65a4c1da42934b2b144d81fae36a661e67333ebde9719bf611eebb99",
+      "bytes": 18102
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/autonomy/dreamtalk/core/__init__.py",
+      "sha256": "25430f42b637c45a6aaf6c028527532391d591e2984f227e5f602b57a51d1ac0",
+      "bytes": 1175
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/autonomy/dreamtalk/core/dialogue.py",
+      "sha256": "16a169ba2e7d7347d92bd7263bf01f64d09b0e0411b1cd386ad278ab3c83fa64",
+      "bytes": 22313
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/autonomy/dreamtalk/core/errors.py",
+      "sha256": "a1f177823c6c5cc3c362b83496c1392f2f91ae2f4ee125f827647a6227e26ec8",
+      "bytes": 1329
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/autonomy/dreamtalk/core/filter.py",
+      "sha256": "6e416c11564b303a040860382a5e59bc44b1990ea768bfde6436e8184a93af6b",
+      "bytes": 1618
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/autonomy/dreamtalk/core/models.py",
+      "sha256": "79c6251298d57a3c2358c353ced67ba2fbee2f3f7ccee536307638f53ce37334",
+      "bytes": 13072
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/autonomy/dreamtalk/core/modes.py",
+      "sha256": "001b9f2dc66f5189a8dbfca8d4823477633d887aa00a52b105eab1b2b129a1e6",
+      "bytes": 4265
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/autonomy/dreamtalk/core/personas.py",
+      "sha256": "206f8449b472eca3967164a85d5bac8dfa93986df71e7f5908c8e10af843691c",
+      "bytes": 4575
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/autonomy/dreamtalk/__init__.py",
+      "sha256": "52e130b52ea6dee1a408bdee02ca11e8bced7c3a88427be4a0c7701a612529bc",
+      "bytes": 1344
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/autonomy/dreamtalk/ports.py",
+      "sha256": "a45ae21fac4800016b440df4ea4021728819e2fe8dba803256036c668facf75d",
+      "bytes": 3635
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/autonomy/dreamtalk/service.py",
+      "sha256": "d5629d2e1f4224b677e09524ccaf771e63d14d0102acd8db306bba564d592779",
+      "bytes": 13533
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/autonomy/perception/env/__init__.py",
+      "sha256": "57de70d2d4e95cd21fd533c42d2fe06ceb986bd08f6b3036495a278dea3bb79b",
+      "bytes": 260
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/autonomy/perception/env/context_sensor.py",
+      "sha256": "03a0d5319caa00ffcc203fbbc1d00365271c49bc9b282d113f662a75df4500f9",
+      "bytes": 3307
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/autonomy/perception/news/__init__.py",
+      "sha256": "ccd91bc71792d6f5d74b053945b237fec29caa41e3a0f326eccb3425c763c0dc",
+      "bytes": 238
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/autonomy/perception/news/rss_fetcher.py",
+      "sha256": "793ca231d6844a0731ce8b99af645b0936c1dfb253cdfed863e7d0d3820688a2",
+      "bytes": 4068
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/autonomy/perception/social/__init__.py",
+      "sha256": "a8f42703c3b0bac4d40ae2fc8d1993d0f7172dd65cfac8ec3bd24a05e488fce1",
+      "bytes": 185
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/autonomy/perception/social/hotspot_monitor.py",
+      "sha256": "53c0ce12b4a8a74af05e00dbe7e3ea5358b34f13f92b6de44d4849d7aaa65b6a",
+      "bytes": 2657
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/autonomy/perception/__init__.py",
+      "sha256": "c86e257a6870218a00a15a8b6817eb412831df17d9eead39d90feeea254734da",
+      "bytes": 505
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/autonomy/reflection/diary/__init__.py",
+      "sha256": "8c7c0a340d87c79af370996ee6a30584b54402aaf8bfec26604c7ca5bc7ae679",
+      "bytes": 186
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/autonomy/reflection/diary/generator.py",
+      "sha256": "f6507b7430bb5302d158f7284b7b185ad9fb7e6b38ba02217d468e3638eb336d",
+      "bytes": 6603
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/autonomy/reflection/feedback/__init__.py",
+      "sha256": "f3df261cacaf6b15f09b8c8a596272a33243d6b06186f0e55fe3732fa5d544e9",
+      "bytes": 186
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/autonomy/reflection/feedback/evaluator.py",
+      "sha256": "1059329e022fccc3aae8349f3c1f68e206ca6da1a638f812327dd27f2a6f58a1",
+      "bytes": 11758
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/autonomy/reflection/__init__.py",
+      "sha256": "294b4617b6f6ad6c8f1701031d3a6dcb3ba18bfb934a70d69ea3fd0a9aec52fa",
+      "bytes": 942
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/autonomy/reflection/consolidator.py",
+      "sha256": "24eaf118d02db05d95dc536d6a72b8025ce5ec78262178037c1e103eb6375a0f",
+      "bytes": 5967
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/autonomy/safety/gate/__init__.py",
+      "sha256": "b6b2fedb7bacd55ab67b6e1246176655b6bed6fd373c10123ead658a4a567734",
+      "bytes": 142
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/autonomy/safety/gate/content_gate.py",
+      "sha256": "fc37ae808f510e269c3edcbe9c53912ef45006d55c6b702fec9fa90c6b5579dc",
+      "bytes": 4643
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/autonomy/safety/ratelimit/__init__.py",
+      "sha256": "aabee8854028da6f65d718f323b57911c75cde49f8349c38ecbca34ef5498784",
+      "bytes": 123
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/autonomy/safety/ratelimit/limiter.py",
+      "sha256": "969acd36e444142b28a412ba58d2efbb362f31e6df832ca8dfdcdacbcedbfa1b",
+      "bytes": 2979
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/autonomy/safety/__init__.py",
+      "sha256": "5273548d53cb6f9a1d54efa4d7be28837748e2cc803701507de22e07cdf233d7",
+      "bytes": 1148
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/autonomy/safety/audit.py",
+      "sha256": "ce2e6d1f6d2b86aee92130acb03d2c06dcee0d6645b78b1774d683a0e28fda82",
+      "bytes": 4027
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/autonomy/__init__.py",
+      "sha256": "c2ae57bc4dd56a31a646765b6c53867b4c64c1fd3ea9725ff001991bca7f80ce",
+      "bytes": 1084
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/autonomy/_atomic_io.py",
+      "sha256": "aa7d5685303cc472d113fa1584480bf7c1db08125df9078b140eb7051a5b1aca",
+      "bytes": 2182
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/autonomy/config.py",
+      "sha256": "4a57629bd2bc12c3a33ce6875f66d05e98f2e8b204a426aee133bfe6e05b0dc1",
+      "bytes": 6048
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/autonomy/main.py",
+      "sha256": "8f98accb523f5d49f5905c9efd4ee73d1c9ab7257a10a71bccf9887b12876372",
+      "bytes": 54096
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/autonomy/manager.py",
+      "sha256": "091fafb4ba75956d3215ebef8473b48cb412b4ef0cbf8a38668f70f4ede40345",
+      "bytes": 4414
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/autonomy/models.py",
+      "sha256": "c8649386f2f74d1443f58e672317d0e906193d8a5493bcbba15a152b346ac4c7",
+      "bytes": 3998
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/core/chat/__init__.py",
+      "sha256": "4e37591400372181ccd5590987aa50062119680fa3522d20a939be226bb06f8a",
+      "bytes": 39
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/core/chat/stream.py",
+      "sha256": "5c69ab50a4797f4525b2d81443a2171550edebe55594c969e74453449f91efef",
+      "bytes": 5826
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/core/llm/__init__.py",
+      "sha256": "ca78c53d3b48b09456cf04eb88185dfd503f46c01008daaa83cb1815fffb2feb",
+      "bytes": 181
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/core/llm/client.py",
+      "sha256": "0d8e47d83340d7d0de143bbd2b8a446ce8e5e54a67b57fee900a4fa5d5919204",
+      "bytes": 49359
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/core/llm/prefix_warmup.py",
+      "sha256": "cfe1f01f493160768caab14c20223b83cfee7d8f26c687cd6b21e91c3983a124",
+      "bytes": 12450
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/core/llm/tools.py",
+      "sha256": "c699dc75a869e57dc1c96fc332b02c8e9d5d78b39cd1e366733ac221ba2e8dc6",
+      "bytes": 6113
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/core/websocket/__init__.py",
+      "sha256": "52c96afcc635944f569c8e4f7626ce602b9012ea6c5a5f97f64b82c2f330edc0",
+      "bytes": 227
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/core/websocket/handlers.py",
+      "sha256": "3dfdfaedddc6a5c4df168d2ec53048a1b5470bee227e761e169520a46eacb858",
+      "bytes": 21252
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/core/websocket/manager.py",
+      "sha256": "287c4f5443bcc45a44a3fbdda05f0974882b6416bc7617ca5132fe90cebbf04d",
+      "bytes": 33499
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/core/websocket/security.py",
+      "sha256": "1e4949367aed9c883426844da1c2e6a1834c5e9eef84b45c23c6f2c7d6c50928",
+      "bytes": 2184
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/handlers/__init__.py",
+      "sha256": "88277286cfa3127186c2c8a6f4ea79dab53b9dd4a7a7b44fc3b700c4c006fcc5",
+      "bytes": 33
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/handlers/acp.py",
+      "sha256": "05d14e7ac00971af9b6bd0ee2d8ff0f75476f4313612bf5526b74f24386a1e6b",
+      "bytes": 4833
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/handlers/audio.py",
+      "sha256": "66883d65ecc174a2a57f91649b5f441fae85ca72004ac737565817aefc530a86",
+      "bytes": 116266
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/handlers/chat.py",
+      "sha256": "f71f3e0c43d92b6010ec06a27f08a2b06e7d9d1960503bfe8292a0d68c22e034",
+      "bytes": 15936
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/handlers/config.py",
+      "sha256": "55f8c1d0683f97b7ee4dbd85d90bff3a5973543156bf7729c79b1ab84c6ea6d6",
+      "bytes": 8249
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/handlers/mcp.py",
+      "sha256": "e0722c5f2d03555001149e41d08dd324096158a1860757afa7dae8e323682094",
+      "bytes": 4744
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/handlers/memory.py",
+      "sha256": "c659faecb4b3c4867a7220cca59761bf024b1ef894ef994e50dcbb8a67404740",
+      "bytes": 7176
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/handlers/metrics.py",
+      "sha256": "a4e090d1b4343892f580fdab04f9c81f03bf9a6486048b713775672adb089430",
+      "bytes": 3694
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/handlers/plugin.py",
+      "sha256": "70f96f8da58e6da2fcd9762ea4d880b5dad405611164cfe109311027eef96f1b",
+      "bytes": 4315
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/handlers/system.py",
+      "sha256": "7c3eb83abdd249468c353cbc05babbb0fc9c3662177205971d0d9bc96b279ad6",
+      "bytes": 5434
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/handlers/tools.py",
+      "sha256": "398e26dec8b43bec136bd95a2abc6f1d5612b85cc2b1de78ff4c64b76da6c2ec",
+      "bytes": 4851
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/api/routers/__init__.py",
+      "sha256": "4007b123f53cd10f91848f30ba979ac65128b4a350a0be8caae9cb232402baed",
+      "bytes": 402
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/api/routers/_pagination.py",
+      "sha256": "7737a3ee914baa5c9ecf783e688e7cbe6c1846e70c2f746c1ba13eeb252f8db9",
+      "bytes": 976
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/api/routers/acp.py",
+      "sha256": "2bd71928f4d27cbb525ad610501c5781d450795e671a5f472c9007d7c0858756",
+      "bytes": 19322
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/api/routers/admin.py",
+      "sha256": "fb1fb9fbeed6049aabce55e1c99279545327309def08b8f94c581e5946b5011d",
+      "bytes": 40751
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/api/routers/agents.py",
+      "sha256": "ef18d6c1c42280e6f4186d258f537c962c0db7ab369dcaeb5b41a2b2ea2b4a3c",
+      "bytes": 41204
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/api/routers/anythingllm.py",
+      "sha256": "15c1ac79cf59eeae7aef80dc3c04a8b496c5c880838c84ed0f0896be8417fd93",
+      "bytes": 36635
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/api/routers/archive.py",
+      "sha256": "ce06f89a229708ca96842c51887bfd813359bc69250d9f955d832a1f6cd3517b",
+      "bytes": 15817
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/api/routers/audio.py",
+      "sha256": "84e74488fc7ed8ebdd04ac6f433abc823eb7c897a757efd7859284ce053fef3c",
+      "bytes": 11407
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/api/routers/autonomy.py",
+      "sha256": "727032b898237786ae8d2b2db8fe030508646f8a6537afa257c8fd2a3c742e19",
+      "bytes": 13186
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/api/routers/avatar_manifest.py",
+      "sha256": "d8660b0485443096e305b1d3d748d520728e3a6ac04efb5215aa4b657d147acb",
+      "bytes": 3352
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/api/routers/avatars.py",
+      "sha256": "4122e576ff8b512f4cbdca7b36dce4a56da90a085f71acda542bce34ca12387f",
+      "bytes": 14292
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/api/routers/backup.py",
+      "sha256": "b8f9874c0f6e93bbbad2195bc9963d5b78a2be7f4eafd8a9ef881d901e78d98c",
+      "bytes": 10644
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/api/routers/chat.py",
+      "sha256": "3b182ad2be4e107d238e923926dd7381a8ab4978fbd08714ec5ddefbf7f0be02",
+      "bytes": 25022
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/api/routers/cluster.py",
+      "sha256": "8d2df9ca0fa4c95596df39b52456027f0a8256c6f878d6119e3951e76852535f",
+      "bytes": 4645
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/api/routers/config.py",
+      "sha256": "cf3aee069b193b39112a8154843e3e1db3d80a349fad34630684ae7701a4f47a",
+      "bytes": 31948
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/api/routers/context.py",
+      "sha256": "d9b935834e7a4d4082339955b7b50fbdd34346e4223b63fd82e30c7a196b7314",
+      "bytes": 13294
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/api/routers/cxfc.py",
+      "sha256": "0c56d0e6441fb023a4c654cb1e4a5d710a0faaa934f6ff6097333db6338332a2",
+      "bytes": 23883
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/api/routers/decision.py",
+      "sha256": "8f5293744a4b0d1318df39ff394a5a4a2cd7aabc60f68946ecbac52c02783c4e",
+      "bytes": 14146
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/api/routers/discovery.py",
+      "sha256": "341dcd545bfe1d2f35fb31bf282f556faef0cb0f0f3bf89fd34d7dc78d369577",
+      "bytes": 6199
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/api/routers/distillation.py",
+      "sha256": "bda9888b4b532985a7a9168e8064ddb85f2a731b6cc1940b84fc15c3214e1008",
+      "bytes": 1241
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/api/routers/dream.py",
+      "sha256": "665c017f51133970684ab21ca192328184fc67324183db1b104f372b914e4734",
+      "bytes": 5907
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/api/routers/dreamtalk.py",
+      "sha256": "ea012c276c380f15ea2813c7ba5cbf18f4478742ca1a1aa21d16b0abd6cc37e1",
+      "bytes": 8657
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/api/routers/face.py",
+      "sha256": "3819b8fe7f3db67ce9b7a1a68be46482955fb4fbbfcb82380176ad22498217ab",
+      "bytes": 7114
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/api/routers/graph.py",
+      "sha256": "53d1f7079286024cf6ed03959cca4f6a3d59ead8e9644633352dd12f0416a649",
+      "bytes": 26365
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/api/routers/knowledge.py",
+      "sha256": "b1e1c6725b56acc766f9747339c1624c5c3de9ddf08c5c0bd86806fef367703b",
+      "bytes": 9630
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/api/routers/meeting.py",
+      "sha256": "beb7404f88ebc475c9e062a0fa9f9849c019cede7384daa3b103c5a7e88648b8",
+      "bytes": 8328
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/api/routers/memory_chat.py",
+      "sha256": "1fa481de951586b3c0b52e663f89a107215cd70978483de235bb833b3ae00571",
+      "bytes": 7344
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/api/routers/memory.py",
+      "sha256": "3f6e877d06bab043ce80cc79bd1ed132f0443a96db018de8490c80f85f16964d",
+      "bytes": 46269
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/api/routers/multimodal.py",
+      "sha256": "9f721d2fc0873d6794ea3487a1414bce554be3000894ee095625a26fe7a724df",
+      "bytes": 7564
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/api/routers/physio.py",
+      "sha256": "4bdfb70fa2c00758dc3f8b78bd317fb509b7dc2bb833a229da105af792fc66b1",
+      "bytes": 16047
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/api/routers/presets.py",
+      "sha256": "445c55a05e522d8fa23e7ed3f4a01b252ffbda3f624897a1a203d31084439c1a",
+      "bytes": 5117
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/api/routers/ref_audio_assets.py",
+      "sha256": "428a5d1f761f90938e3e0b375ce0e21635794bab7b9b0a6cf3a7ff289ca307b6",
+      "bytes": 11159
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/api/routers/service.py",
+      "sha256": "a5ad64d23bb0f7e60144a3e68145074e15eaba70322ac214c3f267813b4c3938",
+      "bytes": 44490
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/api/routers/stats.py",
+      "sha256": "fa8e50f931b62d106aae75e65a23b2d111cc8758675924568e0d4d899b6673c7",
+      "bytes": 6835
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/api/routers/tools.py",
+      "sha256": "467679222132c23ea3cd157f8c7d276bee4b119b7b881ff759f84c94e3503806",
+      "bytes": 20498
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/api/routers/tuner.py",
+      "sha256": "1ba504ed9e3da1eab3e4862816733a0394dec27b8ba3e70f35456eda681ddf83",
+      "bytes": 16565
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/api/routers/vector.py",
+      "sha256": "4f7294b3076bd7ccc9c0e15f0134d1aad247692caa73b2330b359086523bcfbc",
+      "bytes": 14601
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/api/routers/vision.py",
+      "sha256": "3a22334e06b0e1b93e22f0321b6f9769e172bc20abb3a6193c2464662167ad5a",
+      "bytes": 22363
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/api/routers/voiceprint.py",
+      "sha256": "d944473e200bb71ce06a4bc414fc1e937d727369cd21e31110b298cd6a73ec04",
+      "bytes": 4059
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/api/routers/websocket.py",
+      "sha256": "1519724bbc3b09fadfea66f57e45ddaa2b43ca5c07328c21b2eba2530101921d",
+      "bytes": 8226
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/services/__init__.py",
+      "sha256": "bae4734267e61d8530de19abd6bcc81f6ecbbf6bef2f6f4f3dcbffc7e1060cf3",
+      "bytes": 104
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/services/agent_interrupt_user.py",
+      "sha256": "fb49dd0cc0013a0369c17f734093aa25b259d5190e0ad9af7e339a7aa2f9fae8",
+      "bytes": 25517
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/services/asr_interrupt.py",
+      "sha256": "764255ad6b71b6a62d6a4c353f17d1494933e7e99e39567afcbd669b419dff6e",
+      "bytes": 10628
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/services/asr_service.py",
+      "sha256": "2ed88d0727108fa3ad8d0584ae809aae92cabbcb02a84f3cb63d8a2573b8d8da",
+      "bytes": 39346
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/services/avatar_manifest_registry.py",
+      "sha256": "f431fd9f42f1a4f1ac669b0f6fe4d2ee613588b23d6af95119b55a4e7944af04",
+      "bytes": 3258
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/services/context_manager.py",
+      "sha256": "fb00a99a58f797270ffd60c70888a3dd937fafc96593abe3f97fa135e061dcca",
+      "bytes": 3088
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/services/effect_parser.py",
+      "sha256": "c9d831ed9eea3d6f11c0ccce6ee97d449123f6af13e305af6616086b93483b1b",
+      "bytes": 3088
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/services/emotion_instruction_service.py",
+      "sha256": "51778cc04c859349464e7bdf673106a1ec3575824afbb2fe3e9b919be4257b83",
+      "bytes": 23371
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/services/emotion_parser.py",
+      "sha256": "d8588fca54064b961101627d39a326981a76e62e9f1928c9f7bc1fbeaefb96ec",
+      "bytes": 2288
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/services/face_profile_service.py",
+      "sha256": "67b20217d4af451fe2a2a493e82ccf009d1b8518f1b54a19912a74a3a959cd21",
+      "bytes": 20772
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/services/firewall.py",
+      "sha256": "30ec3a3c893cb434d8f716112bbedf8b93270ece2fcd979fe1c870f8dbe0eb04",
+      "bytes": 9210
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/services/frontend_marker.py",
+      "sha256": "f00dc8529e919f2bad4db5b900f06e95318d99f28f70a54731a0940b7d251e9b",
+      "bytes": 3897
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/services/interrupt_llm.py",
+      "sha256": "138ab3bf6e33de97ebe8aa9d9304e943976a8dcd404ca61ee4095901a8bbd7cf",
+      "bytes": 6800
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/services/live_client.py",
+      "sha256": "8efb13f5d40c48ddb41ee1f12f1a704285345e32fc04cc737ec3c6790ffec1a0",
+      "bytes": 35795
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/services/live_feedback.py",
+      "sha256": "12a74c9b17e4a44b23fd8322afa4ff0c647fe1561b339cd59fe310977b895c23",
+      "bytes": 12273
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/services/marker_adapter.py",
+      "sha256": "dad90a460a367016ec8d14223e20a248424ba1b5f26874be88c5f2063b135984",
+      "bytes": 2312
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/services/preset_expand.py",
+      "sha256": "463e0e4b8983c78cce9eec35791f678e25a7018483fc12835dda202ca052597f",
+      "bytes": 3736
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/services/preset_service.py",
+      "sha256": "7beca70f0426c2f96788834a2254c91ff55a3e7c04e56a4baa34604491cbc79b",
+      "bytes": 15446
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/services/text_smoother.py",
+      "sha256": "75a619721ddecdec572f8877843dd5981bb42e55c0d7a654b8d86372df9f1f8d",
+      "bytes": 12695
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/services/tts_audio_utils.py",
+      "sha256": "23a16ef6ff1c5aafb08f97b207026078bb02bcfe50fe641ec9da4882d54533b5",
+      "bytes": 8979
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/services/tts_service.py",
+      "sha256": "2e59505ffdecb9a6076d74a73613a55822a976b6f5366b2a8512fdf624432bfc",
+      "bytes": 41155
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/services/vad_processor.py",
+      "sha256": "1d9b7dfc0d85ac9b276f45702644960df10d0048a1cd09969bfdd73f0c1a4109",
+      "bytes": 46987
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/services/voice_context.py",
+      "sha256": "85763c891639f0dfc247ddacd08172abc92912ccf47dfff92e6c737a2e16c798",
+      "bytes": 967
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/services/voiceprint_service.py",
+      "sha256": "38ac2d20066690b8df2493cec00e5110e3edd41710abdf3708c0fbfedf365687",
+      "bytes": 12305
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/core/meeting/__init__.py",
+      "sha256": "31f995f2e899e9cdd3524d4405c45dbef5c4557b323f1fb54cd2974ca70a1841",
+      "bytes": 1417
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/core/meeting/audio_router.py",
+      "sha256": "1a6112c06c9b18de96d7604c14c80d678b2a3c92c0255326a30733949a76b5d8",
+      "bytes": 3238
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/core/meeting/coordinator.py",
+      "sha256": "9472ec631a1e16b10eb10cee8069087c7cc6e9c168763b2b30b3639786a997f6",
+      "bytes": 29554
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/core/meeting/danmaku_connector.py",
+      "sha256": "7c5afa5158301e9d23b7559252c102ec97e9b1edae18696d118474b4483513a0",
+      "bytes": 7848
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/core/meeting/interrupt_coord.py",
+      "sha256": "18f02e5dd71fa65abedeaf4493545aba51880dc715ef68bafaecc8ebc8760af0",
+      "bytes": 5120
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/core/meeting/models.py",
+      "sha256": "10dbc144ab0deee53c9c9d88984179f40a9b1fd029bbdbc7c331120db225a53a",
+      "bytes": 7360
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/core/meeting/room.py",
+      "sha256": "102206c5ab88ba560bd2bc07ea35eb486ffa4c28430110f1eee7ef51a77bea1b",
+      "bytes": 6610
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/core/meeting/token.py",
+      "sha256": "5dd17cfeb5adf044dd06f43ee65d5d2d662b3f31d2c68e6b83a98c771f93e81a",
+      "bytes": 8775
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/core/meeting/transcript.py",
+      "sha256": "6ea4681f27ef428c3ff195769cab1c9538f7a78bed88331781a597104d335cd1",
+      "bytes": 6656
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/core/meeting/turn_arbiter.py",
+      "sha256": "48fe5a363545bef4c3f305b6f05b2aed4c425284e7814472ddd2374fff322872",
+      "bytes": 9077
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/autonomy/dreamtalk/adapters/__init__.py",
+      "sha256": "8cdb74be81c88f21c864b0c6a20d7ecd9f65fe1e5d6b56f59d443c7c07a0dbc9",
+      "bytes": 933
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/autonomy/dreamtalk/adapters/events.py",
+      "sha256": "dcf150d3a91ea16b73d3c495852e9b768ca8d782f1c5eac52b40f4b19e5c2aec",
+      "bytes": 1349
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/autonomy/dreamtalk/adapters/llm.py",
+      "sha256": "dfa6c9be7dbd9c90443f52560749d2f6bad11074e9f7ee391ddf46882a56d40e",
+      "bytes": 7340
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/autonomy/dreamtalk/adapters/memory.py",
+      "sha256": "49edacb1879defe02ecbd142dec92fd255947dadacb687d49bbcb8b4d6c3bd5a",
+      "bytes": 3979
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/autonomy/dreamtalk/adapters/store.py",
+      "sha256": "ed6478ca65a4c1da42934b2b144d81fae36a661e67333ebde9719bf611eebb99",
+      "bytes": 18102
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/autonomy/dreamtalk/core/__init__.py",
+      "sha256": "25430f42b637c45a6aaf6c028527532391d591e2984f227e5f602b57a51d1ac0",
+      "bytes": 1175
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/autonomy/dreamtalk/core/dialogue.py",
+      "sha256": "16a169ba2e7d7347d92bd7263bf01f64d09b0e0411b1cd386ad278ab3c83fa64",
+      "bytes": 22313
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/autonomy/dreamtalk/core/errors.py",
+      "sha256": "a1f177823c6c5cc3c362b83496c1392f2f91ae2f4ee125f827647a6227e26ec8",
+      "bytes": 1329
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/autonomy/dreamtalk/core/filter.py",
+      "sha256": "6e416c11564b303a040860382a5e59bc44b1990ea768bfde6436e8184a93af6b",
+      "bytes": 1618
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/autonomy/dreamtalk/core/models.py",
+      "sha256": "79c6251298d57a3c2358c353ced67ba2fbee2f3f7ccee536307638f53ce37334",
+      "bytes": 13072
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/autonomy/dreamtalk/core/modes.py",
+      "sha256": "001b9f2dc66f5189a8dbfca8d4823477633d887aa00a52b105eab1b2b129a1e6",
+      "bytes": 4265
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/autonomy/dreamtalk/core/personas.py",
+      "sha256": "206f8449b472eca3967164a85d5bac8dfa93986df71e7f5908c8e10af843691c",
+      "bytes": 4575
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/autonomy/dreamtalk/__init__.py",
+      "sha256": "52e130b52ea6dee1a408bdee02ca11e8bced7c3a88427be4a0c7701a612529bc",
+      "bytes": 1344
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/autonomy/dreamtalk/ports.py",
+      "sha256": "a45ae21fac4800016b440df4ea4021728819e2fe8dba803256036c668facf75d",
+      "bytes": 3635
+    },
+    {
+      "path": "C:/CX-O/CX-O-SERVER/server/autonomy/dreamtalk/service.py",
+      "sha256": "d5629d2e1f4224b677e09524ccaf771e63d14d0102acd8db306bba564d592779",
+      "bytes": 13533
+    },
+    {
+      "path": "C:/CX-O/APP-Frontend/src/pages/management/AutonomyPage.tsx",
+      "sha256": "185c3bf5d822563b332c11bf92e7eff88eb0ae7997c453ff5bd3f1b0e2e00a34",
+      "bytes": 21036
+    },
+    {
+      "path": "C:/CX-O/APP-Frontend/src/api/clients/admin.ts",
+      "sha256": "253ab5a3ae68f756edb92bec4bd513a38acf5d5e7ceba276f9330956ec0f03c8",
+      "bytes": 5403
+    },
+    {
+      "path": "C:/CX-O/APP-Frontend/src/api/clients/agents.cache.test.ts",
+      "sha256": "f6e181ded7bc13f19488181e2690e40eaa7bc6bf2865131b30b8e63ab51ca4a1",
+      "bytes": 1473
+    },
+    {
+      "path": "C:/CX-O/APP-Frontend/src/api/clients/agents.ts",
+      "sha256": "a15669c7e22b0461ae5dd66043646941385aba9560bc9dd2ab38a85786319199",
+      "bytes": 6372
+    },
+    {
+      "path": "C:/CX-O/APP-Frontend/src/api/clients/audio.ts",
+      "sha256": "0a8e290491cc6ec26899609f34041abbc9a87fe8125c4f3a086783ba364eec82",
+      "bytes": 5675
+    },
+    {
+      "path": "C:/CX-O/APP-Frontend/src/api/clients/autonomy.ts",
+      "sha256": "16311ef665807b63d0f21c7ff585a273d2f8e81bdc35885d68328b153b194a8f",
+      "bytes": 2987
+    },
+    {
+      "path": "C:/CX-O/APP-Frontend/src/api/clients/avatarManifest.test.ts",
+      "sha256": "c94e9fb0ebec3928eeddaec28931c557dba7690f07ea25dd17b518ac001dcfcb",
+      "bytes": 5590
+    },
+    {
+      "path": "C:/CX-O/APP-Frontend/src/api/clients/avatarManifest.ts",
+      "sha256": "e28bc411ed63a6101cf8bd577f16760995860ab827943727105518beb8217b02",
+      "bytes": 3179
+    },
+    {
+      "path": "C:/CX-O/APP-Frontend/src/api/clients/avatars.ts",
+      "sha256": "72d1ff340d718d4d5fd74de9b070a158298067f80244e21b983586aeafc4a078",
+      "bytes": 2851
+    },
+    {
+      "path": "C:/CX-O/APP-Frontend/src/api/clients/chat.stream.test.ts",
+      "sha256": "c1f64875efbfcc8ca4559e3fa7341e543909ddeb440d4bc921352830084b708c",
+      "bytes": 1021
+    },
+    {
+      "path": "C:/CX-O/APP-Frontend/src/api/clients/chat.ts",
+      "sha256": "97521aca13311457fe474547d6952ff85407ccb2d1a13481669f3c9c49161609",
+      "bytes": 5580
+    },
+    {
+      "path": "C:/CX-O/APP-Frontend/src/api/clients/cluster.ts",
+      "sha256": "c6221657df53d58734fbeab6c85b10253e9b9515d4a6678dfac2ec34ce9de373",
+      "bytes": 3488
+    },
+    {
+      "path": "C:/CX-O/APP-Frontend/src/api/clients/config.ts",
+      "sha256": "ef327f14027f9e0d87c4b911e8ab521ebf05339dc22b21b75d9c4c354f010387",
+      "bytes": 1933
+    },
+    {
+      "path": "C:/CX-O/APP-Frontend/src/api/clients/cxfc.ts",
+      "sha256": "a0d68f16bbf4dc56932ae248ab4b405d23349479a11b2f64f11765e63e65f9e1",
+      "bytes": 7092
+    },
+    {
+      "path": "C:/CX-O/APP-Frontend/src/api/clients/discovery.ts",
+      "sha256": "4e325e36e27df911006f7101a4ed8d66c8f2edc1ea6ed739b3fc0ad867a2552b",
+      "bytes": 786
+    },
+    {
+      "path": "C:/CX-O/APP-Frontend/src/api/clients/distillation.ts",
+      "sha256": "5e9bbdc6c7cef796428a7ad714064b4c44a83e8d0aa6aa9e40f3ae0852b4e4ac",
+      "bytes": 5747
+    },
+    {
+      "path": "C:/CX-O/APP-Frontend/src/api/clients/dream.test.ts",
+      "sha256": "50c7cc7b6ed13a877546a748ea9218a63ae13dc37d663519e468ca121e62b8ae",
+      "bytes": 8757
+    },
+    {
+      "path": "C:/CX-O/APP-Frontend/src/api/clients/dream.ts",
+      "sha256": "993235d980ce131a709ea7b7c2fff34034eb6dc5902edc070b0b549ea5696915",
+      "bytes": 5469
+    },
+    {
+      "path": "C:/CX-O/APP-Frontend/src/api/clients/graph.ts",
+      "sha256": "9f9b4c5ed2ccd2ec4e7d9e7899d6458cad58016d619b340ecc69fd9180f14eb5",
+      "bytes": 6496
+    },
+    {
+      "path": "C:/CX-O/APP-Frontend/src/api/clients/health.ts",
+      "sha256": "7feec564d6785fc219041c17df8b446ad4205b89c46e1f03401dd90deb1c2e04",
+      "bytes": 1522
+    },
+    {
+      "path": "C:/CX-O/APP-Frontend/src/api/clients/knowledge.test.ts",
+      "sha256": "66d5d181fc067e9b556bb30509d21acbd41b5254ecac8c53268955ba5755e0c0",
+      "bytes": 7625
+    },
+    {
+      "path": "C:/CX-O/APP-Frontend/src/api/clients/knowledge.ts",
+      "sha256": "0a39e1c70e06cfc5506e69ac46e73844494855aa84504b769656ad7f6658c2ac",
+      "bytes": 5691
+    },
+    {
+      "path": "C:/CX-O/APP-Frontend/src/api/clients/meeting.test.ts",
+      "sha256": "ddeae44d5121a6eefe5dbaae63f3fa592f6ab6d034e641b998bc4008785d85dc",
+      "bytes": 2010
+    },
+    {
+      "path": "C:/CX-O/APP-Frontend/src/api/clients/meeting.ts",
+      "sha256": "6d66ccc49406aab343fa3bf4f2e9e0bd5e5176760f37cecc95e1d613cafce826",
+      "bytes": 6054
+    },
+    {
+      "path": "C:/CX-O/APP-Frontend/src/api/clients/memories.ts",
+      "sha256": "6f4abb5da597fefc81bba0d55d410c51efcc7443beb44a0586d2eed9cc8af2fc",
+      "bytes": 7819
+    },
+    {
+      "path": "C:/CX-O/APP-Frontend/src/api/clients/metrics.ts",
+      "sha256": "9b0408823660a974d91283da6137fe07d34014532bd6b1347ef38124138e0590",
+      "bytes": 2644
+    },
+    {
+      "path": "C:/CX-O/APP-Frontend/src/api/clients/neko.test.ts",
+      "sha256": "fafafa9afba7565dc2d5e5a9c36da1240a5eef850e5694362fe885bf21cd513d",
+      "bytes": 3242
+    },
+    {
+      "path": "C:/CX-O/APP-Frontend/src/api/clients/neko.ts",
+      "sha256": "92ee46a93ae40fe70cbc0527a92cbf400efef71d1270183873899209fa49f95f",
+      "bytes": 12460
+    },
+    {
+      "path": "C:/CX-O/APP-Frontend/src/api/clients/physio.ts",
+      "sha256": "a6f11023df4e141481ae122d2a2f5bec866d473f0a51a34c7651f0107b6f7689",
+      "bytes": 3436
+    },
+    {
+      "path": "C:/CX-O/APP-Frontend/src/api/clients/service.ts",
+      "sha256": "2c97ff19d6cb9e6e5321ac548faeeea2ba58d9337a27888d11a91c626260d37f",
+      "bytes": 1528
+    },
+    {
+      "path": "C:/CX-O/APP-Frontend/src/api/clients/tools.test.ts",
+      "sha256": "658395f5242d5bdead40d0f2b603bb58b44cc0f7ba377ad94026863f66856a25",
+      "bytes": 1657
+    },
+    {
+      "path": "C:/CX-O/APP-Frontend/src/api/clients/tools.ts",
+      "sha256": "b95cdba340a9761a6e57c6bc21cccf9f61e18620a9a39960c9a7b9ef77c455bf",
+      "bytes": 1531
+    },
+    {
+      "path": "C:/CX-O/APP-Frontend/src/api/clients/tuner.ts",
+      "sha256": "51671551c2a869ccc402bf1e7b333a3a9aefee44824a367c01b94fa0cfcfbc78",
+      "bytes": 5435
+    },
+    {
+      "path": "C:/CX-O/APP-Frontend/src/api/clients/vector.ts",
+      "sha256": "d82c80f41d288bb4db03d3f7d3b66074028c90500f8c5ccb61cd8caa527b077e",
+      "bytes": 2059
+    },
+    {
+      "path": "C:/CX-O/APP-Frontend/src/api/clients/vision.test.ts",
+      "sha256": "275cf9a4da04b4a3292e4c0f9da126893d3662cf57211e981f220875c43b763e",
+      "bytes": 3021
+    },
+    {
+      "path": "C:/CX-O/APP-Frontend/src/api/clients/vision.ts",
+      "sha256": "bbc0434c99c02a1ae472108026d5bd43898316a94a289490faf786361ff96495",
+      "bytes": 4604
+    },
+    {
+      "path": "C:/CX-O/APP-Frontend/src/api/clients/voiceworkstation.ts",
+      "sha256": "bbbce7b5f3675ba05391604403234b18641ecbe7d0bf1ac0d70c85af6428db7e",
+      "bytes": 10041
+    },
+    {
+      "path": "C:/CX-O/APP-Frontend/src/api/base.test.ts",
+      "sha256": "d40fcf66d0d815a42711dd0603ed9c8a7b2caf0349710f336dd8e4ad8c0cdf0d",
+      "bytes": 10454
+    },
+    {
+      "path": "C:/CX-O/APP-Frontend/src/api/base.ts",
+      "sha256": "9a0e5306f1560410e2a42c937a265a6b41d3a576aff64aa262dd42922c189aff",
+      "bytes": 13755
+    },
+    {
+      "path": "C:/CX-O/APP-Frontend/src/api/types.ts",
+      "sha256": "470a5faac3f671062a5b5d12b73ef257b2daf15cfcb2347c9fcef414fb581ba7",
+      "bytes": 13953
+    }
+  ]
+}

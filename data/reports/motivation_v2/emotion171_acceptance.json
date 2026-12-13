@@ -1,0 +1,543 @@
+{
+  "task": "T9 AC-1 ~ AC-17 可执行验收",
+  "spec": ".trae/specs/expand-emotion-directions-171/spec.md",
+  "script": "C:\\CX-S\\build\\motivation_v2\\emotion171\\verify_emotion171.py",
+  "generated_at": "2026-12-13T21:40:11+08:00",
+  "environment": {
+    "root": "C:\\CX-S",
+    "cxo_server": "C:\\CX-O\\CX-O-SERVER",
+    "python": "3.14.4",
+    "pytest_timeout_s": 300
+  },
+  "counts": {
+    "fail": 2,
+    "unknown": 3,
+    "pass": 12
+  },
+  "overall": "fail",
+  "items": [
+    {
+      "ac": "AC-1",
+      "title": "方向目录完整性（106 项 / 14 类 / slot 唯一 / valence-arousal）",
+      "method": "读取 catalog + JSON Schema 校验 + sha256 复算",
+      "status": "pass",
+      "summary": "8 项判据全部通过",
+      "criteria": [
+        {
+          "name": "产物可读",
+          "status": "pass",
+          "evidence": "`data/generated/emotion171/catalog.json` / `.trae/specs/expand-emotion-directions-171/drafts/emotion_direction_catalog.schema.json`",
+          "note": ""
+        },
+        {
+          "name": "schema 校验",
+          "status": "pass",
+          "evidence": "`.trae/specs/expand-emotion-directions-171/drafts/emotion_direction_catalog.schema.json`（jsonschema draft-07）",
+          "note": ""
+        },
+        {
+          "name": "106 项",
+          "status": "pass",
+          "evidence": "`data/generated/emotion171/catalog.json`.directions",
+          "note": "实际 106 项"
+        },
+        {
+          "name": "14 个情绪类 + special",
+          "status": "pass",
+          "evidence": "`data/generated/emotion171/catalog.json`.directions[].category",
+          "note": "情绪类 14 个，含 special=True"
+        },
+        {
+          "name": "slot 0–105 唯一连续",
+          "status": "pass",
+          "evidence": "`data/generated/emotion171/catalog.json`.directions[].dir_slot",
+          "note": "slot 集合与 range(106) 一致"
+        },
+        {
+          "name": "valence/arousal 齐全",
+          "status": "pass",
+          "evidence": "`data/generated/emotion171/catalog.json`.directions[].valence/arousal",
+          "note": "106/106 有数值坐标"
+        },
+        {
+          "name": "奶茶 category=special",
+          "status": "pass",
+          "evidence": "`data/generated/emotion171/catalog.json` dir_id=bubble_tea",
+          "note": "dir_slot=105"
+        },
+        {
+          "name": "dir_registry_sha256 可复算",
+          "status": "pass",
+          "evidence": "`data/generated/emotion171/pairs.json` → `data/generated/emotion171/registration.json`",
+          "note": "复算 c8ae63381f5190f9… vs 记录 c8ae63381f5190f9…"
+        }
+      ]
+    },
+    {
+      "ac": "AC-2",
+      "title": "槽位 256 且旧兼容",
+      "method": "读 ids.py / steer_protocol.h 常量 + 槽位测试 + 旧 16 / slot105 真机日志",
+      "status": "unknown",
+      "summary": "旧产物逐字节不变：仅有行为证据（旧 16 路径加载/STEER 通过），checklist 亦标『当前不可判定』",
+      "criteria": [
+        {
+          "name": "cx_steer MAX_DIRS=256 / LEGACY=16",
+          "status": "pass",
+          "evidence": "`cx_steer/ids.py`",
+          "note": "常量符合"
+        },
+        {
+          "name": "引擎 kMaxDirs=256 / kSteerErrDirSlot",
+          "status": "pass",
+          "evidence": "`vendor/strata/engine/src/steer/steer_protocol.h`",
+          "note": "头文件常量符合"
+        },
+        {
+          "name": "槽位静态/编译期测试",
+          "status": "pass",
+          "evidence": "`C:\\Python314\\python.exe -m pytest tests/test_steer_slots_256.py -q --no-header -p no:cacheprovider`（cwd=C:\\CX-S，24.39s）",
+          "note": "12 passed / 3 skipped（24.39s）（引擎构建/真机用例按环境变量跳过）"
+        },
+        {
+          "name": "旧 16 兼容回归",
+          "status": "pass",
+          "evidence": "`data/reports/motivation_v2/t1_slot256_e2e_legacy16.log`",
+          "note": "4 passed"
+        },
+        {
+          "name": "dir_slot=105 真机日志",
+          "status": "pass",
+          "evidence": "`data/reports/motivation_v2/t1_slot256_e2e_105.log`",
+          "note": "2 passed"
+        },
+        {
+          "name": "旧产物逐字节不变",
+          "status": "unknown",
+          "evidence": "无旧产物 sha256 基线对拍产物",
+          "note": "仅有行为证据（旧 16 路径加载/STEER 通过），checklist 亦标『当前不可判定』"
+        }
+      ]
+    },
+    {
+      "ac": "AC-3",
+      "title": "故事生成与泄漏检查",
+      "method": "统计 stories/*.jsonl + 元数据抽查 + 泄漏报告",
+      "status": "fail",
+      "summary": "106 词覆盖且每词 ≥5 篇：实际覆盖 12/106 词",
+      "criteria": [
+        {
+          "name": "故事总数 ≥530（快照）",
+          "status": "unknown",
+          "evidence": "`build/motivation_v2/emotion171/stories/*.jsonl`",
+          "note": "快照 552 篇（12 词）；生成任务进行中（t2b daemon 日志 10 分钟内更新），计数为动态快照"
+        },
+        {
+          "name": "106 词覆盖且每词 ≥5 篇",
+          "status": "fail",
+          "evidence": "`build/motivation_v2/emotion171/stories/*.jsonl`",
+          "note": "实际覆盖 12/106 词"
+        },
+        {
+          "name": "元数据字段齐全",
+          "status": "pass",
+          "evidence": "`build/motivation_v2/emotion171/stories/*.jsonl` 首条",
+          "note": "12 词抽查，字段 word,story_id,topic,model_revision,prompt_version,length,seed"
+        },
+        {
+          "name": "泄漏报告完整",
+          "status": "pass",
+          "evidence": "`data/reports/motivation_v2/leak_check_480.json`",
+          "note": "stories=480 leaks=2 rate=0.0042，逐篇 leak 标记=有"
+        },
+        {
+          "name": "泄漏报告覆盖当前故事集",
+          "status": "unknown",
+          "evidence": "`data/reports/motivation_v2/leak_check_480.json` vs `build/motivation_v2/emotion171/stories`",
+          "note": "报告 480 篇 / 快照 552 篇（存在未扫描的新增篇目）"
+        },
+        {
+          "name": "同 seed 重跑可复现",
+          "status": "unknown",
+          "evidence": "无故事级重跑对比产物（t3_verify_repeat.log 只覆盖方向复算）",
+          "note": "未做同 seed 故事集合对拍"
+        }
+      ]
+    },
+    {
+      "ac": "AC-4",
+      "title": "残差提取正确（形状/单位化/复算）",
+      "method": "npz 形状范数 NaN + 复算 cosine 报告 + 覆盖度",
+      "status": "fail",
+      "summary": "106/106 方向覆盖：实际仅 12/106 词已提取",
+      "criteria": [
+        {
+          "name": "npz 可读",
+          "status": "pass",
+          "evidence": "`data/generated/emotion171/directions_12.npz`",
+          "note": ""
+        },
+        {
+          "name": "[2048] float32",
+          "status": "pass",
+          "evidence": "`data/generated/emotion171/directions_12.npz`:directions",
+          "note": "shape=(12, 2048) dtype=float32"
+        },
+        {
+          "name": "‖v‖₂=1 且无 NaN/Inf",
+          "status": "pass",
+          "evidence": "`data/generated/emotion171/directions_12.npz`:directions",
+          "note": "norm∈[1.000000,1.000000]，finite=True"
+        },
+        {
+          "name": "layer=20 / token_start=50",
+          "status": "pass",
+          "evidence": "`data/generated/emotion171/directions_12.npz`:layer/token_start",
+          "note": "layer=20 token_start=50"
+        },
+        {
+          "name": "106/106 方向覆盖",
+          "status": "fail",
+          "evidence": "`data/generated/emotion171/directions_12.npz`",
+          "note": "实际仅 12/106 词已提取"
+        },
+        {
+          "name": "重复提取 cosine ≥0.999",
+          "status": "pass",
+          "evidence": "`data/generated/emotion171/directions_12_verify.json`",
+          "note": "min_cosine=0.99946302 mean=0.99965601 n_words=12"
+        }
+      ]
+    },
+    {
+      "ac": "AC-5",
+      "title": "12 选 1 与几何（t4 故事级 + t3b token 级 + PCA）",
+      "method": "读验证/PCA 报告并标注是否 ≥0.60",
+      "status": "pass",
+      "summary": "5 项判据全部通过",
+      "criteria": [
+        {
+          "name": "t4 报告完整（逐类/混淆/样本/基线）",
+          "status": "pass",
+          "evidence": "`data/reports/motivation_v2/emotion171_validation_12.json`.rounds.centered_cos",
+          "note": "accuracy=0.4583 n_test=120 baseline=0.0833"
+        },
+        {
+          "name": "<0.60 如实报告",
+          "status": "pass",
+          "evidence": "`data/reports/motivation_v2/emotion171_validation_12.json`.rounds",
+          "note": "最佳 0.4583 < 0.60，各轮均带 meets_0_60 标记（未调参冒充）"
+        },
+        {
+          "name": "t3b 嵌套留出报告",
+          "status": "pass",
+          "evidence": "`data/reports/motivation_v2/t3b_token_level.json`.nested_selection",
+          "note": "nested_accuracy=0.4313（≥0.60：否）"
+        },
+        {
+          "name": "PCA 前两主成分 vs valence/arousal",
+          "status": "pass",
+          "evidence": "`data/reports/motivation_v2/emotion171_pca_geometry.json`.pca.correlations",
+          "note": "PC2×valence=-0.719 PC2×arousal=0.7301"
+        },
+        {
+          "name": "准确率是否 ≥0.60（信息项）",
+          "status": "pass",
+          "evidence": "`data/reports/motivation_v2/emotion171_validation_12.json` / `data/reports/motivation_v2/t3b_token_level.json`",
+          "note": "t4 最佳准确率 0.4583（<0.60）；t3b token 级嵌套 0.4313（<0.60）；AC-5 只要求如实报告，不以 0.60 作为本项通过门槛"
+        }
+      ]
+    },
+    {
+      "ac": "AC-6",
+      "title": "106 方向注入可用（真机链路）",
+      "method": "读 t7_injection_12.json 的 ack / units / 归零 + A10 证据",
+      "status": "unknown",
+      "summary": "A10 通过：A10 未执行（文档明示『未跑 A10』），AC-6 完整判据未满足",
+      "criteria": [
+        {
+          "name": "t7 报告可读",
+          "status": "pass",
+          "evidence": "`data/reports/motivation_v2/t7_injection_12.json`",
+          "note": ""
+        },
+        {
+          "name": "至少 3 方向 units>0 且 STEER_OK",
+          "status": "pass",
+          "evidence": "`data/reports/motivation_v2/t7_injection_12.json`.rounds",
+          "note": "ack 数=10，注入方向=['calm', 'happy', 'sad']，units={'happy': 1, 'sad': 1, 'calm': 1}"
+        },
+        {
+          "name": "归零后不注入",
+          "status": "pass",
+          "evidence": "`data/reports/motivation_v2/t7_injection_12.json`.rounds[zero_steer/after_zero_*]",
+          "note": "zero units=0，随后 2 轮无 steer_ack/audit=True"
+        },
+        {
+          "name": "A10 通过",
+          "status": "unknown",
+          "evidence": "`data/reports/motivation_v2/t7_injection_12.md`",
+          "note": "A10 未执行（文档明示『未跑 A10』），AC-6 完整判据未满足"
+        }
+      ]
+    },
+    {
+      "ac": "AC-7",
+      "title": "动力学模型确定性",
+      "method": "subprocess 运行 CX-O tests/test_affect_dynamics.py",
+      "status": "pass",
+      "summary": "1 项判据全部通过",
+      "criteria": [
+        {
+          "name": "动力学测试",
+          "status": "pass",
+          "evidence": "`C:\\Python314\\python.exe -m pytest tests/test_affect_dynamics.py -q --no-header -p no:cacheprovider`（cwd=C:\\CX-O\\CX-O-SERVER，1.81s）",
+          "note": "63 passed / 0 skipped（1.81s）"
+        }
+      ]
+    },
+    {
+      "ac": "AC-8",
+      "title": "动力学可自定义（热加载/版本/非法配置）",
+      "method": "subprocess 运行 CX-O tests/test_affect_config_loader.py",
+      "status": "pass",
+      "summary": "1 项判据全部通过",
+      "criteria": [
+        {
+          "name": "配置加载测试",
+          "status": "pass",
+          "evidence": "`C:\\Python314\\python.exe -m pytest tests/test_affect_config_loader.py -q --no-header -p no:cacheprovider`（cwd=C:\\CX-O\\CX-O-SERVER，3.33s）",
+          "note": "68 passed / 0 skipped（3.33s）"
+        }
+      ]
+    },
+    {
+      "ac": "AC-9",
+      "title": "动机派生情绪（三组对照 + 说话者区分）",
+      "method": "subprocess 运行 CX-S tests/test_affect_decision.py",
+      "status": "pass",
+      "summary": "2 项判据全部通过",
+      "criteria": [
+        {
+          "name": "情绪判定测试",
+          "status": "pass",
+          "evidence": "`C:\\Python314\\python.exe -m pytest tests/test_affect_decision.py -q --no-header -p no:cacheprovider`（cwd=C:\\CX-S，1.44s）",
+          "note": "18 passed / 0 skipped（1.44s）"
+        },
+        {
+          "name": "说话者区分用例存在",
+          "status": "pass",
+          "evidence": "`tests/test_affect_decision.py`",
+          "note": "存在 speaker/copied_user_emotion 断言"
+        }
+      ]
+    },
+    {
+      "ac": "AC-10",
+      "title": "未标定方向不得注入",
+      "method": "subprocess 运行 CX-S tests/test_emotion171_registry.py",
+      "status": "pass",
+      "summary": "2 项判据全部通过",
+      "criteria": [
+        {
+          "name": "注册/预检反向测试",
+          "status": "pass",
+          "evidence": "`C:\\Python314\\python.exe -m pytest tests/test_emotion171_registry.py -q --no-header -p no:cacheprovider`（cwd=C:\\CX-S，1.96s）",
+          "note": "12 passed / 0 skipped（1.96s）"
+        },
+        {
+          "name": "未标定拒绝用例存在",
+          "status": "pass",
+          "evidence": "`tests/test_emotion171_registry.py`",
+          "note": "test_uncalibrated_candidates_are_rejected 存在"
+        }
+      ]
+    },
+    {
+      "ac": "AC-11",
+      "title": "Qwen4 协议文档完整（6 要点 + 标明不实现）",
+      "method": "文本检索协议文档",
+      "status": "pass",
+      "summary": "8 项判据全部通过",
+      "criteria": [
+        {
+          "name": "文档存在",
+          "status": "pass",
+          "evidence": "`.trae/specs/expand-emotion-directions-171/qwen4_injection_protocol.md`",
+          "note": ""
+        },
+        {
+          "name": "要点：挂点",
+          "status": "pass",
+          "evidence": "`.trae/specs/expand-emotion-directions-171/qwen4_injection_protocol.md`",
+          "note": "已覆盖"
+        },
+        {
+          "name": "要点：会话级向量",
+          "status": "pass",
+          "evidence": "`.trae/specs/expand-emotion-directions-171/qwen4_injection_protocol.md`",
+          "note": "已覆盖"
+        },
+        {
+          "name": "要点：cache_salt",
+          "status": "pass",
+          "evidence": "`.trae/specs/expand-emotion-directions-171/qwen4_injection_protocol.md`",
+          "note": "已覆盖"
+        },
+        {
+          "name": "要点：gate=0",
+          "status": "pass",
+          "evidence": "`.trae/specs/expand-emotion-directions-171/qwen4_injection_protocol.md`",
+          "note": "已覆盖"
+        },
+        {
+          "name": "要点：slot reset",
+          "status": "pass",
+          "evidence": "`.trae/specs/expand-emotion-directions-171/qwen4_injection_protocol.md`",
+          "note": "已覆盖"
+        },
+        {
+          "name": "要点：共用/不共用清单",
+          "status": "pass",
+          "evidence": "`.trae/specs/expand-emotion-directions-171/qwen4_injection_protocol.md`",
+          "note": "已覆盖"
+        },
+        {
+          "name": "标明本轮不实现",
+          "status": "pass",
+          "evidence": "`.trae/specs/expand-emotion-directions-171/qwen4_injection_protocol.md`",
+          "note": "存在硬声明『本轮不实现』"
+        }
+      ]
+    },
+    {
+      "ac": "AC-12",
+      "title": "证据真实性 rubric（人工 1–5 评分）",
+      "method": "人工评分占位",
+      "status": "unknown",
+      "summary": "rubric 人工评分：待评分：脚本不代替人工按 1–5 打分（阈值 ≥4）",
+      "criteria": [
+        {
+          "name": "rubric 人工评分",
+          "status": "unknown",
+          "evidence": "`data/reports/motivation_v2/emotion171_validation_12.json` / `data/reports/motivation_v2/emotion171_pca_geometry.json` / `data/reports/motivation_v2/t3b_token_level.json`",
+          "note": "待评分：脚本不代替人工按 1–5 打分（阈值 ≥4）"
+        }
+      ]
+    },
+    {
+      "ac": "AC-13",
+      "title": "注入强度旋钮（五档/归零/shadow/限额）",
+      "method": "subprocess 运行 CX-S tests/test_affect_knob.py",
+      "status": "pass",
+      "summary": "2 项判据全部通过",
+      "criteria": [
+        {
+          "name": "旋钮测试",
+          "status": "pass",
+          "evidence": "`C:\\Python314\\python.exe -m pytest tests/test_affect_knob.py -q --no-header -p no:cacheprovider`（cwd=C:\\CX-S，2.19s）",
+          "note": "23 passed / 0 skipped（2.19s）"
+        },
+        {
+          "name": "关键场景用例齐备",
+          "status": "pass",
+          "evidence": "`tests/test_affect_knob.py`",
+          "note": "命中 4/4：test_five_levels_follow_power_law, test_zeroed_forces_zero_immediately, test_shadow_keeps_c_but_never_injects, test_rate_limit_rejects_fast_rise"
+        }
+      ]
+    },
+    {
+      "ac": "AC-14",
+      "title": "非线性与回退",
+      "method": "subprocess 运行 CX-O dynamics 非线性/预设用例",
+      "status": "pass",
+      "summary": "1 项判据全部通过",
+      "criteria": [
+        {
+          "name": "非线性/回退用例",
+          "status": "pass",
+          "evidence": "`C:\\Python314\\python.exe -m pytest tests/test_affect_dynamics.py -q --no-header -p no:cacheprovider -k preset or logistic or tanh or nonlinear or linear`（cwd=C:\\CX-O\\CX-O-SERVER，1.56s）",
+          "note": "11 passed / 0 skipped（1.56s）"
+        }
+      ]
+    },
+    {
+      "ac": "AC-15",
+      "title": "判定与推理归 CX-S（静态归属检查）",
+      "method": "CX-O 无判定模型 import + CX-S 路由存在 + 客户端指向",
+      "status": "pass",
+      "summary": "4 项判据全部通过",
+      "criteria": [
+        {
+          "name": "CX-O 不加载判定模型",
+          "status": "pass",
+          "evidence": "`C:\\CX-O\\CX-O-SERVER\\server\\autonomy\\core\\affect`",
+          "note": "未发现 torch/transformers/本地判定模块 import"
+        },
+        {
+          "name": "CX-S 判定路由存在",
+          "status": "pass",
+          "evidence": "`cx_serve/app.py`",
+          "note": "POST /v1/affect/decision"
+        },
+        {
+          "name": "CX-O 经端点调用判定",
+          "status": "pass",
+          "evidence": "`C:\\CX-O\\CX-O-SERVER\\server\\autonomy\\core\\affect\\knob.py`",
+          "note": "DECISION_ENDPOINT 指向 CX-S"
+        },
+        {
+          "name": "trace_id/config_version 承载",
+          "status": "pass",
+          "evidence": "`cx_serve/decision_runtime.py`",
+          "note": "存在 trace_id/config_version 字段"
+        }
+      ]
+    },
+    {
+      "ac": "AC-16",
+      "title": "Dream 章节拐点注入",
+      "method": "subprocess 运行 CX-O tests/test_affect_dream_chapters.py",
+      "status": "pass",
+      "summary": "1 项判据全部通过",
+      "criteria": [
+        {
+          "name": "Dream 章节测试",
+          "status": "pass",
+          "evidence": "`C:\\Python314\\python.exe -m pytest tests/test_affect_dream_chapters.py -q --no-header -p no:cacheprovider`（cwd=C:\\CX-O\\CX-O-SERVER，2.0s）",
+          "note": "20 passed / 0 skipped（2.0s）"
+        }
+      ]
+    },
+    {
+      "ac": "AC-17",
+      "title": "禁止注入清单",
+      "method": "subprocess 运行 CX-O tests/test_affect_exclusions.py + 静态清单核对",
+      "status": "pass",
+      "summary": "2 项判据全部通过",
+      "criteria": [
+        {
+          "name": "零注入测试",
+          "status": "pass",
+          "evidence": "`C:\\Python314\\python.exe -m pytest tests/test_affect_exclusions.py -q --no-header -p no:cacheprovider`（cwd=C:\\CX-O\\CX-O-SERVER，4.23s）",
+          "note": "34 passed / 0 skipped（4.23s）"
+        },
+        {
+          "name": "清单覆盖 + injection_excluded 审计",
+          "status": "pass",
+          "evidence": "`C:\\CX-O\\CX-O-SERVER\\tests\\test_affect_exclusions.py` / `C:\\CX-O\\CX-O-SERVER\\server\\core\\llm\\client.py`",
+          "note": "清单 7 项，injection_excluded=有"
+        }
+      ]
+    }
+  ],
+  "failed": [
+    "AC-3",
+    "AC-4"
+  ],
+  "unknown": [
+    "AC-2",
+    "AC-6",
+    "AC-12"
+  ],
+  "elapsed_s": 43.38
+}

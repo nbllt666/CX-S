@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cx-steer"
+version = "0.1.0"
+description = "CX-S 低延迟动机注入（qwen3.6/qwen4 35B-A3B 适配）CPU 契约层与 CUDA 内核"
+requires-python = ">=3.11"
+dependencies = [
+  "numpy>=2.0",
+  "scipy>=1.11",
+  "fastapi>=0.110",
+  "uvicorn>=0.29",
+  "pydantic>=2.6",
+  "PyYAML>=6.0",
+  "transformers>=4.45",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "httpx>=0.27"]
+
+[project.scripts]
+cx-steer-replay = "cx_steer.replay:main"
+
+[tool.setuptools]
+packages = ["cx_steer", "cx_calib", "cx_calib.routers"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

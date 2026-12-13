@@ -1,0 +1,72 @@
+{
+  "checked_at": "2026-12-05",
+  "local_vllm": {
+    "installed": true,
+    "version": "0.34.0",
+    "where": "WSL Ubuntu-24.04 /opt/vv（python3.12 venv；torch 2.14.0 + cu13 wheels）",
+    "install_note": "首次 pip 在解析阶段卡住（10s 内 read_bytes 零增长），加 --timeout/--retries 重试后完成；venv 9.3GB",
+    "history": {
+      "note": "2026-12-05 15:3x 首次冒烟（阻塞点：flashinfer JIT + WSL 崩溃）；该阻塞已于 17:13 的 parity_run 复测通过",
+      "smoke": {
+        "started": true,
+        "detail": "APIServer 0.34.0 正常启动、dummy 权重加载 1.12GiB、FLASH_ATTN 后端选中；卡在 flashinfer 0.7.3 的 JIT 编译（cached_ops/sampling 的 ninja 构建 exit 1），随后 WSL 服务崩溃（Wsl/Service/E_UNEXPECTED），未完成 /v1/chat/completions 冒烟",
+        "workaround_tried": "VLLM_USE_FLASHINFER_SAMPLER=0 + --enforce-eager（17:13 复测成功，见 parity_run）"
+      }
+    }
+  },
+  "arch_registry_0_34_0": {
+    "qwen3_5_moe": [
+      "Qwen3_5MoeForCausalLM",
+      "Qwen3_5MoeForConditionalGeneration",
+      "Qwen3_5MoeMTP"
+    ],
+    "qwen3_5": [
+      "Qwen3_5ForCausalLM",
+      "Qwen3_5ForConditionalGeneration",
+      "Qwen3_5MTP"
+    ],
+    "qwen4_exp": [
+      "Qwen4ExpForCausalLM",
+      "Qwen4ExpForConditionalGeneration",
+      "Qwen4ExpMTP"
+    ],
+    "source": "安装后 ModelRegistry.get_supported_archs()（426 个架构）+ tag v0.34.0 的 registry.py"
+  },
+  "upstream": {
+    "qwen4_35b_a3b": {
+      "arch": "qwen4_moe（HF 侧 Qwen4ExpForCausalLM 家族）",
+      "evidence": "vLLM 官方博客 2026-12-04《Qwen4-35B-A3B on vLLM: Day-0 Support》；registry 有 Qwen4Exp* 三型",
+      "status": "supported"
+    },
+    "qwen3_6_35b_a3b": {
+      "arch": "qwen3_5_moe（GGUF 侧 qwen35moe）",
+      "evidence": "安装后的 vLLM 0.34.0 注册表含 Qwen3_5MoeForCausalLM / Qwen3_5MoeMTP",
+      "status": "supported_by_registry"
+    }
+  },
+  "steering": {
+    "vllm_native_steer": false,
+    "note": "vLLM 无残差流注入的稳定公开接口；真注入只在 Strata 后端交付，vLLM 后端 steer() 抛 SteerUnsupported → 服务降级恒等"
+  },
+  "gate": "PASS_ARCH_PARITY（dummy 权重，接口级）；真实权重与残差注入仅 Strata",
+  "fallback": "strata",
+  "parity_run": {
+    "checked_at": "2026-12-05 17:13 (Asia/Shanghai)",
+    "command": "VLLM_USE_FLASHINFER_SAMPLER=0 /opt/vv/bin/vllm serve /opt/vllm_model/qwen36 --load-format dummy --enforce-eager --max-model-len 1024 --gpu-memory-utilization 0.12 --port 8000 --dtype bfloat16 --served-model-name qwen3.6:35a3b",
+    "model_dir": "/opt/vllm_model/qwen36（tokenizer 来自 data/models/tokenizer_qwen36；config 为 qwen3_5_moe_text 小尺寸 dummy：2 层 / hidden 256 / 8 专家）",
+    "engine_log": "data/reports/vllm_serve.log",
+    "evidence": {
+      "model_load": "0.24 GiB in 2.20 s（dummy 权重）",
+      "flashinfer": "FlashInfer top-p/top-k sampling disabled via VLLM_USE_FLASHINFER_SAMPLER=0",
+      "gdn_warmup": "Warming up Qwen GDN Triton kernels for model_type=qwen3_5_moe_text（17:12:45 → 17:13:18）",
+      "kv_cache": "1.46 GiB（block 128，LBNHC 布局）",
+      "v1_models": "200，id=qwen3.6:35a3b，max_model_len=1024",
+      "chat_completions": "200，completion_tokens=8，finish_reason=length，system_fingerprint=vllm-0.34.0-ca90ac23"
+    },
+    "blockers_cleared": [
+      "flashinfer 0.7.3 的 JIT（cached_ops/sampling）→ VLLM_USE_FLASHINFER_SAMPLER=0 绕过，未再触发 WSL 崩溃",
+      "model_type=qwen3_5_moe（多模态 wrapper）会退回 32B 默认配置 → 20GiB 卡 OOM；改用 qwen3_5_moe_text（text_config）后正常装载"
+    ],
+    "scope": "架构/接口 parity：验证 vLLM 0.34.0 能装载本架构并对外提供 OpenAI 兼容端点；dummy 权重不含真实能力，真实推理与残差注入仍由 Strata 交付"
+  }
+}

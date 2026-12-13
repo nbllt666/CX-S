@@ -1,0 +1,292 @@
+{
+  "artifact": "pointer_train_result",
+  "tag": "main",
+  "generated_at_local": "2026-12-12T20:14:33+0800",
+  "inputs": {
+    "npz": "build\\motivation_v2\\pointer_cache\\hidden_states.npz",
+    "rows_total": 57,
+    "rows_used": 57,
+    "opts_source": "embed",
+    "hidden_size": 2048,
+    "backbone_trained": false
+  },
+  "split": {
+    "mode": "group(question|scene) inherited from dataset",
+    "train_groups": 17,
+    "holdout_groups": 7,
+    "overlap": []
+  },
+  "hyperparams": {
+    "dp": 256,
+    "epochs": 300,
+    "lr": 0.002,
+    "weight_decay": 0.01,
+    "seed": 20261212,
+    "optimizer": "AdamW"
+  },
+  "heads": {
+    "choice": {
+      "status": "trained",
+      "K": 4,
+      "params": 1049088,
+      "param_bytes_fp32": 4196352,
+      "train_rows": 13,
+      "holdout_rows": 8,
+      "train_loss_curve": [
+        {
+          "epoch": 0,
+          "train_loss": 1.386901
+        },
+        {
+          "epoch": 25,
+          "train_loss": 0.052756
+        },
+        {
+          "epoch": 50,
+          "train_loss": 0.000537
+        },
+        {
+          "epoch": 75,
+          "train_loss": 0.000141
+        },
+        {
+          "epoch": 100,
+          "train_loss": 0.000106
+        },
+        {
+          "epoch": 125,
+          "train_loss": 9e-05
+        },
+        {
+          "epoch": 150,
+          "train_loss": 7.8e-05
+        },
+        {
+          "epoch": 175,
+          "train_loss": 6.8e-05
+        },
+        {
+          "epoch": 200,
+          "train_loss": 6e-05
+        },
+        {
+          "epoch": 225,
+          "train_loss": 5.3e-05
+        },
+        {
+          "epoch": 250,
+          "train_loss": 4.7e-05
+        },
+        {
+          "epoch": 275,
+          "train_loss": 4.2e-05
+        },
+        {
+          "epoch": 299,
+          "train_loss": 3.8e-05
+        }
+      ],
+      "train_loss_final": 3.8e-05,
+      "train_accuracy": 1.0,
+      "train_chance_level": 0.25,
+      "train_label_histogram": [
+        4,
+        5,
+        2,
+        2
+      ],
+      "holdout_accuracy": 0.25,
+      "holdout_nll": 9.3695,
+      "holdout_label_histogram": [
+        1,
+        2,
+        3,
+        2
+      ],
+      "holdout_pred_histogram": [
+        1,
+        4,
+        0,
+        3
+      ]
+    },
+    "noul": {
+      "status": "trained",
+      "K": 2,
+      "params": 1049088,
+      "param_bytes_fp32": 4196352,
+      "train_rows": 9,
+      "holdout_rows": 6,
+      "train_loss_curve": [
+        {
+          "epoch": 0,
+          "train_loss": 0.693814
+        },
+        {
+          "epoch": 25,
+          "train_loss": 0.000513
+        },
+        {
+          "epoch": 50,
+          "train_loss": 9.8e-05
+        },
+        {
+          "epoch": 75,
+          "train_loss": 1.2e-05
+        },
+        {
+          "epoch": 100,
+          "train_loss": 8e-06
+        },
+        {
+          "epoch": 125,
+          "train_loss": 7e-06
+        },
+        {
+          "epoch": 150,
+          "train_loss": 6e-06
+        },
+        {
+          "epoch": 175,
+          "train_loss": 6e-06
+        },
+        {
+          "epoch": 200,
+          "train_loss": 5e-06
+        },
+        {
+          "epoch": 225,
+          "train_loss": 5e-06
+        },
+        {
+          "epoch": 250,
+          "train_loss": 4e-06
+        },
+        {
+          "epoch": 275,
+          "train_loss": 4e-06
+        },
+        {
+          "epoch": 299,
+          "train_loss": 4e-06
+        }
+      ],
+      "train_loss_final": 4e-06,
+      "train_accuracy": 1.0,
+      "train_chance_level": 0.5,
+      "train_label_histogram": [
+        5,
+        4
+      ],
+      "holdout_accuracy": 1.0,
+      "holdout_nll": 0.0022,
+      "holdout_label_histogram": [
+        2,
+        4
+      ],
+      "holdout_pred_histogram": [
+        2,
+        4
+      ]
+    },
+    "score": {
+      "status": "trained",
+      "K": 5,
+      "params": 525829,
+      "param_bytes_fp32": 2103316,
+      "train_rows": 14,
+      "holdout_rows": 7,
+      "train_loss_curve": [
+        {
+          "epoch": 0,
+          "train_loss": 1.534159
+        },
+        {
+          "epoch": 25,
+          "train_loss": 0.012553
+        },
+        {
+          "epoch": 50,
+          "train_loss": 0.020244
+        },
+        {
+          "epoch": 75,
+          "train_loss": 0.000587
+        },
+        {
+          "epoch": 100,
+          "train_loss": 0.000512
+        },
+        {
+          "epoch": 125,
+          "train_loss": 0.000634
+        },
+        {
+          "epoch": 150,
+          "train_loss": 0.000753
+        },
+        {
+          "epoch": 175,
+          "train_loss": 0.000442
+        },
+        {
+          "epoch": 200,
+          "train_loss": 0.003384
+        },
+        {
+          "epoch": 225,
+          "train_loss": 0.000112
+        },
+        {
+          "epoch": 250,
+          "train_loss": 0.000155
+        },
+        {
+          "epoch": 275,
+          "train_loss": 0.000268
+        },
+        {
+          "epoch": 299,
+          "train_loss": 0.000149
+        }
+      ],
+      "train_loss_final": 0.000149,
+      "train_accuracy": 1.0,
+      "train_chance_level": 0.2,
+      "train_label_histogram": [
+        3,
+        3,
+        3,
+        3,
+        2
+      ],
+      "holdout_accuracy": 0.4286,
+      "holdout_nll": 1.6388,
+      "holdout_label_histogram": [
+        1,
+        1,
+        2,
+        2,
+        1
+      ],
+      "holdout_pred_histogram": [
+        0,
+        4,
+        2,
+        1,
+        0
+      ],
+      "holdout_expected_mae": 0.51
+    }
+  },
+  "claim": {
+    "generalization_claim": false,
+    "statement": "标签来自构造（cue 表 / T10a 合成场景参数），训练在冻结 BF16 主干导出的隐藏态上只发生一次；下面任何准确率只描述这份合成数据，不代表真实提示词或真实照片上的泛化。"
+  },
+  "total_params": 2624005,
+  "param_budget_note": "单个 pointer 头 1.05M 与 T1 探针（JevAny PointerHead d=2048,dp=256）一致；三头合计见 total_params。",
+  "weights": {
+    "path": "build\\motivation_v2\\pointer_cache\\heads.pt",
+    "sha256_note": "torch.save state_dict, fp32"
+  }
+}

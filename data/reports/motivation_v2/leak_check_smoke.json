@@ -1,0 +1,110 @@
+{
+  "generated_at": "2026-12-13T03:25:52+00:00",
+  "input": "stories",
+  "synonyms": "C:\\CX-S\\build\\motivation_v2\\emotion171\\leak_synonyms.json",
+  "totals": {
+    "stories": 24,
+    "leaks": 0,
+    "leak_rate": 0.0,
+    "format_issues": 0
+  },
+  "per_word": {
+    "afraid": {
+      "label": "害怕",
+      "n": 2,
+      "leaks": 0,
+      "terms": {},
+      "format_issues": 0,
+      "leak_rate": 0.0
+    },
+    "angry": {
+      "label": "愤怒",
+      "n": 2,
+      "leaks": 0,
+      "terms": {},
+      "format_issues": 0,
+      "leak_rate": 0.0
+    },
+    "calm": {
+      "label": "平静",
+      "n": 2,
+      "leaks": 0,
+      "terms": {},
+      "format_issues": 0,
+      "leak_rate": 0.0
+    },
+    "exhausted": {
+      "label": "疲惫",
+      "n": 2,
+      "leaks": 0,
+      "terms": {},
+      "format_issues": 0,
+      "leak_rate": 0.0
+    },
+    "happy": {
+      "label": "开心",
+      "n": 2,
+      "leaks": 0,
+      "terms": {},
+      "format_issues": 0,
+      "leak_rate": 0.0
+    },
+    "hopeful": {
+      "label": "希望",
+      "n": 2,
+      "leaks": 0,
+      "terms": {},
+      "format_issues": 0,
+      "leak_rate": 0.0
+    },
+    "jealous": {
+      "label": "嫉妒",
+      "n": 2,
+      "leaks": 0,
+      "terms": {},
+      "format_issues": 0,
+      "leak_rate": 0.0
+    },
+    "love": {
+      "label": "爱",
+      "n": 2,
+      "leaks": 0,
+      "terms": {},
+      "format_issues": 0,
+      "leak_rate": 0.0
+    },
+    "nostalgic": {
+      "label": "怀念",
+      "n": 2,
+      "leaks": 0,
+      "terms": {},
+      "format_issues": 0,
+      "leak_rate": 0.0
+    },
+    "proud": {
+      "label": "骄傲",
+      "n": 2,
+      "leaks": 0,
+      "terms": {},
+      "format_issues": 0,
+      "leak_rate": 0.0
+    },
+    "regret": {
+      "label": "后悔",
+      "n": 2,
+      "leaks": 0,
+      "terms": {},
+      "format_issues": 0,
+      "leak_rate": 0.0
+    },
+    "sad": {
+      "label": "难过",
+      "n": 2,
+      "leaks": 0,
+      "terms": {},
+      "format_issues": 0,
+      "leak_rate": 0.0
+    }
+  },
+  "samples": []
+}

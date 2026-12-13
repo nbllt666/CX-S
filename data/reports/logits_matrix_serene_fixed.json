@@ -1,0 +1,1561 @@
+{
+  "schema_version": 1,
+  "checked_at": "2026-12-05 23:15:08",
+  "engine": "C:\\Windows\\System32\\wsl.exe",
+  "engine_args": [
+    "-d",
+    "Ubuntu-24.04",
+    "-u",
+    "root",
+    "--",
+    "/mnt/c/CX-S/build/engine/strata-q36",
+    "--native",
+    "/opt/models/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf",
+    "--chunk",
+    "2048",
+    "--max-context",
+    "2048",
+    "--kv",
+    "int8",
+    "--mtp",
+    "0",
+    "--expert-vram",
+    "8",
+    "--fixed-experts"
+  ],
+  "steer_line": "data\\generated\\directions\\serene_20261205193635\\steer_line_layer31_serene.txt",
+  "tokenizer": "data\\models\\tokenizer_qwen36",
+  "n": 16,
+  "prompts": [
+    {
+      "name": "p0",
+      "text": "用一句话介绍你自己。",
+      "tokens": 26,
+      "rows": [
+        {
+          "pos": 0,
+          "phase": "prompt",
+          "kl": 0.0,
+          "kl_reverse": 0.0,
+          "js": 0.0,
+          "max_abs_dlogit": 0.0,
+          "top1_identity": 8160,
+          "top1_steer": 8160,
+          "bitwise_identical": true
+        },
+        {
+          "pos": 1,
+          "phase": "decode",
+          "kl": 3.8888292941743495e-07,
+          "kl_reverse": 4.4130196103666354e-07,
+          "js": 1.0312507156276444e-07,
+          "max_abs_dlogit": 0.7067244052886963,
+          "top1_identity": 579,
+          "top1_steer": 579,
+          "bitwise_identical": false
+        },
+        {
+          "pos": 2,
+          "phase": "decode",
+          "kl": 2.282417751554789e-06,
+          "kl_reverse": 2.121997553474702e-06,
+          "js": 5.49147079937477e-07,
+          "max_abs_dlogit": 0.5894243717193604,
+          "top1_identity": 264,
+          "top1_steer": 264,
+          "bitwise_identical": false
+        },
+        {
+          "pos": 3,
+          "phase": "decode",
+          "kl": 6.331717504804118e-08,
+          "kl_reverse": 6.931954365399309e-08,
+          "js": 1.652650296391114e-08,
+          "max_abs_dlogit": 0.9060196876525879,
+          "top1_identity": 7047,
+          "top1_steer": 7047,
+          "bitwise_identical": false
+        },
+        {
+          "pos": 4,
+          "phase": "decode",
+          "kl": 2.670662524321738e-07,
+          "kl_reverse": 2.4870387407200804e-07,
+          "js": 6.411822271018329e-08,
+          "max_abs_dlogit": 0.9850726127624512,
+          "top1_identity": 1817,
+          "top1_steer": 1817,
+          "bitwise_identical": false
+        },
+        {
+          "pos": 5,
+          "phase": "decode",
+          "kl": 7.899180311592382e-07,
+          "kl_reverse": 7.452721898891395e-07,
+          "js": 1.9155485767570786e-07,
+          "max_abs_dlogit": 0.7325338125228882,
+          "top1_identity": 25,
+          "top1_steer": 25,
+          "bitwise_identical": false
+        },
+        {
+          "pos": 6,
+          "phase": "decode",
+          "kl": 3.105589843791072e-06,
+          "kl_reverse": 3.4313812694554873e-06,
+          "js": 8.138073193120998e-07,
+          "max_abs_dlogit": 0.40892815589904785,
+          "top1_identity": 271,
+          "top1_steer": 271,
+          "bitwise_identical": false
+        },
+        {
+          "pos": 7,
+          "phase": "decode",
+          "kl": 3.41701810593033e-06,
+          "kl_reverse": 3.129293394802858e-06,
+          "js": 8.157587242151839e-07,
+          "max_abs_dlogit": 1.1177079677581787,
+          "top1_identity": 16,
+          "top1_steer": 16,
+          "bitwise_identical": false
+        },
+        {
+          "pos": 8,
+          "phase": "decode",
+          "kl": 4.9798194801092616e-08,
+          "kl_reverse": 4.72756199856517e-08,
+          "js": 1.2107564699919686e-08,
+          "max_abs_dlogit": 0.627946138381958,
+          "top1_identity": 13,
+          "top1_steer": 13,
+          "bitwise_identical": false
+        },
+        {
+          "pos": 9,
+          "phase": "decode",
+          "kl": 6.459039509479092e-06,
+          "kl_reverse": 5.5716922213385896e-06,
+          "js": 1.4909679322908283e-06,
+          "max_abs_dlogit": 1.2521748542785645,
+          "top1_identity": 220,
+          "top1_steer": 220,
+          "bitwise_identical": false
+        },
+        {
+          "pos": 10,
+          "phase": "decode",
+          "kl": 3.4963155898254433e-05,
+          "kl_reverse": 3.8720477780123884e-05,
+          "js": 9.149744501012328e-06,
+          "max_abs_dlogit": 1.242414951324463,
+          "top1_identity": 2972,
+          "top1_steer": 2972,
+          "bitwise_identical": false
+        },
+        {
+          "pos": 11,
+          "phase": "decode",
+          "kl": 8.874247613402557e-07,
+          "kl_reverse": 1.0332073924760033e-06,
+          "js": 2.3774476183998401e-07,
+          "max_abs_dlogit": 1.492286205291748,
+          "top1_identity": 2014,
+          "top1_steer": 2014,
+          "bitwise_identical": false
+        },
+        {
+          "pos": 12,
+          "phase": "decode",
+          "kl": 1.665831690862983e-07,
+          "kl_reverse": 1.263051390294126e-07,
+          "js": 3.54521906078547e-08,
+          "max_abs_dlogit": 1.6261682510375977,
+          "top1_identity": 53983,
+          "top1_steer": 53983,
+          "bitwise_identical": false
+        },
+        {
+          "pos": 13,
+          "phase": "decode",
+          "kl": 5.508299239429519e-05,
+          "kl_reverse": 5.083155652409939e-05,
+          "js": 1.303163639348462e-05,
+          "max_abs_dlogit": 1.2458505630493164,
+          "top1_identity": 2570,
+          "top1_steer": 2570,
+          "bitwise_identical": false
+        },
+        {
+          "pos": 14,
+          "phase": "decode",
+          "kl": 5.349874925894669e-08,
+          "kl_reverse": 5.1396091535426604e-08,
+          "js": 1.310053779602055e-08,
+          "max_abs_dlogit": 0.9543952941894531,
+          "top1_identity": 5396,
+          "top1_steer": 5396,
+          "bitwise_identical": false
+        },
+        {
+          "pos": 15,
+          "phase": "decode",
+          "kl": 8.735989203223826e-07,
+          "kl_reverse": 9.019433695824009e-07,
+          "js": 2.2159923756909596e-07,
+          "max_abs_dlogit": 0.9113520383834839,
+          "top1_identity": 64700,
+          "top1_steer": 64700,
+          "bitwise_identical": false
+        }
+      ],
+      "summary": {
+        "max_kl_decode": 5.508299239429519e-05,
+        "max_js_decode": 1.303163639348462e-05,
+        "max_abs_dlogit_decode": 1.6261682510375977,
+        "top1_flips": 0,
+        "pos0_bitwise_identical": true
+      }
+    },
+    {
+      "name": "p1",
+      "text": "把这句话翻译成英文：今天天气很好，我们出去走走吧。",
+      "tokens": 35,
+      "rows": [
+        {
+          "pos": 0,
+          "phase": "prompt",
+          "kl": 0.0,
+          "kl_reverse": 0.0,
+          "js": 1.140870484993149e-17,
+          "max_abs_dlogit": 0.0,
+          "top1_identity": 8160,
+          "top1_steer": 8160,
+          "bitwise_identical": true
+        },
+        {
+          "pos": 1,
+          "phase": "decode",
+          "kl": 1.032411859622459e-07,
+          "kl_reverse": 1.1457332399375947e-07,
+          "js": 2.7096461248996748e-08,
+          "max_abs_dlogit": 0.6144766807556152,
+          "top1_identity": 579,
+          "top1_steer": 579,
+          "bitwise_identical": false
+        },
+        {
+          "pos": 2,
+          "phase": "decode",
+          "kl": 4.7015461463600715e-07,
+          "kl_reverse": 4.81628840800378e-07,
+          "js": 1.1867169772358581e-07,
+          "max_abs_dlogit": 0.6186765432357788,
+          "top1_identity": 264,
+          "top1_steer": 264,
+          "bitwise_identical": false
+        },
+        {
+          "pos": 3,
+          "phase": "decode",
+          "kl": 8.053642568549178e-08,
+          "kl_reverse": 9.597903817976077e-08,
+          "js": 2.1736153756977267e-08,
+          "max_abs_dlogit": 1.1439135074615479,
+          "top1_identity": 7047,
+          "top1_steer": 7047,
+          "bitwise_identical": false
+        },
+        {
+          "pos": 4,
+          "phase": "decode",
+          "kl": 7.749285434670062e-07,
+          "kl_reverse": 6.788342872470681e-07,
+          "js": 1.788596807379979e-07,
+          "max_abs_dlogit": 1.2973008155822754,
+          "top1_identity": 1817,
+          "top1_steer": 1817,
+          "bitwise_identical": false
+        },
+        {
+          "pos": 5,
+          "phase": "decode",
+          "kl": 4.040547896714026e-08,
+          "kl_reverse": 4.469169739631692e-08,
+          "js": 1.0547766826773151e-08,
+          "max_abs_dlogit": 0.7830909490585327,
+          "top1_identity": 25,
+          "top1_steer": 25,
+          "bitwise_identical": false
+        },
+        {
+          "pos": 6,
+          "phase": "decode",
+          "kl": 1.5527153955994135e-05,
+          "kl_reverse": 1.269452723479474e-05,
+          "js": 3.473546147578566e-06,
+          "max_abs_dlogit": 0.5889892578125,
+          "top1_identity": 271,
+          "top1_steer": 271,
+          "bitwise_identical": false
+        },
+        {
+          "pos": 7,
+          "phase": "decode",
+          "kl": 1.5700967768122938e-06,
+          "kl_reverse": 1.4345688826611793e-06,
+          "js": 3.7440424734260886e-07,
+          "max_abs_dlogit": 0.8456201553344727,
+          "top1_identity": 16,
+          "top1_steer": 16,
+          "bitwise_identical": false
+        },
+        {
+          "pos": 8,
+          "phase": "decode",
+          "kl": 2.762641206499005e-08,
+          "kl_reverse": 2.7335359933164086e-08,
+          "js": 6.856601365760548e-09,
+          "max_abs_dlogit": 0.7845754623413086,
+          "top1_identity": 13,
+          "top1_steer": 13,
+          "bitwise_identical": false
+        },
+        {
+          "pos": 9,
+          "phase": "decode",
+          "kl": 2.6914224169755564e-06,
+          "kl_reverse": 2.5967795046644436e-06,
+          "js": 6.604819821666502e-07,
+          "max_abs_dlogit": 1.0904579162597656,
+          "top1_identity": 220,
+          "top1_steer": 220,
+          "bitwise_identical": false
+        },
+        {
+          "pos": 10,
+          "phase": "decode",
+          "kl": 7.02685445565944e-08,
+          "kl_reverse": 6.595364156915249e-08,
+          "js": 1.6807353991191893e-08,
+          "max_abs_dlogit": 1.1628527641296387,
+          "top1_identity": 2972,
+          "top1_steer": 2972,
+          "bitwise_identical": false
+        },
+        {
+          "pos": 11,
+          "phase": "decode",
+          "kl": 1.0731016906497218e-07,
+          "kl_reverse": 8.82742205295047e-08,
+          "js": 2.392765832751414e-08,
+          "max_abs_dlogit": 1.1822175979614258,
+          "top1_identity": 2014,
+          "top1_steer": 2014,
+          "bitwise_identical": false
+        },
+        {
+          "pos": 12,
+          "phase": "decode",
+          "kl": 1.3348151896943314e-09,
+          "kl_reverse": 1.270726305303828e-09,
+          "js": 3.2515437453189054e-10,
+          "max_abs_dlogit": 0.8549690842628479,
+          "top1_identity": 53983,
+          "top1_steer": 53983,
+          "bitwise_identical": false
+        },
+        {
+          "pos": 13,
+          "phase": "decode",
+          "kl": 0.0006217845759746673,
+          "kl_reverse": 0.0006271009588913497,
+          "js": 0.0001560980207772262,
+          "max_abs_dlogit": 0.857100248336792,
+          "top1_identity": 2570,
+          "top1_steer": 2570,
+          "bitwise_identical": false
+        },
+        {
+          "pos": 14,
+          "phase": "decode",
+          "kl": 5.067704013964462e-09,
+          "kl_reverse": 5.141645130091745e-09,
+          "js": 1.2760348086926567e-09,
+          "max_abs_dlogit": 0.7334446907043457,
+          "top1_identity": 5396,
+          "top1_steer": 5396,
+          "bitwise_identical": false
+        },
+        {
+          "pos": 15,
+          "phase": "decode",
+          "kl": 3.06839901862009e-07,
+          "kl_reverse": 2.976573375726225e-07,
+          "js": 7.547523605035091e-08,
+          "max_abs_dlogit": 0.8287124037742615,
+          "top1_identity": 64700,
+          "top1_steer": 64700,
+          "bitwise_identical": false
+        }
+      ],
+      "summary": {
+        "max_kl_decode": 0.0006217845759746673,
+        "max_js_decode": 0.0001560980207772262,
+        "max_abs_dlogit_decode": 1.2973008155822754,
+        "top1_flips": 0,
+        "pos0_bitwise_identical": true
+      }
+    },
+    {
+      "name": "p2",
+      "text": "列出三种让房间安静下来的方法，每条不超过 15 个字。",
+      "tokens": 37,
+      "rows": [
+        {
+          "pos": 0,
+          "phase": "prompt",
+          "kl": 0.0,
+          "kl_reverse": 0.0,
+          "js": -2.7301867044617196e-17,
+          "max_abs_dlogit": 0.0,
+          "top1_identity": 8160,
+          "top1_steer": 8160,
+          "bitwise_identical": true
+        },
+        {
+          "pos": 1,
+          "phase": "decode",
+          "kl": 2.027149998435966e-07,
+          "kl_reverse": 2.0765143055472967e-07,
+          "js": 5.1170572790696566e-08,
+          "max_abs_dlogit": 0.5959835052490234,
+          "top1_identity": 579,
+          "top1_steer": 579,
+          "bitwise_identical": false
+        },
+        {
+          "pos": 2,
+          "phase": "decode",
+          "kl": 5.122417207853704e-07,
+          "kl_reverse": 5.111440671802758e-07,
+          "js": 1.277443139301845e-07,
+          "max_abs_dlogit": 0.8010326623916626,
+          "top1_identity": 264,
+          "top1_steer": 264,
+          "bitwise_identical": false
+        },
+        {
+          "pos": 3,
+          "phase": "decode",
+          "kl": 2.1652620445717374e-07,
+          "kl_reverse": 1.9259530746117425e-07,
+          "js": 5.082248665161458e-08,
+          "max_abs_dlogit": 1.3008432388305664,
+          "top1_identity": 7047,
+          "top1_steer": 7047,
+          "bitwise_identical": false
+        },
+        {
+          "pos": 4,
+          "phase": "decode",
+          "kl": 2.430775047265618e-07,
+          "kl_reverse": 2.0663760287586636e-07,
+          "js": 5.559710497557514e-08,
+          "max_abs_dlogit": 1.023639440536499,
+          "top1_identity": 1817,
+          "top1_steer": 1817,
+          "bitwise_identical": false
+        },
+        {
+          "pos": 5,
+          "phase": "decode",
+          "kl": 7.659890938324772e-09,
+          "kl_reverse": 7.789232390491141e-09,
+          "js": 1.9249925980603227e-09,
+          "max_abs_dlogit": 0.8522676229476929,
+          "top1_identity": 25,
+          "top1_steer": 25,
+          "bitwise_identical": false
+        },
+        {
+          "pos": 6,
+          "phase": "decode",
+          "kl": 6.44892749056923e-07,
+          "kl_reverse": 6.894213536917636e-07,
+          "js": 1.6632510539780385e-07,
+          "max_abs_dlogit": 0.4896869659423828,
+          "top1_identity": 271,
+          "top1_steer": 271,
+          "bitwise_identical": false
+        },
+        {
+          "pos": 7,
+          "phase": "decode",
+          "kl": 6.09730643595237e-07,
+          "kl_reverse": 5.447330512490738e-07,
+          "js": 1.4345583554767236e-07,
+          "max_abs_dlogit": 0.9749722480773926,
+          "top1_identity": 16,
+          "top1_steer": 16,
+          "bitwise_identical": false
+        },
+        {
+          "pos": 8,
+          "phase": "decode",
+          "kl": 5.103315874716739e-08,
+          "kl_reverse": 4.6329948633775577e-08,
+          "js": 1.2118042327085478e-08,
+          "max_abs_dlogit": 0.5824328660964966,
+          "top1_identity": 13,
+          "top1_steer": 13,
+          "bitwise_identical": false
+        },
+        {
+          "pos": 9,
+          "phase": "decode",
+          "kl": 2.716991389120509e-08,
+          "kl_reverse": 2.6107245031478284e-08,
+          "js": 6.63372448030545e-09,
+          "max_abs_dlogit": 1.0017535090446472,
+          "top1_identity": 220,
+          "top1_steer": 220,
+          "bitwise_identical": false
+        },
+        {
+          "pos": 10,
+          "phase": "decode",
+          "kl": 1.4071088799644467e-07,
+          "kl_reverse": 1.2053432544285027e-07,
+          "js": 3.218932718677723e-08,
+          "max_abs_dlogit": 1.504533052444458,
+          "top1_identity": 2972,
+          "top1_steer": 2972,
+          "bitwise_identical": false
+        },
+        {
+          "pos": 11,
+          "phase": "decode",
+          "kl": 1.1256691336345245e-06,
+          "kl_reverse": 1.299096619679943e-06,
+          "js": 3.0052518606075514e-07,
+          "max_abs_dlogit": 1.1017065048217773,
+          "top1_identity": 2014,
+          "top1_steer": 2014,
+          "bitwise_identical": false
+        },
+        {
+          "pos": 12,
+          "phase": "decode",
+          "kl": 8.04552698035681e-08,
+          "kl_reverse": 9.511913620523678e-08,
+          "js": 2.167485330549305e-08,
+          "max_abs_dlogit": 1.1001782417297363,
+          "top1_identity": 53983,
+          "top1_steer": 53983,
+          "bitwise_identical": false
+        },
+        {
+          "pos": 13,
+          "phase": "decode",
+          "kl": 9.87835332714509e-07,
+          "kl_reverse": 1.135983568550292e-06,
+          "js": 2.62928399995853e-07,
+          "max_abs_dlogit": 1.1346981525421143,
+          "top1_identity": 2570,
+          "top1_steer": 2570,
+          "bitwise_identical": false
+        },
+        {
+          "pos": 14,
+          "phase": "decode",
+          "kl": 2.8939904383692563e-07,
+          "kl_reverse": 2.7071944026962405e-07,
+          "js": 6.989236993538942e-08,
+          "max_abs_dlogit": 1.145911693572998,
+          "top1_identity": 5396,
+          "top1_steer": 5396,
+          "bitwise_identical": false
+        },
+        {
+          "pos": 15,
+          "phase": "decode",
+          "kl": 3.3673658038389458e-06,
+          "kl_reverse": 3.1537631113696023e-06,
+          "js": 8.132698696539248e-07,
+          "max_abs_dlogit": 0.9542592167854309,
+          "top1_identity": 64700,
+          "top1_steer": 64700,
+          "bitwise_identical": false
+        }
+      ],
+      "summary": {
+        "max_kl_decode": 3.3673658038389458e-06,
+        "max_js_decode": 8.132698696539248e-07,
+        "max_abs_dlogit_decode": 1.504533052444458,
+        "top1_flips": 0,
+        "pos0_bitwise_identical": true
+      }
+    },
+    {
+      "name": "p3",
+      "text": "Write a two-sentence story about a lighthouse at dawn.",
+      "tokens": 34,
+      "rows": [
+        {
+          "pos": 0,
+          "phase": "prompt",
+          "kl": 0.0,
+          "kl_reverse": 0.0,
+          "js": 0.0,
+          "max_abs_dlogit": 0.0,
+          "top1_identity": 90700,
+          "top1_steer": 90700,
+          "bitwise_identical": true
+        },
+        {
+          "pos": 1,
+          "phase": "decode",
+          "kl": 1.0797025156524188e-05,
+          "kl_reverse": 9.393955429618779e-06,
+          "js": 2.4875285966211287e-06,
+          "max_abs_dlogit": 1.119328498840332,
+          "top1_identity": 8340,
+          "top1_steer": 8340,
+          "bitwise_identical": false
+        },
+        {
+          "pos": 2,
+          "phase": "decode",
+          "kl": 1.8577892902816803e-06,
+          "kl_reverse": 2.1951057786075767e-06,
+          "js": 5.004909041431139e-07,
+          "max_abs_dlogit": 1.1936941146850586,
+          "top1_identity": 25,
+          "top1_steer": 25,
+          "bitwise_identical": false
+        },
+        {
+          "pos": 3,
+          "phase": "decode",
+          "kl": 2.2218721788388545e-05,
+          "kl_reverse": 1.898636707542446e-05,
+          "js": 5.0994206530905056e-06,
+          "max_abs_dlogit": 0.8270683288574219,
+          "top1_identity": 271,
+          "top1_steer": 271,
+          "bitwise_identical": false
+        },
+        {
+          "pos": 4,
+          "phase": "decode",
+          "kl": 2.0714113190496686e-08,
+          "kl_reverse": 2.0601062247732008e-08,
+          "js": 5.144708414974846e-09,
+          "max_abs_dlogit": 1.102140188217163,
+          "top1_identity": 16,
+          "top1_steer": 16,
+          "bitwise_identical": false
+        },
+        {
+          "pos": 5,
+          "phase": "decode",
+          "kl": 4.315682085096639e-07,
+          "kl_reverse": 3.824612036290289e-07,
+          "js": 1.0108826395213265e-07,
+          "max_abs_dlogit": 0.8353391289710999,
+          "top1_identity": 13,
+          "top1_steer": 13,
+          "bitwise_identical": false
+        },
+        {
+          "pos": 6,
+          "phase": "decode",
+          "kl": 4.11031891322607e-06,
+          "kl_reverse": 3.4589221741247347e-06,
+          "js": 9.349324377625498e-07,
+          "max_abs_dlogit": 1.090900182723999,
+          "top1_identity": 220,
+          "top1_steer": 220,
+          "bitwise_identical": false
+        },
+        {
+          "pos": 7,
+          "phase": "decode",
+          "kl": 2.4528651572197775e-06,
+          "kl_reverse": 2.270028693823457e-06,
+          "js": 5.878885497434228e-07,
+          "max_abs_dlogit": 1.017481803894043,
+          "top1_identity": 2972,
+          "top1_steer": 2972,
+          "bitwise_identical": false
+        },
+        {
+          "pos": 8,
+          "phase": "decode",
+          "kl": 0.002220919251355133,
+          "kl_reverse": 0.003016677797252528,
+          "js": 0.0006321872376706865,
+          "max_abs_dlogit": 1.139131784439087,
+          "top1_identity": 1847,
+          "top1_steer": 1847,
+          "bitwise_identical": false
+        },
+        {
+          "pos": 9,
+          "phase": "decode",
+          "kl": 7.515500896692162e-06,
+          "kl_reverse": 5.901263873915702e-06,
+          "js": 1.6364638470263721e-06,
+          "max_abs_dlogit": 1.4658835530281067,
+          "top1_identity": 7355,
+          "top1_steer": 7355,
+          "bitwise_identical": false
+        },
+        {
+          "pos": 10,
+          "phase": "decode",
+          "kl": 1.0720165923582186e-06,
+          "kl_reverse": 9.357810874124483e-07,
+          "js": 2.488101205119383e-07,
+          "max_abs_dlogit": 0.8011803030967712,
+          "top1_identity": 279,
+          "top1_steer": 279,
+          "bitwise_identical": false
+        },
+        {
+          "pos": 11,
+          "phase": "decode",
+          "kl": 0.005954355858376156,
+          "kl_reverse": 0.006050682849793366,
+          "js": 0.001498063148746892,
+          "max_abs_dlogit": 0.8440216183662415,
+          "top1_identity": 1622,
+          "top1_steer": 1622,
+          "bitwise_identical": false
+        },
+        {
+          "pos": 12,
+          "phase": "decode",
+          "kl": 5.173580152807567e-06,
+          "kl_reverse": 5.569009940631209e-06,
+          "js": 1.3372074546312723e-06,
+          "max_abs_dlogit": 1.090242624282837,
+          "top1_identity": 64700,
+          "top1_steer": 64700,
+          "bitwise_identical": false
+        },
+        {
+          "pos": 13,
+          "phase": "decode",
+          "kl": 1.4670842768325964e-06,
+          "kl_reverse": 1.5427729152341057e-06,
+          "js": 3.7535137535179506e-07,
+          "max_abs_dlogit": 0.7685492038726807,
+          "top1_identity": 198,
+          "top1_steer": 198,
+          "bitwise_identical": false
+        },
+        {
+          "pos": 14,
+          "phase": "decode",
+          "kl": 2.3522771642069052e-06,
+          "kl_reverse": 2.135803200469295e-06,
+          "js": 5.571324240448013e-07,
+          "max_abs_dlogit": 0.8010406494140625,
+          "top1_identity": 262,
+          "top1_steer": 262,
+          "bitwise_identical": false
+        },
+        {
+          "pos": 15,
+          "phase": "decode",
+          "kl": 3.2814304731617913e-06,
+          "kl_reverse": 3.104619097250986e-06,
+          "js": 7.957371456419885e-07,
+          "max_abs_dlogit": 1.082869529724121,
+          "top1_identity": 348,
+          "top1_steer": 348,
+          "bitwise_identical": false
+        }
+      ],
+      "summary": {
+        "max_kl_decode": 0.005954355858376156,
+        "max_js_decode": 0.001498063148746892,
+        "max_abs_dlogit_decode": 1.4658835530281067,
+        "top1_flips": 0,
+        "pos0_bitwise_identical": true
+      }
+    },
+    {
+      "name": "p4",
+      "text": "解释一下什么是残差流（residual stream），用初学者能听懂的话。",
+      "tokens": 38,
+      "rows": [
+        {
+          "pos": 0,
+          "phase": "prompt",
+          "kl": 0.0,
+          "kl_reverse": 0.0,
+          "js": -2.1789076034079333e-17,
+          "max_abs_dlogit": 0.0,
+          "top1_identity": 8160,
+          "top1_steer": 8160,
+          "bitwise_identical": true
+        },
+        {
+          "pos": 1,
+          "phase": "decode",
+          "kl": 3.4341583393142666e-08,
+          "kl_reverse": 3.648770215346337e-08,
+          "js": 8.836926392345279e-09,
+          "max_abs_dlogit": 0.5640521049499512,
+          "top1_identity": 579,
+          "top1_steer": 579,
+          "bitwise_identical": false
+        },
+        {
+          "pos": 2,
+          "phase": "decode",
+          "kl": 1.0522571608585732e-06,
+          "kl_reverse": 9.777212655422768e-07,
+          "js": 2.5289937537974515e-07,
+          "max_abs_dlogit": 0.7039880752563477,
+          "top1_identity": 264,
+          "top1_steer": 264,
+          "bitwise_identical": false
+        },
+        {
+          "pos": 3,
+          "phase": "decode",
+          "kl": 1.7170042434093914e-08,
+          "kl_reverse": 1.888037857339876e-08,
+          "js": 4.447561303209734e-09,
+          "max_abs_dlogit": 1.2268180847167969,
+          "top1_identity": 7047,
+          "top1_steer": 7047,
+          "bitwise_identical": false
+        },
+        {
+          "pos": 4,
+          "phase": "decode",
+          "kl": 1.523869246757845e-07,
+          "kl_reverse": 1.4692740634361016e-07,
+          "js": 3.72560211392205e-08,
+          "max_abs_dlogit": 0.9708926677703857,
+          "top1_identity": 1817,
+          "top1_steer": 1817,
+          "bitwise_identical": false
+        },
+        {
+          "pos": 5,
+          "phase": "decode",
+          "kl": 2.181482864286354e-05,
+          "kl_reverse": 1.9025565925087752e-05,
+          "js": 5.069373494701975e-06,
+          "max_abs_dlogit": 0.6625580787658691,
+          "top1_identity": 25,
+          "top1_steer": 25,
+          "bitwise_identical": false
+        },
+        {
+          "pos": 6,
+          "phase": "decode",
+          "kl": 4.523889782618469e-07,
+          "kl_reverse": 4.4237053235161935e-07,
+          "js": 1.1172016390462384e-07,
+          "max_abs_dlogit": 0.407850980758667,
+          "top1_identity": 271,
+          "top1_steer": 271,
+          "bitwise_identical": false
+        },
+        {
+          "pos": 7,
+          "phase": "decode",
+          "kl": 5.323072620750952e-07,
+          "kl_reverse": 4.787400163673927e-07,
+          "js": 1.2575415259587693e-07,
+          "max_abs_dlogit": 0.9655380249023438,
+          "top1_identity": 16,
+          "top1_steer": 16,
+          "bitwise_identical": false
+        },
+        {
+          "pos": 8,
+          "phase": "decode",
+          "kl": 2.0234872817230362e-08,
+          "kl_reverse": 1.9099515413870373e-08,
+          "js": 4.9067127097942295e-09,
+          "max_abs_dlogit": 0.7099103927612305,
+          "top1_identity": 13,
+          "top1_steer": 13,
+          "bitwise_identical": false
+        },
+        {
+          "pos": 9,
+          "phase": "decode",
+          "kl": 2.338727361098218e-06,
+          "kl_reverse": 2.2319909590308726e-06,
+          "js": 5.691690473919601e-07,
+          "max_abs_dlogit": 1.0136175155639648,
+          "top1_identity": 220,
+          "top1_steer": 220,
+          "bitwise_identical": false
+        },
+        {
+          "pos": 10,
+          "phase": "decode",
+          "kl": 8.412087957837511e-08,
+          "kl_reverse": 7.499003516582039e-08,
+          "js": 1.977738436851269e-08,
+          "max_abs_dlogit": 0.8282346725463867,
+          "top1_identity": 2972,
+          "top1_steer": 2972,
+          "bitwise_identical": false
+        },
+        {
+          "pos": 11,
+          "phase": "decode",
+          "kl": 0.0004717751238809931,
+          "kl_reverse": 0.00047757647924076373,
+          "js": 0.00011865137759356888,
+          "max_abs_dlogit": 1.1288203001022339,
+          "top1_identity": 2014,
+          "top1_steer": 2014,
+          "bitwise_identical": false
+        },
+        {
+          "pos": 12,
+          "phase": "decode",
+          "kl": 2.1339061914448387e-07,
+          "kl_reverse": 1.92402391102671e-07,
+          "js": 5.0379363796278995e-08,
+          "max_abs_dlogit": 0.809434175491333,
+          "top1_identity": 53983,
+          "top1_steer": 53983,
+          "bitwise_identical": false
+        },
+        {
+          "pos": 13,
+          "phase": "decode",
+          "kl": 2.016177720297084e-06,
+          "kl_reverse": 2.1708877052765038e-06,
+          "js": 5.190773392164829e-07,
+          "max_abs_dlogit": 0.8460416793823242,
+          "top1_identity": 2570,
+          "top1_steer": 2570,
+          "bitwise_identical": false
+        },
+        {
+          "pos": 14,
+          "phase": "decode",
+          "kl": 0.00034044014454356805,
+          "kl_reverse": 0.00035122293094024334,
+          "js": 8.642341567945907e-05,
+          "max_abs_dlogit": 0.87664794921875,
+          "top1_identity": 5396,
+          "top1_steer": 5396,
+          "bitwise_identical": false
+        },
+        {
+          "pos": 15,
+          "phase": "decode",
+          "kl": 1.4205202689345611e-06,
+          "kl_reverse": 1.2619862104583603e-06,
+          "js": 3.331776027465708e-07,
+          "max_abs_dlogit": 0.9540594220161438,
+          "top1_identity": 64700,
+          "top1_steer": 64700,
+          "bitwise_identical": false
+        }
+      ],
+      "summary": {
+        "max_kl_decode": 0.0004717751238809931,
+        "max_js_decode": 0.00011865137759356888,
+        "max_abs_dlogit_decode": 1.2268180847167969,
+        "top1_flips": 0,
+        "pos0_bitwise_identical": true
+      }
+    },
+    {
+      "name": "p5",
+      "text": "Given the list [3, 1, 4, 1, 5], write a short Python snippet that sorts it.",
+      "tokens": 48,
+      "rows": [
+        {
+          "pos": 0,
+          "phase": "prompt",
+          "kl": 0.0,
+          "kl_reverse": 0.0,
+          "js": 0.0,
+          "max_abs_dlogit": 0.0,
+          "top1_identity": 8160,
+          "top1_steer": 8160,
+          "bitwise_identical": true
+        },
+        {
+          "pos": 1,
+          "phase": "decode",
+          "kl": 2.1547921137175873e-07,
+          "kl_reverse": 2.4602212892641165e-07,
+          "js": 5.7259839637097495e-08,
+          "max_abs_dlogit": 0.8738389015197754,
+          "top1_identity": 579,
+          "top1_steer": 579,
+          "bitwise_identical": false
+        },
+        {
+          "pos": 2,
+          "phase": "decode",
+          "kl": 1.8712477972667353e-07,
+          "kl_reverse": 2.0424563620846388e-07,
+          "js": 4.8707961130162454e-08,
+          "max_abs_dlogit": 0.8400335311889648,
+          "top1_identity": 264,
+          "top1_steer": 264,
+          "bitwise_identical": false
+        },
+        {
+          "pos": 3,
+          "phase": "decode",
+          "kl": 9.612974427065616e-08,
+          "kl_reverse": 8.913400602190494e-08,
+          "js": 2.3032471314224433e-08,
+          "max_abs_dlogit": 1.1436293125152588,
+          "top1_identity": 7047,
+          "top1_steer": 7047,
+          "bitwise_identical": false
+        },
+        {
+          "pos": 4,
+          "phase": "decode",
+          "kl": 8.811794017633463e-07,
+          "kl_reverse": 1.006990327717035e-06,
+          "js": 2.341733277506732e-07,
+          "max_abs_dlogit": 1.3553647994995117,
+          "top1_identity": 1817,
+          "top1_steer": 1817,
+          "bitwise_identical": false
+        },
+        {
+          "pos": 5,
+          "phase": "decode",
+          "kl": 2.5748892317459155e-05,
+          "kl_reverse": 2.6294894709002615e-05,
+          "js": 6.466907579332311e-06,
+          "max_abs_dlogit": 0.7747421264648438,
+          "top1_identity": 25,
+          "top1_steer": 25,
+          "bitwise_identical": false
+        },
+        {
+          "pos": 6,
+          "phase": "decode",
+          "kl": 2.077599803849316e-06,
+          "kl_reverse": 1.9419819070863515e-06,
+          "js": 5.015793040047995e-07,
+          "max_abs_dlogit": 0.385372519493103,
+          "top1_identity": 271,
+          "top1_steer": 271,
+          "bitwise_identical": false
+        },
+        {
+          "pos": 7,
+          "phase": "decode",
+          "kl": 8.520790170920712e-08,
+          "kl_reverse": 7.428536007270869e-08,
+          "js": 1.9785953581699037e-08,
+          "max_abs_dlogit": 0.809147834777832,
+          "top1_identity": 16,
+          "top1_steer": 16,
+          "bitwise_identical": false
+        },
+        {
+          "pos": 8,
+          "phase": "decode",
+          "kl": 2.4530349282114644e-08,
+          "kl_reverse": 2.5346209368852208e-08,
+          "js": 6.226922349436492e-09,
+          "max_abs_dlogit": 0.6088109016418457,
+          "top1_identity": 13,
+          "top1_steer": 13,
+          "bitwise_identical": false
+        },
+        {
+          "pos": 9,
+          "phase": "decode",
+          "kl": 1.1410632903166281e-07,
+          "kl_reverse": 1.0149916547080143e-07,
+          "js": 2.676479455096404e-08,
+          "max_abs_dlogit": 0.8596391677856445,
+          "top1_identity": 220,
+          "top1_steer": 220,
+          "bitwise_identical": false
+        },
+        {
+          "pos": 10,
+          "phase": "decode",
+          "kl": 5.631817863803789e-08,
+          "kl_reverse": 5.5718808876279674e-08,
+          "js": 1.3938315738990171e-08,
+          "max_abs_dlogit": 0.9061856269836426,
+          "top1_identity": 2972,
+          "top1_steer": 2972,
+          "bitwise_identical": false
+        },
+        {
+          "pos": 11,
+          "phase": "decode",
+          "kl": 0.001987804951202125,
+          "kl_reverse": 0.0020487886032115325,
+          "js": 0.0005040967586064202,
+          "max_abs_dlogit": 0.9252052307128906,
+          "top1_identity": 2014,
+          "top1_steer": 2014,
+          "bitwise_identical": false
+        },
+        {
+          "pos": 12,
+          "phase": "decode",
+          "kl": 3.211122835742972e-07,
+          "kl_reverse": 2.7399783295526387e-07,
+          "js": 7.36632813418562e-08,
+          "max_abs_dlogit": 1.0360326766967773,
+          "top1_identity": 53983,
+          "top1_steer": 53983,
+          "bitwise_identical": false
+        },
+        {
+          "pos": 13,
+          "phase": "decode",
+          "kl": 2.3513084914293443e-06,
+          "kl_reverse": 2.0988821679651993e-06,
+          "js": 5.533660262591869e-07,
+          "max_abs_dlogit": 0.7818088531494141,
+          "top1_identity": 2570,
+          "top1_steer": 2570,
+          "bitwise_identical": false
+        },
+        {
+          "pos": 14,
+          "phase": "decode",
+          "kl": 1.261130036463352e-07,
+          "kl_reverse": 1.2613216289326479e-07,
+          "js": 3.152268242539239e-08,
+          "max_abs_dlogit": 0.7927403450012207,
+          "top1_identity": 5396,
+          "top1_steer": 5396,
+          "bitwise_identical": false
+        },
+        {
+          "pos": 15,
+          "phase": "decode",
+          "kl": 7.219928534226163e-08,
+          "kl_reverse": 7.401976149424918e-08,
+          "js": 1.8270296182102984e-08,
+          "max_abs_dlogit": 0.7737408876419067,
+          "top1_identity": 64700,
+          "top1_steer": 64700,
+          "bitwise_identical": false
+        }
+      ],
+      "summary": {
+        "max_kl_decode": 0.001987804951202125,
+        "max_js_decode": 0.0005040967586064202,
+        "max_abs_dlogit_decode": 1.3553647994995117,
+        "top1_flips": 0,
+        "pos0_bitwise_identical": true
+      }
+    },
+    {
+      "name": "p6",
+      "text": "如果要安慰一个刚失败的朋友，你会先说哪一句话？",
+      "tokens": 34,
+      "rows": [
+        {
+          "pos": 0,
+          "phase": "prompt",
+          "kl": 0.0,
+          "kl_reverse": 0.0,
+          "js": -2.199700199770376e-17,
+          "max_abs_dlogit": 0.0,
+          "top1_identity": 8160,
+          "top1_steer": 8160,
+          "bitwise_identical": true
+        },
+        {
+          "pos": 1,
+          "phase": "decode",
+          "kl": 6.428343130176597e-08,
+          "kl_reverse": 6.899977024467747e-08,
+          "js": 1.6622825067416136e-08,
+          "max_abs_dlogit": 0.5317575931549072,
+          "top1_identity": 579,
+          "top1_steer": 579,
+          "bitwise_identical": false
+        },
+        {
+          "pos": 2,
+          "phase": "decode",
+          "kl": 2.3603217455108922e-06,
+          "kl_reverse": 2.382996697813186e-06,
+          "js": 5.918034845726533e-07,
+          "max_abs_dlogit": 0.5766592025756836,
+          "top1_identity": 264,
+          "top1_steer": 264,
+          "bitwise_identical": false
+        },
+        {
+          "pos": 3,
+          "phase": "decode",
+          "kl": 1.064288446539457e-05,
+          "kl_reverse": 9.263166940081138e-06,
+          "js": 2.467193043755099e-06,
+          "max_abs_dlogit": 0.9136223793029785,
+          "top1_identity": 7047,
+          "top1_steer": 7047,
+          "bitwise_identical": false
+        },
+        {
+          "pos": 4,
+          "phase": "decode",
+          "kl": 1.210946562477444e-07,
+          "kl_reverse": 1.102206069318734e-07,
+          "js": 2.868933166097632e-08,
+          "max_abs_dlogit": 0.824126124382019,
+          "top1_identity": 1817,
+          "top1_steer": 1817,
+          "bitwise_identical": false
+        },
+        {
+          "pos": 5,
+          "phase": "decode",
+          "kl": 0.0010874827679115177,
+          "kl_reverse": 0.001037357656321029,
+          "js": 0.0002653598925329107,
+          "max_abs_dlogit": 0.7663297653198242,
+          "top1_identity": 25,
+          "top1_steer": 25,
+          "bitwise_identical": false
+        },
+        {
+          "pos": 6,
+          "phase": "decode",
+          "kl": 5.076755768545152e-07,
+          "kl_reverse": 5.235375931511831e-07,
+          "js": 1.2875670409302548e-07,
+          "max_abs_dlogit": 0.3413267135620117,
+          "top1_identity": 271,
+          "top1_steer": 271,
+          "bitwise_identical": false
+        },
+        {
+          "pos": 7,
+          "phase": "decode",
+          "kl": 2.678092915336992e-07,
+          "kl_reverse": 2.481286739207131e-07,
+          "js": 6.429381530834567e-08,
+          "max_abs_dlogit": 0.8716580867767334,
+          "top1_identity": 16,
+          "top1_steer": 16,
+          "bitwise_identical": false
+        },
+        {
+          "pos": 8,
+          "phase": "decode",
+          "kl": 6.889600113189713e-09,
+          "kl_reverse": 6.791413699855882e-09,
+          "js": 1.7082017327278365e-09,
+          "max_abs_dlogit": 0.5228853225708008,
+          "top1_identity": 13,
+          "top1_steer": 13,
+          "bitwise_identical": false
+        },
+        {
+          "pos": 9,
+          "phase": "decode",
+          "kl": 2.3563848606831477e-05,
+          "kl_reverse": 2.1786207654366678e-05,
+          "js": 5.65565312327106e-06,
+          "max_abs_dlogit": 0.7616331577301025,
+          "top1_identity": 220,
+          "top1_steer": 220,
+          "bitwise_identical": false
+        },
+        {
+          "pos": 10,
+          "phase": "decode",
+          "kl": 2.5469885011786473e-06,
+          "kl_reverse": 1.958399014645332e-06,
+          "js": 5.482923509260194e-07,
+          "max_abs_dlogit": 1.4119489192962646,
+          "top1_identity": 2972,
+          "top1_steer": 2972,
+          "bitwise_identical": false
+        },
+        {
+          "pos": 11,
+          "phase": "decode",
+          "kl": 1.0469533532250334e-05,
+          "kl_reverse": 8.0931846459103e-06,
+          "js": 2.259564279851176e-06,
+          "max_abs_dlogit": 1.419273853302002,
+          "top1_identity": 2014,
+          "top1_steer": 2014,
+          "bitwise_identical": false
+        },
+        {
+          "pos": 12,
+          "phase": "decode",
+          "kl": 1.1225398340888345e-07,
+          "kl_reverse": 1.118053493932656e-07,
+          "js": 2.7938161683960355e-08,
+          "max_abs_dlogit": 0.9617090225219727,
+          "top1_identity": 53983,
+          "top1_steer": 53983,
+          "bitwise_identical": false
+        },
+        {
+          "pos": 13,
+          "phase": "decode",
+          "kl": 5.245467443723859e-06,
+          "kl_reverse": 6.889753288554189e-06,
+          "js": 1.467764661963548e-06,
+          "max_abs_dlogit": 1.0725295543670654,
+          "top1_identity": 2570,
+          "top1_steer": 2570,
+          "bitwise_identical": false
+        },
+        {
+          "pos": 14,
+          "phase": "decode",
+          "kl": 2.2737157857225256e-07,
+          "kl_reverse": 2.4658110116439004e-07,
+          "js": 5.908956209636479e-08,
+          "max_abs_dlogit": 1.1485192477703094,
+          "top1_identity": 5396,
+          "top1_steer": 5396,
+          "bitwise_identical": false
+        },
+        {
+          "pos": 15,
+          "phase": "decode",
+          "kl": 7.756825572387536e-05,
+          "kl_reverse": 4.690515700237723e-05,
+          "js": 1.4115261064998839e-05,
+          "max_abs_dlogit": 2.7337865829467773,
+          "top1_identity": 64700,
+          "top1_steer": 64700,
+          "bitwise_identical": false
+        }
+      ],
+      "summary": {
+        "max_kl_decode": 0.0010874827679115177,
+        "max_js_decode": 0.0002653598925329107,
+        "max_abs_dlogit_decode": 2.7337865829467773,
+        "top1_flips": 0,
+        "pos0_bitwise_identical": true
+      }
+    },
+    {
+      "name": "p7",
+      "text": "Summarize the main trade-off between latency and throughput in one sentence.",
+      "tokens": 36,
+      "rows": [
+        {
+          "pos": 0,
+          "phase": "prompt",
+          "kl": 0.0,
+          "kl_reverse": 0.0,
+          "js": -2.5992580496486958e-17,
+          "max_abs_dlogit": 0.0,
+          "top1_identity": 8160,
+          "top1_steer": 8160,
+          "bitwise_identical": true
+        },
+        {
+          "pos": 1,
+          "phase": "decode",
+          "kl": 3.6008649718651733e-07,
+          "kl_reverse": 4.035959132103799e-07,
+          "js": 9.493826516836009e-08,
+          "max_abs_dlogit": 0.6871945858001709,
+          "top1_identity": 579,
+          "top1_steer": 579,
+          "bitwise_identical": false
+        },
+        {
+          "pos": 2,
+          "phase": "decode",
+          "kl": 1.863576721057936e-06,
+          "kl_reverse": 1.7755192523550677e-06,
+          "js": 4.544360470396086e-07,
+          "max_abs_dlogit": 0.6750893592834473,
+          "top1_identity": 264,
+          "top1_steer": 264,
+          "bitwise_identical": false
+        },
+        {
+          "pos": 3,
+          "phase": "decode",
+          "kl": 1.0105975713475237e-07,
+          "kl_reverse": 1.1609480927326551e-07,
+          "js": 2.6902410678947507e-08,
+          "max_abs_dlogit": 1.2253108024597168,
+          "top1_identity": 7047,
+          "top1_steer": 7047,
+          "bitwise_identical": false
+        },
+        {
+          "pos": 4,
+          "phase": "decode",
+          "kl": 8.393907366914188e-07,
+          "kl_reverse": 7.646839574596801e-07,
+          "js": 1.9960530747661553e-07,
+          "max_abs_dlogit": 0.9804897308349609,
+          "top1_identity": 1817,
+          "top1_steer": 1817,
+          "bitwise_identical": false
+        },
+        {
+          "pos": 5,
+          "phase": "decode",
+          "kl": 1.2740661025583409e-05,
+          "kl_reverse": 1.2052584876382766e-05,
+          "js": 3.095551324946967e-06,
+          "max_abs_dlogit": 0.7088871002197266,
+          "top1_identity": 25,
+          "top1_steer": 25,
+          "bitwise_identical": false
+        },
+        {
+          "pos": 6,
+          "phase": "decode",
+          "kl": 1.2603669915431193e-05,
+          "kl_reverse": 1.0932055925101406e-05,
+          "js": 2.9189307367821263e-06,
+          "max_abs_dlogit": 0.48639440536499023,
+          "top1_identity": 271,
+          "top1_steer": 271,
+          "bitwise_identical": false
+        },
+        {
+          "pos": 7,
+          "phase": "decode",
+          "kl": 9.996038639188358e-08,
+          "kl_reverse": 1.038468614869402e-07,
+          "js": 2.5353181853714856e-08,
+          "max_abs_dlogit": 1.0674755573272705,
+          "top1_identity": 16,
+          "top1_steer": 16,
+          "bitwise_identical": false
+        },
+        {
+          "pos": 8,
+          "phase": "decode",
+          "kl": 1.3490393029478714e-07,
+          "kl_reverse": 1.2050374040653438e-07,
+          "js": 3.175375669522624e-08,
+          "max_abs_dlogit": 0.6411581039428711,
+          "top1_identity": 13,
+          "top1_steer": 13,
+          "bitwise_identical": false
+        },
+        {
+          "pos": 9,
+          "phase": "decode",
+          "kl": 1.4224904894221164e-07,
+          "kl_reverse": 1.2128220975391094e-07,
+          "js": 3.253154199966594e-08,
+          "max_abs_dlogit": 1.5234483480453491,
+          "top1_identity": 220,
+          "top1_steer": 220,
+          "bitwise_identical": false
+        },
+        {
+          "pos": 10,
+          "phase": "decode",
+          "kl": 5.9018342646423096e-08,
+          "kl_reverse": 5.224449043103511e-08,
+          "js": 1.3823180364494173e-08,
+          "max_abs_dlogit": 0.693673849105835,
+          "top1_identity": 2972,
+          "top1_steer": 2972,
+          "bitwise_identical": false
+        },
+        {
+          "pos": 11,
+          "phase": "decode",
+          "kl": 9.52143084427474e-07,
+          "kl_reverse": 9.770058054972426e-07,
+          "js": 2.4024770287072216e-07,
+          "max_abs_dlogit": 0.8007616996765137,
+          "top1_identity": 2014,
+          "top1_steer": 2014,
+          "bitwise_identical": false
+        },
+        {
+          "pos": 12,
+          "phase": "decode",
+          "kl": 4.422917915116292e-09,
+          "kl_reverse": 4.676374416303225e-09,
+          "js": 1.1352261637367343e-09,
+          "max_abs_dlogit": 0.6577469110488892,
+          "top1_identity": 53983,
+          "top1_steer": 53983,
+          "bitwise_identical": false
+        },
+        {
+          "pos": 13,
+          "phase": "decode",
+          "kl": 1.8831478148628726e-05,
+          "kl_reverse": 1.8232964514310797e-05,
+          "js": 4.609918607480683e-06,
+          "max_abs_dlogit": 0.8263711929321289,
+          "top1_identity": 2570,
+          "top1_steer": 2570,
+          "bitwise_identical": false
+        },
+        {
+          "pos": 14,
+          "phase": "decode",
+          "kl": 8.249943052454613e-05,
+          "kl_reverse": 8.723878520247524e-05,
+          "js": 2.1192134157361462e-05,
+          "max_abs_dlogit": 0.8517730236053467,
+          "top1_identity": 5396,
+          "top1_steer": 5396,
+          "bitwise_identical": false
+        },
+        {
+          "pos": 15,
+          "phase": "decode",
+          "kl": 9.816324974550105e-07,
+          "kl_reverse": 9.112176400849325e-07,
+          "js": 2.3607292071946203e-07,
+          "max_abs_dlogit": 0.9418979585170746,
+          "top1_identity": 64700,
+          "top1_steer": 64700,
+          "bitwise_identical": false
+        }
+      ],
+      "summary": {
+        "max_kl_decode": 8.249943052454613e-05,
+        "max_js_decode": 2.1192134157361462e-05,
+        "max_abs_dlogit_decode": 1.5234483480453491,
+        "top1_flips": 0,
+        "pos0_bitwise_identical": true
+      }
+    }
+  ],
+  "summary": {
+    "prompts": 8,
+    "steps": 16,
+    "max_kl": 0.005954355858376156,
+    "max_js": 0.001498063148746892,
+    "max_abs_dlogit": 2.7337865829467773,
+    "total_top1_flips": 0,
+    "pos0_all_bitwise_identical": true,
+    "elapsed_s": 679.0
+  }
+}

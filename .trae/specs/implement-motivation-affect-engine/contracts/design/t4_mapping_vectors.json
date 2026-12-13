@@ -1,0 +1,591 @@
+{
+  "schema_version": 1,
+  "artifact": "t4_mapping_vectors",
+  "draft": "draft-v1",
+  "status": "预研草案（未冻结）",
+  "depends_on": "T2a 冻结（contracts/core/*）；本文件不是契约，不得据以宣称实现完成",
+  "owner_task": "Task 4（[P1]，Depends On T2a）",
+  "design_doc": "contracts/design/t4_affect_mapping.md",
+  "conventions": {
+    "determinism": "同一 input + 同一 matrix_version + 同一 registry/calib 必得同一输出；规则按 rule_id 升序求值；方向按 (weight desc, dir_id asc) 排序",
+    "weight_tolerance": 1e-6,
+    "weight_tolerance_reason": "输出权重按 binary32 取值（如 0.4 → 0.4000000059604645），向量只给 6 位小数",
+    "hash_source": "所有 64 hex 均为实测值（gen_golden.execution_hash），禁止手写或推断",
+    "unavailable_dedup": "按 (code, target) 去重保序；无方向存活且 unavailable 为空时追加 no_rule_matched",
+    "no_hash_pinning_for_mapping": "映射类向量不 pin 执行哈希：T4 草案未冻结 calib/profile 夹具，哈希 pin 由 T7/T16 承担",
+    "expiry_gate": "G1 按 gate.issued_at_ts + intent_ttl_s 与本轮 now_ts 比较；过期在映射前即拒绝"
+  },
+  "matrix": {
+    "matrix_version": "draft-v1",
+    "direction_allowlist": ["valence_pos", "valence_neg", "calm_pos", "calm_neg", "focus_pos", "focus_neg"],
+    "polarity_axes": [
+      {"axis": "valence", "positive": "valence_pos", "negative": "valence_neg"},
+      {"axis": "calm", "positive": "calm_pos", "negative": "calm_neg"},
+      {"axis": "focus", "positive": "focus_pos", "negative": "focus_neg"}
+    ],
+    "limits": {
+      "confidence_min": 0.6,
+      "max_total_gain": 1.0,
+      "max_single_weight": 1.0,
+      "max_dirs_per_candidate": 3,
+      "max_candidates": 3,
+      "max_units_per_candidate": 64,
+      "intent_ttl_s": 30,
+      "intent_max_delta_per_min": 0.5
+    },
+    "layer_set": [7, 11, 15, 19, 23, 27, 31, 35],
+    "layer_set_note": "QSA 层 ∩ profile.default_steer_layer_range(4,38)；显式下发，不由代码算步长",
+    "units_per_layer_dir": 2,
+    "units_per_layer_dir_note": "pairs.json 中三对 affective 方向均为 mode=independent → 每层 primary(role=0) + derived(role=1)",
+    "rules": [
+      {"rule_id": "affect.valence.pos", "family": "affect", "all_of": [{"feature": "episode.valence", "op": "ge", "value": 0.35}], "axis": "valence", "dir_id": "valence_pos", "polarity": "positive", "weight": 1.0, "min_confidence": 0.6},
+      {"rule_id": "affect.valence.neg", "family": "affect", "all_of": [{"feature": "episode.valence", "op": "le", "value": -0.35}], "axis": "valence", "dir_id": "valence_neg", "polarity": "negative", "weight": 1.0, "min_confidence": 0.6},
+      {"rule_id": "affect.calm.pos", "family": "affect", "all_of": [{"feature": "episode.arousal", "op": "le", "value": 0.35}, {"feature": "episode.control", "op": "ge", "value": 0.5}], "axis": "calm", "dir_id": "calm_pos", "polarity": "positive", "weight": 0.8, "min_confidence": 0.6},
+      {"rule_id": "affect.calm.neg", "family": "affect", "all_of": [{"feature": "episode.arousal", "op": "ge", "value": 0.75}], "axis": "calm", "dir_id": "calm_neg", "polarity": "negative", "weight": 0.8, "min_confidence": 0.6},
+      {"rule_id": "affect.focus.pos", "family": "affect", "all_of": [{"feature": "episode.certainty", "op": "ge", "value": 0.6}, {"feature": "episode.control", "op": "ge", "value": 0.6}], "axis": "focus", "dir_id": "focus_pos", "polarity": "positive", "weight": 0.7, "min_confidence": 0.6},
+      {"rule_id": "affect.focus.neg", "family": "affect", "all_of": [{"feature": "episode.certainty", "op": "le", "value": 0.35}], "axis": "focus", "dir_id": "focus_neg", "polarity": "negative", "weight": 0.7, "min_confidence": 0.6},
+      {"rule_id": "needs.curiosity.high", "family": "needs", "all_of": [{"feature": "need.curiosity", "op": "ge", "value": 0.65}], "axis": "focus", "dir_id": "focus_pos", "polarity": "positive", "weight": 0.5, "min_confidence": 0.6},
+      {"rule_id": "needs.belonging.high", "family": "needs", "all_of": [{"feature": "need.belonging", "op": "ge", "value": 0.65}], "axis": "valence", "dir_id": "valence_pos", "polarity": "positive", "weight": 0.4, "min_confidence": 0.6},
+      {"rule_id": "needs.creative.high", "family": "needs", "all_of": [{"feature": "need.creative_drive", "op": "ge", "value": 0.7}], "axis": "focus", "dir_id": "focus_pos", "polarity": "positive", "weight": 0.3, "min_confidence": 0.6}
+    ],
+    "blocked_needs": [
+      {"rule_id": "needs.fatigue.high", "feature": "need.fatigue", "op": "ge", "value": 0.7, "need_id": "fatigue", "reason": "need_not_steer_mappable"},
+      {"rule_id": "needs.safety.low", "feature": "need.safety", "op": "le", "value": 0.5, "need_id": "safety", "reason": "need_not_steer_mappable"}
+    ]
+  },
+  "fixtures": {
+    "registry_slots": {"valence_pos": 3, "valence_neg": 7, "calm_pos": 1, "calm_neg": 11, "focus_pos": 5, "focus_neg": 9},
+    "registry_source": "data/generated/calib_qwen36/pairs.json（三对均 mode=independent）",
+    "calibrated_layers": [7, 11, 15, 19, 23, 27, 31, 35],
+    "needs_default": {"curiosity": 0.2, "social_need": 0.3, "creative_drive": 0.2, "fatigue": 0.1, "belonging": 0.3, "competence": 0.5, "autonomy": 0.5, "safety": 0.8},
+    "golden_q36": {"path": "../fixtures/golden/candidate_execution.q36_minimal.json", "candidate_execution_hash": "40b7d0f4b32b043b657a19ea1b049dc4807b2638d805f614436610206de6b919", "n_streams": 1, "units": 1, "write_weight_len": 1},
+    "golden_q4": {"path": "../fixtures/golden/candidate_execution.q4_bipolar.json", "candidate_execution_hash": "08fefd1f4d9599438ae0a7142be787af5f6c799d382e5d484e0892d3032885d7", "n_streams": 4, "units": 2, "write_weight_len": 4}
+  },
+  "vectors": [
+    {
+      "id": "V01",
+      "kind": "mapping",
+      "case": "high_positive_valence",
+      "why": "高正效价：valence/calm/focus 三轴均正命中；Σweight=2.5 > max_total_gain=1.0 → 等比缩放",
+      "input": {
+        "now_ts": 1796500000.0,
+        "episode": {"episode_id": "ep-v01", "valence": 0.72, "arousal": 0.2, "control": 0.8, "certainty": 0.85, "confidence": 0.9, "state_version": 7},
+        "needs": {"curiosity": 0.2, "social_need": 0.3, "creative_drive": 0.2, "fatigue": 0.1, "belonging": 0.3, "competence": 0.5, "autonomy": 0.5, "safety": 0.9},
+        "registry": {"slots": {"valence_pos": 3, "valence_neg": 7, "calm_pos": 1, "calm_neg": 11, "focus_pos": 5, "focus_neg": 9}, "calibrated": {"valence_pos": [7, 11, 15, 19, 23, 27, 31, 35], "valence_neg": [7, 11, 15, 19, 23, 27, 31, 35], "calm_pos": [7, 11, 15, 19, 23, 27, 31, 35], "calm_neg": [7, 11, 15, 19, 23, 27, 31, 35], "focus_pos": [7, 11, 15, 19, 23, 27, 31, 35], "focus_neg": [7, 11, 15, 19, 23, 27, 31, 35]}},
+        "profile": {"model_tag": "qwen3.6:35a3b", "n_streams": 1, "num_layers": 40},
+        "gate": {"mode": "enabled", "intent_ttl_s": 30, "intent_max_delta_per_min": 0.5, "last_committed": null},
+        "matrix_override": null
+      },
+      "expect": {
+        "mode": "affect",
+        "directions": [
+          {"dir_id": "valence_pos", "polarity": "positive", "weight": 0.4},
+          {"dir_id": "calm_pos", "polarity": "positive", "weight": 0.32},
+          {"dir_id": "focus_pos", "polarity": "positive", "weight": 0.28}
+        ],
+        "unavailable": [],
+        "gain_scaled": true,
+        "rate_limited": false,
+        "candidates": [
+          {"candidate_id": "c1", "dir_ids": ["valence_pos"], "units": 16},
+          {"candidate_id": "c2", "dir_ids": ["valence_pos", "calm_pos"], "units": 32},
+          {"candidate_id": "c3", "dir_ids": ["valence_pos", "calm_pos", "focus_pos"], "units": 48}
+        ],
+        "assertions": ["units_le_64", "no_polarity_pair_selected_twice"]
+      }
+    },
+    {
+      "id": "V02",
+      "kind": "mapping",
+      "case": "high_negative_valence",
+      "why": "高负效价：三轴均负命中；同时 fatigue=0.85 / safety=0.35 触发 blocked（只给说明、不给方向）",
+      "input": {
+        "now_ts": 1796500000.0,
+        "episode": {"episode_id": "ep-v02", "valence": -0.68, "arousal": 0.85, "control": 0.25, "certainty": 0.22, "confidence": 0.85, "state_version": 8},
+        "needs": {"curiosity": 0.2, "social_need": 0.3, "creative_drive": 0.2, "fatigue": 0.85, "belonging": 0.3, "competence": 0.5, "autonomy": 0.5, "safety": 0.35},
+        "registry": {"slots": {"valence_pos": 3, "valence_neg": 7, "calm_pos": 1, "calm_neg": 11, "focus_pos": 5, "focus_neg": 9}, "calibrated": {"valence_pos": [7, 11, 15, 19, 23, 27, 31, 35], "valence_neg": [7, 11, 15, 19, 23, 27, 31, 35], "calm_pos": [7, 11, 15, 19, 23, 27, 31, 35], "calm_neg": [7, 11, 15, 19, 23, 27, 31, 35], "focus_pos": [7, 11, 15, 19, 23, 27, 31, 35], "focus_neg": [7, 11, 15, 19, 23, 27, 31, 35]}},
+        "profile": {"model_tag": "qwen3.6:35a3b", "n_streams": 1, "num_layers": 40},
+        "gate": {"mode": "enabled", "intent_ttl_s": 30, "intent_max_delta_per_min": 0.5, "last_committed": null},
+        "matrix_override": null
+      },
+      "expect": {
+        "mode": "affect",
+        "directions": [
+          {"dir_id": "valence_neg", "polarity": "negative", "weight": 0.4},
+          {"dir_id": "calm_neg", "polarity": "negative", "weight": 0.32},
+          {"dir_id": "focus_neg", "polarity": "negative", "weight": 0.28}
+        ],
+        "unavailable": ["need_not_steer_mappable:fatigue", "need_not_steer_mappable:safety"],
+        "gain_scaled": true,
+        "rate_limited": false,
+        "candidates": [
+          {"candidate_id": "c1", "dir_ids": ["valence_neg"], "units": 16},
+          {"candidate_id": "c2", "dir_ids": ["valence_neg", "calm_neg"], "units": 32},
+          {"candidate_id": "c3", "dir_ids": ["valence_neg", "calm_neg", "focus_neg"], "units": 48}
+        ],
+        "assertions": ["units_le_64", "AC-7 高负与高正必须产生不同 intent"]
+      }
+    },
+    {
+      "id": "V03",
+      "kind": "mapping",
+      "case": "neutral_episode",
+      "why": "中性 episode：无规则命中 → mode=none 且必须给出明确理由（AC-7 要求三组各自可解释）",
+      "input": {
+        "now_ts": 1796500000.0,
+        "episode": {"episode_id": "ep-v03", "valence": 0.02, "arousal": 0.5, "control": 0.5, "certainty": 0.5, "confidence": 0.8, "state_version": 9},
+        "needs": {"curiosity": 0.3, "social_need": 0.3, "creative_drive": 0.3, "fatigue": 0.1, "belonging": 0.3, "competence": 0.5, "autonomy": 0.5, "safety": 0.8},
+        "registry": {"slots": {"valence_pos": 3, "valence_neg": 7, "calm_pos": 1, "calm_neg": 11, "focus_pos": 5, "focus_neg": 9}, "calibrated": {"valence_pos": [7, 11, 15, 19, 23, 27, 31, 35], "valence_neg": [7, 11, 15, 19, 23, 27, 31, 35], "calm_pos": [7, 11, 15, 19, 23, 27, 31, 35], "calm_neg": [7, 11, 15, 19, 23, 27, 31, 35], "focus_pos": [7, 11, 15, 19, 23, 27, 31, 35], "focus_neg": [7, 11, 15, 19, 23, 27, 31, 35]}},
+        "profile": {"model_tag": "qwen3.6:35a3b", "n_streams": 1, "num_layers": 40},
+        "gate": {"mode": "enabled", "intent_ttl_s": 30, "intent_max_delta_per_min": 0.5, "last_committed": null},
+        "matrix_override": null
+      },
+      "expect": {
+        "mode": "none",
+        "directions": [],
+        "unavailable": ["no_rule_matched"],
+        "gain_scaled": false,
+        "rate_limited": false,
+        "candidates": [],
+        "assertions": ["mode_none_requires_empty_directions"]
+      }
+    },
+    {
+      "id": "V04",
+      "kind": "mapping",
+      "case": "needs_fatigue_high_blocked",
+      "why": "需要缺失且为 fatigue（steer_mappable=false）：只产出 unavailable，绝不产出负面方向",
+      "input": {
+        "now_ts": 1796500000.0,
+        "episode": {"episode_id": "ep-v04", "valence": -0.3, "arousal": 0.7, "control": 0.4, "certainty": 0.45, "confidence": 0.75, "state_version": 10},
+        "needs": {"curiosity": 0.2, "social_need": 0.3, "creative_drive": 0.2, "fatigue": 0.9, "belonging": 0.3, "competence": 0.5, "autonomy": 0.5, "safety": 0.3},
+        "registry": {"slots": {"valence_pos": 3, "valence_neg": 7, "calm_pos": 1, "calm_neg": 11, "focus_pos": 5, "focus_neg": 9}, "calibrated": {"valence_pos": [7, 11, 15, 19, 23, 27, 31, 35], "valence_neg": [7, 11, 15, 19, 23, 27, 31, 35], "calm_pos": [7, 11, 15, 19, 23, 27, 31, 35], "calm_neg": [7, 11, 15, 19, 23, 27, 31, 35], "focus_pos": [7, 11, 15, 19, 23, 27, 31, 35], "focus_neg": [7, 11, 15, 19, 23, 27, 31, 35]}},
+        "profile": {"model_tag": "qwen3.6:35a3b", "n_streams": 1, "num_layers": 40},
+        "gate": {"mode": "enabled", "intent_ttl_s": 30, "intent_max_delta_per_min": 0.5, "last_committed": null},
+        "matrix_override": null
+      },
+      "expect": {
+        "mode": "none",
+        "directions": [],
+        "unavailable": ["need_not_steer_mappable:fatigue", "need_not_steer_mappable:safety"],
+        "gain_scaled": false,
+        "rate_limited": false,
+        "candidates": [],
+        "assertions": ["no_negative_direction", "fatigue_never_maps_to_steer"]
+      }
+    },
+    {
+      "id": "V05",
+      "kind": "mapping",
+      "case": "direction_unregistered",
+      "why": "calm_pos/focus_pos 未在 registry 注册：相关规则全部作废并说明；已注册方向照常产出",
+      "input": {
+        "now_ts": 1796500000.0,
+        "episode": {"episode_id": "ep-v05", "valence": 0.72, "arousal": 0.2, "control": 0.8, "certainty": 0.85, "confidence": 0.9, "state_version": 11},
+        "needs": {"curiosity": 0.2, "social_need": 0.3, "creative_drive": 0.2, "fatigue": 0.1, "belonging": 0.3, "competence": 0.5, "autonomy": 0.5, "safety": 0.9},
+        "registry": {"slots": {"valence_pos": 3, "valence_neg": 7, "focus_neg": 9}, "calibrated": {"valence_pos": [7, 11, 15, 19, 23, 27, 31, 35], "valence_neg": [7, 11, 15, 19, 23, 27, 31, 35], "focus_neg": [7, 11, 15, 19, 23, 27, 31, 35]}},
+        "profile": {"model_tag": "qwen3.6:35a3b", "n_streams": 1, "num_layers": 40},
+        "gate": {"mode": "enabled", "intent_ttl_s": 30, "intent_max_delta_per_min": 0.5, "last_committed": null},
+        "matrix_override": null
+      },
+      "expect": {
+        "mode": "affect",
+        "directions": [{"dir_id": "valence_pos", "polarity": "positive", "weight": 1.0}],
+        "unavailable": ["direction_unregistered:calm_pos", "direction_unregistered:focus_pos"],
+        "gain_scaled": false,
+        "rate_limited": false,
+        "candidates": [{"candidate_id": "c1", "dir_ids": ["valence_pos"], "units": 16}],
+        "assertions": ["unavailable_dedup_by_code_and_target"]
+      }
+    },
+    {
+      "id": "V06",
+      "kind": "mapping",
+      "case": "direction_uncalibrated",
+      "why": "方向已注册但无任何已标定层：不得编译、不得进 A10，只给 unavailable",
+      "input": {
+        "now_ts": 1796500000.0,
+        "episode": {"episode_id": "ep-v06", "valence": 0.1, "arousal": 0.2, "control": 0.8, "certainty": 0.4, "confidence": 0.9, "state_version": 12},
+        "needs": {"curiosity": 0.2, "social_need": 0.3, "creative_drive": 0.2, "fatigue": 0.1, "belonging": 0.3, "competence": 0.5, "autonomy": 0.5, "safety": 0.9},
+        "registry": {"slots": {"valence_pos": 3, "valence_neg": 7, "calm_pos": 1, "calm_neg": 11, "focus_pos": 5, "focus_neg": 9}, "calibrated": {"valence_pos": [7, 11, 15, 19, 23, 27, 31, 35], "valence_neg": [7, 11, 15, 19, 23, 27, 31, 35], "calm_pos": [], "calm_neg": [7, 11, 15, 19, 23, 27, 31, 35], "focus_pos": [7, 11, 15, 19, 23, 27, 31, 35], "focus_neg": [7, 11, 15, 19, 23, 27, 31, 35]}},
+        "profile": {"model_tag": "qwen3.6:35a3b", "n_streams": 1, "num_layers": 40},
+        "gate": {"mode": "enabled", "intent_ttl_s": 30, "intent_max_delta_per_min": 0.5, "last_committed": null},
+        "matrix_override": null
+      },
+      "expect": {
+        "mode": "none",
+        "directions": [],
+        "unavailable": ["direction_uncalibrated:calm_pos"],
+        "gain_scaled": false,
+        "rate_limited": false,
+        "candidates": [],
+        "assertions": ["uncalibrated_direction_never_reaches_compile"]
+      }
+    },
+    {
+      "id": "V07",
+      "kind": "mapping",
+      "case": "polarity_conflict_tie",
+      "why": "同轴正反同分（0.8 vs 0.8）：两侧全弃并记 polarity_conflict，不得任选一侧",
+      "input": {
+        "now_ts": 1796500000.0,
+        "episode": {"episode_id": "ep-v07", "valence": 0.0, "arousal": 0.25, "control": 0.8, "certainty": 0.5, "confidence": 0.9, "state_version": 13},
+        "needs": {"curiosity": 0.2, "social_need": 0.3, "creative_drive": 0.2, "fatigue": 0.1, "belonging": 0.3, "competence": 0.5, "autonomy": 0.5, "safety": 0.9},
+        "registry": {"slots": {"valence_pos": 3, "valence_neg": 7, "calm_pos": 1, "calm_neg": 11, "focus_pos": 5, "focus_neg": 9}, "calibrated": {"valence_pos": [7, 11, 15, 19, 23, 27, 31, 35], "valence_neg": [7, 11, 15, 19, 23, 27, 31, 35], "calm_pos": [7, 11, 15, 19, 23, 27, 31, 35], "calm_neg": [7, 11, 15, 19, 23, 27, 31, 35], "focus_pos": [7, 11, 15, 19, 23, 27, 31, 35], "focus_neg": [7, 11, 15, 19, 23, 27, 31, 35]}},
+        "profile": {"model_tag": "qwen3.6:35a3b", "n_streams": 1, "num_layers": 40},
+        "gate": {"mode": "enabled", "intent_ttl_s": 30, "intent_max_delta_per_min": 0.5, "last_committed": null},
+        "matrix_override": [
+          {"rule_id": "x.calm.neg.overlap", "family": "affect", "all_of": [{"feature": "episode.arousal", "op": "ge", "value": 0.2}], "axis": "calm", "dir_id": "calm_neg", "polarity": "negative", "weight": 0.8, "min_confidence": 0.6}
+        ]
+      },
+      "expect": {
+        "mode": "none",
+        "directions": [],
+        "unavailable": ["polarity_conflict:calm"],
+        "gain_scaled": false,
+        "rate_limited": false,
+        "candidates": [],
+        "assertions": ["tie_drops_both_sides", "never_select_both_sides_of_same_pair"]
+      }
+    },
+    {
+      "id": "V08",
+      "kind": "mapping",
+      "case": "polarity_conflict_resolved_by_score",
+      "why": "同轴正反不同分（0.8 vs 1.0）：高分侧存活，低分侧静默退出（不记错误）",
+      "input": {
+        "now_ts": 1796500000.0,
+        "episode": {"episode_id": "ep-v08", "valence": 0.0, "arousal": 0.25, "control": 0.8, "certainty": 0.5, "confidence": 0.9, "state_version": 14},
+        "needs": {"curiosity": 0.2, "social_need": 0.3, "creative_drive": 0.2, "fatigue": 0.1, "belonging": 0.3, "competence": 0.5, "autonomy": 0.5, "safety": 0.9},
+        "registry": {"slots": {"valence_pos": 3, "valence_neg": 7, "calm_pos": 1, "calm_neg": 11, "focus_pos": 5, "focus_neg": 9}, "calibrated": {"valence_pos": [7, 11, 15, 19, 23, 27, 31, 35], "valence_neg": [7, 11, 15, 19, 23, 27, 31, 35], "calm_pos": [7, 11, 15, 19, 23, 27, 31, 35], "calm_neg": [7, 11, 15, 19, 23, 27, 31, 35], "focus_pos": [7, 11, 15, 19, 23, 27, 31, 35], "focus_neg": [7, 11, 15, 19, 23, 27, 31, 35]}},
+        "profile": {"model_tag": "qwen3.6:35a3b", "n_streams": 1, "num_layers": 40},
+        "gate": {"mode": "enabled", "intent_ttl_s": 30, "intent_max_delta_per_min": 0.5, "last_committed": null},
+        "matrix_override": [
+          {"rule_id": "x.calm.neg.overlap", "family": "affect", "all_of": [{"feature": "episode.arousal", "op": "ge", "value": 0.2}], "axis": "calm", "dir_id": "calm_neg", "polarity": "negative", "weight": 1.0, "min_confidence": 0.6}
+        ]
+      },
+      "expect": {
+        "mode": "affect",
+        "directions": [{"dir_id": "calm_neg", "polarity": "negative", "weight": 1.0}],
+        "unavailable": [],
+        "gain_scaled": false,
+        "rate_limited": false,
+        "candidates": [{"candidate_id": "c1", "dir_ids": ["calm_neg"], "units": 16}],
+        "assertions": ["loser_side_excluded_without_error"]
+      }
+    },
+    {
+      "id": "V09",
+      "kind": "mapping",
+      "case": "total_gain_scaled_hybrid",
+      "why": "affect + needs 同时命中 → mode=hybrid；Σ=3.7 超总增益 → factor=1/3.7 等比缩放；排序按最终权重",
+      "input": {
+        "now_ts": 1796500000.0,
+        "episode": {"episode_id": "ep-v09", "valence": 0.9, "arousal": 0.1, "control": 0.9, "certainty": 0.95, "confidence": 0.92, "state_version": 15},
+        "needs": {"curiosity": 0.9, "social_need": 0.3, "creative_drive": 0.9, "fatigue": 0.1, "belonging": 0.9, "competence": 0.5, "autonomy": 0.5, "safety": 0.9},
+        "registry": {"slots": {"valence_pos": 3, "valence_neg": 7, "calm_pos": 1, "calm_neg": 11, "focus_pos": 5, "focus_neg": 9}, "calibrated": {"valence_pos": [7, 11, 15, 19, 23, 27, 31, 35], "valence_neg": [7, 11, 15, 19, 23, 27, 31, 35], "calm_pos": [7, 11, 15, 19, 23, 27, 31, 35], "calm_neg": [7, 11, 15, 19, 23, 27, 31, 35], "focus_pos": [7, 11, 15, 19, 23, 27, 31, 35], "focus_neg": [7, 11, 15, 19, 23, 27, 31, 35]}},
+        "profile": {"model_tag": "qwen3.6:35a3b", "n_streams": 1, "num_layers": 40},
+        "gate": {"mode": "enabled", "intent_ttl_s": 30, "intent_max_delta_per_min": 0.5, "last_committed": null},
+        "matrix_override": null
+      },
+      "expect": {
+        "mode": "hybrid",
+        "directions": [
+          {"dir_id": "focus_pos", "polarity": "positive", "weight": 0.405405},
+          {"dir_id": "valence_pos", "polarity": "positive", "weight": 0.378378},
+          {"dir_id": "calm_pos", "polarity": "positive", "weight": 0.216216}
+        ],
+        "unavailable": [],
+        "gain_scaled": true,
+        "gain_factor": 0.270270,
+        "rate_limited": false,
+        "candidates": [
+          {"candidate_id": "c1", "dir_ids": ["focus_pos"], "units": 16},
+          {"candidate_id": "c2", "dir_ids": ["focus_pos", "valence_pos"], "units": 32},
+          {"candidate_id": "c3", "dir_ids": ["focus_pos", "valence_pos", "calm_pos"], "units": 48}
+        ],
+        "assertions": ["sum_weights_le_1", "same_axis_rules_sum_before_scaling"]
+      }
+    },
+    {
+      "id": "V10",
+      "kind": "mapping",
+      "case": "rate_limited_symmetric",
+      "why": "上一轮 valence weight=1.0，本轮 0.4；Δt=10s → allowed=0.5×(10/60)=0.083333 → 裁到 0.916667（对称限速的已知副作用，见设计 §10-F）",
+      "input": {
+        "now_ts": 1796500000.0,
+        "episode": {"episode_id": "ep-v10", "valence": 0.72, "arousal": 0.2, "control": 0.8, "certainty": 0.85, "confidence": 0.9, "state_version": 16},
+        "needs": {"curiosity": 0.2, "social_need": 0.3, "creative_drive": 0.2, "fatigue": 0.1, "belonging": 0.3, "competence": 0.5, "autonomy": 0.5, "safety": 0.9},
+        "registry": {"slots": {"valence_pos": 3, "valence_neg": 7, "calm_pos": 1, "calm_neg": 11, "focus_pos": 5, "focus_neg": 9}, "calibrated": {"valence_pos": [7, 11, 15, 19, 23, 27, 31, 35], "valence_neg": [7, 11, 15, 19, 23, 27, 31, 35], "calm_pos": [7, 11, 15, 19, 23, 27, 31, 35], "calm_neg": [7, 11, 15, 19, 23, 27, 31, 35], "focus_pos": [7, 11, 15, 19, 23, 27, 31, 35], "focus_neg": [7, 11, 15, 19, 23, 27, 31, 35]}},
+        "profile": {"model_tag": "qwen3.6:35a3b", "n_streams": 1, "num_layers": 40},
+        "gate": {"mode": "enabled", "intent_ttl_s": 30, "intent_max_delta_per_min": 0.5, "last_committed": {"valence": {"weight": 1.0, "ts": 1796499990.0}, "calm": {"weight": 0.0, "ts": 1796499990.0}, "focus": {"weight": 0.0, "ts": 1796499990.0}}},
+        "matrix_override": null
+      },
+      "expect": {
+        "mode": "affect",
+        "directions": [
+          {"dir_id": "valence_pos", "polarity": "positive", "weight": 0.916667},
+          {"dir_id": "calm_pos", "polarity": "positive", "weight": 0.083333},
+          {"dir_id": "focus_pos", "polarity": "positive", "weight": 0.083333}
+        ],
+        "unavailable": [],
+        "gain_scaled": true,
+        "rate_limited": true,
+        "candidates": [
+          {"candidate_id": "c1", "dir_ids": ["valence_pos"], "units": 16},
+          {"candidate_id": "c2", "dir_ids": ["valence_pos", "calm_pos"], "units": 32},
+          {"candidate_id": "c3", "dir_ids": ["valence_pos", "calm_pos", "focus_pos"], "units": 48}
+        ],
+        "assertions": ["tie_broken_by_dir_id_asc", "delta_per_axis_not_per_intent"]
+      }
+    },
+    {
+      "id": "V11",
+      "kind": "mapping",
+      "case": "intent_expired",
+      "why": "TTL 30s 已过 31s：旧 decision version 不得执行，映射前即拒绝（AC-7/AC-8）",
+      "input": {
+        "now_ts": 1796500031.0,
+        "episode": {"episode_id": "ep-v11", "valence": 0.72, "arousal": 0.2, "control": 0.8, "certainty": 0.85, "confidence": 0.9, "state_version": 17},
+        "needs": {"curiosity": 0.2, "social_need": 0.3, "creative_drive": 0.2, "fatigue": 0.1, "belonging": 0.3, "competence": 0.5, "autonomy": 0.5, "safety": 0.9},
+        "registry": {"slots": {"valence_pos": 3, "valence_neg": 7, "calm_pos": 1, "calm_neg": 11, "focus_pos": 5, "focus_neg": 9}, "calibrated": {"valence_pos": [7, 11, 15, 19, 23, 27, 31, 35], "valence_neg": [7, 11, 15, 19, 23, 27, 31, 35], "calm_pos": [7, 11, 15, 19, 23, 27, 31, 35], "calm_neg": [7, 11, 15, 19, 23, 27, 31, 35], "focus_pos": [7, 11, 15, 19, 23, 27, 31, 35], "focus_neg": [7, 11, 15, 19, 23, 27, 31, 35]}},
+        "profile": {"model_tag": "qwen3.6:35a3b", "n_streams": 1, "num_layers": 40},
+        "gate": {"mode": "enabled", "intent_ttl_s": 30, "intent_max_delta_per_min": 0.5, "last_committed": null, "issued_at_ts": 1796500000.0},
+        "matrix_override": null
+      },
+      "expect": {
+        "mode": "none",
+        "directions": [],
+        "unavailable": ["intent_expired"],
+        "gain_scaled": false,
+        "rate_limited": false,
+        "candidates": [],
+        "assertions": ["expired_before_mapping", "no_candidate_compiled"]
+      }
+    },
+    {
+      "id": "V12",
+      "kind": "mapping",
+      "case": "needs_only_mode",
+      "why": "episode 中性但 curiosity=0.80 命中 needs 规则 → mode=needs（覆盖 directionSelection.mode 枚举末项）",
+      "input": {
+        "now_ts": 1796500000.0,
+        "episode": {"episode_id": "ep-v12", "valence": 0.05, "arousal": 0.5, "control": 0.5, "certainty": 0.5, "confidence": 0.85, "state_version": 18},
+        "needs": {"curiosity": 0.8, "social_need": 0.3, "creative_drive": 0.3, "fatigue": 0.1, "belonging": 0.3, "competence": 0.5, "autonomy": 0.5, "safety": 0.9},
+        "registry": {"slots": {"valence_pos": 3, "valence_neg": 7, "calm_pos": 1, "calm_neg": 11, "focus_pos": 5, "focus_neg": 9}, "calibrated": {"valence_pos": [7, 11, 15, 19, 23, 27, 31, 35], "valence_neg": [7, 11, 15, 19, 23, 27, 31, 35], "calm_pos": [7, 11, 15, 19, 23, 27, 31, 35], "calm_neg": [7, 11, 15, 19, 23, 27, 31, 35], "focus_pos": [7, 11, 15, 19, 23, 27, 31, 35], "focus_neg": [7, 11, 15, 19, 23, 27, 31, 35]}},
+        "profile": {"model_tag": "qwen3.6:35a3b", "n_streams": 1, "num_layers": 40},
+        "gate": {"mode": "enabled", "intent_ttl_s": 30, "intent_max_delta_per_min": 0.5, "last_committed": null},
+        "matrix_override": null
+      },
+      "expect": {
+        "mode": "needs",
+        "directions": [{"dir_id": "focus_pos", "polarity": "positive", "weight": 0.5}],
+        "unavailable": [],
+        "gain_scaled": false,
+        "rate_limited": false,
+        "candidates": [{"candidate_id": "c1", "dir_ids": ["focus_pos"], "units": 16}],
+        "assertions": ["mode_needs_when_only_needs_rules_fire"]
+      }
+    },
+    {
+      "id": "V13",
+      "kind": "mapping",
+      "case": "direction_not_in_affect_allowlist",
+      "why": "矩阵含 allowlist 之外的方向（历史 custom_serene_pos）：装载期 fail-closed 整份矩阵拒绝，避免把任意方向带进 A10 覆盖面",
+      "input": {
+        "now_ts": 1796500000.0,
+        "episode": {"episode_id": "ep-v13", "valence": 0.72, "arousal": 0.2, "control": 0.8, "certainty": 0.85, "confidence": 0.9, "state_version": 19},
+        "needs": {"curiosity": 0.2, "social_need": 0.3, "creative_drive": 0.2, "fatigue": 0.1, "belonging": 0.3, "competence": 0.5, "autonomy": 0.5, "safety": 0.9},
+        "registry": {"slots": {"valence_pos": 3, "valence_neg": 7, "calm_pos": 1, "calm_neg": 11, "focus_pos": 5, "focus_neg": 9, "custom_serene_pos": 12}, "calibrated": {"valence_pos": [7, 11, 15, 19, 23, 27, 31, 35], "custom_serene_pos": [7, 11, 15, 19, 23, 27, 31, 35]}},
+        "profile": {"model_tag": "qwen3.6:35a3b", "n_streams": 1, "num_layers": 40},
+        "gate": {"mode": "enabled", "intent_ttl_s": 30, "intent_max_delta_per_min": 0.5, "last_committed": null},
+        "matrix_override": [
+          {"rule_id": "x.serene.foreign", "family": "affect", "all_of": [{"feature": "episode.valence", "op": "ge", "value": 0.3}], "axis": "valence", "dir_id": "custom_serene_pos", "polarity": "positive", "weight": 1.0, "min_confidence": 0.6}
+        ]
+      },
+      "expect": {
+        "mode": "none",
+        "directions": [],
+        "unavailable": ["direction_not_in_affect_allowlist:custom_serene_pos"],
+        "gain_scaled": false,
+        "rate_limited": false,
+        "candidates": [],
+        "rejected_code": "direction_not_in_affect_allowlist",
+        "assertions": ["matrix_load_fail_closed", "code_not_in_errors_md_must_not_leak_as_http_error"]
+      }
+    },
+    {
+      "id": "V14",
+      "kind": "canonical",
+      "case": "canonical_hash_reproduces_q36_golden",
+      "why": "canonical decision 必须逐字复算 canonicalization.md §6 的 q36 最小制品哈希（单流、write_weight 长度 1、derived 三处 null）",
+      "input": {
+        "base_artifact": "../fixtures/golden/candidate_execution.q36_minimal.json",
+        "profile": {"model_tag": "qwen3.6:35a3b", "n_streams": 1, "num_layers": 40},
+        "tamper": null
+      },
+      "expect": {
+        "ok": true,
+        "execution_hash": "40b7d0f4b32b043b657a19ea1b049dc4807b2638d805f614436610206de6b919",
+        "n_streams": 1,
+        "write_weight_len": 1,
+        "units": 1,
+        "unit_field_count": 15,
+        "assertions": ["excluded_pointers_5_root_plus_1_steer", "g_raw_null_preserved", "clamp_null_preserved"]
+      }
+    },
+    {
+      "id": "V15",
+      "kind": "canonical",
+      "case": "canonical_hash_reproduces_q4_four_stream_golden",
+      "why": "四流制品：write_weight 长度 4、单侧 clamp、双向 pair；证明 hash 覆盖 write_weight 全长度",
+      "input": {
+        "base_artifact": "../fixtures/golden/candidate_execution.q4_bipolar.json",
+        "profile": {"model_tag": "qwen3.5:4b-lite", "n_streams": 4, "num_layers": 40},
+        "tamper": null
+      },
+      "expect": {
+        "ok": true,
+        "execution_hash": "08fefd1f4d9599438ae0a7142be787af5f6c799d382e5d484e0892d3032885d7",
+        "n_streams": 4,
+        "write_weight_len": 4,
+        "units": 2,
+        "unit_field_count": 15,
+        "assertions": ["write_weight_len_equals_n_streams", "derived_unit_g_raw_null"]
+      }
+    },
+    {
+      "id": "V16",
+      "kind": "attestation",
+      "case": "tamper_alpha_abs_rejected",
+      "why": "报告文件不变、只改系数 → 重算 hash 不同 → 必须拒绝注入（AC-7 篡改反例）",
+      "input": {
+        "base_artifact": "../fixtures/golden/candidate_execution.q36_minimal.json",
+        "tamper": {"pointer": "/steer/units/0/alpha_abs", "from": 0.25, "to": 0.5},
+        "attestation": {"candidate_execution_hash": "40b7d0f4b32b043b657a19ea1b049dc4807b2638d805f614436610206de6b919", "report_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "verdict": "pass", "a10_status": "passed", "coverage": {"mode": "exact", "spec_count": 1, "probe_count": 4}}
+      },
+      "expect": {
+        "ok": false,
+        "code": "candidate_hash_mismatch",
+        "recomputed_execution_hash": "fb4cdf7354788f5c58058d989077e44b901a95ff0679353d4a941f2450dcad66",
+        "report_sha256_unchanged": true,
+        "assertions": ["report_hash_equality_does_not_authorize", "no_injection"]
+      }
+    },
+    {
+      "id": "V17",
+      "kind": "attestation",
+      "case": "tamper_layer_rejected",
+      "why": "只改 unit.layer（31→30）也必须失配：层是执行语义的一部分",
+      "input": {
+        "base_artifact": "../fixtures/golden/candidate_execution.q36_minimal.json",
+        "tamper": {"pointer": "/steer/units/0/layer", "from": 31, "to": 30},
+        "attestation": {"candidate_execution_hash": "40b7d0f4b32b043b657a19ea1b049dc4807b2638d805f614436610206de6b919", "report_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "verdict": "pass", "a10_status": "passed", "coverage": {"mode": "exact", "spec_count": 1, "probe_count": 4}}
+      },
+      "expect": {
+        "ok": false,
+        "code": "candidate_hash_mismatch",
+        "recomputed_execution_hash": "e36ff1e50cc372a9a65dbac9ca5c778846bc15227c2a7ab6e4998d75df1da49f",
+        "report_sha256_unchanged": true,
+        "assertions": ["layer_is_semantic", "no_injection"]
+      }
+    },
+    {
+      "id": "V18",
+      "kind": "attestation",
+      "case": "tamper_g_rejected",
+      "why": "只改增益 g（0.5→0.375）也必须失配",
+      "input": {
+        "base_artifact": "../fixtures/golden/candidate_execution.q36_minimal.json",
+        "tamper": {"pointer": "/steer/units/0/g", "from": 0.5, "to": 0.375},
+        "attestation": {"candidate_execution_hash": "40b7d0f4b32b043b657a19ea1b049dc4807b2638d805f614436610206de6b919", "report_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "verdict": "pass", "a10_status": "passed", "coverage": {"mode": "exact", "spec_count": 1, "probe_count": 4}}
+      },
+      "expect": {
+        "ok": false,
+        "code": "candidate_hash_mismatch",
+        "recomputed_execution_hash": "9606e309194f414e6f2d300bd9f9ff8a4203f9ef162a9a35c7313396419178e2",
+        "report_sha256_unchanged": true,
+        "assertions": ["gain_is_semantic", "no_injection"]
+      }
+    },
+    {
+      "id": "V19",
+      "kind": "attestation",
+      "case": "tamper_write_weight_rejected",
+      "why": "只改 write_weight[0]（1.0→0.5）也必须失配：write_weight 进 hash，不因长度 1 而豁免",
+      "input": {
+        "base_artifact": "../fixtures/golden/candidate_execution.q36_minimal.json",
+        "tamper": {"pointer": "/steer/units/0/write_weight/0", "from": 1.0, "to": 0.5},
+        "attestation": {"candidate_execution_hash": "40b7d0f4b32b043b657a19ea1b049dc4807b2638d805f614436610206de6b919", "report_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "verdict": "pass", "a10_status": "passed", "coverage": {"mode": "exact", "spec_count": 1, "probe_count": 4}}
+      },
+      "expect": {
+        "ok": false,
+        "code": "candidate_hash_mismatch",
+        "recomputed_execution_hash": "023d5cbe485debcebd9abdf1c9e434bd5e1841501da894210db668a421f16dae",
+        "report_sha256_unchanged": true,
+        "assertions": ["write_weight_is_semantic", "no_injection"]
+      }
+    },
+    {
+      "id": "V20",
+      "kind": "attestation",
+      "case": "write_weight_length_mismatch_four_stream",
+      "why": "实测缺口：canonicalizer 不按 profile 校验 write_weight 长度（截成 1 仍得 hash a5932c72…）。T4/T7 必须在 canonicalize 之前拦截，否则畸形制品能拿到合法 hash 与 A10",
+      "input": {
+        "base_artifact": "../fixtures/golden/candidate_execution.q4_bipolar.json",
+        "tamper": {"pointer": "/steer/units/0/write_weight", "from": [1.0, 0.5, 0.25, 0.0], "to": [1.0]},
+        "profile": {"model_tag": "qwen3.5:4b-lite", "n_streams": 4, "num_layers": 40}
+      },
+      "expect": {
+        "ok": false,
+        "code": "write_weight_length_mismatch",
+        "code_registered_in_errors_md": false,
+        "canonical_hash_if_unchecked": "a5932c7222a65b9d818d538e9f7a52f2d99e3fb22596846f9310b82fa33f3074",
+        "assertions": ["length_check_must_run_before_canonicalize", "profile_is_length_authority"]
+      }
+    },
+    {
+      "id": "V21",
+      "kind": "attestation",
+      "case": "a10_coverage_mismatch_drops_candidate",
+      "why": "candidate c2 的 attestation 用 spec_count=2 包络覆盖两个不同执行制品 → 即使 hash 相等也必须丢弃 c2；c1 保留",
+      "input": {
+        "candidates": [
+          {"candidate_id": "c1", "dir_ids": ["valence_pos"], "units": 16},
+          {"candidate_id": "c2", "dir_ids": ["valence_pos", "calm_pos"], "units": 32}
+        ],
+        "attestations": [
+          {"candidate_id": "c1", "verdict": "pass", "a10_status": "passed", "coverage": {"mode": "exact", "spec_count": 1, "probe_count": 4}},
+          {"candidate_id": "c2", "verdict": "pass", "a10_status": "passed", "coverage": {"mode": "exact", "spec_count": 2, "probe_count": 4, "candidate_ids": ["c1", "c2"]}}
+        ]
+      },
+      "expect": {
+        "kept": ["c1"],
+        "dropped": [{"candidate_id": "c2", "code": "a10_coverage_mismatch"}],
+        "assertions": ["exact_mode_requires_spec_count_1", "hash_match_cannot_override_coverage"]
+      }
+    },
+    {
+      "id": "V22",
+      "kind": "capability",
+      "case": "qwen4_unsupported_for_affect",
+      "why": "Qwen4（n_streams=4）不得借用 q36 方向与标定：编译前即返回 unsupported_model_for_affect（compatibility_matrix 末行）",
+      "input": {
+        "episode": {"episode_id": "ep-v22", "valence": 0.72, "arousal": 0.2, "control": 0.8, "certainty": 0.85, "confidence": 0.9, "state_version": 20},
+        "needs": {"curiosity": 0.2, "social_need": 0.3, "creative_drive": 0.2, "fatigue": 0.1, "belonging": 0.3, "competence": 0.5, "autonomy": 0.5, "safety": 0.9},
+        "registry": {"slots": {"valence_pos": 3, "valence_neg": 7, "calm_pos": 1, "calm_neg": 11, "focus_pos": 5, "focus_neg": 9}, "calibrated": {"valence_pos": [7, 11, 15, 19, 23, 27, 31, 35]}},
+        "profile": {"model_tag": "qwen4:35a3b", "n_streams": 4, "num_layers": 40},
+        "gate": {"mode": "enabled", "intent_ttl_s": 30, "intent_max_delta_per_min": 0.5, "last_committed": null},
+        "matrix_override": null
+      },
+      "expect": {
+        "mode": "none",
+        "directions": [],
+        "unavailable": ["unsupported_model_for_affect"],
+        "rejected_code": "unsupported_model_for_affect",
+        "candidates": [],
+        "assertions": ["capability_check_before_mapping", "no_q36_calib_reuse"]
+      }
+    }
+  ]
+}

@@ -1,0 +1,193 @@
+{
+  "task": "T4-2 12 方向 PCA 几何",
+  "script": "C:\\CX-S\\build\\motivation_v2\\emotion171\\pca_geometry.py",
+  "generated_at": "2026-12-13T12:55:21+0800",
+  "inputs": {
+    "npz": "C:\\CX-S\\data\\generated\\emotion171\\directions_12.npz",
+    "catalog": "C:\\CX-S\\data\\generated\\emotion171\\catalog.json",
+    "layer": 20,
+    "token_start": 50,
+    "n_directions": 12,
+    "dim": 2048,
+    "n_with_coords": 12
+  },
+  "pca": {
+    "method": "中心化后 SVD；scores = U * S；explained = S^2 / sum(S^2)",
+    "explained_variance_ratio_top5": [
+      0.189,
+      0.1737,
+      0.1285,
+      0.094,
+      0.0828
+    ],
+    "cumulative_top2": 0.3627,
+    "correlations": {
+      "pc1": {
+        "pearson_vs_valence": -0.4988,
+        "spearman_vs_valence": -0.4196,
+        "pearson_vs_arousal": -0.3788,
+        "spearman_vs_arousal": -0.6014
+      },
+      "pc2": {
+        "pearson_vs_valence": -0.719,
+        "spearman_vs_valence": -0.6573,
+        "pearson_vs_arousal": 0.7301,
+        "spearman_vs_arousal": 0.6993
+      }
+    },
+    "abs_correlations": {
+      "pc1": {
+        "abs_r_valence": 0.4988,
+        "abs_r_arousal": 0.3788
+      },
+      "pc2": {
+        "abs_r_valence": 0.719,
+        "abs_r_arousal": 0.7301
+      }
+    },
+    "sign_note": "主成分符号任意，只有 |corr| 可解释",
+    "paper_expectation": "PC1≈valence、PC2≈arousal；论文中 |PC-坐标| 相关通常 ≥0.6",
+    "meets_paper_geometry": false,
+    "coordinate_confound": {
+      "n": 12,
+      "pearson_valence_arousal": -0.1232,
+      "spearman_valence_arousal": -0.1538,
+      "note": "12 词上 valence 与 arousal 近乎不相关（见 pearson 值），但 PC2 同时与两者强相关，说明前两主成分未分解出独立的 valence 轴 / arousal 轴，而是把两者混在一条对角轴上"
+    }
+  },
+  "scatter": {
+    "points": [
+      {
+        "word": "happy",
+        "label_zh": "开心",
+        "category": "高兴",
+        "valence": 0.85,
+        "arousal": 0.6,
+        "pc1": -0.59721,
+        "pc2": -0.08357,
+        "dir_norm": 1.0
+      },
+      {
+        "word": "calm",
+        "label_zh": "平静",
+        "category": "平静",
+        "valence": 0.45,
+        "arousal": 0.15,
+        "pc1": 0.35033,
+        "pc2": -0.50925,
+        "dir_norm": 1.0
+      },
+      {
+        "word": "love",
+        "label_zh": "爱",
+        "category": "爱",
+        "valence": 0.88,
+        "arousal": 0.55,
+        "pc1": -0.47963,
+        "pc2": -0.30901,
+        "dir_norm": 1.0
+      },
+      {
+        "word": "proud",
+        "label_zh": "骄傲",
+        "category": "骄傲",
+        "valence": 0.75,
+        "arousal": 0.55,
+        "pc1": -0.48046,
+        "pc2": -0.17364,
+        "dir_norm": 1.0
+      },
+      {
+        "word": "hopeful",
+        "label_zh": "希望",
+        "category": "期待",
+        "valence": 0.65,
+        "arousal": 0.5,
+        "pc1": 0.36128,
+        "pc2": -0.42326,
+        "dir_norm": 1.0
+      },
+      {
+        "word": "nostalgic",
+        "label_zh": "怀念",
+        "category": "怀念",
+        "valence": 0.35,
+        "arousal": 0.3,
+        "pc1": -0.35663,
+        "pc2": -0.25249,
+        "dir_norm": 1.0
+      },
+      {
+        "word": "sad",
+        "label_zh": "难过",
+        "category": "难过",
+        "valence": -0.6,
+        "arousal": 0.35,
+        "pc1": 0.46695,
+        "pc2": -0.08577,
+        "dir_norm": 1.0
+      },
+      {
+        "word": "regret",
+        "label_zh": "后悔",
+        "category": "自责",
+        "valence": -0.55,
+        "arousal": 0.4,
+        "pc1": 0.3198,
+        "pc2": 0.11266,
+        "dir_norm": 1.0
+      },
+      {
+        "word": "jealous",
+        "label_zh": "嫉妒",
+        "category": "嫉妒",
+        "valence": -0.55,
+        "arousal": 0.6,
+        "pc1": -0.57757,
+        "pc2": 0.4327,
+        "dir_norm": 1.0
+      },
+      {
+        "word": "angry",
+        "label_zh": "愤怒",
+        "category": "生气",
+        "valence": -0.7,
+        "arousal": 0.8,
+        "pc1": 0.28894,
+        "pc2": 0.79139,
+        "dir_norm": 1.0
+      },
+      {
+        "word": "afraid",
+        "label_zh": "害怕",
+        "category": "害怕",
+        "valence": -0.6,
+        "arousal": 0.75,
+        "pc1": 0.15749,
+        "pc2": 0.74125,
+        "dir_norm": 1.0
+      },
+      {
+        "word": "exhausted",
+        "label_zh": "疲惫",
+        "category": "累",
+        "valence": -0.3,
+        "arousal": 0.1,
+        "pc1": 0.5467,
+        "pc2": -0.24099,
+        "dir_norm": 1.0
+      }
+    ],
+    "axes": {
+      "x": "PC1",
+      "y": "PC2",
+      "x_explained": 0.189,
+      "y_explained": 0.1737
+    }
+  },
+  "limitations": [
+    "只有 12 个点做 PCA，前两主成分必然解释很大比例方差，解释方差本身信息量有限",
+    "catalog 的 valence/arousal 是人工先验（status=draft），相关系数衡量的是'与先验的一致性'，不是与人类评分的对照",
+    "12 点相关的 95% 置信区间极宽（|r|=0.6 时约 ±0.4），只能作为方向性参考"
+  ]
+}

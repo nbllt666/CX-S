@@ -1,0 +1,33 @@
+{
+  "job_id": "manifest_20261206105245",
+  "state": "done",
+  "slot": 2,
+  "slot_neg": 3,
+  "previous_slots": [
+    0,
+    1
+  ],
+  "slots_disjoint": true,
+  "probe_manifest": {
+    "deterministic_experts": true,
+    "deterministic_experts_flag": "--fixed-experts",
+    "probe_count": 16,
+    "tokens_total": 487
+  },
+  "artifact_files": 8,
+  "quality": {
+    "cos_pos_neg": -1.0,
+    "d_prime": 2.8187300354050873,
+    "auc": 0.9769068008814102
+  },
+  "a10": "PASS",
+  "kl_summary": {
+    "max_kl_decode": 1.106703281348848e-05,
+    "max_js_decode": 2.606346477013501e-06,
+    "max_abs_dlogit_decode": 0.8971260786056519,
+    "top1_flips": 0,
+    "pos0_bitwise_identical": true
+  },
+  "registry_slot_neg": 3,
+  "report_exists": true
+}

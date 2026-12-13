@@ -1,0 +1,165 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://cx-s.local/specs/expand-emotion-directions-171/drafts/emotion_direction_catalog.schema.json",
+  "title": "EmotionDirectionCatalog",
+  "description": "情绪方向目录（`data/generated/emotion171/catalog.json`，T0 草案，未写入 public/）。字段口径与实现对齐：`cx_serve/affect_decision.py::catalog_from_mapping`（行必填 dir_id/label_zh/category/dir_slot/valence/arousal；status 缺省 draft；prior 缺省 false；行缺 layer 时回落顶层 layer；dir_slot ∈ [0, max_dirs)；valence ∈ [-1,1]；arousal ∈ [0,1]）。**slot 唯一与 0..N-1 连续由调用方语义校验补充**：draft-07 无法按字段去重（uniqueItems 只拦完全相同对象），故 `validate_catalog()`（tests/test_emotion171_schemas.py）在 schema 之外再断言 dir_slot / dir_id 两两互异且连续，并在越界时给出与 loader 同口径的失败。类别枚举 = 14 个情绪类 + `special`（「奶茶」，语义未定，默认不参与情绪选择）。",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "catalog_version",
+    "layer",
+    "max_dirs",
+    "directions"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "description": "目录结构版本；新增不兼容字段才升 2。"
+    },
+    "catalog_version": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "目录内容版本（进入 `config_version` 审计与 `dir_registry_sha256` 溯源）。"
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "生成时刻，RFC3339 UTC。"
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "词表来源（`user_curated_zh` = 人工整理中文词表）。"
+    },
+    "method_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "description": "方法学出处（论文/线程名），只做溯源，不参与校验。"
+    },
+    "layer": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 63,
+      "description": "首版标定层（spec AC-1：第 20 层）。行级 `layer` 缺省继承本值。"
+    },
+    "max_dirs": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 256,
+      "description": "目录声明的槽位上界，必须与 `cx_steer.ids.MAX_DIRS`（256）同口径且不放大；旧 16 产物仍合法（只收紧）。"
+    },
+    "directions": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 256,
+      "uniqueItems": true,
+      "description": "方向行数组。首版 106 项（105 情绪词 + 1「奶茶」），扩展 171 词只追加行、不改结构；slot 互异与连续性由 `validate_catalog()` 语义校验（见本 schema description）。",
+      "items": {"$ref": "#/definitions/directionRow"}
+    }
+  },
+  "definitions": {
+    "dirId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[a-z][a-z0-9_]*$",
+      "description": "方向 id（小写蛇形）；进入 `pairs.json` 的 slots 键与 `dir_slot` 绑定。"
+    },
+    "directionRow": {
+      "type": "object",
+      "required": ["dir_slot", "dir_id", "label_zh", "category", "valence", "arousal"],
+      "additionalProperties": false,
+      "description": "单条情绪方向。status 缺省 draft（与 loader 一致）；layer 缺省继承顶层 layer。",
+      "properties": {
+        "dir_slot": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 255,
+          "description": "引擎方向槽位。上界 255 = 协议 MAX_DIRS−1；实际还须 < 顶层 max_dirs（loader 语义校验）。"
+        },
+        "dir_id": {"$ref": "#/definitions/dirId"},
+        "label_zh": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32,
+          "description": "中文标签（展示用，不参与匹配）。"
+        },
+        "category": {
+          "enum": [
+            "高兴",
+            "平静",
+            "爱",
+            "骄傲",
+            "期待",
+            "怀念",
+            "难过",
+            "自责",
+            "嫉妒",
+            "生气",
+            "讨厌",
+            "害怕",
+            "拿不准",
+            "累",
+            "special"
+          ],
+          "description": "类别：前 14 项为情绪类，`special` 为「奶茶」等非情绪对照项（spec Open Question 2，默认排除出情绪选择）。"
+        },
+        "valence": {
+          "type": "number",
+          "minimum": -1,
+          "maximum": 1,
+          "description": "效价 ∈[-1,1]（有符号）：正=愉悦、负=不适。与 `motivation_v2_ext` 的 valence 同域。"
+        },
+        "arousal": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "唤醒度 ∈[0,1]（无符号强度）。**刻意不是 [-1,1]**：`motivation_v2_ext#/definitions/calibrationAffectPayload` 已冻结「arousal 是 [0,1] 无符号量，负值必须被拒」，loader `catalog_from_mapping` 亦按 [0,1] 校验；负 arous 无物理意义，不为其放宽 contract。"
+        },
+        "status": {
+          "enum": ["draft", "calibrated", "retired"],
+          "default": "draft",
+          "description": "方向成熟度。只有 calibrated 才允许注入（spec AC-10）；retired 保留 id 不复用槽位。"
+        },
+        "prior": {
+          "type": "boolean",
+          "default": false,
+          "description": "是否进入类别先验候选集（选择算法用）。"
+        },
+        "layer": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 63,
+          "description": "该行标定层；缺省继承顶层 layer。"
+        },
+        "vector_ref": {
+          "type": ["string", "null"],
+          "maxLength": 256,
+          "description": "方向向量引用（`directions.npz` 内的 key 或路径）；T3 残差提取后补全，当前目录尚未写（故非必填）。"
+        },
+        "n_stories": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "该词参与提取的故事数（spec「单层残差提取」要求记录）；未提取时缺省。"
+        },
+        "residual_norm_typical": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "该层典型残差范数（注入强度按 `c × 典型范数 × 单位方向` 折算）；未提取时缺省。"
+        }
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"dir_id": {"const": "bubble_tea"}}, "required": ["dir_id"]},
+          "then": {"properties": {"category": {"const": "special"}}},
+          "description": "「奶茶」必须落在 special 类（spec TR-0.2）。是否进入情绪词选择由选择侧 exclude_special 决定，不由 prior 承担。"
+        }
+      ]
+    }
+  }
+}

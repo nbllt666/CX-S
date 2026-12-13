@@ -1,0 +1,37 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://cx-s.local/public/schema/direction_registry.schema.json",
+  "title": "DirectionRegistry",
+  "description": "方向注册表（directions_dir/registry.json）。active 为当前激活方向 id 或 null。",
+  "type": "object",
+  "required": ["version", "active", "directions"],
+  "additionalProperties": false,
+  "properties": {
+    "version": {"type": "integer", "const": 1},
+    "active": {"type": ["string", "null"]},
+    "directions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name"],
+        "additionalProperties": true,
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "name": {"type": "string", "minLength": 1},
+          "created_at": {"type": "string"},
+          "pos_count": {"type": "integer", "minimum": 0},
+          "neg_count": {"type": "integer", "minimum": 0},
+          "slot": {"type": "integer", "minimum": 0, "maximum": 255},
+          "slot_neg": {"type": "integer", "minimum": 0, "maximum": 255},
+          "layers": {"type": "array", "items": {"type": "integer", "minimum": 1}},
+          "metrics": {"type": "object"},
+          "dir": {"type": "string"},
+          "compat_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "direction_ids": {"type": "object"},
+          "job_id": {"type": "string"},
+          "report": {"type": "string"}
+        }
+      }
+    }
+  }
+}

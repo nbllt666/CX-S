@@ -1,0 +1,15 @@
+{
+  "request_id": "req-20261212-0001",
+  "turn_id": "turn-20261212-0001-01",
+  "generation_round": 1,
+  "t0": 1200,
+  "t1": 1236,
+  "t2": 1310,
+  "t3": 1342,
+  "t4": 1350,
+  "t5": 1490,
+  "t6": 1502,
+  "bind_status": "applied",
+  "cancel_reason": null,
+  "stream_started": true
+}

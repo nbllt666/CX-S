@@ -1,0 +1,1115 @@
+{
+  "task": "T4-1 主题分组留出 12 选 1 验证",
+  "script": "C:\\CX-S\\build\\motivation_v2\\emotion171\\validate_12way.py",
+  "command": "python validate_12way.py",
+  "generated_at": "2026-12-13T12:56:01+0800",
+  "inputs": {
+    "npz": "C:\\CX-S\\data\\generated\\emotion171\\directions_12.npz",
+    "stories_dir": "C:\\CX-S\\build\\motivation_v2\\emotion171\\stories",
+    "catalog": "C:\\CX-S\\data\\generated\\emotion171\\catalog.json",
+    "layer": 20,
+    "token_start": 50,
+    "n_story_vectors": 120,
+    "dim": 2048,
+    "n_words": 12,
+    "n_topics": 5,
+    "topics": {
+      "0": "深夜便利店",
+      "1": "末班地铁",
+      "2": "旧照片",
+      "3": "雨天公交站",
+      "4": "搬家那天"
+    }
+  },
+  "method": {
+    "cv": "leave-one-topic-out（5 折，主题分组，同一主题不跨训练/测试）",
+    "direction_formula": "v(w) = normalize(mu_word_train(w) - mean_w mu_word_train(w))",
+    "classifier": "12 选 1 argmax 最近邻",
+    "directions_rebuilt_per_fold": true,
+    "primary_rule": "raw_cos",
+    "n_extra_rounds": 2
+  },
+  "rounds": {
+    "raw_cos": {
+      "round": "Round 0",
+      "rule": "raw_cos",
+      "description": "预设规则，主结论：原始向量与方向余弦",
+      "accuracy": 0.1417,
+      "n_correct": 17,
+      "n_test": 120,
+      "random_baseline": 0.0833,
+      "binomial_95ci_wilson": [
+        0.0904,
+        0.2152
+      ],
+      "above_baseline": true,
+      "meets_0_60": false,
+      "per_fold": [
+        {
+          "topic_index": 0,
+          "topic": "深夜便利店",
+          "n_train": 96,
+          "n_test": 24,
+          "n_correct": 2,
+          "accuracy": 0.0833
+        },
+        {
+          "topic_index": 1,
+          "topic": "末班地铁",
+          "n_train": 96,
+          "n_test": 24,
+          "n_correct": 4,
+          "accuracy": 0.1667
+        },
+        {
+          "topic_index": 2,
+          "topic": "旧照片",
+          "n_train": 96,
+          "n_test": 24,
+          "n_correct": 4,
+          "accuracy": 0.1667
+        },
+        {
+          "topic_index": 3,
+          "topic": "雨天公交站",
+          "n_train": 96,
+          "n_test": 24,
+          "n_correct": 5,
+          "accuracy": 0.2083
+        },
+        {
+          "topic_index": 4,
+          "topic": "搬家那天",
+          "n_train": 96,
+          "n_test": 24,
+          "n_correct": 2,
+          "accuracy": 0.0833
+        }
+      ],
+      "per_class": {
+        "happy": {
+          "label_zh": "开心",
+          "category": "高兴",
+          "n_test": 10,
+          "n_correct": 2,
+          "accuracy": 0.2,
+          "most_confused_with": "sad",
+          "n_confused_with": 5
+        },
+        "calm": {
+          "label_zh": "平静",
+          "category": "平静",
+          "n_test": 10,
+          "n_correct": 4,
+          "accuracy": 0.4,
+          "most_confused_with": "sad",
+          "n_confused_with": 6
+        },
+        "love": {
+          "label_zh": "爱",
+          "category": "爱",
+          "n_test": 10,
+          "n_correct": 2,
+          "accuracy": 0.2,
+          "most_confused_with": "sad",
+          "n_confused_with": 6
+        },
+        "proud": {
+          "label_zh": "骄傲",
+          "category": "骄傲",
+          "n_test": 10,
+          "n_correct": 0,
+          "accuracy": 0.0,
+          "most_confused_with": "calm",
+          "n_confused_with": 5
+        },
+        "hopeful": {
+          "label_zh": "希望",
+          "category": "期待",
+          "n_test": 10,
+          "n_correct": 2,
+          "accuracy": 0.2,
+          "most_confused_with": "calm",
+          "n_confused_with": 4
+        },
+        "nostalgic": {
+          "label_zh": "怀念",
+          "category": "怀念",
+          "n_test": 10,
+          "n_correct": 0,
+          "accuracy": 0.0,
+          "most_confused_with": "sad",
+          "n_confused_with": 7
+        },
+        "sad": {
+          "label_zh": "难过",
+          "category": "难过",
+          "n_test": 10,
+          "n_correct": 6,
+          "accuracy": 0.6,
+          "most_confused_with": "hopeful",
+          "n_confused_with": 2
+        },
+        "regret": {
+          "label_zh": "后悔",
+          "category": "自责",
+          "n_test": 10,
+          "n_correct": 0,
+          "accuracy": 0.0,
+          "most_confused_with": "sad",
+          "n_confused_with": 8
+        },
+        "jealous": {
+          "label_zh": "嫉妒",
+          "category": "嫉妒",
+          "n_test": 10,
+          "n_correct": 0,
+          "accuracy": 0.0,
+          "most_confused_with": "sad",
+          "n_confused_with": 6
+        },
+        "angry": {
+          "label_zh": "愤怒",
+          "category": "生气",
+          "n_test": 10,
+          "n_correct": 0,
+          "accuracy": 0.0,
+          "most_confused_with": "sad",
+          "n_confused_with": 6
+        },
+        "afraid": {
+          "label_zh": "害怕",
+          "category": "害怕",
+          "n_test": 10,
+          "n_correct": 1,
+          "accuracy": 0.1,
+          "most_confused_with": "sad",
+          "n_confused_with": 5
+        },
+        "exhausted": {
+          "label_zh": "疲惫",
+          "category": "累",
+          "n_test": 10,
+          "n_correct": 0,
+          "accuracy": 0.0,
+          "most_confused_with": "sad",
+          "n_confused_with": 5
+        }
+      },
+      "confusion_matrix": [
+        [
+          2,
+          2,
+          0,
+          0,
+          1,
+          0,
+          5,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          4,
+          0,
+          0,
+          0,
+          0,
+          6,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          2,
+          0,
+          1,
+          0,
+          6,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          5,
+          0,
+          0,
+          1,
+          0,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          4,
+          0,
+          0,
+          2,
+          0,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          7,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          2,
+          0,
+          6,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          8,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          2,
+          0,
+          0,
+          1,
+          0,
+          6,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          6,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          3,
+          0,
+          0,
+          0,
+          0,
+          5,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          2,
+          0,
+          0,
+          2,
+          0,
+          5,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "confusion_matrix_note": "行=真实词，列=预测词，顺序 = words 列表",
+      "margin_mean_correct": 0.0421,
+      "margin_mean_wrong": 0.042
+    },
+    "centered_cos": {
+      "round": "Round 1",
+      "rule": "centered_cos",
+      "description": "补充轮次：减训练集全局均值后取余弦",
+      "accuracy": 0.4583,
+      "n_correct": 55,
+      "n_test": 120,
+      "random_baseline": 0.0833,
+      "binomial_95ci_wilson": [
+        0.3719,
+        0.5474
+      ],
+      "above_baseline": true,
+      "meets_0_60": false,
+      "per_fold": [
+        {
+          "topic_index": 0,
+          "topic": "深夜便利店",
+          "n_train": 96,
+          "n_test": 24,
+          "n_correct": 14,
+          "accuracy": 0.5833
+        },
+        {
+          "topic_index": 1,
+          "topic": "末班地铁",
+          "n_train": 96,
+          "n_test": 24,
+          "n_correct": 12,
+          "accuracy": 0.5
+        },
+        {
+          "topic_index": 2,
+          "topic": "旧照片",
+          "n_train": 96,
+          "n_test": 24,
+          "n_correct": 9,
+          "accuracy": 0.375
+        },
+        {
+          "topic_index": 3,
+          "topic": "雨天公交站",
+          "n_train": 96,
+          "n_test": 24,
+          "n_correct": 11,
+          "accuracy": 0.4583
+        },
+        {
+          "topic_index": 4,
+          "topic": "搬家那天",
+          "n_train": 96,
+          "n_test": 24,
+          "n_correct": 9,
+          "accuracy": 0.375
+        }
+      ],
+      "per_class": {
+        "happy": {
+          "label_zh": "开心",
+          "category": "高兴",
+          "n_test": 10,
+          "n_correct": 7,
+          "accuracy": 0.7,
+          "most_confused_with": "proud",
+          "n_confused_with": 1
+        },
+        "calm": {
+          "label_zh": "平静",
+          "category": "平静",
+          "n_test": 10,
+          "n_correct": 5,
+          "accuracy": 0.5,
+          "most_confused_with": "hopeful",
+          "n_confused_with": 2
+        },
+        "love": {
+          "label_zh": "爱",
+          "category": "爱",
+          "n_test": 10,
+          "n_correct": 5,
+          "accuracy": 0.5,
+          "most_confused_with": "nostalgic",
+          "n_confused_with": 4
+        },
+        "proud": {
+          "label_zh": "骄傲",
+          "category": "骄傲",
+          "n_test": 10,
+          "n_correct": 4,
+          "accuracy": 0.4,
+          "most_confused_with": "nostalgic",
+          "n_confused_with": 2
+        },
+        "hopeful": {
+          "label_zh": "希望",
+          "category": "期待",
+          "n_test": 10,
+          "n_correct": 0,
+          "accuracy": 0.0,
+          "most_confused_with": "calm",
+          "n_confused_with": 3
+        },
+        "nostalgic": {
+          "label_zh": "怀念",
+          "category": "怀念",
+          "n_test": 10,
+          "n_correct": 6,
+          "accuracy": 0.6,
+          "most_confused_with": "jealous",
+          "n_confused_with": 2
+        },
+        "sad": {
+          "label_zh": "难过",
+          "category": "难过",
+          "n_test": 10,
+          "n_correct": 2,
+          "accuracy": 0.2,
+          "most_confused_with": "regret",
+          "n_confused_with": 3
+        },
+        "regret": {
+          "label_zh": "后悔",
+          "category": "自责",
+          "n_test": 10,
+          "n_correct": 4,
+          "accuracy": 0.4,
+          "most_confused_with": "sad",
+          "n_confused_with": 2
+        },
+        "jealous": {
+          "label_zh": "嫉妒",
+          "category": "嫉妒",
+          "n_test": 10,
+          "n_correct": 8,
+          "accuracy": 0.8,
+          "most_confused_with": "nostalgic",
+          "n_confused_with": 2
+        },
+        "angry": {
+          "label_zh": "愤怒",
+          "category": "生气",
+          "n_test": 10,
+          "n_correct": 9,
+          "accuracy": 0.9,
+          "most_confused_with": "afraid",
+          "n_confused_with": 1
+        },
+        "afraid": {
+          "label_zh": "害怕",
+          "category": "害怕",
+          "n_test": 10,
+          "n_correct": 5,
+          "accuracy": 0.5,
+          "most_confused_with": "nostalgic",
+          "n_confused_with": 2
+        },
+        "exhausted": {
+          "label_zh": "疲惫",
+          "category": "累",
+          "n_test": 10,
+          "n_correct": 0,
+          "accuracy": 0.0,
+          "most_confused_with": "afraid",
+          "n_confused_with": 3
+        }
+      },
+      "confusion_matrix": [
+        [
+          7,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          5,
+          0,
+          0,
+          2,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          5,
+          0,
+          0,
+          4,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          4,
+          0,
+          2,
+          0,
+          1,
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          3,
+          0,
+          0,
+          0,
+          3,
+          0,
+          1,
+          0,
+          0,
+          2,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          6,
+          0,
+          0,
+          2,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          2,
+          3,
+          0,
+          0,
+          2,
+          2
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          2,
+          4,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          8,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          9,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          2,
+          5,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          1,
+          1,
+          1,
+          2,
+          0,
+          1,
+          3,
+          0
+        ]
+      ],
+      "confusion_matrix_note": "行=真实词，列=预测词，顺序 = words 列表",
+      "margin_mean_correct": 0.1259,
+      "margin_mean_wrong": 0.0705
+    },
+    "euclid_mu": {
+      "round": "Round 2",
+      "rule": "euclid_mu",
+      "description": "补充轮次：到训练集词均值的欧氏最近质心",
+      "accuracy": 0.4417,
+      "n_correct": 53,
+      "n_test": 120,
+      "random_baseline": 0.0833,
+      "binomial_95ci_wilson": [
+        0.356,
+        0.531
+      ],
+      "above_baseline": true,
+      "meets_0_60": false,
+      "per_fold": [
+        {
+          "topic_index": 0,
+          "topic": "深夜便利店",
+          "n_train": 96,
+          "n_test": 24,
+          "n_correct": 13,
+          "accuracy": 0.5417
+        },
+        {
+          "topic_index": 1,
+          "topic": "末班地铁",
+          "n_train": 96,
+          "n_test": 24,
+          "n_correct": 12,
+          "accuracy": 0.5
+        },
+        {
+          "topic_index": 2,
+          "topic": "旧照片",
+          "n_train": 96,
+          "n_test": 24,
+          "n_correct": 10,
+          "accuracy": 0.4167
+        },
+        {
+          "topic_index": 3,
+          "topic": "雨天公交站",
+          "n_train": 96,
+          "n_test": 24,
+          "n_correct": 9,
+          "accuracy": 0.375
+        },
+        {
+          "topic_index": 4,
+          "topic": "搬家那天",
+          "n_train": 96,
+          "n_test": 24,
+          "n_correct": 9,
+          "accuracy": 0.375
+        }
+      ],
+      "per_class": {
+        "happy": {
+          "label_zh": "开心",
+          "category": "高兴",
+          "n_test": 10,
+          "n_correct": 5,
+          "accuracy": 0.5,
+          "most_confused_with": "proud",
+          "n_confused_with": 2
+        },
+        "calm": {
+          "label_zh": "平静",
+          "category": "平静",
+          "n_test": 10,
+          "n_correct": 5,
+          "accuracy": 0.5,
+          "most_confused_with": "hopeful",
+          "n_confused_with": 2
+        },
+        "love": {
+          "label_zh": "爱",
+          "category": "爱",
+          "n_test": 10,
+          "n_correct": 5,
+          "accuracy": 0.5,
+          "most_confused_with": "nostalgic",
+          "n_confused_with": 4
+        },
+        "proud": {
+          "label_zh": "骄傲",
+          "category": "骄傲",
+          "n_test": 10,
+          "n_correct": 4,
+          "accuracy": 0.4,
+          "most_confused_with": "calm",
+          "n_confused_with": 1
+        },
+        "hopeful": {
+          "label_zh": "希望",
+          "category": "期待",
+          "n_test": 10,
+          "n_correct": 2,
+          "accuracy": 0.2,
+          "most_confused_with": "calm",
+          "n_confused_with": 2
+        },
+        "nostalgic": {
+          "label_zh": "怀念",
+          "category": "怀念",
+          "n_test": 10,
+          "n_correct": 7,
+          "accuracy": 0.7,
+          "most_confused_with": "hopeful",
+          "n_confused_with": 2
+        },
+        "sad": {
+          "label_zh": "难过",
+          "category": "难过",
+          "n_test": 10,
+          "n_correct": 2,
+          "accuracy": 0.2,
+          "most_confused_with": "regret",
+          "n_confused_with": 3
+        },
+        "regret": {
+          "label_zh": "后悔",
+          "category": "自责",
+          "n_test": 10,
+          "n_correct": 4,
+          "accuracy": 0.4,
+          "most_confused_with": "sad",
+          "n_confused_with": 2
+        },
+        "jealous": {
+          "label_zh": "嫉妒",
+          "category": "嫉妒",
+          "n_test": 10,
+          "n_correct": 8,
+          "accuracy": 0.8,
+          "most_confused_with": "nostalgic",
+          "n_confused_with": 1
+        },
+        "angry": {
+          "label_zh": "愤怒",
+          "category": "生气",
+          "n_test": 10,
+          "n_correct": 6,
+          "accuracy": 0.6,
+          "most_confused_with": "regret",
+          "n_confused_with": 2
+        },
+        "afraid": {
+          "label_zh": "害怕",
+          "category": "害怕",
+          "n_test": 10,
+          "n_correct": 5,
+          "accuracy": 0.5,
+          "most_confused_with": "nostalgic",
+          "n_confused_with": 2
+        },
+        "exhausted": {
+          "label_zh": "疲惫",
+          "category": "累",
+          "n_test": 10,
+          "n_correct": 0,
+          "accuracy": 0.0,
+          "most_confused_with": "afraid",
+          "n_confused_with": 3
+        }
+      },
+      "confusion_matrix": [
+        [
+          5,
+          0,
+          1,
+          2,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          5,
+          0,
+          0,
+          2,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          5,
+          0,
+          0,
+          4,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          4,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          2,
+          0,
+          0,
+          2,
+          2,
+          0,
+          1,
+          0,
+          0,
+          2,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          2,
+          7,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          2,
+          3,
+          0,
+          0,
+          1,
+          3
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          2,
+          4,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          8,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          2,
+          0,
+          6,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          1,
+          5,
+          1
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          1,
+          1,
+          2,
+          2,
+          0,
+          0,
+          3,
+          0
+        ]
+      ],
+      "confusion_matrix_note": "行=真实词，列=预测词，顺序 = words 列表",
+      "margin_mean_correct": 0.0596,
+      "margin_mean_wrong": 0.0275
+    }
+  },
+  "diagnostics": {
+    "leaky_upper_bound_accuracy": {
+      "raw_cos": 0.325,
+      "centered_cos": 0.9167,
+      "euclid_mu": 0.9083
+    },
+    "leaky_upper_bound_note": "用全部 10 篇/词建方向后分类同一批故事；仅用于区分'方向本身可分性差'与'留出方差大'，不是验证结果",
+    "direction_separability": {
+      "mean_pairwise_cosine": -0.0867,
+      "max_pairwise_cosine": 0.399,
+      "min_pairwise_cosine": -0.3775,
+      "note": "12 个方向两两余弦；越接近 1 表示方向越难区分"
+    },
+    "most_similar_direction_pairs": [
+      {
+        "a": "angry",
+        "b": "afraid",
+        "cos": 0.399
+      },
+      {
+        "a": "sad",
+        "b": "regret",
+        "cos": 0.3304
+      },
+      {
+        "a": "calm",
+        "b": "exhausted",
+        "cos": 0.3287
+      },
+      {
+        "a": "calm",
+        "b": "hopeful",
+        "cos": 0.2767
+      },
+      {
+        "a": "hopeful",
+        "b": "exhausted",
+        "cos": 0.2098
+      }
+    ],
+    "round0_length": {
+      "n_tokens_mean_all": 121.46,
+      "n_tokens_mean_correct": 120.76,
+      "n_tokens_mean_wrong": 121.57,
+      "note": "Round 0 口径；token_start=50 已丢弃前缀，n_tokens 为含 chat 模板的整篇 token 数"
+    },
+    "word_vs_topic_dominance": {
+      "mean_cos_to_own_word_centroid": 0.1179,
+      "mean_cos_to_own_topic_centroid": 0.3911,
+      "fraction_topic_more_similar": 0.8583,
+      "note": "留一自身后比较'同词其余故事均值'与'同主题其余故事均值'；两者都含泄漏，仅作相对比较，用于判断故事级残差主要编码主题内容还是情绪词"
+    }
+  },
+  "limitations": [
+    "仅 12 个词（catalog 106 词中的 12 个代表词），方向空间远小于论文的 171 词",
+    "每词 10 篇故事、5 主题各 2 篇；每折留出仅 24 篇，单折准确率标准误约 ±8 个百分点",
+    "故事由 GGUF Q4 生成、残差由 BF16 提取（生成与抽取模型精度不同，论文中二者一致）",
+    "同一主题在训练/测试中被完全隔离，但 12 个词共享同一套主题模板",
+    "token_start=50 之后才取均值，短故事（n_tokens 接近 50）有效位置少，噪声更大",
+    "故事级向量是整篇 token 均值，情绪信号被长上下文稀释（论文按 token 分析）"
+  ]
+}

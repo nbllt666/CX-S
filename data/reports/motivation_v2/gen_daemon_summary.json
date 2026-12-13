@@ -1,0 +1,212 @@
+{
+  "run_id": "t2b_expand480",
+  "started_at": "2026-12-13T04:52:53+00:00",
+  "target": {
+    "words": [
+      "happy",
+      "calm",
+      "love",
+      "proud",
+      "hopeful",
+      "nostalgic",
+      "sad",
+      "regret",
+      "jealous",
+      "angry",
+      "afraid",
+      "exhausted"
+    ],
+    "topics": 20,
+    "per_topic": 2,
+    "total_target": 480,
+    "on_disk_at_start": 120
+  },
+  "plan": {
+    "batches": 12,
+    "pending": 360,
+    "est_wall_seconds": 3720,
+    "sec_per_story": 8.5,
+    "max_hours": 2.0
+  },
+  "batches": [
+    {
+      "index": 1,
+      "words": [
+        "happy"
+      ],
+      "topics": 20,
+      "started_at": "2026-12-13T04:52:54+00:00",
+      "target_pending": 30,
+      "finished_at": "2026-12-13T04:57:32+00:00",
+      "status": "ok",
+      "attempts": 1,
+      "produced": 30,
+      "returncode": 0
+    },
+    {
+      "index": 2,
+      "words": [
+        "calm"
+      ],
+      "topics": 20,
+      "started_at": "2026-12-13T04:57:32+00:00",
+      "target_pending": 30,
+      "finished_at": "2026-12-13T05:01:48+00:00",
+      "status": "ok",
+      "attempts": 1,
+      "produced": 30,
+      "returncode": 0
+    },
+    {
+      "index": 3,
+      "words": [
+        "love"
+      ],
+      "topics": 20,
+      "started_at": "2026-12-13T05:01:48+00:00",
+      "target_pending": 30,
+      "finished_at": "2026-12-13T05:06:06+00:00",
+      "status": "ok",
+      "attempts": 1,
+      "produced": 30,
+      "returncode": 0
+    },
+    {
+      "index": 4,
+      "words": [
+        "proud"
+      ],
+      "topics": 20,
+      "started_at": "2026-12-13T05:06:06+00:00",
+      "target_pending": 30,
+      "finished_at": "2026-12-13T05:10:07+00:00",
+      "status": "ok",
+      "attempts": 1,
+      "produced": 30,
+      "returncode": 0
+    },
+    {
+      "index": 5,
+      "words": [
+        "hopeful"
+      ],
+      "topics": 20,
+      "started_at": "2026-12-13T05:10:07+00:00",
+      "target_pending": 30,
+      "finished_at": "2026-12-13T05:14:14+00:00",
+      "status": "ok",
+      "attempts": 1,
+      "produced": 30,
+      "returncode": 0
+    },
+    {
+      "index": 6,
+      "words": [
+        "nostalgic"
+      ],
+      "topics": 20,
+      "started_at": "2026-12-13T05:14:14+00:00",
+      "target_pending": 30,
+      "finished_at": "2026-12-13T05:18:21+00:00",
+      "status": "ok",
+      "attempts": 1,
+      "produced": 30,
+      "returncode": 0
+    },
+    {
+      "index": 7,
+      "words": [
+        "sad"
+      ],
+      "topics": 20,
+      "started_at": "2026-12-13T05:18:21+00:00",
+      "target_pending": 30,
+      "finished_at": "2026-12-13T05:22:25+00:00",
+      "status": "ok",
+      "attempts": 1,
+      "produced": 30,
+      "returncode": 0
+    },
+    {
+      "index": 8,
+      "words": [
+        "regret"
+      ],
+      "topics": 20,
+      "started_at": "2026-12-13T05:22:25+00:00",
+      "target_pending": 30,
+      "finished_at": "2026-12-13T05:26:29+00:00",
+      "status": "ok",
+      "attempts": 1,
+      "produced": 30,
+      "returncode": 0
+    },
+    {
+      "index": 9,
+      "words": [
+        "jealous"
+      ],
+      "topics": 20,
+      "started_at": "2026-12-13T05:26:29+00:00",
+      "target_pending": 30,
+      "finished_at": "2026-12-13T05:30:33+00:00",
+      "status": "ok",
+      "attempts": 1,
+      "produced": 30,
+      "returncode": 0
+    },
+    {
+      "index": 10,
+      "words": [
+        "angry"
+      ],
+      "topics": 20,
+      "started_at": "2026-12-13T05:30:33+00:00",
+      "target_pending": 30,
+      "finished_at": "2026-12-13T05:34:36+00:00",
+      "status": "ok",
+      "attempts": 1,
+      "produced": 30,
+      "returncode": 0
+    },
+    {
+      "index": 11,
+      "words": [
+        "afraid"
+      ],
+      "topics": 20,
+      "started_at": "2026-12-13T05:34:36+00:00",
+      "target_pending": 30,
+      "finished_at": "2026-12-13T05:38:40+00:00",
+      "status": "ok",
+      "attempts": 1,
+      "produced": 30,
+      "returncode": 0
+    },
+    {
+      "index": 12,
+      "words": [
+        "exhausted"
+      ],
+      "topics": 20,
+      "started_at": "2026-12-13T05:38:40+00:00",
+      "target_pending": 30,
+      "finished_at": "2026-12-13T05:42:44+00:00",
+      "status": "ok",
+      "attempts": 1,
+      "produced": 30,
+      "returncode": 0
+    }
+  ],
+  "status": "completed",
+  "blocked": false,
+  "unblock_condition": null,
+  "updated_at": "2026-12-13T05:42:44+00:00",
+  "finished_at": "2026-12-13T05:42:44+00:00",
+  "stop_reason": "completed",
+  "produced_this_run": 360,
+  "on_disk_total": 480,
+  "progress_pct": 100.0,
+  "failed_batches": [],
+  "wall_seconds": 2990
+}

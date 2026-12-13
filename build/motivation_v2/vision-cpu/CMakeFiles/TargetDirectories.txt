@@ -1,0 +1,13 @@
+/mnt/c/CX-S/build/motivation_v2/vision-cpu/CMakeFiles/strata-vision.dir
+/mnt/c/CX-S/build/motivation_v2/vision-cpu/CMakeFiles/strata-vision-arch-test.dir
+/mnt/c/CX-S/build/motivation_v2/vision-cpu/CMakeFiles/edit_cache.dir
+/mnt/c/CX-S/build/motivation_v2/vision-cpu/CMakeFiles/rebuild_cache.dir
+/mnt/c/CX-S/build/motivation_v2/vision-cpu/own/CMakeFiles/strata_vit_own.dir
+/mnt/c/CX-S/build/motivation_v2/vision-cpu/own/CMakeFiles/strata-vision-own.dir
+/mnt/c/CX-S/build/motivation_v2/vision-cpu/own/CMakeFiles/strata-vision-own-test.dir
+/mnt/c/CX-S/build/motivation_v2/vision-cpu/own/CMakeFiles/strata-vision-own-cpu-test.dir
+/mnt/c/CX-S/build/motivation_v2/vision-cpu/own/CMakeFiles/strata-vision-own-prep-check.dir
+/mnt/c/CX-S/build/motivation_v2/vision-cpu/own/CMakeFiles/strata-vision-own-compare.dir
+/mnt/c/CX-S/build/motivation_v2/vision-cpu/own/CMakeFiles/strata-vision-own-resize-vectors.dir
+/mnt/c/CX-S/build/motivation_v2/vision-cpu/own/CMakeFiles/edit_cache.dir
+/mnt/c/CX-S/build/motivation_v2/vision-cpu/own/CMakeFiles/rebuild_cache.dir

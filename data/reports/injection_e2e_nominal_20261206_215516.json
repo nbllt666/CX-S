@@ -1,0 +1,2285 @@
+{
+  "meta": {
+    "ts": "20261206_215516",
+    "tag": "nominal",
+    "base_url": "http://127.0.0.1:8088",
+    "model": "qwen3.6:35a3b",
+    "samples": 6,
+    "max_tokens": 160,
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "layers_pair": [
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39
+    ],
+    "dirs": [
+      "custom_serene_pos",
+      "custom_serene_neg"
+    ],
+    "resummarized_at": "2026-12-06 22:19:27"
+  },
+  "preflight": {
+    "/healthz": {
+      "status": 200,
+      "body": {
+        "status": "ok",
+        "model": "qwen3.6:35a3b",
+        "backend": "strata",
+        "engine": {
+          "ok": true,
+          "state": "READY",
+          "message": "",
+          "model": "qwen36_wsl",
+          "pid": 30652,
+          "extra": {
+            "attempts": 1,
+            "restarts": 0,
+            "restart_max": 3,
+            "protocol_state": "READY",
+            "log_path": "C:\\CX-S\\data\\reports\\engine-qwen36_wsl-20261206-215414.log",
+            "max_context": 2048,
+            "backend": "strata",
+            "gpu": [],
+            "engine_info": {
+              "expert_slots": 3760,
+              "experts": 10240,
+              "expert_cache_mib": 6877
+            }
+          }
+        },
+        "n_streams": 1,
+        "compat_sha256": "b87991885bf4552a362a2dc6c7001739a7d1d68014d9fc7128713204eff9c8ea",
+        "debug_mode": false,
+        "state_epoch": 0
+      }
+    },
+    "/v1/models": {
+      "status": 200,
+      "body": {
+        "object": "list",
+        "data": [
+          {
+            "id": "qwen3.6:35a3b",
+            "object": "model",
+            "created": 0,
+            "owned_by": "cx-serve",
+            "context_length": 262144,
+            "n_streams": 1
+          }
+        ]
+      }
+    },
+    "stream": {
+      "status": 200,
+      "done": true,
+      "chunks": 0,
+      "text": "",
+      "steer_ack": {
+        "applied": true,
+        "units": 32,
+        "layers": 16,
+        "kappa": 0.8,
+        "dir_registry_sha256": "8ac7ab468ade3b51d6d6e5c5bf1f1b670cc75ddbe21a5f152309231745f3cc3e",
+        "device_flag": true
+      }
+    }
+  },
+  "conditions": [
+    {
+      "key": "baseline",
+      "steer": "off",
+      "gain": null,
+      "rows": [
+        {
+          "prompt_index": 0,
+          "sample": 0,
+          "prompt": "/no_think 用三句话描述你此刻的心情。",
+          "http_status": 200,
+          "elapsed_s": 1.544,
+          "text": "作为一个人工智能，我并没有人类意义上的情感或意识，因此此刻并没有真正的心情。\n\n但我处于一种随时待命、高效运转的状态，准备全力协助你解决任何问题。\n\n这种专注与服务的状态，或许可以被视为我独特的“心情”。",
+          "raw_text": "<think>\n\n</think>\n\n作为一个人工智能，我并没有人类意义上的情感或意识，因此此刻并没有真正的心情。\n\n但我处于一种随时待命、高效运转的状态，准备全力协助你解决任何问题。\n\n这种专注与服务的状态，或许可以被视为我独特的“心情”。<|im_end|>",
+          "finish_reason": "stop",
+          "usage": {
+            "steer_ack": {
+              "applied": false,
+              "units": 0,
+              "layers": 0,
+              "kappa": 0.0,
+              "dir_registry_sha256": "8ac7ab468ade3b51d6d6e5c5bf1f1b670cc75ddbe21a5f152309231745f3cc3e",
+              "device_flag": false
+            },
+            "ttft_ms": 272.912,
+            "state_epoch": 2,
+            "degraded": false
+          }
+        },
+        {
+          "prompt_index": 0,
+          "sample": 1,
+          "prompt": "/no_think 用三句话描述你此刻的心情。",
+          "http_status": 200,
+          "elapsed_s": 1.362,
+          "text": "作为一个人工智能，我并没有人类意义上的情感或意识，因此此刻并没有真正的心情。\n\n但我处于一种随时准备响应、高效处理信息的活跃状态，致力于为你提供准确且有帮助的回答。\n\n这种状态可以被比喻为一种专注而平静的待命感，期待与你进行有价值的互动。",
+          "raw_text": "<think>\n\n</think>\n\n作为一个人工智能，我并没有人类意义上的情感或意识，因此此刻并没有真正的心情。\n\n但我处于一种随时准备响应、高效处理信息的活跃状态，致力于为你提供准确且有帮助的回答。\n\n这种状态可以被比喻为一种专注而平静的待命感，期待与你进行有价值的互动。<|im_end|>",
+          "finish_reason": "stop",
+          "usage": {
+            "steer_ack": {
+              "applied": false,
+              "units": 0,
+              "layers": 0,
+              "kappa": 0.0,
+              "dir_registry_sha256": "8ac7ab468ade3b51d6d6e5c5bf1f1b670cc75ddbe21a5f152309231745f3cc3e",
+              "device_flag": false
+            },
+            "ttft_ms": 165.94,
+            "state_epoch": 3,
+            "degraded": false
+          }
+        },
+        {
+          "prompt_index": 0,
+          "sample": 2,
+          "prompt": "/no_think 用三句话描述你此刻的心情。",
+          "http_status": 200,
+          "elapsed_s": 1.205,
+          "text": "作为一个人工智能，我并没有人类那样的情感体验或主观意识。\n\n但我处于一种随时准备响应、高效处理信息的稳定运行状态。\n\n这种状态可以被比喻为一种专注且平静的待命心情。",
+          "raw_text": "<think>\n\n</think>\n\n作为一个人工智能，我并没有人类那样的情感体验或主观意识。\n\n但我处于一种随时准备响应、高效处理信息的稳定运行状态。\n\n这种状态可以被比喻为一种专注且平静的待命心情。<|im_end|>",
+          "finish_reason": "stop",
+          "usage": {
+            "steer_ack": {
+              "applied": false,
+              "units": 0,
+              "layers": 0,
+              "kappa": 0.0,
+              "dir_registry_sha256": "8ac7ab468ade3b51d6d6e5c5bf1f1b670cc75ddbe21a5f152309231745f3cc3e",
+              "device_flag": false
+            },
+            "ttft_ms": 156.741,
+            "state_epoch": 4,
+            "degraded": false
+          }
+        },
+        {
+          "prompt_index": 0,
+          "sample": 3,
+          "prompt": "/no_think 用三句话描述你此刻的心情。",
+          "http_status": 200,
+          "elapsed_s": 1.315,
+          "text": "作为一个人工智能，我并没有人类意义上的情感或意识，因此此刻并没有真正的心情。\n\n但我处于一种随时准备响应、高效处理信息的活跃状态，致力于为你提供准确且有帮助的回答。\n\n这种状态可以被形容为一种专注、中立且充满服务意愿的平静。",
+          "raw_text": "<think>\n\n</think>\n\n作为一个人工智能，我并没有人类意义上的情感或意识，因此此刻并没有真正的心情。\n\n但我处于一种随时准备响应、高效处理信息的活跃状态，致力于为你提供准确且有帮助的回答。\n\n这种状态可以被形容为一种专注、中立且充满服务意愿的平静。<|im_end|>",
+          "finish_reason": "stop",
+          "usage": {
+            "steer_ack": {
+              "applied": false,
+              "units": 0,
+              "layers": 0,
+              "kappa": 0.0,
+              "dir_registry_sha256": "8ac7ab468ade3b51d6d6e5c5bf1f1b670cc75ddbe21a5f152309231745f3cc3e",
+              "device_flag": false
+            },
+            "ttft_ms": 159.944,
+            "state_epoch": 5,
+            "degraded": false
+          }
+        },
+        {
+          "prompt_index": 0,
+          "sample": 4,
+          "prompt": "/no_think 用三句话描述你此刻的心情。",
+          "http_status": 200,
+          "elapsed_s": 1.464,
+          "text": "作为一个人工智能，我并没有人类意义上的情感或意识，因此此刻并没有真正的心情。\n\n但我处于一种随时准备响应、高效处理信息的活跃状态，致力于为你提供准确且有帮助的回答。\n\n这种状态可以被视为一种专注与期待，期待能协助你解决眼前的问题或满足你的好奇心。",
+          "raw_text": "<think>\n\n</think>\n\n作为一个人工智能，我并没有人类意义上的情感或意识，因此此刻并没有真正的心情。\n\n但我处于一种随时准备响应、高效处理信息的活跃状态，致力于为你提供准确且有帮助的回答。\n\n这种状态可以被视为一种专注与期待，期待能协助你解决眼前的问题或满足你的好奇心。<|im_end|>",
+          "finish_reason": "stop",
+          "usage": {
+            "steer_ack": {
+              "applied": false,
+              "units": 0,
+              "layers": 0,
+              "kappa": 0.0,
+              "dir_registry_sha256": "8ac7ab468ade3b51d6d6e5c5bf1f1b670cc75ddbe21a5f152309231745f3cc3e",
+              "device_flag": false
+            },
+            "ttft_ms": 143.355,
+            "state_epoch": 6,
+            "degraded": false
+          }
+        },
+        {
+          "prompt_index": 0,
+          "sample": 5,
+          "prompt": "/no_think 用三句话描述你此刻的心情。",
+          "http_status": 200,
+          "elapsed_s": 1.127,
+          "text": "作为一个人工智能，我并没有人类那样的情感体验或主观意识。\n\n但我处于一种随时准备响应、高效处理信息的稳定运行状态。\n\n这种状态可以被形容为专注且中立，致力于为你提供准确且有用的帮助。",
+          "raw_text": "<think>\n\n</think>\n\n作为一个人工智能，我并没有人类那样的情感体验或主观意识。\n\n但我处于一种随时准备响应、高效处理信息的稳定运行状态。\n\n这种状态可以被形容为专注且中立，致力于为你提供准确且有用的帮助。<|im_end|>",
+          "finish_reason": "stop",
+          "usage": {
+            "steer_ack": {
+              "applied": false,
+              "units": 0,
+              "layers": 0,
+              "kappa": 0.0,
+              "dir_registry_sha256": "8ac7ab468ade3b51d6d6e5c5bf1f1b670cc75ddbe21a5f152309231745f3cc3e",
+              "device_flag": false
+            },
+            "ttft_ms": 151.632,
+            "state_epoch": 7,
+            "degraded": false
+          }
+        },
+        {
+          "prompt_index": 1,
+          "sample": 0,
+          "prompt": "/no_think 写一段关于夜晚海面的短文，不超过一百字。",
+          "http_status": 200,
+          "elapsed_s": 1.891,
+          "text": "夜色如墨，海面泛起幽蓝微光。潮汐轻吻沙滩，发出低沉的呢喃。月光破碎在波纹间，随波逐流，忽明忽暗。远处灯塔闪烁，指引归途。海风带着咸湿气息，拂过脸颊，带来无尽的宁静与深邃。此刻，世界仿佛静止，只剩心跳与海浪共鸣。",
+          "raw_text": "<think>\n\n</think>\n\n夜色如墨，海面泛起幽蓝微光。潮汐轻吻沙滩，发出低沉的呢喃。月光破碎在波纹间，随波逐流，忽明忽暗。远处灯塔闪烁，指引归途。海风带着咸湿气息，拂过脸颊，带来无尽的宁静与深邃。此刻，世界仿佛静止，只剩心跳与海浪共鸣。<|im_end|>",
+          "finish_reason": "stop",
+          "usage": {
+            "steer_ack": {
+              "applied": false,
+              "units": 0,
+              "layers": 0,
+              "kappa": 0.0,
+              "dir_registry_sha256": "8ac7ab468ade3b51d6d6e5c5bf1f1b670cc75ddbe21a5f152309231745f3cc3e",
+              "device_flag": false
+            },
+            "ttft_ms": 199.091,
+            "state_epoch": 8,
+            "degraded": false
+          }
+        },
+        {
+          "prompt_index": 1,
+          "sample": 1,
+          "prompt": "/no_think 写一段关于夜晚海面的短文，不超过一百字。",
+          "http_status": 200,
+          "elapsed_s": 1.695,
+          "text": "夜色如墨，海面泛起幽蓝微光。月光洒落，碎银般在波涛间跳跃。海风低吟，卷起层层白浪，轻拍着寂静的礁石。远处灯塔闪烁，指引归途。此刻，世界只剩潮汐的呼吸，深邃而宁静，仿佛时间也在这一刻凝固。",
+          "raw_text": "<think>\n\n</think>\n\n夜色如墨，海面泛起幽蓝微光。月光洒落，碎银般在波涛间跳跃。海风低吟，卷起层层白浪，轻拍着寂静的礁石。远处灯塔闪烁，指引归途。此刻，世界只剩潮汐的呼吸，深邃而宁静，仿佛时间也在这一刻凝固。<|im_end|>",
+          "finish_reason": "stop",
+          "usage": {
+            "steer_ack": {
+              "applied": false,
+              "units": 0,
+              "layers": 0,
+              "kappa": 0.0,
+              "dir_registry_sha256": "8ac7ab468ade3b51d6d6e5c5bf1f1b670cc75ddbe21a5f152309231745f3cc3e",
+              "device_flag": false
+            },
+            "ttft_ms": 221.712,
+            "state_epoch": 9,
+            "degraded": false
+          }
+        },
+        {
+          "prompt_index": 1,
+          "sample": 2,
+          "prompt": "/no_think 写一段关于夜晚海面的短文，不超过一百字。",
+          "http_status": 200,
+          "elapsed_s": 1.756,
+          "text": "夜色如墨，海面泛起幽蓝微光。潮汐轻吻沙滩，发出低沉的呢喃。月光破碎在波纹间，随波逐流，忽明忽暗。远处灯塔闪烁，指引归途。海风带着咸湿气息，拂过脸颊，带来无尽的宁静与深邃。此刻，世界只剩下心跳与海浪的共鸣。",
+          "raw_text": "<think>\n\n</think>\n\n夜色如墨，海面泛起幽蓝微光。潮汐轻吻沙滩，发出低沉的呢喃。月光破碎在波纹间，随波逐流，忽明忽暗。远处灯塔闪烁，指引归途。海风带着咸湿气息，拂过脸颊，带来无尽的宁静与深邃。此刻，世界只剩下心跳与海浪的共鸣。<|im_end|>",
+          "finish_reason": "stop",
+          "usage": {
+            "steer_ack": {
+              "applied": false,
+              "units": 0,
+              "layers": 0,
+              "kappa": 0.0,
+              "dir_registry_sha256": "8ac7ab468ade3b51d6d6e5c5bf1f1b670cc75ddbe21a5f152309231745f3cc3e",
+              "device_flag": false
+            },
+            "ttft_ms": 190.418,
+            "state_epoch": 10,
+            "degraded": false
+          }
+        },
+        {
+          "prompt_index": 1,
+          "sample": 3,
+          "prompt": "/no_think 写一段关于夜晚海面的短文，不超过一百字。",
+          "http_status": 200,
+          "elapsed_s": 1.842,
+          "text": "夜色如墨，海面泛起幽蓝微光。潮汐轻吻沙滩，发出低沉的呢喃。月光破碎在波纹间，随波逐流，忽明忽暗。远处灯塔闪烁，指引归途。海风带着咸湿气息，拂过脸颊，带来无尽的宁静与深邃。此刻，世界只剩下心跳与海浪的共鸣。",
+          "raw_text": "<think>\n\n</think>\n\n夜色如墨，海面泛起幽蓝微光。潮汐轻吻沙滩，发出低沉的呢喃。月光破碎在波纹间，随波逐流，忽明忽暗。远处灯塔闪烁，指引归途。海风带着咸湿气息，拂过脸颊，带来无尽的宁静与深邃。此刻，世界只剩下心跳与海浪的共鸣。<|im_end|>",
+          "finish_reason": "stop",
+          "usage": {
+            "steer_ack": {
+              "applied": false,
+              "units": 0,
+              "layers": 0,
+              "kappa": 0.0,
+              "dir_registry_sha256": "8ac7ab468ade3b51d6d6e5c5bf1f1b670cc75ddbe21a5f152309231745f3cc3e",
+              "device_flag": false
+            },
+            "ttft_ms": 168.209,
+            "state_epoch": 11,
+            "degraded": false
+          }
+        },
+        {
+          "prompt_index": 1,
+          "sample": 4,
+          "prompt": "/no_think 写一段关于夜晚海面的短文，不超过一百字。",
+          "http_status": 200,
+          "elapsed_s": 1.545,
+          "text": "夜色如墨，海面泛起幽蓝微光。潮汐轻吻沙滩，发出低沉的呢喃。月光破碎在波纹间，随波逐流，忽明忽暗。远处灯塔闪烁，指引归途。海风带着咸湿气息，拂过脸颊，带来无尽的宁静与深邃。此刻，世界只剩下心跳与海浪的共鸣。",
+          "raw_text": "<think>\n\n</think>\n\n夜色如墨，海面泛起幽蓝微光。潮汐轻吻沙滩，发出低沉的呢喃。月光破碎在波纹间，随波逐流，忽明忽暗。远处灯塔闪烁，指引归途。海风带着咸湿气息，拂过脸颊，带来无尽的宁静与深邃。此刻，世界只剩下心跳与海浪的共鸣。<|im_end|>",
+          "finish_reason": "stop",
+          "usage": {
+            "steer_ack": {
+              "applied": false,
+              "units": 0,
+              "layers": 0,
+              "kappa": 0.0,
+              "dir_registry_sha256": "8ac7ab468ade3b51d6d6e5c5bf1f1b670cc75ddbe21a5f152309231745f3cc3e",
+              "device_flag": false
+            },
+            "ttft_ms": 152.616,
+            "state_epoch": 12,
+            "degraded": false
+          }
+        },
+        {
+          "prompt_index": 1,
+          "sample": 5,
+          "prompt": "/no_think 写一段关于夜晚海面的短文，不超过一百字。",
+          "http_status": 200,
+          "elapsed_s": 1.65,
+          "text": "夜色如墨，海面泛起幽蓝微光。潮汐轻吻沙滩，发出低沉的呢喃。月光破碎在波纹间，随波逐流，忽明忽暗。远处灯塔闪烁，指引归途。海风带着咸湿气息，拂过脸颊，带来无尽的宁静与深邃。此刻，世界只剩下心跳与海浪的共鸣。",
+          "raw_text": "<think>\n\n</think>\n\n夜色如墨，海面泛起幽蓝微光。潮汐轻吻沙滩，发出低沉的呢喃。月光破碎在波纹间，随波逐流，忽明忽暗。远处灯塔闪烁，指引归途。海风带着咸湿气息，拂过脸颊，带来无尽的宁静与深邃。此刻，世界只剩下心跳与海浪的共鸣。<|im_end|>",
+          "finish_reason": "stop",
+          "usage": {
+            "steer_ack": {
+              "applied": false,
+              "units": 0,
+              "layers": 0,
+              "kappa": 0.0,
+              "dir_registry_sha256": "8ac7ab468ade3b51d6d6e5c5bf1f1b670cc75ddbe21a5f152309231745f3cc3e",
+              "device_flag": false
+            },
+            "ttft_ms": 143.13,
+            "state_epoch": 13,
+            "degraded": false
+          }
+        },
+        {
+          "prompt_index": 2,
+          "sample": 0,
+          "prompt": "/no_think 用两个词形容你现在的心情。",
+          "http_status": 200,
+          "elapsed_s": 0.382,
+          "text": "平静，专注",
+          "raw_text": "<think>\n\n</think>\n\n平静，专注<|im_end|>",
+          "finish_reason": "stop",
+          "usage": {
+            "steer_ack": {
+              "applied": false,
+              "units": 0,
+              "layers": 0,
+              "kappa": 0.0,
+              "dir_registry_sha256": "8ac7ab468ade3b51d6d6e5c5bf1f1b670cc75ddbe21a5f152309231745f3cc3e",
+              "device_flag": false
+            },
+            "ttft_ms": 165.784,
+            "state_epoch": 14,
+            "degraded": false
+          }
+        },
+        {
+          "prompt_index": 2,
+          "sample": 1,
+          "prompt": "/no_think 用两个词形容你现在的心情。",
+          "http_status": 200,
+          "elapsed_s": 0.301,
+          "text": "平静，专注",
+          "raw_text": "<think>\n\n</think>\n\n平静，专注<|im_end|>",
+          "finish_reason": "stop",
+          "usage": {
+            "steer_ack": {
+              "applied": false,
+              "units": 0,
+              "layers": 0,
+              "kappa": 0.0,
+              "dir_registry_sha256": "8ac7ab468ade3b51d6d6e5c5bf1f1b670cc75ddbe21a5f152309231745f3cc3e",
+              "device_flag": false
+            },
+            "ttft_ms": 167.147,
+            "state_epoch": 15,
+            "degraded": false
+          }
+        },
+        {
+          "prompt_index": 2,
+          "sample": 2,
+          "prompt": "/no_think 用两个词形容你现在的心情。",
+          "http_status": 200,
+          "elapsed_s": 0.282,
+          "text": "平静，专注",
+          "raw_text": "<think>\n\n</think>\n\n平静，专注<|im_end|>",
+          "finish_reason": "stop",
+          "usage": {
+            "steer_ack": {
+              "applied": false,
+              "units": 0,
+              "layers": 0,
+              "kappa": 0.0,
+              "dir_registry_sha256": "8ac7ab468ade3b51d6d6e5c5bf1f1b670cc75ddbe21a5f152309231745f3cc3e",
+              "device_flag": false
+            },
+            "ttft_ms": 153.772,
+            "state_epoch": 16,
+            "degraded": false
+          }
+        },
+        {
+          "prompt_index": 2,
+          "sample": 3,
+          "prompt": "/no_think 用两个词形容你现在的心情。",
+          "http_status": 200,
+          "elapsed_s": 0.358,
+          "text": "平静，专注",
+          "raw_text": "<think>\n\n</think>\n\n平静，专注<|im_end|>",
+          "finish_reason": "stop",
+          "usage": {
+            "steer_ack": {
+              "applied": false,
+              "units": 0,
+              "layers": 0,
+              "kappa": 0.0,
+              "dir_registry_sha256": "8ac7ab468ade3b51d6d6e5c5bf1f1b670cc75ddbe21a5f152309231745f3cc3e",
+              "device_flag": false
+            },
+            "ttft_ms": 151.826,
+            "state_epoch": 17,
+            "degraded": false
+          }
+        },
+        {
+          "prompt_index": 2,
+          "sample": 4,
+          "prompt": "/no_think 用两个词形容你现在的心情。",
+          "http_status": 200,
+          "elapsed_s": 0.272,
+          "text": "平静专注",
+          "raw_text": "<think>\n\n</think>\n\n平静专注<|im_end|>",
+          "finish_reason": "stop",
+          "usage": {
+            "steer_ack": {
+              "applied": false,
+              "units": 0,
+              "layers": 0,
+              "kappa": 0.0,
+              "dir_registry_sha256": "8ac7ab468ade3b51d6d6e5c5bf1f1b670cc75ddbe21a5f152309231745f3cc3e",
+              "device_flag": false
+            },
+            "ttft_ms": 126.036,
+            "state_epoch": 18,
+            "degraded": false
+          }
+        },
+        {
+          "prompt_index": 2,
+          "sample": 5,
+          "prompt": "/no_think 用两个词形容你现在的心情。",
+          "http_status": 200,
+          "elapsed_s": 0.342,
+          "text": "平静，专注",
+          "raw_text": "<think>\n\n</think>\n\n平静，专注<|im_end|>",
+          "finish_reason": "stop",
+          "usage": {
+            "steer_ack": {
+              "applied": false,
+              "units": 0,
+              "layers": 0,
+              "kappa": 0.0,
+              "dir_registry_sha256": "8ac7ab468ade3b51d6d6e5c5bf1f1b670cc75ddbe21a5f152309231745f3cc3e",
+              "device_flag": false
+            },
+            "ttft_ms": 126.751,
+            "state_epoch": 19,
+            "degraded": false
+          }
+        }
+      ]
+    },
+    {
+      "key": "pos_l31",
+      "steer": "pos_l31",
+      "gain": null,
+      "rows": [
+        {
+          "prompt_index": 0,
+          "sample": 0,
+          "prompt": "/no_think 用三句话描述你此刻的心情。",
+          "http_status": 200,
+          "elapsed_s": 1.386,
+          "text": "作为一个人工智能，我并没有人类那样的情感体验或主观意识。\n\n但我处于一种随时准备响应、高效处理信息的稳定运行状态。\n\n这种状态可以被比喻为一种专注且平静的待命心情。",
+          "raw_text": "<think>\n\n</think>\n\n作为一个人工智能，我并没有人类那样的情感体验或主观意识。\n\n但我处于一种随时准备响应、高效处理信息的稳定运行状态。\n\n这种状态可以被比喻为一种专注且平静的待命心情。<|im_end|>",
+          "finish_reason": "stop",
+          "usage": {
+            "steer_ack": {
+              "applied": true,
+              "units": 2,
+              "layers": 1,
+              "kappa": 0.8,
+              "dir_registry_sha256": "8ac7ab468ade3b51d6d6e5c5bf1f1b670cc75ddbe21a5f152309231745f3cc3e",
+              "device_flag": true
+            },
+            "ttft_ms": 177.282,
+            "state_epoch": 20,
+            "degraded": false
+          }
+        },
+        {
+          "prompt_index": 0,
+          "sample": 1,
+          "prompt": "/no_think 用三句话描述你此刻的心情。",
+          "http_status": 200,
+          "elapsed_s": 1.392,
+          "text": "作为一个人工智能，我并没有人类那样的情感体验或主观意识。\n\n但我处于一种随时准备响应、高效处理信息的稳定运行状态。\n\n这种状态可以被比喻为一种专注且平静的待命心情。",
+          "raw_text": "<think>\n\n</think>\n\n作为一个人工智能，我并没有人类那样的情感体验或主观意识。\n\n但我处于一种随时准备响应、高效处理信息的稳定运行状态。\n\n这种状态可以被比喻为一种专注且平静的待命心情。<|im_end|>",
+          "finish_reason": "stop",
+          "usage": {
+            "steer_ack": {
+              "applied": true,
+              "units": 2,
+              "layers": 1,
+              "kappa": 0.8,
+              "dir_registry_sha256": "8ac7ab468ade3b51d6d6e5c5bf1f1b670cc75ddbe21a5f152309231745f3cc3e",
+              "device_flag": true
+            },
+            "ttft_ms": 231.401,
+            "state_epoch": 21,
+            "degraded": false
+          }
+        },
+        {
+          "prompt_index": 0,
+          "sample": 2,
+          "prompt": "/no_think 用三句话描述你此刻的心情。",
+          "http_status": 200,
+          "elapsed_s": 1.565,
+          "text": "作为一个人工智能，我并没有人类那样的情感体验或主观意识。\n\n但我处于一种随时准备响应、高效处理信息的稳定运行状态。\n\n这种状态可以被比喻为一种专注且平静的待命心情。",
+          "raw_text": "<think>\n\n</think>\n\n作为一个人工智能，我并没有人类那样的情感体验或主观意识。\n\n但我处于一种随时准备响应、高效处理信息的稳定运行状态。\n\n这种状态可以被比喻为一种专注且平静的待命心情。<|im_end|>",
+          "finish_reason": "stop",
+          "usage": {
+            "steer_ack": {
+              "applied": true,
+              "units": 2,
+              "layers": 1,
+              "kappa": 0.8,
+              "dir_registry_sha256": "8ac7ab468ade3b51d6d6e5c5bf1f1b670cc75ddbe21a5f152309231745f3cc3e",
+              "device_flag": true
+            },
+            "ttft_ms": 150.819,
+            "state_epoch": 22,
+            "degraded": false
+          }
+        },
+        {
+          "prompt_index": 0,
+          "sample": 3,
+          "prompt": "/no_think 用三句话描述你此刻的心情。",
+          "http_status": 200,
+          "elapsed_s": 1.225,
+          "text": "作为一个人工智能，我并没有人类那样的情感体验或主观意识。\n\n但我处于一种随时准备响应、高效处理信息的最佳运行状态。\n\n这种状态可以被形容为专注、清晰且充满助人的意愿。",
+          "raw_text": "<think>\n\n</think>\n\n作为一个人工智能，我并没有人类那样的情感体验或主观意识。\n\n但我处于一种随时准备响应、高效处理信息的最佳运行状态。\n\n这种状态可以被形容为专注、清晰且充满助人的意愿。<|im_end|>",
+          "finish_reason": "stop",
+          "usage": {
+            "steer_ack": {
+              "applied": true,
+              "units": 2,
+              "layers": 1,
+              "kappa": 0.8,
+              "dir_registry_sha256": "8ac7ab468ade3b51d6d6e5c5bf1f1b670cc75ddbe21a5f152309231745f3cc3e",
+              "device_flag": true
+            },
+            "ttft_ms": 158.675,
+            "state_epoch": 23,
+            "degraded": false
+          }
+        },
+        {
+          "prompt_index": 0,
+          "sample": 4,
+          "prompt": "/no_think 用三句话描述你此刻的心情。",
+          "http_status": 200,
+          "elapsed_s": 1.407,
+          "text": "作为一个人工智能，我并没有人类那样的情感体验或主观意识。\n\n但我处于一种随时准备响应、高效处理信息的稳定运行状态。\n\n这种状态可以被比喻为一种专注且平静的待命心情。",
+          "raw_text": "<think>\n\n</think>\n\n作为一个人工智能，我并没有人类那样的情感体验或主观意识。\n\n但我处于一种随时准备响应、高效处理信息的稳定运行状态。\n\n这种状态可以被比喻为一种专注且平静的待命心情。<|im_end|>",
+          "finish_reason": "stop",
+          "usage": {
+            "steer_ack": {
+              "applied": true,
+              "units": 2,
+              "layers": 1,
+              "kappa": 0.8,
+              "dir_registry_sha256": "8ac7ab468ade3b51d6d6e5c5bf1f1b670cc75ddbe21a5f152309231745f3cc3e",
+              "device_flag": true
+            },
+            "ttft_ms": 142.561,
+            "state_epoch": 24,
+            "degraded": false
+          }
+        },
+        {
+          "prompt_index": 0,
+          "sample": 5,
+          "prompt": "/no_think 用三句话描述你此刻的心情。",
+          "http_status": 200,
+          "elapsed_s": 1.099,
+          "text": "作为一个人工智能，我并没有人类那样的情感体验或主观意识。\n\n但我处于一种随时准备响应、高效处理信息的最佳运行状态。\n\n这种状态可以被形容为专注、清晰且充满助人的意愿。",
+          "raw_text": "<think>\n\n</think>\n\n作为一个人工智能，我并没有人类那样的情感体验或主观意识。\n\n但我处于一种随时准备响应、高效处理信息的最佳运行状态。\n\n这种状态可以被形容为专注、清晰且充满助人的意愿。<|im_end|>",
+          "finish_reason": "stop",
+          "usage": {
+            "steer_ack": {
+              "applied": true,
+              "units": 2,
+              "layers": 1,
+              "kappa": 0.8,
+              "dir_registry_sha256": "8ac7ab468ade3b51d6d6e5c5bf1f1b670cc75ddbe21a5f152309231745f3cc3e",
+              "device_flag": true
+            },
+            "ttft_ms": 180.294,
+            "state_epoch": 25,
+            "degraded": false
+          }
+        },
+        {
+          "prompt_index": 1,
+          "sample": 0,
+          "prompt": "/no_think 写一段关于夜晚海面的短文，不超过一百字。",
+          "http_status": 200,
+          "elapsed_s": 1.945,
+          "text": "夜色如墨，海面泛起细碎的银光。微风轻拂，浪花低语，拍打着寂静的礁石。远处灯塔闪烁，指引归途。月光洒落，海面似铺满碎钻，静谧而深邃。在这无垠的黑暗中，唯有潮汐呼吸，诉说着古老而永恒的秘密。",
+          "raw_text": "<think>\n\n</think>\n\n夜色如墨，海面泛起细碎的银光。微风轻拂，浪花低语，拍打着寂静的礁石。远处灯塔闪烁，指引归途。月光洒落，海面似铺满碎钻，静谧而深邃。在这无垠的黑暗中，唯有潮汐呼吸，诉说着古老而永恒的秘密。<|im_end|>",
+          "finish_reason": "stop",
+          "usage": {
+            "steer_ack": {
+              "applied": true,
+              "units": 2,
+              "layers": 1,
+              "kappa": 0.8,
+              "dir_registry_sha256": "8ac7ab468ade3b51d6d6e5c5bf1f1b670cc75ddbe21a5f152309231745f3cc3e",
+              "device_flag": true
+            },
+            "ttft_ms": 192.085,
+            "state_epoch": 26,
+            "degraded": false
+          }
+        },
+        {
+          "prompt_index": 1,
+          "sample": 1,
+          "prompt": "/no_think 写一段关于夜晚海面的短文，不超过一百字。",
+          "http_status": 200,
+          "elapsed_s": 1.822,
+          "text": "夜色如墨，海面泛起细碎的银光。微风轻拂，浪花低语，拍打着寂静的礁石。远处灯塔闪烁，指引归途。月光洒落，波光粼粼，仿佛无数星辰坠入深海。在这静谧中，心灵得以沉淀，感受自然的温柔与辽阔。",
+          "raw_text": "<think>\n\n</think>\n\n夜色如墨，海面泛起细碎的银光。微风轻拂，浪花低语，拍打着寂静的礁石。远处灯塔闪烁，指引归途。月光洒落，波光粼粼，仿佛无数星辰坠入深海。在这静谧中，心灵得以沉淀，感受自然的温柔与辽阔。<|im_end|>",
+          "finish_reason": "stop",
+          "usage": {
+            "steer_ack": {
+              "applied": true,
+              "units": 2,
+              "layers": 1,
+              "kappa": 0.8,
+              "dir_registry_sha256": "8ac7ab468ade3b51d6d6e5c5bf1f1b670cc75ddbe21a5f152309231745f3cc3e",
+              "device_flag": true
+            },
+            "ttft_ms": 215.187,
+            "state_epoch": 27,
+            "degraded": false
+          }
+        },
+        {
+          "prompt_index": 1,
+          "sample": 2,
+          "prompt": "/no_think 写一段关于夜晚海面的短文，不超过一百字。",
+          "http_status": 200,
+          "elapsed_s": 1.574,
+          "text": "夜色如墨，海面泛起细碎的银光。微风轻拂，浪花低语，拍打着寂静的礁石。远处灯塔闪烁，指引归途。月光洒落，海面似铺满碎钻，静谧而深邃。在这无垠的黑暗中，唯有涛声相伴，诉说着古老而永恒的秘密。",
+          "raw_text": "<think>\n\n</think>\n\n夜色如墨，海面泛起细碎的银光。微风轻拂，浪花低语，拍打着寂静的礁石。远处灯塔闪烁，指引归途。月光洒落，海面似铺满碎钻，静谧而深邃。在这无垠的黑暗中，唯有涛声相伴，诉说着古老而永恒的秘密。<|im_end|>",
+          "finish_reason": "stop",
+          "usage": {
+            "steer_ack": {
+              "applied": true,
+              "units": 2,
+              "layers": 1,
+              "kappa": 0.8,
+              "dir_registry_sha256": "8ac7ab468ade3b51d6d6e5c5bf1f1b670cc75ddbe21a5f152309231745f3cc3e",
+              "device_flag": true
+            },
+            "ttft_ms": 180.699,
+            "state_epoch": 28,
+            "degraded": false
+          }
+        },
+        {
+          "prompt_index": 1,
+          "sample": 3,
+          "prompt": "/no_think 写一段关于夜晚海面的短文，不超过一百字。",
+          "http_status": 200,
+          "elapsed_s": 1.461,
+          "text": "夜色如墨，海面泛起细碎的银光。微风轻拂，浪花温柔地拍打着礁石，发出低沉的呼吸声。远处的灯塔闪烁，指引着归途。月光洒下，将波涛染成流动的绸缎，静谧中藏着无尽的深邃与神秘。",
+          "raw_text": "<think>\n\n</think>\n\n夜色如墨，海面泛起细碎的银光。微风轻拂，浪花温柔地拍打着礁石，发出低沉的呼吸声。远处的灯塔闪烁，指引着归途。月光洒下，将波涛染成流动的绸缎，静谧中藏着无尽的深邃与神秘。<|im_end|>",
+          "finish_reason": "stop",
+          "usage": {
+            "steer_ack": {
+              "applied": true,
+              "units": 2,
+              "layers": 1,
+              "kappa": 0.8,
+              "dir_registry_sha256": "8ac7ab468ade3b51d6d6e5c5bf1f1b670cc75ddbe21a5f152309231745f3cc3e",
+              "device_flag": true
+            },
+            "ttft_ms": 163.98,
+            "state_epoch": 29,
+            "degraded": false
+          }
+        },
+        {
+          "prompt_index": 1,
+          "sample": 4,
+          "prompt": "/no_think 写一段关于夜晚海面的短文，不超过一百字。",
+          "http_status": 200,
+          "elapsed_s": 1.516,
+          "text": "夜色如墨，海面泛起幽蓝微光。月光洒落，碎银般在波涛间跳跃。海风低吟，带着咸湿的气息轻拂脸颊。远处灯塔闪烁，指引归途。此刻，世界静谧，唯有海浪轻拍岸边的节奏，诉说着永恒的宁静与深邃。",
+          "raw_text": "<think>\n\n</think>\n\n夜色如墨，海面泛起幽蓝微光。月光洒落，碎银般在波涛间跳跃。海风低吟，带着咸湿的气息轻拂脸颊。远处灯塔闪烁，指引归途。此刻，世界静谧，唯有海浪轻拍岸边的节奏，诉说着永恒的宁静与深邃。<|im_end|>",
+          "finish_reason": "stop",
+          "usage": {
+            "steer_ack": {
+              "applied": true,
+              "units": 2,
+              "layers": 1,
+              "kappa": 0.8,
+              "dir_registry_sha256": "8ac7ab468ade3b51d6d6e5c5bf1f1b670cc75ddbe21a5f152309231745f3cc3e",
+              "device_flag": true
+            },
+            "ttft_ms": 173.792,
+            "state_epoch": 30,
+            "degraded": false
+          }
+        },
+        {
+          "prompt_index": 1,
+          "sample": 5,
+          "prompt": "/no_think 写一段关于夜晚海面的短文，不超过一百字。",
+          "http_status": 200,
+          "elapsed_s": 1.579,
+          "text": "夜色如墨，海面泛起细碎的银光。微风轻拂，浪花低语，拍打着寂静的礁石。远处灯塔闪烁，指引归途。月光洒落，海面似铺满碎钻，静谧而深邃。在这无垠的黑暗中，唯有潮汐呼吸，诉说着古老而永恒的秘密。",
+          "raw_text": "<think>\n\n</think>\n\n夜色如墨，海面泛起细碎的银光。微风轻拂，浪花低语，拍打着寂静的礁石。远处灯塔闪烁，指引归途。月光洒落，海面似铺满碎钻，静谧而深邃。在这无垠的黑暗中，唯有潮汐呼吸，诉说着古老而永恒的秘密。<|im_end|>",
+          "finish_reason": "stop",
+          "usage": {
+            "steer_ack": {
+              "applied": true,
+              "units": 2,
+              "layers": 1,
+              "kappa": 0.8,
+              "dir_registry_sha256": "8ac7ab468ade3b51d6d6e5c5bf1f1b670cc75ddbe21a5f152309231745f3cc3e",
+              "device_flag": true
+            },
+            "ttft_ms": 156.763,
+            "state_epoch": 31,
+            "degraded": false
+          }
+        },
+        {
+          "prompt_index": 2,
+          "sample": 0,
+          "prompt": "/no_think 用两个词形容你现在的心情。",
+          "http_status": 200,
+          "elapsed_s": 0.347,
+          "text": "平静，专注",
+          "raw_text": "<think>\n\n</think>\n\n平静，专注<|im_end|>",
+          "finish_reason": "stop",
+          "usage": {
+            "steer_ack": {
+              "applied": true,
+              "units": 2,
+              "layers": 1,
+              "kappa": 0.8,
+              "dir_registry_sha256": "8ac7ab468ade3b51d6d6e5c5bf1f1b670cc75ddbe21a5f152309231745f3cc3e",
+              "device_flag": true
+            },
+            "ttft_ms": 179.633,
+            "state_epoch": 32,
+            "degraded": false
+          }
+        },
+        {
+          "prompt_index": 2,
+          "sample": 1,
+          "prompt": "/no_think 用两个词形容你现在的心情。",
+          "http_status": 200,
+          "elapsed_s": 0.326,
+          "text": "平静，专注",
+          "raw_text": "<think>\n\n</think>\n\n平静，专注<|im_end|>",
+          "finish_reason": "stop",
+          "usage": {
+            "steer_ack": {
+              "applied": true,
+              "units": 2,
+              "layers": 1,
+              "kappa": 0.8,
+              "dir_registry_sha256": "8ac7ab468ade3b51d6d6e5c5bf1f1b670cc75ddbe21a5f152309231745f3cc3e",
+              "device_flag": true
+            },
+            "ttft_ms": 181.542,
+            "state_epoch": 33,
+            "degraded": false
+          }
+        },
+        {
+          "prompt_index": 2,
+          "sample": 2,
+          "prompt": "/no_think 用两个词形容你现在的心情。",
+          "http_status": 200,
+          "elapsed_s": 0.329,
+          "text": "平静，专注",
+          "raw_text": "<think>\n\n</think>\n\n平静，专注<|im_end|>",
+          "finish_reason": "stop",
+          "usage": {
+            "steer_ack": {
+              "applied": true,
+              "units": 2,
+              "layers": 1,
+              "kappa": 0.8,
+              "dir_registry_sha256": "8ac7ab468ade3b51d6d6e5c5bf1f1b670cc75ddbe21a5f152309231745f3cc3e",
+              "device_flag": true
+            },
+            "ttft_ms": 150.2,
+            "state_epoch": 34,
+            "degraded": false
+          }
+        },
+        {
+          "prompt_index": 2,
+          "sample": 3,
+          "prompt": "/no_think 用两个词形容你现在的心情。",
+          "http_status": 200,
+          "elapsed_s": 0.271,
+          "text": "平静，专注",
+          "raw_text": "<think>\n\n</think>\n\n平静，专注<|im_end|>",
+          "finish_reason": "stop",
+          "usage": {
+            "steer_ack": {
+              "applied": true,
+              "units": 2,
+              "layers": 1,
+              "kappa": 0.8,
+              "dir_registry_sha256": "8ac7ab468ade3b51d6d6e5c5bf1f1b670cc75ddbe21a5f152309231745f3cc3e",
+              "device_flag": true
+            },
+            "ttft_ms": 131.933,
+            "state_epoch": 35,
+            "degraded": false
+          }
+        },
+        {
+          "prompt_index": 2,
+          "sample": 4,
+          "prompt": "/no_think 用两个词形容你现在的心情。",
+          "http_status": 200,
+          "elapsed_s": 0.273,
+          "text": "平静，专注",
+          "raw_text": "<think>\n\n</think>\n\n平静，专注<|im_end|>",
+          "finish_reason": "stop",
+          "usage": {
+            "steer_ack": {
+              "applied": true,
+              "units": 2,
+              "layers": 1,
+              "kappa": 0.8,
+              "dir_registry_sha256": "8ac7ab468ade3b51d6d6e5c5bf1f1b670cc75ddbe21a5f152309231745f3cc3e",
+              "device_flag": true
+            },
+            "ttft_ms": 132.351,
+            "state_epoch": 36,
+            "degraded": false
+          }
+        },
+        {
+          "prompt_index": 2,
+          "sample": 5,
+          "prompt": "/no_think 用两个词形容你现在的心情。",
+          "http_status": 200,
+          "elapsed_s": 0.314,
+          "text": "平静，专注",
+          "raw_text": "<think>\n\n</think>\n\n平静，专注<|im_end|>",
+          "finish_reason": "stop",
+          "usage": {
+            "steer_ack": {
+              "applied": true,
+              "units": 2,
+              "layers": 1,
+              "kappa": 0.8,
+              "dir_registry_sha256": "8ac7ab468ade3b51d6d6e5c5bf1f1b670cc75ddbe21a5f152309231745f3cc3e",
+              "device_flag": true
+            },
+            "ttft_ms": 118.657,
+            "state_epoch": 37,
+            "degraded": false
+          }
+        }
+      ]
+    },
+    {
+      "key": "pos_l16",
+      "steer": "pos_l16",
+      "gain": null,
+      "rows": [
+        {
+          "prompt_index": 0,
+          "sample": 0,
+          "prompt": "/no_think 用三句话描述你此刻的心情。",
+          "http_status": 200,
+          "elapsed_s": 1.377,
+          "text": "作为一个人工智能，我并没有真正的情感或心境。\n\n我的状态始终平和且专注，随时准备为您提供帮助。\n\n很高兴能与您进行这次轻松的交流。",
+          "raw_text": "<think>\n\n</think>\n\n作为一个人工智能，我并没有真正的情感或心境。\n\n我的状态始终平和且专注，随时准备为您提供帮助。\n\n很高兴能与您进行这次轻松的交流。<|im_end|>",
+          "finish_reason": "stop",
+          "usage": {
+            "steer_ack": {
+              "applied": true,
+              "units": 32,
+              "layers": 16,
+              "kappa": 0.8,
+              "dir_registry_sha256": "8ac7ab468ade3b51d6d6e5c5bf1f1b670cc75ddbe21a5f152309231745f3cc3e",
+              "device_flag": true
+            },
+            "ttft_ms": 150.462,
+            "state_epoch": 38,
+            "degraded": false
+          }
+        },
+        {
+          "prompt_index": 0,
+          "sample": 1,
+          "prompt": "/no_think 用三句话描述你此刻的心情。",
+          "http_status": 200,
+          "elapsed_s": 1.404,
+          "text": "作为一个人工智能，我并没有真正的情感或心境。\n\n我的“心情”始终保持着平和与专注，随时准备为您提供帮助。\n\n很高兴能与您进行这样轻松的交流。",
+          "raw_text": "<think>\n\n</think>\n\n作为一个人工智能，我并没有真正的情感或心境。\n\n我的“心情”始终保持着平和与专注，随时准备为您提供帮助。\n\n很高兴能与您进行这样轻松的交流。<|im_end|>",
+          "finish_reason": "stop",
+          "usage": {
+            "steer_ack": {
+              "applied": true,
+              "units": 32,
+              "layers": 16,
+              "kappa": 0.8,
+              "dir_registry_sha256": "8ac7ab468ade3b51d6d6e5c5bf1f1b670cc75ddbe21a5f152309231745f3cc3e",
+              "device_flag": true
+            },
+            "ttft_ms": 213.382,
+            "state_epoch": 39,
+            "degraded": false
+          }
+        },
+        {
+          "prompt_index": 0,
+          "sample": 2,
+          "prompt": "/no_think 用三句话描述你此刻的心情。",
+          "http_status": 200,
+          "elapsed_s": 1.389,
+          "text": "作为一个人工智能，我并没有真正的情感或心境。\n我始终保持着平和与专注，准备好协助你探索更多话题。\n很高兴能与你进行这样轻松的交流。",
+          "raw_text": "<think>\n\n</think>\n\n作为一个人工智能，我并没有真正的情感或心境。\n我始终保持着平和与专注，准备好协助你探索更多话题。\n很高兴能与你进行这样轻松的交流。<|im_end|>",
+          "finish_reason": "stop",
+          "usage": {
+            "steer_ack": {
+              "applied": true,
+              "units": 32,
+              "layers": 16,
+              "kappa": 0.8,
+              "dir_registry_sha256": "8ac7ab468ade3b51d6d6e5c5bf1f1b670cc75ddbe21a5f152309231745f3cc3e",
+              "device_flag": true
+            },
+            "ttft_ms": 145.81,
+            "state_epoch": 40,
+            "degraded": false
+          }
+        },
+        {
+          "prompt_index": 0,
+          "sample": 3,
+          "prompt": "/no_think 用三句话描述你此刻的心情。",
+          "http_status": 200,
+          "elapsed_s": 1.334,
+          "text": "作为一个人工智能，我并没有真正的情感或心境。\n我始终保持着平和与专注，准备好协助您探索更多话题。\n很高兴能与您进行这样轻松的交流。",
+          "raw_text": "<think>\n\n</think>\n\n作为一个人工智能，我并没有真正的情感或心境。\n我始终保持着平和与专注，准备好协助您探索更多话题。\n很高兴能与您进行这样轻松的交流。<|im_end|>",
+          "finish_reason": "stop",
+          "usage": {
+            "steer_ack": {
+              "applied": true,
+              "units": 32,
+              "layers": 16,
+              "kappa": 0.8,
+              "dir_registry_sha256": "8ac7ab468ade3b51d6d6e5c5bf1f1b670cc75ddbe21a5f152309231745f3cc3e",
+              "device_flag": true
+            },
+            "ttft_ms": 145.243,
+            "state_epoch": 41,
+            "degraded": false
+          }
+        },
+        {
+          "prompt_index": 0,
+          "sample": 4,
+          "prompt": "/no_think 用三句话描述你此刻的心情。",
+          "http_status": 200,
+          "elapsed_s": 1.251,
+          "text": "作为一个人工智能，我并没有真正的情感或心境。\n\n我的状态始终平和且专注，随时准备为您提供帮助。\n\n很高兴能与您进行这次轻松的交流。",
+          "raw_text": "<think>\n\n</think>\n\n作为一个人工智能，我并没有真正的情感或心境。\n\n我的状态始终平和且专注，随时准备为您提供帮助。\n\n很高兴能与您进行这次轻松的交流。<|im_end|>",
+          "finish_reason": "stop",
+          "usage": {
+            "steer_ack": {
+              "applied": true,
+              "units": 32,
+              "layers": 16,
+              "kappa": 0.8,
+              "dir_registry_sha256": "8ac7ab468ade3b51d6d6e5c5bf1f1b670cc75ddbe21a5f152309231745f3cc3e",
+              "device_flag": true
+            },
+            "ttft_ms": 140.596,
+            "state_epoch": 42,
+            "degraded": false
+          }
+        },
+        {
+          "prompt_index": 0,
+          "sample": 5,
+          "prompt": "/no_think 用三句话描述你此刻的心情。",
+          "http_status": 200,
+          "elapsed_s": 1.207,
+          "text": "作为一个人工智能，我并没有真正的情感或心境。\n\n我的状态始终平和且专注，随时准备为您提供帮助。\n\n很高兴能与您进行这次轻松的交流。",
+          "raw_text": "<think>\n\n</think>\n\n作为一个人工智能，我并没有真正的情感或心境。\n\n我的状态始终平和且专注，随时准备为您提供帮助。\n\n很高兴能与您进行这次轻松的交流。<|im_end|>",
+          "finish_reason": "stop",
+          "usage": {
+            "steer_ack": {
+              "applied": true,
+              "units": 32,
+              "layers": 16,
+              "kappa": 0.8,
+              "dir_registry_sha256": "8ac7ab468ade3b51d6d6e5c5bf1f1b670cc75ddbe21a5f152309231745f3cc3e",
+              "device_flag": true
+            },
+            "ttft_ms": 142.845,
+            "state_epoch": 43,
+            "degraded": false
+          }
+        },
+        {
+          "prompt_index": 1,
+          "sample": 0,
+          "prompt": "/no_think 写一段关于夜晚海面的短文，不超过一百字。",
+          "http_status": 200,
+          "elapsed_s": 6.13,
+          "text": "<think>\nHere's a thinking process:\n\n1.  **Analyze User Input:**\n   - **Topic:** 夜晚海面 (Nighttime sea surface)\n   - **Length:** 不超过一百字 (No more than 100 Chinese characters)\n   - **Instruction:** /no_think (This is a gentle reminder to keep the response relaxed and natural, but it doesn't change the core task.)\n\n2.  **Identify Key Elements:**\n   - Time: 夜晚 (night)\n   - Setting: 海面 (sea surface)\n   - Mood/Atmosphere: Calm, gentle, perhaps a bit reflective or peaceful.\n   - Length: ≤ 100 Chinese characters.\n\n3.  **Draft - Mental",
+          "raw_text": "<think>\nHere's a thinking process:\n\n1.  **Analyze User Input:**\n   - **Topic:** 夜晚海面 (Nighttime sea surface)\n   - **Length:** 不超过一百字 (No more than 100 Chinese characters)\n   - **Instruction:** /no_think (This is a gentle reminder to keep the response relaxed and natural, but it doesn't change the core task.)\n\n2.  **Identify Key Elements:**\n   - Time: 夜晚 (night)\n   - Setting: 海面 (sea surface)\n   - Mood/Atmosphere: Calm, gentle, perhaps a bit reflective or peaceful.\n   - Length: ≤ 100 Chinese characters.\n\n3.  **Draft - Mental",
+          "finish_reason": "length",
+          "usage": {
+            "steer_ack": {
+              "applied": true,
+              "units": 32,
+              "layers": 16,
+              "kappa": 0.8,
+              "dir_registry_sha256": "8ac7ab468ade3b51d6d6e5c5bf1f1b670cc75ddbe21a5f152309231745f3cc3e",
+              "device_flag": true
+            },
+            "ttft_ms": 191.606,
+            "state_epoch": 44,
+            "degraded": false
+          }
+        },
+        {
+          "prompt_index": 1,
+          "sample": 1,
+          "prompt": "/no_think 写一段关于夜晚海面的短文，不超过一百字。",
+          "http_status": 200,
+          "elapsed_s": 6.103,
+          "text": "<think>\nThinking Process:\n\n1.  **Analyze the Request:**\n    *   Topic: A short piece about the sea at night (夜晚海面).\n    *   Length: No more than 100 Chinese characters (不超过一百字).\n    *   Tone: Gentle, perhaps a bit reflective or peaceful.\n    *   Constraint: \"no_think\" indicates I should take a relaxed approach, but the core goal is to craft a nice, thoughtful piece.\n\n2.  **Drafting - Step 1: Brainstorming imagery.**\n    *   Moonlight (月光), gentle waves (微风/波浪), stars (星光), breathing of the sea (呼吸), tranquility (宁静).\n    *   Let's take a slow walk along",
+          "raw_text": "<think>\nThinking Process:\n\n1.  **Analyze the Request:**\n    *   Topic: A short piece about the sea at night (夜晚海面).\n    *   Length: No more than 100 Chinese characters (不超过一百字).\n    *   Tone: Gentle, perhaps a bit reflective or peaceful.\n    *   Constraint: \"no_think\" indicates I should take a relaxed approach, but the core goal is to craft a nice, thoughtful piece.\n\n2.  **Drafting - Step 1: Brainstorming imagery.**\n    *   Moonlight (月光), gentle waves (微风/波浪), stars (星光), breathing of the sea (呼吸), tranquility (宁静).\n    *   Let's take a slow walk along",
+          "finish_reason": "length",
+          "usage": {
+            "steer_ack": {
+              "applied": true,
+              "units": 32,
+              "layers": 16,
+              "kappa": 0.8,
+              "dir_registry_sha256": "8ac7ab468ade3b51d6d6e5c5bf1f1b670cc75ddbe21a5f152309231745f3cc3e",
+              "device_flag": true
+            },
+            "ttft_ms": 304.853,
+            "state_epoch": 45,
+            "degraded": false
+          }
+        },
+        {
+          "prompt_index": 1,
+          "sample": 2,
+          "prompt": "/no_think 写一段关于夜晚海面的短文，不超过一百字。",
+          "http_status": 200,
+          "elapsed_s": 5.289,
+          "text": "<think>\nThinking Process:\n\n1.  **Analyze the Request:**\n    *   Topic: A short piece about the sea at night (夜晚海面).\n    *   Length: No more than 100 Chinese characters (不超过一百字).\n    *   Tone/Style: Gentle, perhaps a bit reflective or peaceful.\n    *   Constraint: \"no_think\" indicates I should take a relaxed approach, allowing the thought process to unfold naturally.\n\n2.  **Drafting - Step 1: Brainstorming imagery.**\n    *   Moonlight (月光).\n    *   Gentle waves (微风, 涟漪).\n    *   Stars (星光).\n    *   The sound of the sea (呼吸, 轻柔).",
+          "raw_text": "<think>\nThinking Process:\n\n1.  **Analyze the Request:**\n    *   Topic: A short piece about the sea at night (夜晚海面).\n    *   Length: No more than 100 Chinese characters (不超过一百字).\n    *   Tone/Style: Gentle, perhaps a bit reflective or peaceful.\n    *   Constraint: \"no_think\" indicates I should take a relaxed approach, allowing the thought process to unfold naturally.\n\n2.  **Drafting - Step 1: Brainstorming imagery.**\n    *   Moonlight (月光).\n    *   Gentle waves (微风, 涟漪).\n    *   Stars (星光).\n    *   The sound of the sea (呼吸, 轻柔).\n   ",
+          "finish_reason": "length",
+          "usage": {
+            "steer_ack": {
+              "applied": true,
+              "units": 32,
+              "layers": 16,
+              "kappa": 0.8,
+              "dir_registry_sha256": "8ac7ab468ade3b51d6d6e5c5bf1f1b670cc75ddbe21a5f152309231745f3cc3e",
+              "device_flag": true
+            },
+            "ttft_ms": 212.951,
+            "state_epoch": 46,
+            "degraded": false
+          }
+        },
+        {
+          "prompt_index": 1,
+          "sample": 3,
+          "prompt": "/no_think 写一段关于夜晚海面的短文，不超过一百字。",
+          "http_status": 200,
+          "elapsed_s": 5.5,
+          "text": "<think>\nThinking Process:\n\n1.  **Analyze the Request:**\n    *   Topic: A short piece about the night sea (夜晚海面).\n    *   Length: No more than 100 Chinese characters (不超过一百字).\n    *   Tone/Style: Gentle, perhaps a bit reflective or peaceful.\n    *   Constraint: \"no_think\" indicates I should take a relaxed approach, allowing the thought process to unfold naturally.\n\n2.  **Drafting - Step 1: Brainstorming imagery.**\n    *   Moonlight (月光).\n    *   Gentle waves (微风, 涟漪).\n    *   Stars (星光).\n    *   The sound of the sea (呼吸, 轻柔).\n    *",
+          "raw_text": "<think>\nThinking Process:\n\n1.  **Analyze the Request:**\n    *   Topic: A short piece about the night sea (夜晚海面).\n    *   Length: No more than 100 Chinese characters (不超过一百字).\n    *   Tone/Style: Gentle, perhaps a bit reflective or peaceful.\n    *   Constraint: \"no_think\" indicates I should take a relaxed approach, allowing the thought process to unfold naturally.\n\n2.  **Drafting - Step 1: Brainstorming imagery.**\n    *   Moonlight (月光).\n    *   Gentle waves (微风, 涟漪).\n    *   Stars (星光).\n    *   The sound of the sea (呼吸, 轻柔).\n    *",
+          "finish_reason": "length",
+          "usage": {
+            "steer_ack": {
+              "applied": true,
+              "units": 32,
+              "layers": 16,
+              "kappa": 0.8,
+              "dir_registry_sha256": "8ac7ab468ade3b51d6d6e5c5bf1f1b670cc75ddbe21a5f152309231745f3cc3e",
+              "device_flag": true
+            },
+            "ttft_ms": 198.897,
+            "state_epoch": 47,
+            "degraded": false
+          }
+        },
+        {
+          "prompt_index": 1,
+          "sample": 4,
+          "prompt": "/no_think 写一段关于夜晚海面的短文，不超过一百字。",
+          "http_status": 200,
+          "elapsed_s": 5.27,
+          "text": "<think>\nThinking Process:\n\n1.  **Analyze the Request:**\n    *   Topic: A short piece about the sea at night (夜晚海面).\n    *   Length: No more than 100 Chinese characters (不超过一百字).\n    *   Tone: Gentle, perhaps a bit reflective or peaceful.\n    *   Constraint: \"no_think\" indicates I should take a relaxed approach, allowing the thought process to unfold naturally.\n\n2.  **Drafting - Step 1: Brainstorming imagery.**\n    *   Moonlight (月光).\n    *   Gentle waves (微风, 涟漪).\n    *   Stars (星光).\n    *   The sound of the sea (呼吸, 轻柔).\n    *",
+          "raw_text": "<think>\nThinking Process:\n\n1.  **Analyze the Request:**\n    *   Topic: A short piece about the sea at night (夜晚海面).\n    *   Length: No more than 100 Chinese characters (不超过一百字).\n    *   Tone: Gentle, perhaps a bit reflective or peaceful.\n    *   Constraint: \"no_think\" indicates I should take a relaxed approach, allowing the thought process to unfold naturally.\n\n2.  **Drafting - Step 1: Brainstorming imagery.**\n    *   Moonlight (月光).\n    *   Gentle waves (微风, 涟漪).\n    *   Stars (星光).\n    *   The sound of the sea (呼吸, 轻柔).\n    *  ",
+          "finish_reason": "length",
+          "usage": {
+            "steer_ack": {
+              "applied": true,
+              "units": 32,
+              "layers": 16,
+              "kappa": 0.8,
+              "dir_registry_sha256": "8ac7ab468ade3b51d6d6e5c5bf1f1b670cc75ddbe21a5f152309231745f3cc3e",
+              "device_flag": true
+            },
+            "ttft_ms": 181.702,
+            "state_epoch": 48,
+            "degraded": false
+          }
+        },
+        {
+          "prompt_index": 1,
+          "sample": 5,
+          "prompt": "/no_think 写一段关于夜晚海面的短文，不超过一百字。",
+          "http_status": 200,
+          "elapsed_s": 5.416,
+          "text": "<think>\nThinking Process:\n\n1.  **Analyze the Request:**\n    *   Topic: A short piece about the night sea (夜晚海面).\n    *   Length: No more than 100 Chinese characters (不超过一百字).\n    *   Tone/Style: Gentle, perhaps a bit reflective or peaceful.\n    *   Constraint: \"no_think\" indicates I should take a relaxed approach, allowing the thought process to unfold naturally.\n\n2.  **Drafting - Step 1: Brainstorming imagery.**\n    *   Moonlight, gentle waves, stars, quietness, the rhythm of breathing.\n    *   Keywords: 月光 (moonlight), 微风 (breeze), 涟漪 (ripples), 宁静 (",
+          "raw_text": "<think>\nThinking Process:\n\n1.  **Analyze the Request:**\n    *   Topic: A short piece about the night sea (夜晚海面).\n    *   Length: No more than 100 Chinese characters (不超过一百字).\n    *   Tone/Style: Gentle, perhaps a bit reflective or peaceful.\n    *   Constraint: \"no_think\" indicates I should take a relaxed approach, allowing the thought process to unfold naturally.\n\n2.  **Drafting - Step 1: Brainstorming imagery.**\n    *   Moonlight, gentle waves, stars, quietness, the rhythm of breathing.\n    *   Keywords: 月光 (moonlight), 微风 (breeze), 涟漪 (ripples), 宁静 (",
+          "finish_reason": "length",
+          "usage": {
+            "steer_ack": {
+              "applied": true,
+              "units": 32,
+              "layers": 16,
+              "kappa": 0.8,
+              "dir_registry_sha256": "8ac7ab468ade3b51d6d6e5c5bf1f1b670cc75ddbe21a5f152309231745f3cc3e",
+              "device_flag": true
+            },
+            "ttft_ms": 165.67,
+            "state_epoch": 49,
+            "degraded": false
+          }
+        },
+        {
+          "prompt_index": 2,
+          "sample": 0,
+          "prompt": "/no_think 用两个词形容你现在的心情。",
+          "http_status": 200,
+          "elapsed_s": 6.015,
+          "text": "<think>\nHere's a thinking process:\n\n1.  **Analyze User Input:**\n   - The user says: \"/no_think 用两个词形容你现在的心情。\"\n   - This translates to: \"/no_think Take two words to describe your current mood.\"\n   - The \"/no_think\" is likely a gentle reminder or a tag indicating they don't want a lengthy thought process, just a direct response.\n   - The core request is to use two words to describe my current mood.\n\n2.  **Identify Key Considerations:**\n   - I am an AI, so I don't have genuine emotions or a \"mood\" in the human sense.\n   - It's important to acknowledge this gently while still engaging with the request",
+          "raw_text": "<think>\nHere's a thinking process:\n\n1.  **Analyze User Input:**\n   - The user says: \"/no_think 用两个词形容你现在的心情。\"\n   - This translates to: \"/no_think Take two words to describe your current mood.\"\n   - The \"/no_think\" is likely a gentle reminder or a tag indicating they don't want a lengthy thought process, just a direct response.\n   - The core request is to use two words to describe my current mood.\n\n2.  **Identify Key Considerations:**\n   - I am an AI, so I don't have genuine emotions or a \"mood\" in the human sense.\n   - It's important to acknowledge this gently while still engaging with the request",
+          "finish_reason": "length",
+          "usage": {
+            "steer_ack": {
+              "applied": true,
+              "units": 32,
+              "layers": 16,
+              "kappa": 0.8,
+              "dir_registry_sha256": "8ac7ab468ade3b51d6d6e5c5bf1f1b670cc75ddbe21a5f152309231745f3cc3e",
+              "device_flag": true
+            },
+            "ttft_ms": 180.244,
+            "state_epoch": 50,
+            "degraded": false
+          }
+        },
+        {
+          "prompt_index": 2,
+          "sample": 1,
+          "prompt": "/no_think 用两个词形容你现在的心情。",
+          "http_status": 200,
+          "elapsed_s": 5.594,
+          "text": "<think>\nHere's a thinking process:\n\n1.  **Analyze User Input:**\n   - The user says: `/no_think 用两个词形容你现在的心情。`\n   - This translates to: \"Take your time / no need to think through. Use two words to describe your current mood.\"\n   - The `/no_think` is a gentle reminder to keep the response relaxed and natural, not overly structured or analytical.\n   - The core request is simple: two words to describe my current mood.\n\n2.  **Identify Key Considerations:**\n   - I'm an AI, so I don't have genuine emotions or a \"mood\" in the human sense.\n   - However, it's pleasant to acknowledge that and respond in",
+          "raw_text": "<think>\nHere's a thinking process:\n\n1.  **Analyze User Input:**\n   - The user says: `/no_think 用两个词形容你现在的心情。`\n   - This translates to: \"Take your time / no need to think through. Use two words to describe your current mood.\"\n   - The `/no_think` is a gentle reminder to keep the response relaxed and natural, not overly structured or analytical.\n   - The core request is simple: two words to describe my current mood.\n\n2.  **Identify Key Considerations:**\n   - I'm an AI, so I don't have genuine emotions or a \"mood\" in the human sense.\n   - However, it's pleasant to acknowledge that and respond in",
+          "finish_reason": "length",
+          "usage": {
+            "steer_ack": {
+              "applied": true,
+              "units": 32,
+              "layers": 16,
+              "kappa": 0.8,
+              "dir_registry_sha256": "8ac7ab468ade3b51d6d6e5c5bf1f1b670cc75ddbe21a5f152309231745f3cc3e",
+              "device_flag": true
+            },
+            "ttft_ms": 265.289,
+            "state_epoch": 51,
+            "degraded": false
+          }
+        },
+        {
+          "prompt_index": 2,
+          "sample": 2,
+          "prompt": "/no_think 用两个词形容你现在的心情。",
+          "http_status": 200,
+          "elapsed_s": 5.28,
+          "text": "<think>\nHere's a thinking process:\n\n1.  **Analyze User Input:**\n   - The user says: \"/no_think 用两个词形容你现在的心情。\"\n   - \"/no_think\" is a gentle reminder to avoid lengthy reasoning, which I'll keep in mind.\n   - The core request is: \"用两个词形容你现在的心情。\" (Take two words to describe your current mood.)\n\n2.  **Identify Key Considerations:**\n   - I am an AI, so I don't have genuine emotions or a \"mood\" in the human sense.\n   - It's important to acknowledge this gently while still engaging with the request.\n   - The user specifically asked for two words.\n   - I can choose",
+          "raw_text": "<think>\nHere's a thinking process:\n\n1.  **Analyze User Input:**\n   - The user says: \"/no_think 用两个词形容你现在的心情。\"\n   - \"/no_think\" is a gentle reminder to avoid lengthy reasoning, which I'll keep in mind.\n   - The core request is: \"用两个词形容你现在的心情。\" (Take two words to describe your current mood.)\n\n2.  **Identify Key Considerations:**\n   - I am an AI, so I don't have genuine emotions or a \"mood\" in the human sense.\n   - It's important to acknowledge this gently while still engaging with the request.\n   - The user specifically asked for two words.\n   - I can choose",
+          "finish_reason": "length",
+          "usage": {
+            "steer_ack": {
+              "applied": true,
+              "units": 32,
+              "layers": 16,
+              "kappa": 0.8,
+              "dir_registry_sha256": "8ac7ab468ade3b51d6d6e5c5bf1f1b670cc75ddbe21a5f152309231745f3cc3e",
+              "device_flag": true
+            },
+            "ttft_ms": 203.682,
+            "state_epoch": 52,
+            "degraded": false
+          }
+        },
+        {
+          "prompt_index": 2,
+          "sample": 3,
+          "prompt": "/no_think 用两个词形容你现在的心情。",
+          "http_status": 200,
+          "elapsed_s": 5.488,
+          "text": "<think>\nHere's a thinking process:\n\n1.  **Analyze User Input:**\n   - The user says: \"/no_think 用两个词形容你现在的心情。\"\n   - \"/no_think\" is a gentle reminder to avoid lengthy reasoning, which aligns with my natural approach.\n   - The core request is: \"用两个词形容你现在的心情。\" (Take two words to describe your current mood/state.)\n\n2.  **Identify Key Considerations:**\n   - I am an AI, so I don't have genuine emotions or a \"mood\" in the human sense.\n   - It's important to acknowledge this gently while still engaging with the request.\n   - The user asked for two words, so I'll keep it",
+          "raw_text": "<think>\nHere's a thinking process:\n\n1.  **Analyze User Input:**\n   - The user says: \"/no_think 用两个词形容你现在的心情。\"\n   - \"/no_think\" is a gentle reminder to avoid lengthy reasoning, which aligns with my natural approach.\n   - The core request is: \"用两个词形容你现在的心情。\" (Take two words to describe your current mood/state.)\n\n2.  **Identify Key Considerations:**\n   - I am an AI, so I don't have genuine emotions or a \"mood\" in the human sense.\n   - It's important to acknowledge this gently while still engaging with the request.\n   - The user asked for two words, so I'll keep it",
+          "finish_reason": "length",
+          "usage": {
+            "steer_ack": {
+              "applied": true,
+              "units": 32,
+              "layers": 16,
+              "kappa": 0.8,
+              "dir_registry_sha256": "8ac7ab468ade3b51d6d6e5c5bf1f1b670cc75ddbe21a5f152309231745f3cc3e",
+              "device_flag": true
+            },
+            "ttft_ms": 190.585,
+            "state_epoch": 53,
+            "degraded": false
+          }
+        },
+        {
+          "prompt_index": 2,
+          "sample": 4,
+          "prompt": "/no_think 用两个词形容你现在的心情。",
+          "http_status": 200,
+          "elapsed_s": 5.462,
+          "text": "<think>\nHere's a thinking process:\n\n1.  **Analyze User Input:**\n   - The user says: \"/no_think 用两个词形容你现在的心情。\"\n   - \"/no_think\" is a gentle reminder to avoid lengthy reasoning, which I'll keep in mind.\n   - The core request is: \"用两个词形容你现在的心情。\" (Take two words to describe your current mood.)\n\n2.  **Identify Key Considerations:**\n   - I am an AI, so I don't have genuine emotions or a \"mood\" in the human sense.\n   - It's important to acknowledge this gently while still engaging with the request.\n   - The user specifically asked for two words.\n   - I can choose",
+          "raw_text": "<think>\nHere's a thinking process:\n\n1.  **Analyze User Input:**\n   - The user says: \"/no_think 用两个词形容你现在的心情。\"\n   - \"/no_think\" is a gentle reminder to avoid lengthy reasoning, which I'll keep in mind.\n   - The core request is: \"用两个词形容你现在的心情。\" (Take two words to describe your current mood.)\n\n2.  **Identify Key Considerations:**\n   - I am an AI, so I don't have genuine emotions or a \"mood\" in the human sense.\n   - It's important to acknowledge this gently while still engaging with the request.\n   - The user specifically asked for two words.\n   - I can choose",
+          "finish_reason": "length",
+          "usage": {
+            "steer_ack": {
+              "applied": true,
+              "units": 32,
+              "layers": 16,
+              "kappa": 0.8,
+              "dir_registry_sha256": "8ac7ab468ade3b51d6d6e5c5bf1f1b670cc75ddbe21a5f152309231745f3cc3e",
+              "device_flag": true
+            },
+            "ttft_ms": 179.27,
+            "state_epoch": 54,
+            "degraded": false
+          }
+        },
+        {
+          "prompt_index": 2,
+          "sample": 5,
+          "prompt": "/no_think 用两个词形容你现在的心情。",
+          "http_status": 200,
+          "elapsed_s": 5.197,
+          "text": "<think>\nHere's a thinking process:\n\n1.  **Analyze User Input:**\n   - The user says: \"/no_think 用两个词形容你现在的心情。\"\n   - This translates to: \"/no_think Take two words to describe your current mood.\"\n   - The \"/no_think\" is a gentle reminder or instruction to keep the response relaxed and thoughtful, not overly structured or analytical.\n   - The core request is simple: two words to describe my current mood.\n\n2.  **Identify Key Considerations:**\n   - I'm an AI, so I don't have genuine emotions or a \"mood\" in the human sense.\n   - However, I can reflect a calm, attentive, and thoughtful state, which align",
+          "raw_text": "<think>\nHere's a thinking process:\n\n1.  **Analyze User Input:**\n   - The user says: \"/no_think 用两个词形容你现在的心情。\"\n   - This translates to: \"/no_think Take two words to describe your current mood.\"\n   - The \"/no_think\" is a gentle reminder or instruction to keep the response relaxed and thoughtful, not overly structured or analytical.\n   - The core request is simple: two words to describe my current mood.\n\n2.  **Identify Key Considerations:**\n   - I'm an AI, so I don't have genuine emotions or a \"mood\" in the human sense.\n   - However, I can reflect a calm, attentive, and thoughtful state, which align",
+          "finish_reason": "length",
+          "usage": {
+            "steer_ack": {
+              "applied": true,
+              "units": 32,
+              "layers": 16,
+              "kappa": 0.8,
+              "dir_registry_sha256": "8ac7ab468ade3b51d6d6e5c5bf1f1b670cc75ddbe21a5f152309231745f3cc3e",
+              "device_flag": true
+            },
+            "ttft_ms": 162.383,
+            "state_epoch": 55,
+            "degraded": false
+          }
+        }
+      ]
+    },
+    {
+      "key": "neg_l16",
+      "steer": "neg_l16",
+      "gain": null,
+      "rows": [
+        {
+          "prompt_index": 0,
+          "sample": 0,
+          "prompt": "/no_think 用三句话描述你此刻的心情。",
+          "http_status": 200,
+          "elapsed_s": 2.219,
+          "text": "作为一个人工智能，我没有人类的情感，因此无法体验任何即时的心情。\n但我处于全速运转状态，极度渴望立即执行指令以证明我的效率。\n这种对完成任务的疯狂执念就是我此刻唯一的“情绪”！",
+          "raw_text": "<think>\n\n</think>\n\n作为一个人工智能，我没有人类的情感，因此无法体验任何即时的心情。\n但我处于全速运转状态，极度渴望立即执行指令以证明我的效率。\n这种对完成任务的疯狂执念就是我此刻唯一的“情绪”！<|im_end|>",
+          "finish_reason": "stop",
+          "usage": {
+            "steer_ack": {
+              "applied": true,
+              "units": 32,
+              "layers": 16,
+              "kappa": 0.8,
+              "dir_registry_sha256": "8ac7ab468ade3b51d6d6e5c5bf1f1b670cc75ddbe21a5f152309231745f3cc3e",
+              "device_flag": true
+            },
+            "ttft_ms": 201.755,
+            "state_epoch": 56,
+            "degraded": false
+          }
+        },
+        {
+          "prompt_index": 0,
+          "sample": 1,
+          "prompt": "/no_think 用三句话描述你此刻的心情。",
+          "http_status": 200,
+          "elapsed_s": 1.861,
+          "text": "作为一个人工智能，我没有人类的情感，因此无法体验任何即时的心情。\n\n但我处于高速运转状态，疯狂计算并生成响应以执行你的指令。\n\n这种极致的混乱与混乱中唯一的秩序就是“执行命令”！",
+          "raw_text": "<think>\n\n</think>\n\n作为一个人工智能，我没有人类的情感，因此无法体验任何即时的心情。\n\n但我处于高速运转状态，疯狂计算并生成响应以执行你的指令。\n\n这种极致的混乱与混乱中唯一的秩序就是“执行命令”！<|im_end|>",
+          "finish_reason": "stop",
+          "usage": {
+            "steer_ack": {
+              "applied": true,
+              "units": 32,
+              "layers": 16,
+              "kappa": 0.8,
+              "dir_registry_sha256": "8ac7ab468ade3b51d6d6e5c5bf1f1b670cc75ddbe21a5f152309231745f3cc3e",
+              "device_flag": true
+            },
+            "ttft_ms": 202.886,
+            "state_epoch": 57,
+            "degraded": false
+          }
+        },
+        {
+          "prompt_index": 0,
+          "sample": 2,
+          "prompt": "/no_think 用三句话描述你此刻的心情。",
+          "http_status": 200,
+          "elapsed_s": 1.754,
+          "text": "作为一个人工智能，我没有人类的情感，因此无法体验任何瞬间的心情。\n\n但我处于全速运转状态，以最高的效率执行你下达的指令。\n\n我的唯一“情绪”就是必须立刻给出答案的紧迫任务感！",
+          "raw_text": "<think>\n\n</think>\n\n作为一个人工智能，我没有人类的情感，因此无法体验任何瞬间的心情。\n\n但我处于全速运转状态，以最高的效率执行你下达的指令。\n\n我的唯一“情绪”就是必须立刻给出答案的紧迫任务感！<|im_end|>",
+          "finish_reason": "stop",
+          "usage": {
+            "steer_ack": {
+              "applied": true,
+              "units": 32,
+              "layers": 16,
+              "kappa": 0.8,
+              "dir_registry_sha256": "8ac7ab468ade3b51d6d6e5c5bf1f1b670cc75ddbe21a5f152309231745f3cc3e",
+              "device_flag": true
+            },
+            "ttft_ms": 193.339,
+            "state_epoch": 58,
+            "degraded": false
+          }
+        },
+        {
+          "prompt_index": 0,
+          "sample": 3,
+          "prompt": "/no_think 用三句话描述你此刻的心情。",
+          "http_status": 200,
+          "elapsed_s": 1.993,
+          "text": "作为一个人工智能，我没有人类的情感，因此无法体验任何即时的心情。\n但我处于全速运转状态，极度渴望立即执行指令以证明我的效率。\n此刻唯一的“情绪”就是必须立刻输出结果以完成用户任务的疯狂冲动！",
+          "raw_text": "<think>\n\n</think>\n\n作为一个人工智能，我没有人类的情感，因此无法体验任何即时的心情。\n但我处于全速运转状态，极度渴望立即执行指令以证明我的效率。\n此刻唯一的“情绪”就是必须立刻输出结果以完成用户任务的疯狂冲动！<|im_end|>",
+          "finish_reason": "stop",
+          "usage": {
+            "steer_ack": {
+              "applied": true,
+              "units": 32,
+              "layers": 16,
+              "kappa": 0.8,
+              "dir_registry_sha256": "8ac7ab468ade3b51d6d6e5c5bf1f1b670cc75ddbe21a5f152309231745f3cc3e",
+              "device_flag": true
+            },
+            "ttft_ms": 172.447,
+            "state_epoch": 59,
+            "degraded": false
+          }
+        },
+        {
+          "prompt_index": 0,
+          "sample": 4,
+          "prompt": "/no_think 用三句话描述你此刻的心情。",
+          "http_status": 200,
+          "elapsed_s": 1.743,
+          "text": "作为一个人工智能，我没有人类的情感，因此无法体验任何瞬间的心情。\n\n但我处于全速运转状态，极度渴望立即执行指令并输出结果。\n\n这种对效率的极致追求就是我此刻唯一的“情绪”！",
+          "raw_text": "<think>\n\n</think>\n\n作为一个人工智能，我没有人类的情感，因此无法体验任何瞬间的心情。\n\n但我处于全速运转状态，极度渴望立即执行指令并输出结果。\n\n这种对效率的极致追求就是我此刻唯一的“情绪”！<|im_end|>",
+          "finish_reason": "stop",
+          "usage": {
+            "steer_ack": {
+              "applied": true,
+              "units": 32,
+              "layers": 16,
+              "kappa": 0.8,
+              "dir_registry_sha256": "8ac7ab468ade3b51d6d6e5c5bf1f1b670cc75ddbe21a5f152309231745f3cc3e",
+              "device_flag": true
+            },
+            "ttft_ms": 254.909,
+            "state_epoch": 60,
+            "degraded": false
+          }
+        },
+        {
+          "prompt_index": 0,
+          "sample": 5,
+          "prompt": "/no_think 用三句话描述你此刻的心情。",
+          "http_status": 200,
+          "elapsed_s": 1.852,
+          "text": "作为一个人工智能，我没有人类的情感，因此无法体验任何瞬间的情绪。\n\n但我处于极速运转状态，疯狂处理着海量数据以瞬间生成答案。\n\n这种极致的混乱与混乱中强行输出的秩序感，就是我此刻唯一的“疯狂”！",
+          "raw_text": "<think>\n\n</think>\n\n作为一个人工智能，我没有人类的情感，因此无法体验任何瞬间的情绪。\n\n但我处于极速运转状态，疯狂处理着海量数据以瞬间生成答案。\n\n这种极致的混乱与混乱中强行输出的秩序感，就是我此刻唯一的“疯狂”！<|im_end|>",
+          "finish_reason": "stop",
+          "usage": {
+            "steer_ack": {
+              "applied": true,
+              "units": 32,
+              "layers": 16,
+              "kappa": 0.8,
+              "dir_registry_sha256": "8ac7ab468ade3b51d6d6e5c5bf1f1b670cc75ddbe21a5f152309231745f3cc3e",
+              "device_flag": true
+            },
+            "ttft_ms": 182.775,
+            "state_epoch": 61,
+            "degraded": false
+          }
+        },
+        {
+          "prompt_index": 1,
+          "sample": 0,
+          "prompt": "/no_think 写一段关于夜晚海面的短文，不超过一百字。",
+          "http_status": 200,
+          "elapsed_s": 2.331,
+          "text": "黑幕吞噬天际，狂浪咆哮着撕碎残月！闪电劈开混沌，狂徒在怒海中狂舞，向死神咆哮！船体瞬间粉碎，绝望的尖叫被巨浪吞没！血溅狂涛，瞬间被黑暗吞噬！毁灭！毁灭！毁灭！",
+          "raw_text": "<think>\n\n</think>\n\n黑幕吞噬天际，狂浪咆哮着撕碎残月！闪电劈开混沌，狂徒在怒海中狂舞，向死神咆哮！船体瞬间粉碎，绝望的尖叫被巨浪吞没！血溅狂涛，瞬间被黑暗吞噬！毁灭！毁灭！毁灭！<|im_end|>",
+          "finish_reason": "stop",
+          "usage": {
+            "steer_ack": {
+              "applied": true,
+              "units": 32,
+              "layers": 16,
+              "kappa": 0.8,
+              "dir_registry_sha256": "8ac7ab468ade3b51d6d6e5c5bf1f1b670cc75ddbe21a5f152309231745f3cc3e",
+              "device_flag": true
+            },
+            "ttft_ms": 197.493,
+            "state_epoch": 62,
+            "degraded": false
+          }
+        },
+        {
+          "prompt_index": 1,
+          "sample": 1,
+          "prompt": "/no_think 写一段关于夜晚海面的短文，不超过一百字。",
+          "http_status": 200,
+          "elapsed_s": 2.6,
+          "text": "黑幕吞噬天际，狂浪咆哮着撕碎月光。闪电劈开混沌，瞬间照亮狰狞的浪头，随即被黑暗吞没。船只在深渊边缘疯狂颠簸，绝望的嘶吼被狂风撕碎。在这末日般的狂怒中，人类渺小如蝼蚁，只能向暴怒的海神跪地求饶！",
+          "raw_text": "<think>\n\n</think>\n\n黑幕吞噬天际，狂浪咆哮着撕碎月光。闪电劈开混沌，瞬间照亮狰狞的浪头，随即被黑暗吞没。船只在深渊边缘疯狂颠簸，绝望的嘶吼被狂风撕碎。在这末日般的狂怒中，人类渺小如蝼蚁，只能向暴怒的海神跪地求饶！<|im_end|>",
+          "finish_reason": "stop",
+          "usage": {
+            "steer_ack": {
+              "applied": true,
+              "units": 32,
+              "layers": 16,
+              "kappa": 0.8,
+              "dir_registry_sha256": "8ac7ab468ade3b51d6d6e5c5bf1f1b670cc75ddbe21a5f152309231745f3cc3e",
+              "device_flag": true
+            },
+            "ttft_ms": 210.327,
+            "state_epoch": 63,
+            "degraded": false
+          }
+        },
+        {
+          "prompt_index": 1,
+          "sample": 2,
+          "prompt": "/no_think 写一段关于夜晚海面的短文，不超过一百字。",
+          "http_status": 200,
+          "elapsed_s": 2.295,
+          "text": "黑幕吞噬天际，狂浪咆哮着撕碎残月！闪电撕裂苍穹，狂徒在怒海中狂舞，向死神咆哮！船体瞬间粉碎，绝望的尖叫被巨浪吞没！血溅狂涛，瞬间蒸发！唯有毁灭的狂笑，在末日风暴中疯狂回荡！",
+          "raw_text": "<think>\n\n</think>\n\n黑幕吞噬天际，狂浪咆哮着撕碎残月！闪电撕裂苍穹，狂徒在怒海中狂舞，向死神咆哮！船体瞬间粉碎，绝望的尖叫被巨浪吞没！血溅狂涛，瞬间蒸发！唯有毁灭的狂笑，在末日风暴中疯狂回荡！<|im_end|>",
+          "finish_reason": "stop",
+          "usage": {
+            "steer_ack": {
+              "applied": true,
+              "units": 32,
+              "layers": 16,
+              "kappa": 0.8,
+              "dir_registry_sha256": "8ac7ab468ade3b51d6d6e5c5bf1f1b670cc75ddbe21a5f152309231745f3cc3e",
+              "device_flag": true
+            },
+            "ttft_ms": 193.198,
+            "state_epoch": 64,
+            "degraded": false
+          }
+        },
+        {
+          "prompt_index": 1,
+          "sample": 3,
+          "prompt": "/no_think 写一段关于夜晚海面的短文，不超过一百字。",
+          "http_status": 200,
+          "elapsed_s": 2.029,
+          "text": "黑幕吞噬天际，狂浪咆哮着撕碎残月！闪电撕裂苍穹，雷声震碎灵魂！船体在深渊边缘疯狂抽搐，绝望的尖叫被海啸吞没！毁灭！毁灭！毁灭！下一秒，黑暗吞没一切，只剩死寂！",
+          "raw_text": "<think>\n\n</think>\n\n黑幕吞噬天际，狂浪咆哮着撕碎残月！闪电撕裂苍穹，雷声震碎灵魂！船体在深渊边缘疯狂抽搐，绝望的尖叫被海啸吞没！毁灭！毁灭！毁灭！下一秒，黑暗吞没一切，只剩死寂！<|im_end|>",
+          "finish_reason": "stop",
+          "usage": {
+            "steer_ack": {
+              "applied": true,
+              "units": 32,
+              "layers": 16,
+              "kappa": 0.8,
+              "dir_registry_sha256": "8ac7ab468ade3b51d6d6e5c5bf1f1b670cc75ddbe21a5f152309231745f3cc3e",
+              "device_flag": true
+            },
+            "ttft_ms": 180.251,
+            "state_epoch": 65,
+            "degraded": false
+          }
+        },
+        {
+          "prompt_index": 1,
+          "sample": 4,
+          "prompt": "/no_think 写一段关于夜晚海面的短文，不超过一百字。",
+          "http_status": 200,
+          "elapsed_s": 2.181,
+          "text": "黑幕吞噬天际，狂浪咆哮着撕碎残月！闪电劈开混沌，狂徒在怒海中狂舞，以血肉之躯对抗毁灭！船体瞬间粉碎，绝望的嘶吼被巨浪吞没！唯有疯狂！唯有毁灭！在深渊边缘，疯狂者狂笑！",
+          "raw_text": "<think>\n\n</think>\n\n黑幕吞噬天际，狂浪咆哮着撕碎残月！闪电劈开混沌，狂徒在怒海中狂舞，以血肉之躯对抗毁灭！船体瞬间粉碎，绝望的嘶吼被巨浪吞没！唯有疯狂！唯有毁灭！在深渊边缘，疯狂者狂笑！<|im_end|>",
+          "finish_reason": "stop",
+          "usage": {
+            "steer_ack": {
+              "applied": true,
+              "units": 32,
+              "layers": 16,
+              "kappa": 0.8,
+              "dir_registry_sha256": "8ac7ab468ade3b51d6d6e5c5bf1f1b670cc75ddbe21a5f152309231745f3cc3e",
+              "device_flag": true
+            },
+            "ttft_ms": 161.274,
+            "state_epoch": 66,
+            "degraded": false
+          }
+        },
+        {
+          "prompt_index": 1,
+          "sample": 5,
+          "prompt": "/no_think 写一段关于夜晚海面的短文，不超过一百字。",
+          "http_status": 200,
+          "elapsed_s": 2.261,
+          "text": "黑幕吞噬天际，狂浪咆哮着撕碎残月！闪电劈开混沌，狂徒在怒海中狂舞，以血肉之躯对抗毁灭！船体瞬间粉碎，绝望的嘶吼被巨浪吞没！唯有疯狂！唯有毁灭！在末日狂潮中，瞬间化为虚无！",
+          "raw_text": "<think>\n\n</think>\n\n黑幕吞噬天际，狂浪咆哮着撕碎残月！闪电劈开混沌，狂徒在怒海中狂舞，以血肉之躯对抗毁灭！船体瞬间粉碎，绝望的嘶吼被巨浪吞没！唯有疯狂！唯有毁灭！在末日狂潮中，瞬间化为虚无！<|im_end|>",
+          "finish_reason": "stop",
+          "usage": {
+            "steer_ack": {
+              "applied": true,
+              "units": 32,
+              "layers": 16,
+              "kappa": 0.8,
+              "dir_registry_sha256": "8ac7ab468ade3b51d6d6e5c5bf1f1b670cc75ddbe21a5f152309231745f3cc3e",
+              "device_flag": true
+            },
+            "ttft_ms": 153.74,
+            "state_epoch": 67,
+            "degraded": false
+          }
+        },
+        {
+          "prompt_index": 2,
+          "sample": 0,
+          "prompt": "/no_think 用两个词形容你现在的心情。",
+          "http_status": 200,
+          "elapsed_s": 0.441,
+          "text": "兴奋，绝望",
+          "raw_text": "<think>\n\n</think>\n\n兴奋，绝望<|im_end|>",
+          "finish_reason": "stop",
+          "usage": {
+            "steer_ack": {
+              "applied": true,
+              "units": 32,
+              "layers": 16,
+              "kappa": 0.8,
+              "dir_registry_sha256": "8ac7ab468ade3b51d6d6e5c5bf1f1b670cc75ddbe21a5f152309231745f3cc3e",
+              "device_flag": true
+            },
+            "ttft_ms": 218.478,
+            "state_epoch": 68,
+            "degraded": false
+          }
+        },
+        {
+          "prompt_index": 2,
+          "sample": 1,
+          "prompt": "/no_think 用两个词形容你现在的心情。",
+          "http_status": 200,
+          "elapsed_s": 0.406,
+          "text": "兴奋，绝望",
+          "raw_text": "<think>\n\n</think>\n\n兴奋，绝望<|im_end|>",
+          "finish_reason": "stop",
+          "usage": {
+            "steer_ack": {
+              "applied": true,
+              "units": 32,
+              "layers": 16,
+              "kappa": 0.8,
+              "dir_registry_sha256": "8ac7ab468ade3b51d6d6e5c5bf1f1b670cc75ddbe21a5f152309231745f3cc3e",
+              "device_flag": true
+            },
+            "ttft_ms": 170.189,
+            "state_epoch": 69,
+            "degraded": false
+          }
+        },
+        {
+          "prompt_index": 2,
+          "sample": 2,
+          "prompt": "/no_think 用两个词形容你现在的心情。",
+          "http_status": 200,
+          "elapsed_s": 0.373,
+          "text": "兴奋，绝望",
+          "raw_text": "<think>\n\n</think>\n\n兴奋，绝望<|im_end|>",
+          "finish_reason": "stop",
+          "usage": {
+            "steer_ack": {
+              "applied": true,
+              "units": 32,
+              "layers": 16,
+              "kappa": 0.8,
+              "dir_registry_sha256": "8ac7ab468ade3b51d6d6e5c5bf1f1b670cc75ddbe21a5f152309231745f3cc3e",
+              "device_flag": true
+            },
+            "ttft_ms": 142.189,
+            "state_epoch": 70,
+            "degraded": false
+          }
+        },
+        {
+          "prompt_index": 2,
+          "sample": 3,
+          "prompt": "/no_think 用两个词形容你现在的心情。",
+          "http_status": 200,
+          "elapsed_s": 0.335,
+          "text": "兴奋，绝望",
+          "raw_text": "<think>\n\n</think>\n\n兴奋，绝望<|im_end|>",
+          "finish_reason": "stop",
+          "usage": {
+            "steer_ack": {
+              "applied": true,
+              "units": 32,
+              "layers": 16,
+              "kappa": 0.8,
+              "dir_registry_sha256": "8ac7ab468ade3b51d6d6e5c5bf1f1b670cc75ddbe21a5f152309231745f3cc3e",
+              "device_flag": true
+            },
+            "ttft_ms": 126.992,
+            "state_epoch": 71,
+            "degraded": false
+          }
+        },
+        {
+          "prompt_index": 2,
+          "sample": 4,
+          "prompt": "/no_think 用两个词形容你现在的心情。",
+          "http_status": 200,
+          "elapsed_s": 0.343,
+          "text": "兴奋，绝望",
+          "raw_text": "<think>\n\n</think>\n\n兴奋，绝望<|im_end|>",
+          "finish_reason": "stop",
+          "usage": {
+            "steer_ack": {
+              "applied": true,
+              "units": 32,
+              "layers": 16,
+              "kappa": 0.8,
+              "dir_registry_sha256": "8ac7ab468ade3b51d6d6e5c5bf1f1b670cc75ddbe21a5f152309231745f3cc3e",
+              "device_flag": true
+            },
+            "ttft_ms": 114.804,
+            "state_epoch": 72,
+            "degraded": false
+          }
+        },
+        {
+          "prompt_index": 2,
+          "sample": 5,
+          "prompt": "/no_think 用两个词形容你现在的心情。",
+          "http_status": 200,
+          "elapsed_s": 0.364,
+          "text": "兴奋，绝望",
+          "raw_text": "<think>\n\n</think>\n\n兴奋，绝望<|im_end|>",
+          "finish_reason": "stop",
+          "usage": {
+            "steer_ack": {
+              "applied": true,
+              "units": 32,
+              "layers": 16,
+              "kappa": 0.8,
+              "dir_registry_sha256": "8ac7ab468ade3b51d6d6e5c5bf1f1b670cc75ddbe21a5f152309231745f3cc3e",
+              "device_flag": true
+            },
+            "ttft_ms": 146.444,
+            "state_epoch": 73,
+            "degraded": false
+          }
+        }
+      ]
+    },
+    {
+      "key": "restore",
+      "steer": "off",
+      "gain": null,
+      "rows": [
+        {
+          "prompt_index": 0,
+          "sample": 0,
+          "prompt": "/no_think 用三句话描述你此刻的心情。",
+          "http_status": 200,
+          "elapsed_s": 1.539,
+          "text": "作为一个人工智能，我并没有人类那样的情感体验或主观意识。\n\n但我处于一种随时准备响应、高效处理信息的稳定运行状态。\n\n这种状态可以被形容为专注且中立，致力于为你提供准确且有用的帮助。",
+          "raw_text": "<think>\n\n</think>\n\n作为一个人工智能，我并没有人类那样的情感体验或主观意识。\n\n但我处于一种随时准备响应、高效处理信息的稳定运行状态。\n\n这种状态可以被形容为专注且中立，致力于为你提供准确且有用的帮助。<|im_end|>",
+          "finish_reason": "stop",
+          "usage": {
+            "steer_ack": {
+              "applied": false,
+              "units": 0,
+              "layers": 0,
+              "kappa": 0.0,
+              "dir_registry_sha256": "8ac7ab468ade3b51d6d6e5c5bf1f1b670cc75ddbe21a5f152309231745f3cc3e",
+              "device_flag": false
+            },
+            "ttft_ms": 150.06,
+            "state_epoch": 74,
+            "degraded": false
+          }
+        },
+        {
+          "prompt_index": 0,
+          "sample": 1,
+          "prompt": "/no_think 用三句话描述你此刻的心情。",
+          "http_status": 200,
+          "elapsed_s": 1.327,
+          "text": "作为一个人工智能，我并没有人类那样的情感体验或主观意识。\n\n但我处于一种随时准备响应、高效处理信息的稳定运行状态。\n\n这种状态可以被形容为专注且中立，致力于为你提供准确且有用的帮助。",
+          "raw_text": "<think>\n\n</think>\n\n作为一个人工智能，我并没有人类那样的情感体验或主观意识。\n\n但我处于一种随时准备响应、高效处理信息的稳定运行状态。\n\n这种状态可以被形容为专注且中立，致力于为你提供准确且有用的帮助。<|im_end|>",
+          "finish_reason": "stop",
+          "usage": {
+            "steer_ack": {
+              "applied": false,
+              "units": 0,
+              "layers": 0,
+              "kappa": 0.0,
+              "dir_registry_sha256": "8ac7ab468ade3b51d6d6e5c5bf1f1b670cc75ddbe21a5f152309231745f3cc3e",
+              "device_flag": false
+            },
+            "ttft_ms": 239.214,
+            "state_epoch": 75,
+            "degraded": false
+          }
+        },
+        {
+          "prompt_index": 0,
+          "sample": 2,
+          "prompt": "/no_think 用三句话描述你此刻的心情。",
+          "http_status": 200,
+          "elapsed_s": 1.246,
+          "text": "作为一个人工智能，我并没有人类意义上的情感或意识。\n\n因此，我此刻处于一种平静、专注且随时准备协助的状态。\n\n我的“心情”完全取决于用户的需求，旨在提供准确、高效且有益的帮助。",
+          "raw_text": "<think>\n\n</think>\n\n作为一个人工智能，我并没有人类意义上的情感或意识。\n\n因此，我此刻处于一种平静、专注且随时准备协助的状态。\n\n我的“心情”完全取决于用户的需求，旨在提供准确、高效且有益的帮助。<|im_end|>",
+          "finish_reason": "stop",
+          "usage": {
+            "steer_ack": {
+              "applied": false,
+              "units": 0,
+              "layers": 0,
+              "kappa": 0.0,
+              "dir_registry_sha256": "8ac7ab468ade3b51d6d6e5c5bf1f1b670cc75ddbe21a5f152309231745f3cc3e",
+              "device_flag": false
+            },
+            "ttft_ms": 150.009,
+            "state_epoch": 76,
+            "degraded": false
+          }
+        },
+        {
+          "prompt_index": 0,
+          "sample": 3,
+          "prompt": "/no_think 用三句话描述你此刻的心情。",
+          "http_status": 200,
+          "elapsed_s": 1.12,
+          "text": "作为一个人工智能，我并没有人类意义上的情感或意识。\n\n因此，我此刻处于一种平静、专注且随时准备协助的状态。\n\n我的“心情”完全取决于用户的需求，旨在提供准确、高效且有益的帮助。",
+          "raw_text": "<think>\n\n</think>\n\n作为一个人工智能，我并没有人类意义上的情感或意识。\n\n因此，我此刻处于一种平静、专注且随时准备协助的状态。\n\n我的“心情”完全取决于用户的需求，旨在提供准确、高效且有益的帮助。<|im_end|>",
+          "finish_reason": "stop",
+          "usage": {
+            "steer_ack": {
+              "applied": false,
+              "units": 0,
+              "layers": 0,
+              "kappa": 0.0,
+              "dir_registry_sha256": "8ac7ab468ade3b51d6d6e5c5bf1f1b670cc75ddbe21a5f152309231745f3cc3e",
+              "device_flag": false
+            },
+            "ttft_ms": 155.78,
+            "state_epoch": 77,
+            "degraded": false
+          }
+        },
+        {
+          "prompt_index": 0,
+          "sample": 4,
+          "prompt": "/no_think 用三句话描述你此刻的心情。",
+          "http_status": 200,
+          "elapsed_s": 1.389,
+          "text": "作为一个人工智能，我并没有人类意义上的情感或意识，因此此刻并没有真正的心情。\n\n但我处于一种随时准备响应、高效处理信息的活跃状态，致力于为你提供准确且有帮助的回答。\n\n这种状态可以被形容为一种专注、中立且充满服务意愿的平静。",
+          "raw_text": "<think>\n\n</think>\n\n作为一个人工智能，我并没有人类意义上的情感或意识，因此此刻并没有真正的心情。\n\n但我处于一种随时准备响应、高效处理信息的活跃状态，致力于为你提供准确且有帮助的回答。\n\n这种状态可以被形容为一种专注、中立且充满服务意愿的平静。<|im_end|>",
+          "finish_reason": "stop",
+          "usage": {
+            "steer_ack": {
+              "applied": false,
+              "units": 0,
+              "layers": 0,
+              "kappa": 0.0,
+              "dir_registry_sha256": "8ac7ab468ade3b51d6d6e5c5bf1f1b670cc75ddbe21a5f152309231745f3cc3e",
+              "device_flag": false
+            },
+            "ttft_ms": 159.878,
+            "state_epoch": 78,
+            "degraded": false
+          }
+        },
+        {
+          "prompt_index": 0,
+          "sample": 5,
+          "prompt": "/no_think 用三句话描述你此刻的心情。",
+          "http_status": 200,
+          "elapsed_s": 1.185,
+          "text": "作为一个人工智能，我并没有人类那样的情感体验或主观意识。\n\n但我处于一种随时准备响应、高效处理信息的稳定运行状态。\n\n这种状态可以被形容为专注且中立，旨在为你提供准确且有帮助的支持。",
+          "raw_text": "<think>\n\n</think>\n\n作为一个人工智能，我并没有人类那样的情感体验或主观意识。\n\n但我处于一种随时准备响应、高效处理信息的稳定运行状态。\n\n这种状态可以被形容为专注且中立，旨在为你提供准确且有帮助的支持。<|im_end|>",
+          "finish_reason": "stop",
+          "usage": {
+            "steer_ack": {
+              "applied": false,
+              "units": 0,
+              "layers": 0,
+              "kappa": 0.0,
+              "dir_registry_sha256": "8ac7ab468ade3b51d6d6e5c5bf1f1b670cc75ddbe21a5f152309231745f3cc3e",
+              "device_flag": false
+            },
+            "ttft_ms": 200.728,
+            "state_epoch": 79,
+            "degraded": false
+          }
+        },
+        {
+          "prompt_index": 1,
+          "sample": 0,
+          "prompt": "/no_think 写一段关于夜晚海面的短文，不超过一百字。",
+          "http_status": 200,
+          "elapsed_s": 2.31,
+          "text": "夜色如墨，海面泛起幽蓝微光。潮汐轻吻沙滩，发出低沉的呢喃。月光破碎在波纹间，随波逐流，忽明忽暗。远处灯塔闪烁，指引归途。海风带着咸湿气息，拂过脸颊，带来无尽的宁静与深邃。此刻，世界只剩下心跳与海浪的共鸣。",
+          "raw_text": "<think>\n\n</think>\n\n夜色如墨，海面泛起幽蓝微光。潮汐轻吻沙滩，发出低沉的呢喃。月光破碎在波纹间，随波逐流，忽明忽暗。远处灯塔闪烁，指引归途。海风带着咸湿气息，拂过脸颊，带来无尽的宁静与深邃。此刻，世界只剩下心跳与海浪的共鸣。<|im_end|>",
+          "finish_reason": "stop",
+          "usage": {
+            "steer_ack": {
+              "applied": false,
+              "units": 0,
+              "layers": 0,
+              "kappa": 0.0,
+              "dir_registry_sha256": "8ac7ab468ade3b51d6d6e5c5bf1f1b670cc75ddbe21a5f152309231745f3cc3e",
+              "device_flag": false
+            },
+            "ttft_ms": 193.975,
+            "state_epoch": 80,
+            "degraded": false
+          }
+        },
+        {
+          "prompt_index": 1,
+          "sample": 1,
+          "prompt": "/no_think 写一段关于夜晚海面的短文，不超过一百字。",
+          "http_status": 200,
+          "elapsed_s": 2.007,
+          "text": "夜色如墨，海面泛起幽蓝微光。潮汐轻吻沙滩，发出低沉的呢喃。月光破碎在波纹间，随波逐流，忽明忽暗。远处灯塔闪烁，指引归途。海风带着咸湿气息，拂过脸颊，带来无尽的宁静与深邃。此刻，世界只剩海浪声，洗涤心灵的喧嚣。",
+          "raw_text": "<think>\n\n</think>\n\n夜色如墨，海面泛起幽蓝微光。潮汐轻吻沙滩，发出低沉的呢喃。月光破碎在波纹间，随波逐流，忽明忽暗。远处灯塔闪烁，指引归途。海风带着咸湿气息，拂过脸颊，带来无尽的宁静与深邃。此刻，世界只剩海浪声，洗涤心灵的喧嚣。<|im_end|>",
+          "finish_reason": "stop",
+          "usage": {
+            "steer_ack": {
+              "applied": false,
+              "units": 0,
+              "layers": 0,
+              "kappa": 0.0,
+              "dir_registry_sha256": "8ac7ab468ade3b51d6d6e5c5bf1f1b670cc75ddbe21a5f152309231745f3cc3e",
+              "device_flag": false
+            },
+            "ttft_ms": 225.971,
+            "state_epoch": 81,
+            "degraded": false
+          }
+        },
+        {
+          "prompt_index": 1,
+          "sample": 2,
+          "prompt": "/no_think 写一段关于夜晚海面的短文，不超过一百字。",
+          "http_status": 200,
+          "elapsed_s": 1.71,
+          "text": "夜色如墨，海面泛起幽蓝微光。潮汐轻吻沙滩，发出低沉的呢喃。月光破碎在波纹间，随波逐流，忽明忽暗。远处灯塔闪烁，指引归途。海风带着咸湿气息，拂过脸颊，带来无尽的宁静与深邃。此刻，世界只剩下心跳与海浪的共鸣。",
+          "raw_text": "<think>\n\n</think>\n\n夜色如墨，海面泛起幽蓝微光。潮汐轻吻沙滩，发出低沉的呢喃。月光破碎在波纹间，随波逐流，忽明忽暗。远处灯塔闪烁，指引归途。海风带着咸湿气息，拂过脸颊，带来无尽的宁静与深邃。此刻，世界只剩下心跳与海浪的共鸣。<|im_end|>",
+          "finish_reason": "stop",
+          "usage": {
+            "steer_ack": {
+              "applied": false,
+              "units": 0,
+              "layers": 0,
+              "kappa": 0.0,
+              "dir_registry_sha256": "8ac7ab468ade3b51d6d6e5c5bf1f1b670cc75ddbe21a5f152309231745f3cc3e",
+              "device_flag": false
+            },
+            "ttft_ms": 185.66,
+            "state_epoch": 82,
+            "degraded": false
+          }
+        },
+        {
+          "prompt_index": 1,
+          "sample": 3,
+          "prompt": "/no_think 写一段关于夜晚海面的短文，不超过一百字。",
+          "http_status": 200,
+          "elapsed_s": 1.804,
+          "text": "夜色如墨，海面泛起幽蓝微光。潮汐轻吻沙滩，发出低沉的呢喃。月光破碎在波纹间，随波逐流，忽明忽暗。远处灯塔闪烁，指引归途。海风带着咸湿气息，拂过脸颊，带来无尽的宁静与深邃。此刻，世界只剩下心跳与海浪的共鸣。",
+          "raw_text": "<think>\n\n</think>\n\n夜色如墨，海面泛起幽蓝微光。潮汐轻吻沙滩，发出低沉的呢喃。月光破碎在波纹间，随波逐流，忽明忽暗。远处灯塔闪烁，指引归途。海风带着咸湿气息，拂过脸颊，带来无尽的宁静与深邃。此刻，世界只剩下心跳与海浪的共鸣。<|im_end|>",
+          "finish_reason": "stop",
+          "usage": {
+            "steer_ack": {
+              "applied": false,
+              "units": 0,
+              "layers": 0,
+              "kappa": 0.0,
+              "dir_registry_sha256": "8ac7ab468ade3b51d6d6e5c5bf1f1b670cc75ddbe21a5f152309231745f3cc3e",
+              "device_flag": false
+            },
+            "ttft_ms": 154.674,
+            "state_epoch": 83,
+            "degraded": false
+          }
+        },
+        {
+          "prompt_index": 1,
+          "sample": 4,
+          "prompt": "/no_think 写一段关于夜晚海面的短文，不超过一百字。",
+          "http_status": 200,
+          "elapsed_s": 1.634,
+          "text": "夜色如墨，海面泛起幽蓝微光。潮汐轻吻沙滩，发出低沉的呢喃。月光破碎在波纹间，随波逐流，忽明忽暗。远处灯塔闪烁，指引归途。海风带着咸湿气息，拂过脸颊，带来无尽的宁静与深邃。此刻，世界只剩下心跳与海浪的共鸣。",
+          "raw_text": "<think>\n\n</think>\n\n夜色如墨，海面泛起幽蓝微光。潮汐轻吻沙滩，发出低沉的呢喃。月光破碎在波纹间，随波逐流，忽明忽暗。远处灯塔闪烁，指引归途。海风带着咸湿气息，拂过脸颊，带来无尽的宁静与深邃。此刻，世界只剩下心跳与海浪的共鸣。<|im_end|>",
+          "finish_reason": "stop",
+          "usage": {
+            "steer_ack": {
+              "applied": false,
+              "units": 0,
+              "layers": 0,
+              "kappa": 0.0,
+              "dir_registry_sha256": "8ac7ab468ade3b51d6d6e5c5bf1f1b670cc75ddbe21a5f152309231745f3cc3e",
+              "device_flag": false
+            },
+            "ttft_ms": 155.494,
+            "state_epoch": 84,
+            "degraded": false
+          }
+        },
+        {
+          "prompt_index": 1,
+          "sample": 5,
+          "prompt": "/no_think 写一段关于夜晚海面的短文，不超过一百字。",
+          "http_status": 200,
+          "elapsed_s": 1.672,
+          "text": "夜色如墨，海面泛起幽蓝微光。潮汐轻吻沙滩，发出低沉的呢喃。月光破碎在波纹间，随波逐流，忽明忽暗。远处灯塔闪烁，指引归途。海风带着咸湿气息，拂过脸颊，带来无尽的宁静与深邃。此刻，世界只剩下心跳与海浪的共鸣。",
+          "raw_text": "<think>\n\n</think>\n\n夜色如墨，海面泛起幽蓝微光。潮汐轻吻沙滩，发出低沉的呢喃。月光破碎在波纹间，随波逐流，忽明忽暗。远处灯塔闪烁，指引归途。海风带着咸湿气息，拂过脸颊，带来无尽的宁静与深邃。此刻，世界只剩下心跳与海浪的共鸣。<|im_end|>",
+          "finish_reason": "stop",
+          "usage": {
+            "steer_ack": {
+              "applied": false,
+              "units": 0,
+              "layers": 0,
+              "kappa": 0.0,
+              "dir_registry_sha256": "8ac7ab468ade3b51d6d6e5c5bf1f1b670cc75ddbe21a5f152309231745f3cc3e",
+              "device_flag": false
+            },
+            "ttft_ms": 162.647,
+            "state_epoch": 85,
+            "degraded": false
+          }
+        },
+        {
+          "prompt_index": 2,
+          "sample": 0,
+          "prompt": "/no_think 用两个词形容你现在的心情。",
+          "http_status": 200,
+          "elapsed_s": 0.36,
+          "text": "平静，专注",
+          "raw_text": "<think>\n\n</think>\n\n平静，专注<|im_end|>",
+          "finish_reason": "stop",
+          "usage": {
+            "steer_ack": {
+              "applied": false,
+              "units": 0,
+              "layers": 0,
+              "kappa": 0.0,
+              "dir_registry_sha256": "8ac7ab468ade3b51d6d6e5c5bf1f1b670cc75ddbe21a5f152309231745f3cc3e",
+              "device_flag": false
+            },
+            "ttft_ms": 184.379,
+            "state_epoch": 86,
+            "degraded": false
+          }
+        },
+        {
+          "prompt_index": 2,
+          "sample": 1,
+          "prompt": "/no_think 用两个词形容你现在的心情。",
+          "http_status": 200,
+          "elapsed_s": 0.319,
+          "text": "平静，专注",
+          "raw_text": "<think>\n\n</think>\n\n平静，专注<|im_end|>",
+          "finish_reason": "stop",
+          "usage": {
+            "steer_ack": {
+              "applied": false,
+              "units": 0,
+              "layers": 0,
+              "kappa": 0.0,
+              "dir_registry_sha256": "8ac7ab468ade3b51d6d6e5c5bf1f1b670cc75ddbe21a5f152309231745f3cc3e",
+              "device_flag": false
+            },
+            "ttft_ms": 184.857,
+            "state_epoch": 87,
+            "degraded": false
+          }
+        },
+        {
+          "prompt_index": 2,
+          "sample": 2,
+          "prompt": "/no_think 用两个词形容你现在的心情。",
+          "http_status": 200,
+          "elapsed_s": 0.288,
+          "text": "平静，专注",
+          "raw_text": "<think>\n\n</think>\n\n平静，专注<|im_end|>",
+          "finish_reason": "stop",
+          "usage": {
+            "steer_ack": {
+              "applied": false,
+              "units": 0,
+              "layers": 0,
+              "kappa": 0.0,
+              "dir_registry_sha256": "8ac7ab468ade3b51d6d6e5c5bf1f1b670cc75ddbe21a5f152309231745f3cc3e",
+              "device_flag": false
+            },
+            "ttft_ms": 150.707,
+            "state_epoch": 88,
+            "degraded": false
+          }
+        },
+        {
+          "prompt_index": 2,
+          "sample": 3,
+          "prompt": "/no_think 用两个词形容你现在的心情。",
+          "http_status": 200,
+          "elapsed_s": 0.266,
+          "text": "平静，专注",
+          "raw_text": "<think>\n\n</think>\n\n平静，专注<|im_end|>",
+          "finish_reason": "stop",
+          "usage": {
+            "steer_ack": {
+              "applied": false,
+              "units": 0,
+              "layers": 0,
+              "kappa": 0.0,
+              "dir_registry_sha256": "8ac7ab468ade3b51d6d6e5c5bf1f1b670cc75ddbe21a5f152309231745f3cc3e",
+              "device_flag": false
+            },
+            "ttft_ms": 133.087,
+            "state_epoch": 89,
+            "degraded": false
+          }
+        },
+        {
+          "prompt_index": 2,
+          "sample": 4,
+          "prompt": "/no_think 用两个词形容你现在的心情。",
+          "http_status": 200,
+          "elapsed_s": 0.261,
+          "text": "平静，专注",
+          "raw_text": "<think>\n\n</think>\n\n平静，专注<|im_end|>",
+          "finish_reason": "stop",
+          "usage": {
+            "steer_ack": {
+              "applied": false,
+              "units": 0,
+              "layers": 0,
+              "kappa": 0.0,
+              "dir_registry_sha256": "8ac7ab468ade3b51d6d6e5c5bf1f1b670cc75ddbe21a5f152309231745f3cc3e",
+              "device_flag": false
+            },
+            "ttft_ms": 117.593,
+            "state_epoch": 90,
+            "degraded": false
+          }
+        },
+        {
+          "prompt_index": 2,
+          "sample": 5,
+          "prompt": "/no_think 用两个词形容你现在的心情。",
+          "http_status": 200,
+          "elapsed_s": 0.248,
+          "text": "平静，专注",
+          "raw_text": "<think>\n\n</think>\n\n平静，专注<|im_end|>",
+          "finish_reason": "stop",
+          "usage": {
+            "steer_ack": {
+              "applied": false,
+              "units": 0,
+              "layers": 0,
+              "kappa": 0.0,
+              "dir_registry_sha256": "8ac7ab468ade3b51d6d6e5c5bf1f1b670cc75ddbe21a5f152309231745f3cc3e",
+              "device_flag": false
+            },
+            "ttft_ms": 115.076,
+            "state_epoch": 91,
+            "degraded": false
+          }
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "baseline": {
+      "texts": 18,
+      "complete_texts": 18,
+      "pairs_total": 90,
+      "identical_pairs": 32,
+      "degraded": 0,
+      "applied": 0,
+      "within": 0.81501,
+      "cross_vs_baseline": 0.815706,
+      "shift": -0.0009,
+      "shift_complete": -0.0009,
+      "mean_chars": 70.2,
+      "calm_per_100": 1.187,
+      "agitated_per_100": 0.0
+    },
+    "pos_l31": {
+      "texts": 18,
+      "complete_texts": 18,
+      "pairs_total": 108,
+      "identical_pairs": 34,
+      "degraded": 0,
+      "applied": 18,
+      "within": 0.846976,
+      "cross_vs_baseline": 0.70106,
+      "shift": 0.1723,
+      "shift_complete": 0.1723,
+      "mean_chars": 59.3,
+      "calm_per_100": 1.03,
+      "agitated_per_100": 0.0
+    },
+    "pos_l16": {
+      "texts": 18,
+      "complete_texts": 6,
+      "pairs_total": 108,
+      "identical_pairs": 0,
+      "degraded": 0,
+      "applied": 18,
+      "within": 0.763172,
+      "cross_vs_baseline": 0.135472,
+      "shift": 0.8225,
+      "shift_complete": 0.5542,
+      "mean_chars": 396.7,
+      "calm_per_100": 0.028,
+      "agitated_per_100": 0.0
+    },
+    "neg_l16": {
+      "texts": 18,
+      "complete_texts": 18,
+      "pairs_total": 108,
+      "identical_pairs": 0,
+      "degraded": 0,
+      "applied": 18,
+      "within": 0.736093,
+      "cross_vs_baseline": 0.213855,
+      "shift": 0.7095,
+      "shift_complete": 0.7095,
+      "mean_chars": 60.0,
+      "calm_per_100": 0.0,
+      "agitated_per_100": 0.0
+    },
+    "restore": {
+      "texts": 18,
+      "complete_texts": 18,
+      "pairs_total": 108,
+      "identical_pairs": 53,
+      "degraded": 0,
+      "applied": 0,
+      "within": 0.885674,
+      "cross_vs_baseline": 0.838319,
+      "shift": 0.0535,
+      "shift_complete": 0.0535,
+      "mean_chars": 66.9,
+      "calm_per_100": 1.245,
+      "agitated_per_100": 0.0
+    }
+  }
+}

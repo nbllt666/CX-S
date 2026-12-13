@@ -1,0 +1,369 @@
+{
+  "source_class": "command measured, official native Qwen3.6-35B-A3B vision tower; NOT full 35B text model load",
+  "model_revision_hf": "345d467b117d1fd5eda9b879a5988de9ae5f47a7",
+  "visual_shards": [
+    "model-00001-of-00026.safetensors",
+    "model-00002-of-00026.safetensors"
+  ],
+  "visual_key_count": 333,
+  "load_state_missing": [],
+  "load_state_unexpected": [],
+  "device": "cuda",
+  "dtype": "torch.bfloat16",
+  "image": "c:\\CX-S\\vendor\\strata\\terminal\\tools\\qwen35\\pictures\\shapes.png",
+  "pixel_values_shape": [
+    960,
+    1536
+  ],
+  "grid_thw": [
+    [
+      1,
+      24,
+      40
+    ]
+  ],
+  "encode_ms_run_a": 792.9459999977553,
+  "encode_ms_run_b": 120.40369999886025,
+  "output_hidden_states_count": 28,
+  "layers": {
+    "block_00_output": {
+      "shape": [
+        960,
+        1152
+      ],
+      "zero_vector": false,
+      "cos": 0.9999999999999998,
+      "nrmse": 0.0,
+      "elements": 1105920,
+      "interpretation": "ViT block residual output BEFORE post norm/merger; not SVE/projected, not LLM hidden"
+    },
+    "block_01_output": {
+      "shape": [
+        960,
+        1152
+      ],
+      "zero_vector": false,
+      "cos": 1.0,
+      "nrmse": 0.0,
+      "elements": 1105920,
+      "interpretation": "ViT block residual output BEFORE post norm/merger; not SVE/projected, not LLM hidden"
+    },
+    "block_02_output": {
+      "shape": [
+        960,
+        1152
+      ],
+      "zero_vector": false,
+      "cos": 0.9999999999999998,
+      "nrmse": 0.0,
+      "elements": 1105920,
+      "interpretation": "ViT block residual output BEFORE post norm/merger; not SVE/projected, not LLM hidden"
+    },
+    "block_03_output": {
+      "shape": [
+        960,
+        1152
+      ],
+      "zero_vector": false,
+      "cos": 0.9999999999999999,
+      "nrmse": 0.0,
+      "elements": 1105920,
+      "interpretation": "ViT block residual output BEFORE post norm/merger; not SVE/projected, not LLM hidden"
+    },
+    "block_04_output": {
+      "shape": [
+        960,
+        1152
+      ],
+      "zero_vector": false,
+      "cos": 1.0,
+      "nrmse": 0.0,
+      "elements": 1105920,
+      "interpretation": "ViT block residual output BEFORE post norm/merger; not SVE/projected, not LLM hidden"
+    },
+    "block_05_output": {
+      "shape": [
+        960,
+        1152
+      ],
+      "zero_vector": false,
+      "cos": 1.0,
+      "nrmse": 0.0,
+      "elements": 1105920,
+      "interpretation": "ViT block residual output BEFORE post norm/merger; not SVE/projected, not LLM hidden"
+    },
+    "block_06_output": {
+      "shape": [
+        960,
+        1152
+      ],
+      "zero_vector": false,
+      "cos": 1.0,
+      "nrmse": 0.0,
+      "elements": 1105920,
+      "interpretation": "ViT block residual output BEFORE post norm/merger; not SVE/projected, not LLM hidden"
+    },
+    "block_07_output": {
+      "shape": [
+        960,
+        1152
+      ],
+      "zero_vector": false,
+      "cos": 1.0000000000000002,
+      "nrmse": 0.0,
+      "elements": 1105920,
+      "interpretation": "ViT block residual output BEFORE post norm/merger; not SVE/projected, not LLM hidden"
+    },
+    "block_08_output": {
+      "shape": [
+        960,
+        1152
+      ],
+      "zero_vector": false,
+      "cos": 1.0,
+      "nrmse": 0.0,
+      "elements": 1105920,
+      "interpretation": "ViT block residual output BEFORE post norm/merger; not SVE/projected, not LLM hidden"
+    },
+    "block_09_output": {
+      "shape": [
+        960,
+        1152
+      ],
+      "zero_vector": false,
+      "cos": 1.0000000000000002,
+      "nrmse": 0.0,
+      "elements": 1105920,
+      "interpretation": "ViT block residual output BEFORE post norm/merger; not SVE/projected, not LLM hidden"
+    },
+    "block_10_output": {
+      "shape": [
+        960,
+        1152
+      ],
+      "zero_vector": false,
+      "cos": 0.9999999999999999,
+      "nrmse": 0.0,
+      "elements": 1105920,
+      "interpretation": "ViT block residual output BEFORE post norm/merger; not SVE/projected, not LLM hidden"
+    },
+    "block_11_output": {
+      "shape": [
+        960,
+        1152
+      ],
+      "zero_vector": false,
+      "cos": 1.0,
+      "nrmse": 0.0,
+      "elements": 1105920,
+      "interpretation": "ViT block residual output BEFORE post norm/merger; not SVE/projected, not LLM hidden"
+    },
+    "block_12_output": {
+      "shape": [
+        960,
+        1152
+      ],
+      "zero_vector": false,
+      "cos": 0.9999999999999999,
+      "nrmse": 0.0,
+      "elements": 1105920,
+      "interpretation": "ViT block residual output BEFORE post norm/merger; not SVE/projected, not LLM hidden"
+    },
+    "block_13_output": {
+      "shape": [
+        960,
+        1152
+      ],
+      "zero_vector": false,
+      "cos": 1.0000000000000002,
+      "nrmse": 0.0,
+      "elements": 1105920,
+      "interpretation": "ViT block residual output BEFORE post norm/merger; not SVE/projected, not LLM hidden"
+    },
+    "block_14_output": {
+      "shape": [
+        960,
+        1152
+      ],
+      "zero_vector": false,
+      "cos": 1.0,
+      "nrmse": 0.0,
+      "elements": 1105920,
+      "interpretation": "ViT block residual output BEFORE post norm/merger; not SVE/projected, not LLM hidden"
+    },
+    "block_15_output": {
+      "shape": [
+        960,
+        1152
+      ],
+      "zero_vector": false,
+      "cos": 0.9999999999999998,
+      "nrmse": 0.0,
+      "elements": 1105920,
+      "interpretation": "ViT block residual output BEFORE post norm/merger; not SVE/projected, not LLM hidden"
+    },
+    "block_16_output": {
+      "shape": [
+        960,
+        1152
+      ],
+      "zero_vector": false,
+      "cos": 0.9999999999999998,
+      "nrmse": 0.0,
+      "elements": 1105920,
+      "interpretation": "ViT block residual output BEFORE post norm/merger; not SVE/projected, not LLM hidden"
+    },
+    "block_17_output": {
+      "shape": [
+        960,
+        1152
+      ],
+      "zero_vector": false,
+      "cos": 0.9999999999999999,
+      "nrmse": 0.0,
+      "elements": 1105920,
+      "interpretation": "ViT block residual output BEFORE post norm/merger; not SVE/projected, not LLM hidden"
+    },
+    "block_18_output": {
+      "shape": [
+        960,
+        1152
+      ],
+      "zero_vector": false,
+      "cos": 1.0,
+      "nrmse": 0.0,
+      "elements": 1105920,
+      "interpretation": "ViT block residual output BEFORE post norm/merger; not SVE/projected, not LLM hidden"
+    },
+    "block_19_output": {
+      "shape": [
+        960,
+        1152
+      ],
+      "zero_vector": false,
+      "cos": 1.0,
+      "nrmse": 0.0,
+      "elements": 1105920,
+      "interpretation": "ViT block residual output BEFORE post norm/merger; not SVE/projected, not LLM hidden"
+    },
+    "block_20_output": {
+      "shape": [
+        960,
+        1152
+      ],
+      "zero_vector": false,
+      "cos": 1.0000000000000002,
+      "nrmse": 0.0,
+      "elements": 1105920,
+      "interpretation": "ViT block residual output BEFORE post norm/merger; not SVE/projected, not LLM hidden"
+    },
+    "block_21_output": {
+      "shape": [
+        960,
+        1152
+      ],
+      "zero_vector": false,
+      "cos": 1.0,
+      "nrmse": 0.0,
+      "elements": 1105920,
+      "interpretation": "ViT block residual output BEFORE post norm/merger; not SVE/projected, not LLM hidden"
+    },
+    "block_22_output": {
+      "shape": [
+        960,
+        1152
+      ],
+      "zero_vector": false,
+      "cos": 1.0000000000000002,
+      "nrmse": 0.0,
+      "elements": 1105920,
+      "interpretation": "ViT block residual output BEFORE post norm/merger; not SVE/projected, not LLM hidden"
+    },
+    "block_23_output": {
+      "shape": [
+        960,
+        1152
+      ],
+      "zero_vector": false,
+      "cos": 1.0,
+      "nrmse": 0.0,
+      "elements": 1105920,
+      "interpretation": "ViT block residual output BEFORE post norm/merger; not SVE/projected, not LLM hidden"
+    },
+    "block_24_output": {
+      "shape": [
+        960,
+        1152
+      ],
+      "zero_vector": false,
+      "cos": 0.9999999999999999,
+      "nrmse": 0.0,
+      "elements": 1105920,
+      "interpretation": "ViT block residual output BEFORE post norm/merger; not SVE/projected, not LLM hidden"
+    },
+    "block_25_output": {
+      "shape": [
+        960,
+        1152
+      ],
+      "zero_vector": false,
+      "cos": 0.9999999999999999,
+      "nrmse": 0.0,
+      "elements": 1105920,
+      "interpretation": "ViT block residual output BEFORE post norm/merger; not SVE/projected, not LLM hidden"
+    },
+    "block_26_output": {
+      "shape": [
+        960,
+        1152
+      ],
+      "zero_vector": false,
+      "cos": 1.0,
+      "nrmse": 0.0,
+      "elements": 1105920,
+      "interpretation": "ViT block residual output BEFORE post norm/merger; not SVE/projected, not LLM hidden"
+    },
+    "last_hidden_state_pre_merger": {
+      "shape": [
+        960,
+        1152
+      ],
+      "zero_vector": false,
+      "cos": 1.0,
+      "nrmse": 0.0,
+      "elements": 1105920
+    },
+    "pooler_output_projected": {
+      "shape": [
+        240,
+        2048
+      ],
+      "zero_vector": false,
+      "cos": 1.0,
+      "nrmse": 0.0,
+      "elements": 491520,
+      "interpretation": "post-norm + merger; equivalent role to SVE rows, NOT internal tap"
+    }
+  },
+  "refs": {
+    "block_12": {
+      "path": "vision_tap_block12_runA.f32",
+      "dtype": "float32",
+      "shape": [
+        960,
+        1152
+      ],
+      "sha256": "8876adfdd8b5a002e3304ee97b6f752c6848cd2008e0c6fe7b906aa2e52d01ff"
+    },
+    "block_26": {
+      "path": "vision_tap_block26_runA.f32",
+      "dtype": "float32",
+      "shape": [
+        960,
+        1152
+      ],
+      "sha256": "883b8a94f9b5d2b3296c0c759df322c1b62c16e29ffa01ba4459b33ccf698582"
+    }
+  },
+  "note": "Two runs in one process; deterministic settings not separately forced; AC-5 full pass still needs fixed full model fingerprint, resolution and engine/runtime decision. Random/expert determinism irrelevant to vision but CUDA deterministic flags not set."
+}

@@ -1,0 +1,63 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://cx-s.local/specs/implement-motivation-affect-engine/contracts/core/motivation_v2_config.schema.json",
+  "title": "MotivationV2Config",
+  "description": "CX-S 独占配置契约（rules-3 §3.2 落点：public/config_template/motivation_v2_config.schema.json）。$id 与 main / ext / cx_o 同前缀（.../contracts/core/），使 cx_o 草案的裸文件名相对 $ref（motivation_v2_config.schema.json#/properties/...）在四份文档分落不同目录后仍按 $id 命中本文件，而不是退化为联网解析；校验器必须把四份文档按 $id（或基址+文件名）挂进同一 store（见 fixtures/_validator.py 与 README_verify.md §6.1）。本文件所有键均给出 default（**仅 `enabled_ref` / `auto_start_ref` 两个只读展示键除外，二者无 default**），缺失字段由加载方按 default 补全（schema 自身只做取值域校验）。**生效档位只读**：CX-S 侧**不计算** `mode` 与 `enabled`/`auto_start` 的求交，只接受 CX-O 按 fail-closed 求交后传入的 `effective_mode`（见 core/motivation_v2.pyi::AffectPolicy.arbitrate 与 core/compatibility_matrix.md §5）；本文件的 `mode` 只是配置原档位，不得作为仲裁入参。**验收判据参数（人类裁决 D-23，2026-12-12）**：`visual_cosine_min` / `visual_nrmse_max` / `probability_sum_tolerance` 是 AC-5 / AC-12 的验收判据常量（const，不可运营调参——容差可调等于允许自证达标），AC-5/AC-12 的阈值一律「从 config 读取」，不得在实现或测试中另抄一份；`a10_cache_ttl_s` / `deletion_retry_interval_s` 是运营可调区间键，硬边界见各键 minimum/maximum。",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {"const": 1, "default": 1},
+    "mode": {"enum": ["off", "observe", "shadow", "enabled"], "default": "shadow", "description": "配置原档位（默认 shadow）。CX-S 侧不计算该求交：与 CX-O `autonomy.enabled` / `auto_start` 的求交（fail-closed）只在 CX-O 侧单点完成，CX-S 只接受其传入的 `effective_mode` / `mode_cause`（core/motivation_v2.pyi::AffectPolicy.arbitrate）。本键不得作为仲裁入参。"},
+    "enabled_ref": {"type": "boolean", "description": "只读展示：CX-O `autonomy.enabled` 的镜像，仅供配置面比对与审计展示。**无 default、不参与默认值补全，不参与 mode 求交**（求交在 CX-O 侧完成，见 core/compatibility_matrix.md §5）。"},
+    "auto_start_ref": {"type": "boolean", "description": "只读展示：CX-O `autonomy.auto_start` 的镜像，仅供配置面比对与审计展示。**无 default、不参与默认值补全，不参与 mode 求交**（求交在 CX-O 侧完成，见 core/compatibility_matrix.md §5）。"},
+    "intent_ttl_s": {"type": "number", "exclusiveMinimum": 0, "maximum": 30, "default": 30, "description": "新提出默认；冻结时人类确认。"},
+    "intent_max_delta_per_min": {"type": "number", "minimum": 0, "maximum": 0.5, "default": 0.5, "description": "新提出默认；冻结时人类确认。"},
+    "prompt_context_enabled": {"type": "boolean", "default": false},
+    "tts_enabled": {"type": "boolean", "default": false},
+    "steer_enabled": {"type": "boolean", "default": false},
+    "visual_influence_enabled": {"type": "boolean", "default": false},
+    "out_of_order_watermark_ms": {"const": 2000, "default": 2000, "description": "乱序水印（AC-1 冻结量，const 2000，人类裁决 D-22）：水印内缺口暂存、超过水印返回 event_gap_closed。**旧名迁移别名**：`event_watermark_ms` 仅作**读入别名**（加载层可识别并归一为本书键），**写入必须用新名**；配置文件中出现旧名即被 additionalProperties=false 拒绝（契约层不做别名归一）。"},
+    "event_buffer_max": {"const": 1000, "default": 1000, "description": "事件缓冲上限（AC-1 冻结量，const 1000，D-22）：按 (agent,session) 分桶的全局缓冲条数上限。键名与 AC-1「最大缓冲 1000 条」逐字对齐，故不改名（与 out_of_order_watermark_ms 同批 const 化）。"},
+    "event_retention_days": {"type": "integer", "minimum": 1, "maximum": 3650, "default": 30},
+    "request_cache_ttl_s": {"type": "integer", "minimum": 1, "maximum": 300, "default": 300},
+    "visual_latent_retention_h": {"type": "integer", "minimum": 1, "maximum": 24, "default": 24},
+    "temporary_file_ttl_h": {"type": "integer", "minimum": 1, "maximum": 1, "default": 1},
+    "deletion_slo_target_s": {"type": "integer", "minimum": 60, "maximum": 60, "default": 60, "description": "在线对端可用时的目标 SLO；不是可放宽的删除超时。重试节奏见同文件的 `deletion_retry_interval_s`（D-23 已补齐该键，原描述指向不存在的键的自指缺口已消）。"},
+    "deletion_retry_interval_s": {"type": "integer", "minimum": 1, "maximum": 300, "default": 5, "description": "删除失败后的服务端重排重试间隔（秒，D-23 新增；运营可调）。与 deletion_slo_target_s（60s 目标，不可放宽）配对：前者是重试节奏，后者是对端在线时的完成目标。客户端仍只按 deletion_id 轮询（retry=poll）。"},
+    "decision_join_budget_ms": {"type": "integer", "minimum": 100, "maximum": 100, "default": 100},
+    "a10_cache_ttl_s": {"type": "integer", "minimum": 1, "maximum": 3600, "default": 300, "description": "A10 报告/覆盖结果的缓存 TTL（秒，D-23 新增；运营可调，硬边界 1..3600）。缓存命中不得改变 candidate_execution_hash 与 a10_status 的判定口径。"},
+    "visual_single_weight_max": {"type": "number", "minimum": 0, "maximum": 0.2, "default": 0.2},
+    "visual_total_weight_max": {"type": "number", "minimum": 0, "maximum": 0.3, "default": 0.3},
+    "visual_half_life_s": {"type": "number", "exclusiveMinimum": 0, "maximum": 30, "default": 30},
+    "visual_cosine_min": {"const": 0.99999, "default": 0.99999, "description": "**验收判据参数**（AC-5 可复核性，D-23 新增）：同图两次编码的潜在向量 cosine 下限，const 0.99999。以 const 落配置而非可调旋钮——容差可调等于允许自证达标；AC-5 的取值一律从 config 读取，不得在测试里另抄一份。"},
+    "visual_nrmse_max": {"const": 0.001, "default": 0.001, "description": "**验收判据参数**（AC-5，D-23）：NRMSE = ‖a-b‖₂/max(‖a‖₂,1e-12) 上限，const 1e-3。与 visual_cosine_min 同源同批，不得单侧调整。"},
+    "probability_sum_tolerance": {"const": 1e-05, "default": 1e-05, "description": "**验收判据参数**（AC-12，D-23）：概率转 float64 后求和与 1.0 的绝对误差上限，const 1e-5。JEV 结果校验与 AC-12 证据均从 config 读取本值，禁止在实现/测试中硬编码。"},
+    "policy_benchmark": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "agents": {"const": 1, "default": 1},
+        "sessions": {"const": 1, "default": 1},
+        "episodes": {"const": 1, "default": 1},
+        "needs": {"const": 8, "default": 8},
+        "events": {"const": 16, "default": 16},
+        "candidates": {"const": 4, "default": 4},
+        "warmup": {"const": 100, "default": 100},
+        "iterations": {"const": 1000, "default": 1000},
+        "rounds": {"const": 3, "default": 3},
+        "p95_max_ms": {"const": 20, "default": 20},
+        "method": {"const": "nearest_rank", "default": "nearest_rank"}
+      },
+      "default": {}
+    },
+    "cx_agent_mapping": {
+      "type": "object",
+      "description": "CX-O 字符串 agent_id 到 CX-S 已注册正整数 agent 的显式映射；空对象=禁止注入，不回落 1。",
+      "additionalProperties": {"type": "integer", "minimum": 1},
+      "default": {}
+    },
+    "cx_s_base_url": {"type": "string", "default": "http://127.0.0.1:8082"},
+    "cx_s_admin_api_key_env": {"type": "string", "default": "CX_S_ADMIN_API_KEY"},
+    "allow_non_loopback": {"type": "boolean", "default": false}
+  }
+}

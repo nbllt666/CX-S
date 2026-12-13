@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "calib_dir": "data/generated/calib_qwen36（39 层标定，alpha_norm 0.05、alpha_abs 0.2207）",
+  "steer_line": "data/generated/calib_qwen36/steer_line_layer31_valence_pos.txt",
+  "identity_logits_sha256": "186f75254ac103efb38df60782472cd7a333e716c37d1d88ab204c357c38a57f",
+  "steered_logits_sha256": "8b3d3de3a6c8bea5736f281ad30b9c279f9554d8f2a136b72056bfcefad607fe",
+  "rows": [
+    {
+      "pos": 0,
+      "phase": "prompt",
+      "kl": 0.0,
+      "js": -2.5663148866005248e-17,
+      "max_abs_dlogit": 0.0,
+      "top1_flip": false,
+      "bitwise_identical": true
+    },
+    {
+      "pos": 1,
+      "phase": "decode",
+      "kl": 1.3187424210464666e-08,
+      "js": 3.3154460392957553e-09,
+      "max_abs_dlogit": 0.3247337341308594,
+      "top1_flip": false,
+      "bitwise_identical": false
+    },
+    {
+      "pos": 2,
+      "phase": "decode",
+      "kl": 7.621161888012996e-07,
+      "js": 1.9557000094298608e-07,
+      "max_abs_dlogit": 0.4143451452255249,
+      "top1_flip": false,
+      "bitwise_identical": false
+    },
+    {
+      "pos": 3,
+      "phase": "decode",
+      "kl": 8.050473870220456e-09,
+      "js": 2.0478595329796325e-09,
+      "max_abs_dlogit": 0.3281185030937195,
+      "top1_flip": false,
+      "bitwise_identical": false
+    },
+    {
+      "pos": 4,
+      "phase": "decode",
+      "kl": 1.332931526620288e-07,
+      "js": 3.207402086113817e-08,
+      "max_abs_dlogit": 0.811854362487793,
+      "top1_flip": false,
+      "bitwise_identical": false
+    },
+    {
+      "pos": 5,
+      "phase": "decode",
+      "kl": 2.8637057282808067e-08,
+      "js": 6.956492208950588e-09,
+      "max_abs_dlogit": 0.5671387910842896,
+      "top1_flip": false,
+      "bitwise_identical": false
+    },
+    {
+      "pos": 6,
+      "phase": "decode",
+      "kl": 4.4004864274065475e-06,
+      "js": 1.0566410354322448e-06,
+      "max_abs_dlogit": 0.35842180252075195,
+      "top1_flip": false,
+      "bitwise_identical": false
+    },
+    {
+      "pos": 7,
+      "phase": "decode",
+      "kl": 4.960604209286574e-06,
+      "js": 1.1873700376368776e-06,
+      "max_abs_dlogit": 0.4619320034980774,
+      "top1_flip": false,
+      "bitwise_identical": false
+    }
+  ],
+  "summary": {
+    "max_kl_decode": 4.960604209286574e-06,
+    "max_js_decode": 1.1873700376368776e-06,
+    "max_abs_dlogit_decode": 0.811854362487793,
+    "top1_flips": 0,
+    "pos0_bitwise_identical": true
+  }
+}

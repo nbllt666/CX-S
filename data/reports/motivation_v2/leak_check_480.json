@@ -1,0 +1,139 @@
+{
+  "generated_at": "2026-12-13T05:43:05+00:00",
+  "input": "stories",
+  "synonyms": "C:\\CX-S\\build\\motivation_v2\\emotion171\\leak_synonyms.json",
+  "totals": {
+    "stories": 480,
+    "leaks": 2,
+    "leak_rate": 0.0042,
+    "format_issues": 0
+  },
+  "per_word": {
+    "afraid": {
+      "label": "害怕",
+      "n": 40,
+      "leaks": 0,
+      "terms": {},
+      "format_issues": 0,
+      "leak_rate": 0.0
+    },
+    "angry": {
+      "label": "愤怒",
+      "n": 40,
+      "leaks": 0,
+      "terms": {},
+      "format_issues": 0,
+      "leak_rate": 0.0
+    },
+    "calm": {
+      "label": "平静",
+      "n": 40,
+      "leaks": 0,
+      "terms": {},
+      "format_issues": 0,
+      "leak_rate": 0.0
+    },
+    "exhausted": {
+      "label": "疲惫",
+      "n": 40,
+      "leaks": 1,
+      "terms": {
+        "疲惫": 1
+      },
+      "format_issues": 0,
+      "leak_rate": 0.025
+    },
+    "happy": {
+      "label": "开心",
+      "n": 40,
+      "leaks": 1,
+      "terms": {
+        "快乐": 1
+      },
+      "format_issues": 0,
+      "leak_rate": 0.025
+    },
+    "hopeful": {
+      "label": "希望",
+      "n": 40,
+      "leaks": 0,
+      "terms": {},
+      "format_issues": 0,
+      "leak_rate": 0.0
+    },
+    "jealous": {
+      "label": "嫉妒",
+      "n": 40,
+      "leaks": 0,
+      "terms": {},
+      "format_issues": 0,
+      "leak_rate": 0.0
+    },
+    "love": {
+      "label": "爱",
+      "n": 40,
+      "leaks": 0,
+      "terms": {},
+      "format_issues": 0,
+      "leak_rate": 0.0
+    },
+    "nostalgic": {
+      "label": "怀念",
+      "n": 40,
+      "leaks": 0,
+      "terms": {},
+      "format_issues": 0,
+      "leak_rate": 0.0
+    },
+    "proud": {
+      "label": "骄傲",
+      "n": 40,
+      "leaks": 0,
+      "terms": {},
+      "format_issues": 0,
+      "leak_rate": 0.0
+    },
+    "regret": {
+      "label": "后悔",
+      "n": 40,
+      "leaks": 0,
+      "terms": {},
+      "format_issues": 0,
+      "leak_rate": 0.0
+    },
+    "sad": {
+      "label": "难过",
+      "n": 40,
+      "leaks": 0,
+      "terms": {},
+      "format_issues": 0,
+      "leak_rate": 0.0
+    }
+  },
+  "samples": [
+    {
+      "story_id": "exhausted_t001_s01",
+      "word": "exhausted",
+      "leak": true,
+      "matched_terms": [
+        "疲惫"
+      ],
+      "missing_fields": [],
+      "length_ok": true,
+      "length": 196,
+      "excerpt": "车厢空荡，惨白的灯光在玻璃窗上投出疲惫的倒影。林默靠在角落，领带早已扯松，歪斜地挂在颈间。手机屏幕亮着，最后一条未读消息停留在昨晚。他试图挺直脊背，肩膀却又不受"
+    },
+    {
+      "story_id": "happy_t011_s01",
+      "word": "happy",
+      "leak": true,
+      "matched_terms": [
+        "快乐"
+      ],
+      "missing_fields": [],
+      "length_ok": true,
+      "length": 155,
+      "excerpt": "红毯尽头，司仪的声音被掌声淹没。她低着头，指尖紧紧攥着捧花，指节因用力而泛白。当那枚素圈戒指套入无名指时，她听见周围人整齐划一的“新婚快乐”。她没有抬头看新郎，"
+    }
+  ]
+}

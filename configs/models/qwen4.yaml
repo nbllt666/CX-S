@@ -1,0 +1,52 @@
+# Qwen4-35B-A3B（tag `qwen4:35a3b`）—— Strata `strata-q4-lite --serve`
+#
+# 参数基线：v4.0 §4.3（双卡 layer split、PLE 走 RAM、MTP 投机）。
+# 与 vendor 源码核对（`vendor/strata/engine/src/q4lite/q4_main.cpp::parse_args`）后的差异：
+#   §4.3 `--pack X --native X`        → 引擎只认 `--model` / `--native`（无 `--pack`，未知 flag 直接 exit 2）
+#   §4.3 `--prefill 4096`             → q4-lite 的 chunk 参数叫 `--chunk`（`--prefill` 是 q36 的别名）
+#   §4.3 `--vram-reserve-mib 512`     → 引擎是 `--vram-reserve <MiB>`；带 `--mtp` 时引擎会自抬到 ≥1000
+#   §4.3 `--expert-profile` / `--expert-cache auto` → q4-lite 无此二参数（专家排序默认 `--expert-order strp`）
+#   §4.3 `--gpus 0,1`                 → q4-lite 只有单卡 `--gpu`；双卡由 `CUDA_VISIBLE_DEVICES`（下面的 gpu 字段）落地
+# 其余 `--ple-gguf` / `--mtp` / `--max-context` / `--kv` / `--spec` / `--serve` 与 vendor 一致。
+# 路径一律相对仓库根（引擎 cwd = 仓库根），禁止写绝对路径。
+name: qwen4
+tag: qwen4:35a3b
+backend: strata
+exe: build/engine/strata-q4-lite
+args:
+  - --native
+  - data/models/Qwen4-35B-A3B-Balanced.strata
+  - --ple-gguf
+  - data/models/Qwen4-35B-A3B-PLE-Q4.gguf
+  - --mtp
+  - data/models/Qwen4-35B-A3B-MTP.strata
+  - --chunk
+  - "4096"
+  - --max-context
+  - "8192"
+  - --kv
+  - fp16
+  - --spec
+  - "2"
+  - --vram-reserve
+  - "1024"
+  # GPU0 被 Hyper-V VM 占用（vmwp.exe ~18GB），本机验收固定用 GPU1；
+  # Balanced 21.08GiB > 20GiB，专家按比例驻留 VRAM、其余走 pinned RAM。
+  - --expert-frac
+  - "0.45"
+  - --ram-budget-mib
+  - "60000"
+  - --serve
+env:
+  CUDA_DEVICE_ORDER: PCI_BUS_ID
+gpu: [1]
+pack_paths:
+  main: data/models/Qwen4-35B-A3B-Balanced.strata
+  ple: data/models/Qwen4-35B-A3B-PLE-Q4.gguf
+  mtp: data/models/Qwen4-35B-A3B-MTP.strata
+context_length: 32768
+n_streams: 4
+# 0 = 只记录 p50/p95，不设门槛（v4.0 §1.2：不承诺 60ms 级 TTFT）
+ttft_target_ms: 0
+# 引擎 ids in / ids out：messages → ids 的 tokenizer（HF id 或本地目录，相对路径按仓库根解析）
+tokenizer: data/models/tokenizer_qwen4/tokenizer-compat

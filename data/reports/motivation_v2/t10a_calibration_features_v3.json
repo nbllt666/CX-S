@@ -1,0 +1,1578 @@
+{
+  "generated_at": "2026-12-12T10:50:30Z",
+  "algorithm": "v3（分离原型空间 + 显式中性死区）",
+  "note": "本文件是从已冻结的 embeddings 缓存重算的 v3 特征层；数据集与嵌入缓存本身未被改写，故 evaluation_set_sha256 保持不变（可核对「没有按指标回去挑数据」）。",
+  "polarity_axis": {
+    "n_warm_frames": 30,
+    "n_cool_frames": 33,
+    "centroid_warm": 0.2519085101068847,
+    "centroid_neutral": 0.07718977271748849,
+    "centroid_cool": -0.1688454146274447,
+    "scale_d": 0.2103769623671647,
+    "proj_boundary_warm": 0.1645491414121866,
+    "proj_boundary_cool": -0.04582782095497811,
+    "score_boundary_warm": 0.4152515927206535,
+    "score_boundary_cool": -0.5847484072793466,
+    "dead_zone_rule": "score ∈ [score_boundary_cool, score_boundary_warm] → neutral（等价于 1-D 空间内三者最近原型的 L2 argmin）",
+    "train_proj_mean": 0.03722311909664253,
+    "train_proj_std": 0.207912617992033,
+    "sha256": "5bcb6f398ba51c276a706fd24b3c7707098b9089ffcdba93290e3f93d720acb1"
+  },
+  "novelty_space": {
+    "space": "polarity_orthogonalized",
+    "q05": 0.11479704897752874,
+    "q95": 0.3512017186106644,
+    "k_level": 5,
+    "n_train_vectors": 72
+  },
+  "scenes": [
+    {
+      "scene_id": "syn_n0_cool_a-00",
+      "split": "train",
+      "label_valence_direction": -1,
+      "label_novelty_level": 0,
+      "label_arousal_level": 1,
+      "polarity_projection_scene": -0.10720626948773754,
+      "polarity_score_scene": -0.876503016919719,
+      "polarity_decision_scene": -1,
+      "novelty_scene_score_orth": 0.12801420924026555,
+      "frames": [
+        {
+          "frame_index": 0,
+          "image_id": "syn_n0_cool_a_f0",
+          "polarity_projection": -0.10976363690741882,
+          "polarity_score": -0.8886591360636867,
+          "polarity_decision": -1,
+          "novelty_prototype_raw_orth": 0.13020289547158165,
+          "novelty_prototype_orth": 0.06516726813374904,
+          "temporal_ewma": null
+        },
+        {
+          "frame_index": 1,
+          "image_id": "syn_n0_cool_a_f1",
+          "polarity_projection": -0.10398884137612653,
+          "polarity_score": -0.8612093836463393,
+          "polarity_decision": -1,
+          "novelty_prototype_raw_orth": 0.14506020582132081,
+          "novelty_prototype_orth": 0.12801420924026555,
+          "temporal_ewma": 0.10073399834042059
+        },
+        {
+          "frame_index": 2,
+          "image_id": "syn_n0_cool_a_f2",
+          "polarity_projection": -0.10786633017966728,
+          "polarity_score": -0.8796405310491309,
+          "polarity_decision": -1,
+          "novelty_prototype_raw_orth": 0.1281525451908072,
+          "novelty_prototype_orth": 0.056494214915484474,
+          "temporal_ewma": 0.10064964183198258
+        }
+      ]
+    },
+    {
+      "scene_id": "syn_n0_cool_b-00",
+      "split": "holdout",
+      "label_valence_direction": -1,
+      "label_novelty_level": 0,
+      "label_arousal_level": 3,
+      "polarity_projection_scene": -0.10919390939762512,
+      "polarity_score_scene": -0.8859510091690728,
+      "polarity_decision_scene": -1,
+      "novelty_scene_score_orth": 0.4877593828613987,
+      "frames": [
+        {
+          "frame_index": 0,
+          "image_id": "syn_n0_cool_b_f0",
+          "polarity_projection": -0.11200912135303341,
+          "polarity_score": -0.8993327593556497,
+          "polarity_decision": -1,
+          "novelty_prototype_raw_orth": 0.17491364356520347,
+          "novelty_prototype_orth": 0.2542952923940403,
+          "temporal_ewma": null
+        },
+        {
+          "frame_index": 1,
+          "image_id": "syn_n0_cool_b_f1",
+          "polarity_projection": -0.10126473878013925,
+          "polarity_score": -0.8482607101540728,
+          "polarity_decision": -1,
+          "novelty_prototype_raw_orth": 0.23010564474333983,
+          "novelty_prototype_orth": 0.4877593828613987,
+          "temporal_ewma": 0.6565193548141801
+        },
+        {
+          "frame_index": 2,
+          "image_id": "syn_n0_cool_b_f2",
+          "polarity_projection": -0.1143078680597027,
+          "polarity_score": -0.9102595579974959,
+          "polarity_decision": -1,
+          "novelty_prototype_raw_orth": 0.17581003690259853,
+          "novelty_prototype_orth": 0.2580870674837038,
+          "temporal_ewma": 0.6578343435517079
+        }
+      ]
+    },
+    {
+      "scene_id": "syn_n0_cool_c-00",
+      "split": "train",
+      "label_valence_direction": -1,
+      "label_novelty_level": 0,
+      "label_arousal_level": 0,
+      "polarity_projection_scene": -0.10757182244595907,
+      "polarity_score_scene": -0.878240626181248,
+      "polarity_decision_scene": -1,
+      "novelty_scene_score_orth": 0.05270023340280402,
+      "frames": [
+        {
+          "frame_index": 0,
+          "image_id": "syn_n0_cool_c_f0",
+          "polarity_projection": -0.10888363409429265,
+          "polarity_score": -0.8844761551744089,
+          "polarity_decision": -1,
+          "novelty_prototype_raw_orth": 0.12585682959304761,
+          "novelty_prototype_orth": 0.046783257846310676,
+          "temporal_ewma": null
+        },
+        {
+          "frame_index": 1,
+          "image_id": "syn_n0_cool_c_f1",
+          "polarity_projection": -0.1068939718564744,
+          "polarity_score": -0.8750185500477327,
+          "polarity_decision": -1,
+          "novelty_prototype_raw_orth": 0.12634276861303748,
+          "novelty_prototype_orth": 0.04883879685382675,
+          "temporal_ewma": 0.0019205003428463547
+        },
+        {
+          "frame_index": 2,
+          "image_id": "syn_n0_cool_c_f2",
+          "polarity_projection": -0.10693786138711014,
+          "polarity_score": -0.8752271733216023,
+          "polarity_decision": -1,
+          "novelty_prototype_raw_orth": 0.12725563024470776,
+          "novelty_prototype_orth": 0.05270023340280402,
+          "temporal_ewma": 0.001849162108463505
+        }
+      ]
+    },
+    {
+      "scene_id": "syn_n0_cool_d-00",
+      "split": "train",
+      "label_valence_direction": -1,
+      "label_novelty_level": 0,
+      "label_arousal_level": 4,
+      "polarity_projection_scene": -0.1071817129813885,
+      "polarity_score_scene": -0.8763862907056281,
+      "polarity_decision_scene": -1,
+      "novelty_scene_score_orth": 0.7331539466312945,
+      "frames": [
+        {
+          "frame_index": 0,
+          "image_id": "syn_n0_cool_d_f0",
+          "polarity_projection": -0.1102259013137907,
+          "polarity_score": -0.8908564508322359,
+          "polarity_decision": -1,
+          "novelty_prototype_raw_orth": 0.19301977969681794,
+          "novelty_prototype_orth": 0.3308848798997036,
+          "temporal_ewma": null
+        },
+        {
+          "frame_index": 1,
+          "image_id": "syn_n0_cool_d_f1",
+          "polarity_projection": -0.09935656578535951,
+          "polarity_score": -0.8391904537281364,
+          "polarity_decision": -1,
+          "novelty_prototype_raw_orth": 0.2881180655211295,
+          "novelty_prototype_orth": 0.7331539466312945,
+          "temporal_ewma": 0.994285780799491
+        },
+        {
+          "frame_index": 2,
+          "image_id": "syn_n0_cool_d_f2",
+          "polarity_projection": -0.11196267184501524,
+          "polarity_score": -0.8991119675565121,
+          "polarity_decision": -1,
+          "novelty_prototype_raw_orth": 0.1922370473478262,
+          "novelty_prototype_orth": 0.3275738947562781,
+          "temporal_ewma": 0.9946064952796071
+        }
+      ]
+    },
+    {
+      "scene_id": "syn_n0_cool_e-00",
+      "split": "train",
+      "label_valence_direction": -1,
+      "label_novelty_level": 0,
+      "label_arousal_level": 2,
+      "polarity_projection_scene": -0.10731184014062677,
+      "polarity_score_scene": -0.8770048335240721,
+      "polarity_decision_scene": -1,
+      "novelty_scene_score_orth": 0.31012490140541743,
+      "frames": [
+        {
+          "frame_index": 0,
+          "image_id": "syn_n0_cool_e_f0",
+          "polarity_projection": -0.1111186010075657,
+          "polarity_score": -0.8950997847207488,
+          "polarity_decision": -1,
+          "novelty_prototype_raw_orth": 0.15782662234741116,
+          "novelty_prototype_orth": 0.18201659652771587,
+          "temporal_ewma": null
+        },
+        {
+          "frame_index": 1,
+          "image_id": "syn_n0_cool_e_f1",
+          "polarity_projection": -0.10202463880054571,
+          "polarity_score": -0.851872797769827,
+          "polarity_decision": -1,
+          "novelty_prototype_raw_orth": 0.18811202383928521,
+          "novelty_prototype_orth": 0.31012490140541743,
+          "temporal_ewma": 0.3520634652125331
+        },
+        {
+          "frame_index": 2,
+          "image_id": "syn_n0_cool_e_f2",
+          "polarity_projection": -0.10879228061376889,
+          "polarity_score": -0.8840419180816406,
+          "polarity_decision": -1,
+          "novelty_prototype_raw_orth": 0.15604044444264512,
+          "novelty_prototype_orth": 0.1744610016761509,
+          "temporal_ewma": 0.35272687264350516
+        }
+      ]
+    },
+    {
+      "scene_id": "syn_n0_neu_a-00",
+      "split": "train",
+      "label_valence_direction": 0,
+      "label_novelty_level": 0,
+      "label_arousal_level": 2,
+      "polarity_projection_scene": 0.07908891260047445,
+      "polarity_score_scene": 0.009027318683646757,
+      "polarity_decision_scene": 0,
+      "novelty_scene_score_orth": 0.9892157669711297,
+      "frames": [
+        {
+          "frame_index": 0,
+          "image_id": "syn_n0_neu_a_f0",
+          "polarity_projection": 0.07599601818986901,
+          "polarity_score": -0.0056743595600361255,
+          "polarity_decision": 0,
+          "novelty_prototype_raw_orth": 0.3355146054349548,
+          "novelty_prototype_orth": 0.93364296399029,
+          "temporal_ewma": null
+        },
+        {
+          "frame_index": 1,
+          "image_id": "syn_n0_neu_a_f1",
+          "polarity_projection": 0.06875575581019319,
+          "polarity_score": -0.040090021323606985,
+          "polarity_decision": 0,
+          "novelty_prototype_raw_orth": 0.34865227556422757,
+          "novelty_prototype_orth": 0.9892157669711297,
+          "temporal_ewma": 0.5887538324088172
+        },
+        {
+          "frame_index": 2,
+          "image_id": "syn_n0_neu_a_f2",
+          "polarity_projection": 0.09251496380136115,
+          "polarity_score": 0.07284633693458345,
+          "polarity_decision": 0,
+          "novelty_prototype_raw_orth": 0.33893394958220135,
+          "novelty_prototype_orth": 0.9481069090238329,
+          "temporal_ewma": 0.5892076599332968
+        }
+      ]
+    },
+    {
+      "scene_id": "syn_n0_neu_b-00",
+      "split": "train",
+      "label_valence_direction": 0,
+      "label_novelty_level": 0,
+      "label_arousal_level": 0,
+      "polarity_projection_scene": 0.08752976920766946,
+      "polarity_score_scene": 0.04914985164646916,
+      "polarity_decision_scene": 0,
+      "novelty_scene_score_orth": 0.8906001420559215,
+      "frames": [
+        {
+          "frame_index": 0,
+          "image_id": "syn_n0_neu_b_f0",
+          "polarity_projection": 0.08001414546961796,
+          "polarity_score": 0.013425294862848058,
+          "polarity_decision": 0,
+          "novelty_prototype_raw_orth": 0.3208574227499371,
+          "novelty_prototype_orth": 0.8716425698874009,
+          "temporal_ewma": null
+        },
+        {
+          "frame_index": 1,
+          "image_id": "syn_n0_neu_b_f1",
+          "polarity_projection": 0.09602900958872966,
+          "polarity_score": 0.08954990441568221,
+          "polarity_decision": 0,
+          "novelty_prototype_raw_orth": 0.32533908133548256,
+          "novelty_prototype_orth": 0.8906001420559215,
+          "temporal_ewma": 0.0049502757023358705
+        },
+        {
+          "frame_index": 2,
+          "image_id": "syn_n0_neu_b_f2",
+          "polarity_projection": 0.08654615256466078,
+          "polarity_score": 0.04447435566087733,
+          "polarity_decision": 0,
+          "novelty_prototype_raw_orth": 0.3189936860928217,
+          "novelty_prototype_orth": 0.8637588988076051,
+          "temporal_ewma": 0.004780561279763303
+        }
+      ]
+    },
+    {
+      "scene_id": "syn_n0_warm_a-00",
+      "split": "train",
+      "label_valence_direction": 1,
+      "label_novelty_level": 0,
+      "label_arousal_level": 0,
+      "polarity_projection_scene": 0.27346536463554894,
+      "polarity_score_scene": 0.9329709380227026,
+      "polarity_decision_scene": 1,
+      "novelty_scene_score_orth": 0.015128797951558871,
+      "frames": [
+        {
+          "frame_index": 0,
+          "image_id": "syn_n0_warm_a_f0",
+          "polarity_projection": 0.272717377629564,
+          "polarity_score": 0.9294154773982664,
+          "polarity_decision": 1,
+          "novelty_prototype_raw_orth": 0.11571613019892743,
+          "novelty_prototype_orth": 0.003887745630511311,
+          "temporal_ewma": null
+        },
+        {
+          "frame_index": 1,
+          "image_id": "syn_n0_warm_a_f1",
+          "polarity_projection": 0.2790694087730329,
+          "polarity_score": 0.959609045515211,
+          "polarity_decision": 1,
+          "novelty_prototype_raw_orth": 0.11837356745921347,
+          "novelty_prototype_orth": 0.015128797951558871,
+          "temporal_ewma": 0.0
+        },
+        {
+          "frame_index": 2,
+          "image_id": "syn_n0_warm_a_f2",
+          "polarity_projection": 0.2686093075040498,
+          "polarity_score": 0.9098882911546297,
+          "polarity_decision": 1,
+          "novelty_prototype_raw_orth": 0.11080616883866283,
+          "novelty_prototype_orth": 0.0,
+          "temporal_ewma": 0.0001314416505701113
+        }
+      ]
+    },
+    {
+      "scene_id": "syn_n0_warm_b-00",
+      "split": "train",
+      "label_valence_direction": 1,
+      "label_novelty_level": 0,
+      "label_arousal_level": 2,
+      "polarity_projection_scene": 0.26620497504303237,
+      "polarity_score_scene": 0.8984596041255755,
+      "polarity_decision_scene": 1,
+      "novelty_scene_score_orth": 0.3704913549710003,
+      "frames": [
+        {
+          "frame_index": 0,
+          "image_id": "syn_n0_warm_b_f0",
+          "polarity_projection": 0.26616725549546966,
+          "polarity_score": 0.8982803090775897,
+          "polarity_decision": 1,
+          "novelty_prototype_raw_orth": 0.1572363491763753,
+          "novelty_prototype_orth": 0.17951972042136877,
+          "temporal_ewma": null
+        },
+        {
+          "frame_index": 1,
+          "image_id": "syn_n0_warm_b_f1",
+          "polarity_projection": 0.26530352713442573,
+          "polarity_score": 0.8941746867160667,
+          "polarity_decision": 1,
+          "novelty_prototype_raw_orth": 0.20238293535138085,
+          "novelty_prototype_orth": 0.3704913549710003,
+          "temporal_ewma": 0.5641078078356058
+        },
+        {
+          "frame_index": 2,
+          "image_id": "syn_n0_warm_b_f2",
+          "polarity_projection": 0.2671441424992017,
+          "polarity_score": 0.9029238165830699,
+          "polarity_decision": 1,
+          "novelty_prototype_raw_orth": 0.15337835877849423,
+          "novelty_prototype_orth": 0.16320028644458615,
+          "temporal_ewma": 0.5635476405633495
+        }
+      ]
+    },
+    {
+      "scene_id": "syn_n0_warm_c-00",
+      "split": "train",
+      "label_valence_direction": 1,
+      "label_novelty_level": 0,
+      "label_arousal_level": 4,
+      "polarity_projection_scene": 0.2321682159744817,
+      "polarity_score_scene": 0.7366702205088118,
+      "polarity_decision_scene": 1,
+      "novelty_scene_score_orth": 1.0,
+      "frames": [
+        {
+          "frame_index": 0,
+          "image_id": "syn_n0_warm_c_f0",
+          "polarity_projection": 0.24513022437436388,
+          "polarity_score": 0.7982834706196293,
+          "polarity_decision": 1,
+          "novelty_prototype_raw_orth": 0.21478785461355182,
+          "novelty_prototype_orth": 0.42296459622051336,
+          "temporal_ewma": null
+        },
+        {
+          "frame_index": 1,
+          "image_id": "syn_n0_warm_c_f1",
+          "polarity_projection": 0.21139789047806062,
+          "polarity_score": 0.6379411331471868,
+          "polarity_decision": 1,
+          "novelty_prototype_raw_orth": 0.35431770455630945,
+          "novelty_prototype_orth": 1.0,
+          "temporal_ewma": 1.0
+        },
+        {
+          "frame_index": 2,
+          "image_id": "syn_n0_warm_c_f2",
+          "polarity_projection": 0.23997653307102068,
+          "polarity_score": 0.7737860577596194,
+          "polarity_decision": 1,
+          "novelty_prototype_raw_orth": 0.2123736312724595,
+          "novelty_prototype_orth": 0.41275234726266147,
+          "temporal_ewma": 1.0
+        }
+      ]
+    },
+    {
+      "scene_id": "syn_n0_warm_d-00",
+      "split": "train",
+      "label_valence_direction": 1,
+      "label_novelty_level": 0,
+      "label_arousal_level": 1,
+      "polarity_projection_scene": 0.2711971410786915,
+      "polarity_score_scene": 0.9221892272719845,
+      "polarity_decision_scene": 1,
+      "novelty_scene_score_orth": 0.11352492756457071,
+      "frames": [
+        {
+          "frame_index": 0,
+          "image_id": "syn_n0_warm_d_f0",
+          "polarity_projection": 0.2706561591350741,
+          "polarity_score": 0.9196177387519003,
+          "polarity_decision": 1,
+          "novelty_prototype_raw_orth": 0.11367372748470812,
+          "novelty_prototype_orth": 0.0,
+          "temporal_ewma": null
+        },
+        {
+          "frame_index": 1,
+          "image_id": "syn_n0_warm_d_f1",
+          "polarity_projection": 0.26585950401021274,
+          "polarity_score": 0.8968174517295507,
+          "polarity_decision": 1,
+          "novelty_prototype_raw_orth": 0.14163487197355673,
+          "novelty_prototype_orth": 0.11352492756457071,
+          "temporal_ewma": 0.12165525141166843
+        },
+        {
+          "frame_index": 2,
+          "image_id": "syn_n0_warm_d_f2",
+          "polarity_projection": 0.2770757600907875,
+          "polarity_score": 0.9501324913345022,
+          "polarity_decision": 1,
+          "novelty_prototype_raw_orth": 0.11287976802840975,
+          "novelty_prototype_orth": 0.0,
+          "temporal_ewma": 0.12207984742700592
+        }
+      ]
+    },
+    {
+      "scene_id": "syn_n0_warm_e-00",
+      "split": "holdout",
+      "label_valence_direction": 1,
+      "label_novelty_level": 0,
+      "label_arousal_level": 3,
+      "polarity_projection_scene": 0.2505693676504221,
+      "polarity_score_scene": 0.8241377429451582,
+      "polarity_decision_scene": 1,
+      "novelty_scene_score_orth": 0.6545514199092118,
+      "frames": [
+        {
+          "frame_index": 0,
+          "image_id": "syn_n0_warm_e_f0",
+          "polarity_projection": 0.25222678792897224,
+          "polarity_score": 0.8320160783859822,
+          "polarity_decision": 1,
+          "novelty_prototype_raw_orth": 0.18349231381047443,
+          "novelty_prototype_orth": 0.2905833668156825,
+          "temporal_ewma": null
+        },
+        {
+          "frame_index": 1,
+          "image_id": "syn_n0_warm_e_f1",
+          "polarity_projection": 0.24056769119899435,
+          "polarity_score": 0.7765960523584668,
+          "polarity_decision": 1,
+          "novelty_prototype_raw_orth": 0.2695360611590658,
+          "novelty_prototype_orth": 0.6545514199092118,
+          "temporal_ewma": 1.0
+        },
+        {
+          "frame_index": 2,
+          "image_id": "syn_n0_warm_e_f2",
+          "polarity_projection": 0.25891362382329974,
+          "polarity_score": 0.8638010980910257,
+          "polarity_decision": 1,
+          "novelty_prototype_raw_orth": 0.18701520571115596,
+          "novelty_prototype_orth": 0.3054853224587268,
+          "temporal_ewma": 1.0
+        }
+      ]
+    },
+    {
+      "scene_id": "syn_n1_cool_a-00",
+      "split": "holdout",
+      "label_valence_direction": -1,
+      "label_novelty_level": 1,
+      "label_arousal_level": 2,
+      "polarity_projection_scene": -0.10015391662184157,
+      "polarity_score_scene": -0.842980559011102,
+      "polarity_decision_scene": -1,
+      "novelty_scene_score_orth": 0.5183313997673611,
+      "frames": [
+        {
+          "frame_index": 0,
+          "image_id": "syn_n1_cool_a_f0",
+          "polarity_projection": -0.10679332850236373,
+          "polarity_score": -0.8745401547283108,
+          "polarity_decision": -1,
+          "novelty_prototype_raw_orth": 0.20088126130577483,
+          "novelty_prototype_orth": 0.3641392213691709,
+          "temporal_ewma": null
+        },
+        {
+          "frame_index": 1,
+          "image_id": "syn_n1_cool_a_f1",
+          "polarity_projection": -0.08938755225888809,
+          "polarity_score": -0.7918040221802142,
+          "polarity_decision": -1,
+          "novelty_prototype_raw_orth": 0.2373330123000125,
+          "novelty_prototype_orth": 0.5183313997673611,
+          "temporal_ewma": 0.1976630202450762
+        },
+        {
+          "frame_index": 2,
+          "image_id": "syn_n1_cool_a_f2",
+          "polarity_projection": -0.10428086910427291,
+          "polarity_score": -0.862597500124781,
+          "polarity_decision": -1,
+          "novelty_prototype_raw_orth": 0.20652443053281302,
+          "novelty_prototype_orth": 0.388010024072838,
+          "temporal_ewma": 0.197331125785648
+        }
+      ]
+    },
+    {
+      "scene_id": "syn_n1_cool_b-00",
+      "split": "train",
+      "label_valence_direction": -1,
+      "label_novelty_level": 1,
+      "label_arousal_level": 0,
+      "polarity_projection_scene": -0.09667768445087037,
+      "polarity_score_scene": -0.8264567337221702,
+      "polarity_decision_scene": -1,
+      "novelty_scene_score_orth": 0.2605478558795397,
+      "frames": [
+        {
+          "frame_index": 0,
+          "image_id": "syn_n1_cool_b_f0",
+          "polarity_projection": -0.09672563080345621,
+          "polarity_score": -0.8266846405806321,
+          "polarity_decision": -1,
+          "novelty_prototype_raw_orth": 0.17395871050243322,
+          "novelty_prototype_orth": 0.2502558922237638,
+          "temporal_ewma": null
+        },
+        {
+          "frame_index": 1,
+          "image_id": "syn_n1_cool_b_f1",
+          "polarity_projection": -0.09691642755024749,
+          "polarity_score": -0.8275915685286566,
+          "polarity_decision": -1,
+          "novelty_prototype_raw_orth": 0.17639177877035317,
+          "novelty_prototype_orth": 0.2605478558795397,
+          "temporal_ewma": 0.002101471221021135
+        },
+        {
+          "frame_index": 2,
+          "image_id": "syn_n1_cool_b_f2",
+          "polarity_projection": -0.09639099499890738,
+          "polarity_score": -0.8250939920572219,
+          "polarity_decision": -1,
+          "novelty_prototype_raw_orth": 0.1748994531395362,
+          "novelty_prototype_orth": 0.2542352663984062,
+          "temporal_ewma": 0.001983524704361683
+        }
+      ]
+    },
+    {
+      "scene_id": "syn_n1_cool_c-00",
+      "split": "holdout",
+      "label_valence_direction": -1,
+      "label_novelty_level": 1,
+      "label_arousal_level": 4,
+      "polarity_projection_scene": -0.12541710438683262,
+      "polarity_score_scene": -0.9630658928838288,
+      "polarity_decision_scene": -1,
+      "novelty_scene_score_orth": 0.7239440491444589,
+      "frames": [
+        {
+          "frame_index": 0,
+          "image_id": "syn_n1_cool_c_f0",
+          "polarity_projection": -0.12674169974486438,
+          "polarity_score": -0.9693621876070124,
+          "polarity_decision": -1,
+          "novelty_prototype_raw_orth": 0.26763265573234596,
+          "novelty_prototype_orth": 0.6464999485500645,
+          "temporal_ewma": null
+        },
+        {
+          "frame_index": 1,
+          "image_id": "syn_n1_cool_c_f1",
+          "polarity_projection": -0.12199643699867199,
+          "polarity_score": -0.946806187687636,
+          "polarity_decision": -1,
+          "novelty_prototype_raw_orth": 0.28594080274839906,
+          "novelty_prototype_orth": 0.7239440491444589,
+          "temporal_ewma": 0.5539462505446651
+        },
+        {
+          "frame_index": 2,
+          "image_id": "syn_n1_cool_c_f2",
+          "polarity_projection": -0.12751317641696147,
+          "polarity_score": -0.973029303356838,
+          "polarity_decision": -1,
+          "novelty_prototype_raw_orth": 0.2605036436612403,
+          "novelty_prototype_orth": 0.6163439787793793,
+          "temporal_ewma": 0.5540213559719064
+        }
+      ]
+    },
+    {
+      "scene_id": "syn_n1_neu_a-00",
+      "split": "holdout",
+      "label_valence_direction": 0,
+      "label_novelty_level": 1,
+      "label_arousal_level": 1,
+      "polarity_projection_scene": 0.08795778360454824,
+      "polarity_score_scene": 0.05118436337276637,
+      "polarity_decision_scene": 0,
+      "novelty_scene_score_orth": 1.0,
+      "frames": [
+        {
+          "frame_index": 0,
+          "image_id": "syn_n1_neu_a_f0",
+          "polarity_projection": 0.08982580087740276,
+          "polarity_score": 0.06006374470727923,
+          "polarity_decision": 0,
+          "novelty_prototype_raw_orth": 0.4023505247553573,
+          "novelty_prototype_orth": 1.0,
+          "temporal_ewma": null
+        },
+        {
+          "frame_index": 1,
+          "image_id": "syn_n1_neu_a_f1",
+          "polarity_projection": 0.08924749772363905,
+          "polarity_score": 0.057314854585201996,
+          "polarity_decision": 0,
+          "novelty_prototype_raw_orth": 0.40099390016948755,
+          "novelty_prototype_orth": 1.0,
+          "temporal_ewma": 0.05516926958156942
+        },
+        {
+          "frame_index": 2,
+          "image_id": "syn_n1_neu_a_f2",
+          "polarity_projection": 0.08480005221260288,
+          "polarity_score": 0.03617449082581769,
+          "polarity_decision": 0,
+          "novelty_prototype_raw_orth": 0.40345103152537426,
+          "novelty_prototype_orth": 1.0,
+          "temporal_ewma": 0.05519931175246594
+        }
+      ]
+    },
+    {
+      "scene_id": "syn_n1_neu_b-00",
+      "split": "train",
+      "label_valence_direction": 0,
+      "label_novelty_level": 1,
+      "label_arousal_level": 3,
+      "polarity_projection_scene": 0.06495063634432156,
+      "polarity_score_scene": -0.058177170330115914,
+      "polarity_decision_scene": 0,
+      "novelty_scene_score_orth": 1.0,
+      "frames": [
+        {
+          "frame_index": 0,
+          "image_id": "syn_n1_neu_b_f0",
+          "polarity_projection": 0.0706002145117539,
+          "polarity_score": -0.031322622646457035,
+          "polarity_decision": 0,
+          "novelty_prototype_raw_orth": 0.3851166789589343,
+          "novelty_prototype_orth": 1.0,
+          "temporal_ewma": null
+        },
+        {
+          "frame_index": 1,
+          "image_id": "syn_n1_neu_b_f1",
+          "polarity_projection": 0.05442730381798449,
+          "polarity_score": -0.10819848639024142,
+          "polarity_decision": 0,
+          "novelty_prototype_raw_orth": 0.3787601014881967,
+          "novelty_prototype_orth": 1.0,
+          "temporal_ewma": 0.5119695030934763
+        },
+        {
+          "frame_index": 2,
+          "image_id": "syn_n1_neu_b_f2",
+          "polarity_projection": 0.06982439070322632,
+          "polarity_score": -0.03501040195364919,
+          "polarity_decision": 0,
+          "novelty_prototype_raw_orth": 0.3913139281552161,
+          "novelty_prototype_orth": 1.0,
+          "temporal_ewma": 0.5123320596416132
+        }
+      ]
+    },
+    {
+      "scene_id": "syn_n1_warm_a-00",
+      "split": "train",
+      "label_valence_direction": 1,
+      "label_novelty_level": 1,
+      "label_arousal_level": 1,
+      "polarity_projection_scene": 0.2897874042535174,
+      "polarity_score_scene": 1.0,
+      "polarity_decision_scene": 1,
+      "novelty_scene_score_orth": 0.3324451306874646,
+      "frames": [
+        {
+          "frame_index": 0,
+          "image_id": "syn_n1_warm_a_f0",
+          "polarity_projection": 0.29878892701183746,
+          "polarity_score": 1.0,
+          "polarity_decision": 1,
+          "novelty_prototype_raw_orth": 0.19338863026884343,
+          "novelty_prototype_orth": 0.3324451306874646,
+          "temporal_ewma": null
+        },
+        {
+          "frame_index": 1,
+          "image_id": "syn_n1_warm_a_f1",
+          "polarity_projection": 0.28016694434343786,
+          "polarity_score": 0.9648260405609399,
+          "polarity_decision": 1,
+          "novelty_prototype_raw_orth": 0.16326240748400395,
+          "novelty_prototype_orth": 0.20501015729378833,
+          "temporal_ewma": 0.0728619342158963
+        },
+        {
+          "frame_index": 2,
+          "image_id": "syn_n1_warm_a_f2",
+          "polarity_projection": 0.29040634140527677,
+          "polarity_score": 1.0,
+          "polarity_decision": 1,
+          "novelty_prototype_raw_orth": 0.1847905098663673,
+          "novelty_prototype_orth": 0.2960747814222868,
+          "temporal_ewma": 0.07263533041256254
+        }
+      ]
+    },
+    {
+      "scene_id": "syn_n1_warm_b-00",
+      "split": "train",
+      "label_valence_direction": 1,
+      "label_novelty_level": 1,
+      "label_arousal_level": 3,
+      "polarity_projection_scene": 0.28912128945676224,
+      "polarity_score_scene": 1.0,
+      "polarity_decision_scene": 1,
+      "novelty_scene_score_orth": 0.18020828101797562,
+      "frames": [
+        {
+          "frame_index": 0,
+          "image_id": "syn_n1_warm_b_f0",
+          "polarity_projection": 0.2929549611451805,
+          "polarity_score": 1.0,
+          "polarity_decision": 1,
+          "novelty_prototype_raw_orth": 0.15739912811673853,
+          "novelty_prototype_orth": 0.18020828101797562,
+          "temporal_ewma": null
+        },
+        {
+          "frame_index": 1,
+          "image_id": "syn_n1_warm_b_f1",
+          "polarity_projection": 0.2815189934632964,
+          "polarity_score": 0.9712528332317972,
+          "polarity_decision": 1,
+          "novelty_prototype_raw_orth": 0.08141896829479707,
+          "novelty_prototype_orth": 0.0,
+          "temporal_ewma": 0.5707637977868791
+        },
+        {
+          "frame_index": 2,
+          "image_id": "syn_n1_warm_b_f2",
+          "polarity_projection": 0.29288991376180984,
+          "polarity_score": 1.0,
+          "polarity_decision": 1,
+          "novelty_prototype_raw_orth": 0.15468778770188163,
+          "novelty_prototype_orth": 0.16873921647257345,
+          "temporal_ewma": 0.5704003828910023
+        }
+      ]
+    },
+    {
+      "scene_id": "syn_n1_warm_c-00",
+      "split": "holdout",
+      "label_valence_direction": 1,
+      "label_novelty_level": 1,
+      "label_arousal_level": 0,
+      "polarity_projection_scene": 0.25598833768841806,
+      "polarity_score_scene": 0.8498961243621234,
+      "polarity_decision_scene": 1,
+      "novelty_scene_score_orth": 0.3888173389942393,
+      "frames": [
+        {
+          "frame_index": 0,
+          "image_id": "syn_n1_warm_c_f0",
+          "polarity_projection": 0.2596496911576869,
+          "polarity_score": 0.867299900080107,
+          "polarity_decision": 1,
+          "novelty_prototype_raw_orth": 0.2043075464679415,
+          "novelty_prototype_orth": 0.3786325271379771,
+          "temporal_ewma": null
+        },
+        {
+          "frame_index": 1,
+          "image_id": "syn_n1_warm_c_f1",
+          "polarity_projection": 0.2515787887537232,
+          "polarity_score": 0.8289358971343959,
+          "polarity_decision": 1,
+          "novelty_prototype_raw_orth": 0.20114260861940858,
+          "novelty_prototype_orth": 0.3652447296234677,
+          "temporal_ewma": 0.0
+        },
+        {
+          "frame_index": 2,
+          "image_id": "syn_n1_warm_c_f2",
+          "polarity_projection": 0.25673653315384404,
+          "polarity_score": 0.8534525758718671,
+          "polarity_decision": 1,
+          "novelty_prototype_raw_orth": 0.2067152835500968,
+          "novelty_prototype_orth": 0.3888173389942393,
+          "temporal_ewma": 1.408644013147977e-05
+        }
+      ]
+    },
+    {
+      "scene_id": "syn_n2_cool_a-00",
+      "split": "train",
+      "label_valence_direction": -1,
+      "label_novelty_level": 2,
+      "label_arousal_level": 3,
+      "polarity_projection_scene": -0.11135084880411143,
+      "polarity_score_scene": -0.8962037449354628,
+      "polarity_decision_scene": -1,
+      "novelty_scene_score_orth": 0.37466233761001,
+      "frames": [
+        {
+          "frame_index": 0,
+          "image_id": "syn_n2_cool_a_f0",
+          "polarity_projection": -0.11147526798996152,
+          "polarity_score": -0.8967951556320054,
+          "polarity_decision": -1,
+          "novelty_prototype_raw_orth": 0.13338693488558148,
+          "novelty_prototype_orth": 0.07863586593658001,
+          "temporal_ewma": null
+        },
+        {
+          "frame_index": 1,
+          "image_id": "syn_n2_cool_a_f1",
+          "polarity_projection": -0.11080412419086305,
+          "polarity_score": -0.8936049593693218,
+          "polarity_decision": -1,
+          "novelty_prototype_raw_orth": 0.2033689751242015,
+          "novelty_prototype_orth": 0.37466233761001,
+          "temporal_ewma": 0.28631241206610164
+        },
+        {
+          "frame_index": 2,
+          "image_id": "syn_n2_cool_a_f2",
+          "polarity_projection": -0.11177315423150974,
+          "polarity_score": -0.8982111198050613,
+          "polarity_decision": -1,
+          "novelty_prototype_raw_orth": 0.13776736628154063,
+          "novelty_prototype_orth": 0.09716524356163671,
+          "temporal_ewma": 0.2864210884271702
+        }
+      ]
+    },
+    {
+      "scene_id": "syn_n2_cool_b-00",
+      "split": "train",
+      "label_valence_direction": -1,
+      "label_novelty_level": 2,
+      "label_arousal_level": 1,
+      "polarity_projection_scene": -0.17902296315853947,
+      "polarity_score_scene": -1.0,
+      "polarity_decision_scene": -1,
+      "novelty_scene_score_orth": 0.1266112628889794,
+      "frames": [
+        {
+          "frame_index": 0,
+          "image_id": "syn_n2_cool_b_f0",
+          "polarity_projection": -0.17758995977672798,
+          "polarity_score": -1.0,
+          "polarity_decision": -1,
+          "novelty_prototype_raw_orth": 0.14152975545128232,
+          "novelty_prototype_orth": 0.1130802810081489,
+          "temporal_ewma": null
+        },
+        {
+          "frame_index": 1,
+          "image_id": "syn_n2_cool_b_f1",
+          "polarity_projection": -0.1811196612395965,
+          "polarity_score": -1.0,
+          "polarity_decision": -1,
+          "novelty_prototype_raw_orth": 0.14378420488297464,
+          "novelty_prototype_orth": 0.12261668075520499,
+          "temporal_ewma": 0.04722779165527988
+        },
+        {
+          "frame_index": 2,
+          "image_id": "syn_n2_cool_b_f2",
+          "polarity_projection": -0.1783592684592939,
+          "polarity_score": -1.0,
+          "polarity_decision": -1,
+          "novelty_prototype_raw_orth": 0.144728542752632,
+          "novelty_prototype_orth": 0.1266112628889794,
+          "temporal_ewma": 0.04719341005969831
+        }
+      ]
+    },
+    {
+      "scene_id": "syn_n2_cool_c-00",
+      "split": "holdout",
+      "label_valence_direction": -1,
+      "label_novelty_level": 2,
+      "label_arousal_level": 0,
+      "polarity_projection_scene": -0.08632626818373218,
+      "polarity_score_scene": -0.7772525996256233,
+      "polarity_decision_scene": -1,
+      "novelty_scene_score_orth": 0.15734431881009867,
+      "frames": [
+        {
+          "frame_index": 0,
+          "image_id": "syn_n2_cool_c_f0",
+          "polarity_projection": -0.08537171470774273,
+          "polarity_score": -0.7727152516895717,
+          "polarity_decision": -1,
+          "novelty_prototype_raw_orth": 0.1519939806844809,
+          "novelty_prototype_orth": 0.15734431881009867,
+          "temporal_ewma": null
+        },
+        {
+          "frame_index": 1,
+          "image_id": "syn_n2_cool_c_f1",
+          "polarity_projection": -0.08513549270354426,
+          "polarity_score": -0.771592400586768,
+          "polarity_decision": -1,
+          "novelty_prototype_raw_orth": 0.1514530974855922,
+          "novelty_prototype_orth": 0.15505636400900244,
+          "temporal_ewma": 0.0
+        },
+        {
+          "frame_index": 2,
+          "image_id": "syn_n2_cool_c_f2",
+          "polarity_projection": -0.08847159713990954,
+          "polarity_score": -0.7874501466005301,
+          "polarity_decision": -1,
+          "novelty_prototype_raw_orth": 0.1495403031472648,
+          "novelty_prototype_orth": 0.1469651772262043,
+          "temporal_ewma": 0.0
+        }
+      ]
+    },
+    {
+      "scene_id": "syn_n2_neu_a-00",
+      "split": "holdout",
+      "label_valence_direction": 0,
+      "label_novelty_level": 2,
+      "label_arousal_level": 4,
+      "polarity_projection_scene": 0.019984501518543873,
+      "polarity_score_scene": -0.27191794460415275,
+      "polarity_decision_scene": 0,
+      "novelty_scene_score_orth": 1.0,
+      "frames": [
+        {
+          "frame_index": 0,
+          "image_id": "syn_n2_neu_a_f0",
+          "polarity_projection": 0.02323489942075571,
+          "polarity_score": -0.25646759364538657,
+          "polarity_decision": 0,
+          "novelty_prototype_raw_orth": 0.3445220504804056,
+          "novelty_prototype_orth": 0.971744770775363,
+          "temporal_ewma": null
+        },
+        {
+          "frame_index": 1,
+          "image_id": "syn_n2_neu_a_f1",
+          "polarity_projection": 0.011963584626520493,
+          "polarity_score": -0.3100443478080583,
+          "polarity_decision": 0,
+          "novelty_prototype_raw_orth": 0.38050750694108765,
+          "novelty_prototype_orth": 1.0,
+          "temporal_ewma": 0.7936171146453488
+        },
+        {
+          "frame_index": 2,
+          "image_id": "syn_n2_neu_a_f2",
+          "polarity_projection": 0.024755020508355416,
+          "polarity_score": -0.2492418923590134,
+          "polarity_decision": 0,
+          "novelty_prototype_raw_orth": 0.3469857888129498,
+          "novelty_prototype_orth": 0.9821664698744864,
+          "temporal_ewma": 0.7936338047402912
+        }
+      ]
+    },
+    {
+      "scene_id": "syn_n2_warm_a-00",
+      "split": "train",
+      "label_valence_direction": 1,
+      "label_novelty_level": 2,
+      "label_arousal_level": 4,
+      "polarity_projection_scene": 0.2977122167674051,
+      "polarity_score_scene": 1.0,
+      "polarity_decision_scene": 1,
+      "novelty_scene_score_orth": 0.22846553555036397,
+      "frames": [
+        {
+          "frame_index": 0,
+          "image_id": "syn_n2_warm_a_f0",
+          "polarity_projection": 0.31405746551352254,
+          "polarity_score": 1.0,
+          "polarity_decision": 1,
+          "novelty_prototype_raw_orth": 0.15866861877788205,
+          "novelty_prototype_orth": 0.1855782708033448,
+          "temporal_ewma": null
+        },
+        {
+          "frame_index": 1,
+          "image_id": "syn_n2_warm_a_f1",
+          "polarity_projection": 0.2734250698801395,
+          "polarity_score": 0.9327794020533832,
+          "polarity_decision": 1,
+          "novelty_prototype_raw_orth": 0.16880736843186994,
+          "novelty_prototype_orth": 0.22846553555036397,
+          "temporal_ewma": 0.8990220308254578
+        },
+        {
+          "frame_index": 2,
+          "image_id": "syn_n2_warm_a_f2",
+          "polarity_projection": 0.3056541149085533,
+          "polarity_score": 1.0,
+          "polarity_decision": 1,
+          "novelty_prototype_raw_orth": 0.15382351780516912,
+          "novelty_prototype_orth": 0.16508332465768788,
+          "temporal_ewma": 0.8978590650098637
+        }
+      ]
+    },
+    {
+      "scene_id": "syn_n2_warm_b-00",
+      "split": "train",
+      "label_valence_direction": 1,
+      "label_novelty_level": 2,
+      "label_arousal_level": 2,
+      "polarity_projection_scene": 0.2158828965284414,
+      "polarity_score_scene": 0.6592600361293167,
+      "polarity_decision_scene": 1,
+      "novelty_scene_score_orth": 0.37420025285476893,
+      "frames": [
+        {
+          "frame_index": 0,
+          "image_id": "syn_n2_warm_b_f0",
+          "polarity_projection": 0.21826681975597875,
+          "polarity_score": 0.6705917104757539,
+          "polarity_decision": 1,
+          "novelty_prototype_raw_orth": 0.1496751806734335,
+          "novelty_prototype_orth": 0.14753571386737135,
+          "temporal_ewma": null
+        },
+        {
+          "frame_index": 1,
+          "image_id": "syn_n2_warm_b_f1",
+          "polarity_projection": 0.2115176084027966,
+          "polarity_score": 0.6385101969999438,
+          "polarity_decision": 1,
+          "novelty_prototype_raw_orth": 0.20325973613029621,
+          "novelty_prototype_orth": 0.37420025285476893,
+          "temporal_ewma": 0.2547843963510324
+        },
+        {
+          "frame_index": 2,
+          "image_id": "syn_n2_warm_b_f2",
+          "polarity_projection": 0.21786426142654877,
+          "polarity_score": 0.6686782009122524,
+          "polarity_decision": 1,
+          "novelty_prototype_raw_orth": 0.15039384624860497,
+          "novelty_prototype_orth": 0.15057569432243906,
+          "temporal_ewma": 0.2547853500707434
+        }
+      ]
+    },
+    {
+      "scene_id": "syn_n3_cool_a-00",
+      "split": "train",
+      "label_valence_direction": -1,
+      "label_novelty_level": 3,
+      "label_arousal_level": 2,
+      "polarity_projection_scene": -0.2195924642555079,
+      "polarity_score_scene": -1.0,
+      "polarity_decision_scene": -1,
+      "novelty_scene_score_orth": 0.2823478184026254,
+      "frames": [
+        {
+          "frame_index": 0,
+          "image_id": "syn_n3_cool_a_f0",
+          "polarity_projection": -0.2206859863671255,
+          "polarity_score": -1.0,
+          "polarity_decision": -1,
+          "novelty_prototype_raw_orth": 0.12896007293691567,
+          "novelty_prototype_orth": 0.05991008545375098,
+          "temporal_ewma": null
+        },
+        {
+          "frame_index": 1,
+          "image_id": "syn_n3_cool_a_f1",
+          "polarity_projection": -0.21874451155215927,
+          "polarity_score": -1.0,
+          "polarity_decision": -1,
+          "novelty_prototype_raw_orth": 0.18154539170863798,
+          "novelty_prototype_orth": 0.2823478184026254,
+          "temporal_ewma": 0.16768217809412092
+        },
+        {
+          "frame_index": 2,
+          "image_id": "syn_n3_cool_a_f2",
+          "polarity_projection": -0.21934689484723885,
+          "polarity_score": -1.0,
+          "polarity_decision": -1,
+          "novelty_prototype_raw_orth": 0.12562235418083428,
+          "novelty_prototype_orth": 0.04579141867250247,
+          "temporal_ewma": 0.16813023561434903
+        }
+      ]
+    },
+    {
+      "scene_id": "syn_n3_cool_b-00",
+      "split": "train",
+      "label_valence_direction": -1,
+      "label_novelty_level": 3,
+      "label_arousal_level": 4,
+      "polarity_projection_scene": -0.2894182311253315,
+      "polarity_score_scene": -1.0,
+      "polarity_decision_scene": -1,
+      "novelty_scene_score_orth": 0.5352559397482054,
+      "frames": [
+        {
+          "frame_index": 0,
+          "image_id": "syn_n3_cool_b_f0",
+          "polarity_projection": -0.2902477115410711,
+          "polarity_score": -1.0,
+          "polarity_decision": -1,
+          "novelty_prototype_raw_orth": 0.2413340525828768,
+          "novelty_prototype_orth": 0.5352559397482054,
+          "temporal_ewma": null
+        },
+        {
+          "frame_index": 1,
+          "image_id": "syn_n3_cool_b_f1",
+          "polarity_projection": -0.2897655342093304,
+          "polarity_score": -1.0,
+          "polarity_decision": -1,
+          "novelty_prototype_raw_orth": 0.23505070125239155,
+          "novelty_prototype_orth": 0.5086771444129184,
+          "temporal_ewma": 0.9215694729146706
+        },
+        {
+          "frame_index": 2,
+          "image_id": "syn_n3_cool_b_f2",
+          "polarity_projection": -0.288241447625593,
+          "polarity_score": -1.0,
+          "polarity_decision": -1,
+          "novelty_prototype_raw_orth": 0.23759455128970292,
+          "novelty_prototype_orth": 0.5194377188180646,
+          "temporal_ewma": 0.9215442470283146
+        }
+      ]
+    },
+    {
+      "scene_id": "syn_n3_neu_a-00",
+      "split": "holdout",
+      "label_valence_direction": 0,
+      "label_novelty_level": 3,
+      "label_arousal_level": 1,
+      "polarity_projection_scene": 0.07195676005931105,
+      "polarity_score_scene": -0.024874456781272543,
+      "polarity_decision_scene": 0,
+      "novelty_scene_score_orth": 1.0,
+      "frames": [
+        {
+          "frame_index": 0,
+          "image_id": "syn_n3_neu_a_f0",
+          "polarity_projection": 0.07162949623813696,
+          "polarity_score": -0.02643006352400577,
+          "polarity_decision": 0,
+          "novelty_prototype_raw_orth": 0.35799117588621726,
+          "novelty_prototype_orth": 1.0,
+          "temporal_ewma": null
+        },
+        {
+          "frame_index": 1,
+          "image_id": "syn_n3_neu_a_f1",
+          "polarity_projection": 0.07195604617792095,
+          "polarity_score": -0.024877850125211282,
+          "polarity_decision": 0,
+          "novelty_prototype_raw_orth": 0.36150725569368064,
+          "novelty_prototype_orth": 1.0,
+          "temporal_ewma": 0.03868732561108789
+        },
+        {
+          "frame_index": 2,
+          "image_id": "syn_n3_neu_a_f2",
+          "polarity_projection": 0.07228473776187522,
+          "polarity_score": -0.023315456694600712,
+          "polarity_decision": 0,
+          "novelty_prototype_raw_orth": 0.35979576688748494,
+          "novelty_prototype_orth": 1.0,
+          "temporal_ewma": 0.03853830690624404
+        }
+      ]
+    },
+    {
+      "scene_id": "syn_n3_warm_a-00",
+      "split": "holdout",
+      "label_valence_direction": 1,
+      "label_novelty_level": 3,
+      "label_arousal_level": 3,
+      "polarity_projection_scene": 0.2372660099705568,
+      "polarity_score_scene": 0.7609019326635774,
+      "polarity_decision_scene": 1,
+      "novelty_scene_score_orth": 0.6696841832196019,
+      "frames": [
+        {
+          "frame_index": 0,
+          "image_id": "syn_n3_warm_a_f0",
+          "polarity_projection": 0.23882187370899957,
+          "polarity_score": 0.7682975320720686,
+          "polarity_decision": 1,
+          "novelty_prototype_raw_orth": 0.24089163690148202,
+          "novelty_prototype_orth": 0.5333845059813456,
+          "temporal_ewma": null
+        },
+        {
+          "frame_index": 1,
+          "image_id": "syn_n3_warm_a_f1",
+          "polarity_projection": 0.23893124788197562,
+          "polarity_score": 0.7688174282229844,
+          "polarity_decision": 1,
+          "novelty_prototype_raw_orth": 0.273113517070095,
+          "novelty_prototype_orth": 0.6696841832196019,
+          "temporal_ewma": 0.4629510343356557
+        },
+        {
+          "frame_index": 2,
+          "image_id": "syn_n3_warm_a_f2",
+          "polarity_projection": 0.2340449083206952,
+          "polarity_score": 0.7455908376956791,
+          "polarity_decision": 1,
+          "novelty_prototype_raw_orth": 0.24056525740078213,
+          "novelty_prototype_orth": 0.5320039093069805,
+          "temporal_ewma": 0.4632609932417309
+        }
+      ]
+    },
+    {
+      "scene_id": "syn_n3_warm_b-00",
+      "split": "train",
+      "label_valence_direction": 1,
+      "label_novelty_level": 3,
+      "label_arousal_level": 0,
+      "polarity_projection_scene": 0.07529520471138351,
+      "polarity_score_scene": -0.0090055868512753,
+      "polarity_decision_scene": 0,
+      "novelty_scene_score_orth": 0.19273215915052674,
+      "frames": [
+        {
+          "frame_index": 0,
+          "image_id": "syn_n3_warm_b_f0",
+          "polarity_projection": 0.07274251702867535,
+          "polarity_score": -0.021139461463710454,
+          "polarity_decision": 0,
+          "novelty_prototype_raw_orth": 0.16035983138918994,
+          "novelty_prototype_orth": 0.19273215915052674,
+          "temporal_ewma": null
+        },
+        {
+          "frame_index": 1,
+          "image_id": "syn_n3_warm_b_f1",
+          "polarity_projection": 0.07702383077589964,
+          "polarity_score": -0.0007887838084630093,
+          "polarity_decision": 0,
+          "novelty_prototype_raw_orth": 0.15470623638152917,
+          "novelty_prototype_orth": 0.1688172550311018,
+          "temporal_ewma": 0.0023019835555246476
+        },
+        {
+          "frame_index": 2,
+          "image_id": "syn_n3_warm_b_f2",
+          "polarity_projection": 0.07611926632957554,
+          "polarity_score": -0.005088515281652501,
+          "polarity_decision": 0,
+          "novelty_prototype_raw_orth": 0.1552563773189311,
+          "novelty_prototype_orth": 0.1711443703890838,
+          "temporal_ewma": 0.002172783146275388
+        }
+      ]
+    },
+    {
+      "scene_id": "syn_n3_warm_c-00",
+      "split": "holdout",
+      "label_valence_direction": 1,
+      "label_novelty_level": 3,
+      "label_arousal_level": 1,
+      "polarity_projection_scene": 0.09461873744540912,
+      "polarity_score_scene": 0.08284635604492842,
+      "polarity_decision_scene": 0,
+      "novelty_scene_score_orth": 1.0,
+      "frames": [
+        {
+          "frame_index": 0,
+          "image_id": "syn_n3_warm_c_f0",
+          "polarity_projection": 0.09624924661993112,
+          "polarity_score": 0.09059677299256129,
+          "polarity_decision": 0,
+          "novelty_prototype_raw_orth": 0.3946071369408685,
+          "novelty_prototype_orth": 1.0,
+          "temporal_ewma": null
+        },
+        {
+          "frame_index": 1,
+          "image_id": "syn_n3_warm_c_f1",
+          "polarity_projection": 0.09017063239941928,
+          "polarity_score": 0.061702857270444264,
+          "polarity_decision": 0,
+          "novelty_prototype_raw_orth": 0.40682908446313537,
+          "novelty_prototype_orth": 1.0,
+          "temporal_ewma": 0.038609159785772965
+        },
+        {
+          "frame_index": 2,
+          "image_id": "syn_n3_warm_c_f2",
+          "polarity_projection": 0.09743633331687698,
+          "polarity_score": 0.09623943787177976,
+          "polarity_decision": 0,
+          "novelty_prototype_raw_orth": 0.3928326934214214,
+          "novelty_prototype_orth": 1.0,
+          "temporal_ewma": 0.03874229905742865
+        }
+      ]
+    },
+    {
+      "scene_id": "syn_n4_cool_a-00",
+      "split": "train",
+      "label_valence_direction": -1,
+      "label_novelty_level": 4,
+      "label_arousal_level": 3,
+      "polarity_projection_scene": -0.22958739213448257,
+      "polarity_score_scene": -1.0,
+      "polarity_decision_scene": -1,
+      "novelty_scene_score_orth": 0.5823657545272513,
+      "frames": [
+        {
+          "frame_index": 0,
+          "image_id": "syn_n4_cool_a_f0",
+          "polarity_projection": -0.2302079660582142,
+          "polarity_score": -1.0,
+          "polarity_decision": -1,
+          "novelty_prototype_raw_orth": 0.22506386925534352,
+          "novelty_prototype_orth": 0.46643249665470754,
+          "temporal_ewma": null
+        },
+        {
+          "frame_index": 1,
+          "image_id": "syn_n4_cool_a_f1",
+          "polarity_projection": -0.22685858535070857,
+          "polarity_score": -1.0,
+          "polarity_decision": -1,
+          "novelty_prototype_raw_orth": 0.25247103278219535,
+          "novelty_prototype_orth": 0.5823657545272513,
+          "temporal_ewma": 0.2892759163997807
+        },
+        {
+          "frame_index": 2,
+          "image_id": "syn_n4_cool_a_f2",
+          "polarity_projection": -0.231695624994525,
+          "polarity_score": -1.0,
+          "polarity_decision": -1,
+          "novelty_prototype_raw_orth": 0.2294057478997489,
+          "novelty_prototype_orth": 0.4847987947957016,
+          "temporal_ewma": 0.28915574771619457
+        }
+      ]
+    },
+    {
+      "scene_id": "syn_n4_cool_b-00",
+      "split": "train",
+      "label_valence_direction": -1,
+      "label_novelty_level": 4,
+      "label_arousal_level": 4,
+      "polarity_projection_scene": -0.3023783319173364,
+      "polarity_score_scene": -1.0,
+      "polarity_decision_scene": -1,
+      "novelty_scene_score_orth": 0.8105102452185358,
+      "frames": [
+        {
+          "frame_index": 0,
+          "image_id": "syn_n4_cool_b_f0",
+          "polarity_projection": -0.30324033125972716,
+          "polarity_score": -1.0,
+          "polarity_decision": -1,
+          "novelty_prototype_raw_orth": 0.27552374457450285,
+          "novelty_prototype_orth": 0.6798795296488757,
+          "temporal_ewma": null
+        },
+        {
+          "frame_index": 1,
+          "image_id": "syn_n4_cool_b_f1",
+          "polarity_projection": -0.30133396187142425,
+          "polarity_score": -1.0,
+          "polarity_decision": -1,
+          "novelty_prototype_raw_orth": 0.30640545573268846,
+          "novelty_prototype_orth": 0.8105102452185358,
+          "temporal_ewma": 0.698872487706831
+        },
+        {
+          "frame_index": 2,
+          "image_id": "syn_n4_cool_b_f2",
+          "polarity_projection": -0.30256070262085777,
+          "polarity_score": -1.0,
+          "polarity_decision": -1,
+          "novelty_prototype_raw_orth": 0.2684899069458557,
+          "novelty_prototype_orth": 0.6501261510901417,
+          "temporal_ewma": 0.6977367982749714
+        }
+      ]
+    },
+    {
+      "scene_id": "syn_n4_warm_a-00",
+      "split": "train",
+      "label_valence_direction": 1,
+      "label_novelty_level": 4,
+      "label_arousal_level": 1,
+      "polarity_projection_scene": 0.3082503926195828,
+      "polarity_score_scene": 1.0,
+      "polarity_decision_scene": 1,
+      "novelty_scene_score_orth": 0.6546638031833948,
+      "frames": [
+        {
+          "frame_index": 0,
+          "image_id": "syn_n4_warm_a_f0",
+          "polarity_projection": 0.30861351251775937,
+          "polarity_score": 1.0,
+          "polarity_decision": 1,
+          "novelty_prototype_raw_orth": 0.23438871588992843,
+          "novelty_prototype_orth": 0.5058769232350101,
+          "temporal_ewma": null
+        },
+        {
+          "frame_index": 1,
+          "image_id": "syn_n4_warm_a_f1",
+          "polarity_projection": 0.3077864838269606,
+          "polarity_score": 1.0,
+          "polarity_decision": 1,
+          "novelty_prototype_raw_orth": 0.26956262908987133,
+          "novelty_prototype_orth": 0.6546638031833948,
+          "temporal_ewma": 0.0597249777917721
+        },
+        {
+          "frame_index": 2,
+          "image_id": "syn_n4_warm_a_f2",
+          "polarity_projection": 0.3083511815140284,
+          "polarity_score": 1.0,
+          "polarity_decision": 1,
+          "novelty_prototype_raw_orth": 0.23477629238758754,
+          "novelty_prototype_orth": 0.5075163853414929,
+          "temporal_ewma": 0.05975406624295762
+        }
+      ]
+    },
+    {
+      "scene_id": "syn_n4_warm_b-00",
+      "split": "holdout",
+      "label_valence_direction": 1,
+      "label_novelty_level": 4,
+      "label_arousal_level": 0,
+      "polarity_projection_scene": 0.07621741176753498,
+      "polarity_score_scene": -0.0046219934873690085,
+      "polarity_decision_scene": 0,
+      "novelty_scene_score_orth": 1.0,
+      "frames": [
+        {
+          "frame_index": 0,
+          "image_id": "syn_n4_warm_b_f0",
+          "polarity_projection": 0.07699003985875957,
+          "polarity_score": -0.000949404613896495,
+          "polarity_decision": 0,
+          "novelty_prototype_raw_orth": 0.37489127728238303,
+          "novelty_prototype_orth": 1.0,
+          "temporal_ewma": null
+        },
+        {
+          "frame_index": 1,
+          "image_id": "syn_n4_warm_b_f1",
+          "polarity_projection": 0.07532627549403301,
+          "polarity_score": -0.008857895857452183,
+          "polarity_decision": 0,
+          "novelty_prototype_raw_orth": 0.3746360577199027,
+          "novelty_prototype_orth": 1.0,
+          "temporal_ewma": 0.0
+        },
+        {
+          "frame_index": 2,
+          "image_id": "syn_n4_warm_b_f2",
+          "polarity_projection": 0.07633591994981237,
+          "polarity_score": -0.004058679990758282,
+          "polarity_decision": 0,
+          "novelty_prototype_raw_orth": 0.37402584150203233,
+          "novelty_prototype_orth": 1.0,
+          "temporal_ewma": 0.0
+        }
+      ]
+    }
+  ]
+}

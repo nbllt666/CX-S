@@ -1,0 +1,751 @@
+{
+  "report_version": "t10a-implementation-1",
+  "generated_at": "2026-12-12T10:05:49Z",
+  "task": "T10a 视觉校准实施（T10a 分支）",
+  "design_doc": ".trae/specs/implement-motivation-affect-engine/contracts/design/t10a_vision_calibration.md",
+  "schema": ".trae/specs/implement-motivation-affect-engine/contracts/design/t10a_calibration_manifest.schema.json",
+  "scripts": {
+    "dataset_builder": "build/motivation_v2/calib_build_dataset.py",
+    "fit_and_sign": "build/motivation_v2/calib_fit.py",
+    "verify": "build/motivation_v2/calib_verify.py"
+  },
+  "calibration_passed": false,
+  "visual_status": "uncalibrated",
+  "verdict": "未达标（calibration_passed=false）",
+  "reasons": [
+    "visual_sample_insufficient:total(14<30)",
+    "visual_metric_below_threshold:ece(0.4171>0.1)"
+  ],
+  "dataset": {
+    "scene_count": 14,
+    "train_scene_count": 9,
+    "holdout_scene_count": 5,
+    "image_count": 20,
+    "provenance_mix": [
+      "internal_fixture"
+    ],
+    "labeling_mode": "rule",
+    "exclude_reasons": {
+      "single_frame_no_change": 2
+    },
+    "split_mode": "group_by_scene",
+    "split_seed": 20261212,
+    "evaluation_set_version": "fixture:eval-v0-internal-fixtures",
+    "evaluation_set_sha256": "3d0fbda0e1240efea12121e617fa7b4efcfc7139563956e86e4b2fdd05f48218",
+    "evaluation_set_sha256_recomputed": "3d0fbda0e1240efea12121e617fa7b4efcfc7139563956e86e4b2fdd05f48218",
+    "evaluation_set_sha256_match": true,
+    "image_sources": [
+      {
+        "image_id": "pic_shapes",
+        "path": "vendor/strata/terminal/tools/qwen35/pictures/shapes.png",
+        "sha256": "8ce5152cfb9377dcbfa0591c4c9da4c5c18f02f4b6350fd5081b8b54291bfc6d",
+        "width": 640,
+        "height": 400,
+        "n_rows": 240,
+        "provenance": "internal_fixture"
+      },
+      {
+        "image_id": "pic_code4217",
+        "path": "vendor/strata/terminal/tools/qwen35/pictures/code4217.png",
+        "sha256": "6fb6841e9dd801cc61f463df579f5ab9c962e3e3020c4d1886c4cdc19cbb35d3",
+        "width": 800,
+        "height": 450,
+        "n_rows": 350,
+        "provenance": "internal_fixture"
+      },
+      {
+        "image_id": "pic_big1024",
+        "path": "vendor/strata/terminal/tools/qwen35/pictures/big1024.png",
+        "sha256": "e8b69d084e7b22fb46c5803d5f5d75668ce156bd3fd2a7ba1a8224182c9cf246",
+        "width": 1024,
+        "height": 1024,
+        "n_rows": 1024,
+        "provenance": "internal_fixture"
+      },
+      {
+        "image_id": "pre_requests80_detail",
+        "path": "vendor/strata/docs/terminal-previews/requests-80-detail.png",
+        "sha256": "e44ae0f993591cdcdad478cefd68e5d220114415c26058819fa79f5285f9901f",
+        "width": 1988,
+        "height": 1271,
+        "n_rows": 2480,
+        "provenance": "internal_fixture"
+      },
+      {
+        "image_id": "pre_serving110_batch",
+        "path": "vendor/strata/docs/terminal-previews/serving-110-batch-sample.png",
+        "sha256": "5b867f9297760f2707f5c37c189edfc62c6a5b87ddff68585e01598414d4ed65",
+        "width": 2720,
+        "height": 1564,
+        "n_rows": 4165,
+        "provenance": "internal_fixture"
+      },
+      {
+        "image_id": "pre_serving110_color",
+        "path": "vendor/strata/docs/terminal-previews/serving-110-color.png",
+        "sha256": "1c41ceabdf850a6ab118aa069909418c1a32bc6d25291f1b210102f5a2465753",
+        "width": 2040,
+        "height": 1173,
+        "n_rows": 2368,
+        "provenance": "internal_fixture"
+      },
+      {
+        "image_id": "pre_serving110_inflight",
+        "path": "vendor/strata/docs/terminal-previews/serving-110-stage-inflight.png",
+        "sha256": "c1d77e664ea92b0eeeaad1f7c94ca26239d9562b6ef0902f3ab2bcec4fad96ed",
+        "width": 2048,
+        "height": 1146,
+        "n_rows": 2304,
+        "provenance": "internal_fixture"
+      },
+      {
+        "image_id": "pre_serving110_stages",
+        "path": "vendor/strata/docs/terminal-previews/serving-110-stages.png",
+        "sha256": "ec12e73b566a7925d83175e022193d5ed4b58b5e157bd7179a98770f4dc73f5d",
+        "width": 2770,
+        "height": 1662,
+        "n_rows": 4524,
+        "provenance": "internal_fixture"
+      },
+      {
+        "image_id": "pre_serving80_light",
+        "path": "vendor/strata/docs/terminal-previews/serving-80-light.png",
+        "sha256": "a87d4ce034cb7f14e388599b196702dcd5eb491cf443bc9596193fc21a56d4a9",
+        "width": 1491,
+        "height": 953,
+        "n_rows": 1410,
+        "provenance": "internal_fixture"
+      },
+      {
+        "image_id": "pre_serving80_slot",
+        "path": "vendor/strata/docs/terminal-previews/serving-80-slot-detail.png",
+        "sha256": "947d6222510b2be46b7441b75d37c8076bb04b6e6f9609157663a64e44c3b36b",
+        "width": 2038,
+        "height": 1369,
+        "n_rows": 2752,
+        "provenance": "internal_fixture"
+      },
+      {
+        "image_id": "media_app_chat",
+        "path": "vendor/strata/docs/media/app-chat.png",
+        "sha256": "ba777d1b064820059a30aee0e833da3755f9a00c69192df547ffa3e264a1e5c9",
+        "width": 3200,
+        "height": 1910,
+        "n_rows": 6000,
+        "provenance": "internal_fixture"
+      },
+      {
+        "image_id": "media_terminal_monitor",
+        "path": "vendor/strata/docs/media/terminal-monitor.png",
+        "sha256": "bd9d03b047338bb9d9d055090e7fc3e03d70d9f1a6f8d68876dc2baafb9103ef",
+        "width": 2964,
+        "height": 1418,
+        "n_rows": 4092,
+        "provenance": "internal_fixture"
+      },
+      {
+        "image_id": "media_runpagoda",
+        "path": "vendor/strata/docs/media/runpagoda.png",
+        "sha256": "226f29c07c0b9fb86f7cc84559d3a8c7eee359bcbb13b4834fce5a4a1d39bd68",
+        "width": 2560,
+        "height": 1440,
+        "n_rows": 3600,
+        "provenance": "internal_fixture"
+      },
+      {
+        "image_id": "media_pagoda_preview",
+        "path": "vendor/strata/docs/media/pagoda-preview.webp",
+        "sha256": "5122d0b906ed1ed2c414408645de2875c0fddd0507e6d2a2b0e59d404a3350d1",
+        "width": 720,
+        "height": 414,
+        "n_rows": 286,
+        "provenance": "internal_fixture"
+      },
+      {
+        "image_id": "bench_monitor_decode",
+        "path": "vendor/strata/docs/bench-results/2026-10-08-community-2x-rtx3080-20gb-ud-q4-k-xl-512k-pool/images/monitor-decode-109.png",
+        "sha256": "5d0d0d3696d38f8a6f3a743286f75b29efe3ebc32975ed444473366d82133618",
+        "width": 1200,
+        "height": 398,
+        "n_rows": 456,
+        "provenance": "internal_fixture"
+      },
+      {
+        "image_id": "bench_monitor_prefill",
+        "path": "vendor/strata/docs/bench-results/2026-10-08-community-2x-rtx3080-20gb-ud-q4-k-xl-512k-pool/images/monitor-prefill-3124.png",
+        "sha256": "45800ea78089fdad8210ecd55c2a8239072067e259c50758ad16d29251d69cd5",
+        "width": 1200,
+        "height": 409,
+        "n_rows": 494,
+        "provenance": "internal_fixture"
+      },
+      {
+        "image_id": "bench_p4_roofline",
+        "path": "vendor/strata/docs/bench-results/2026-10-09-community-p4-prefill-roofline/p4-prefill-roofline.png",
+        "sha256": "5e08f9663d7c8d060039ecff082be9540f14a952aeb6d49715e7b0f85c159a10",
+        "width": 2520,
+        "height": 1080,
+        "n_rows": 2686,
+        "provenance": "internal_fixture"
+      },
+      {
+        "image_id": "bench_overview",
+        "path": "vendor/strata/docs/bench-results/2026-10-09-rope-yarn-long-context/overview.png",
+        "sha256": "99a895d137573377f0891e66e191a61ca87d80865dc3065eb7ebecfd671d9af1",
+        "width": 2520,
+        "height": 1620,
+        "n_rows": 4029,
+        "provenance": "internal_fixture"
+      },
+      {
+        "image_id": "engine_pic448",
+        "path": "vendor/strata/engine/tests/qwen4/data/pic_448.png",
+        "sha256": "447d56b80af573bb8b43a9a771651e8e6d79cebe8bc50048707aae73c324fb02",
+        "width": 448,
+        "height": 448,
+        "n_rows": 196,
+        "provenance": "internal_fixture"
+      },
+      {
+        "image_id": "host_poster",
+        "path": "vendor/strata/app/host/public/examples/fieldnotes-motion-poster.png",
+        "sha256": "2c1985bd26e3e3d64000634e30d063d809b590dbac7006a511669323ce69f806",
+        "width": 768,
+        "height": 432,
+        "n_rows": 336,
+        "provenance": "internal_fixture"
+      }
+    ],
+    "source_disclosure": "20 张全部为仓库内既有 fixture 图（vendor/strata 下的 pictures / terminal-previews / media / bench-results / engine tests / host examples），未生成、未复制、未改写任何图像；其中 2 张因场景内无第二帧，按设计 §2.1 记 exclude_reasons.single_frame_no_change=2，未补 0。"
+  },
+  "manifest": {
+    "path": "data/reports/motivation_v2/t10a_calibration_manifest.json",
+    "registry_id": "fixture-t10a-smoke-001",
+    "registry_version": "fixture:cx/visual-calib/q36-native-hf/v0-smoke",
+    "fixture": true,
+    "key_scope": "test_only",
+    "signature_algorithm": "ed25519",
+    "schema_valid": true,
+    "schema_error_count": 0,
+    "signature_verified": true,
+    "expires_at": "2027-03-12T10:04:37Z",
+    "revalidation_due_at": "2027-01-11T10:04:37Z",
+    "half_life_s": 12.0,
+    "dimension_status": {
+      "arousal": "uncalibrated",
+      "novelty": "uncalibrated",
+      "valence_direction": "uncalibrated"
+    },
+    "runtime_fingerprint": {
+      "device": "cuda",
+      "dtype": "float32",
+      "encoder_build_sha256": "900d6ff68545e32f7aba5b5f5bfc7fd046f1f6706339be65ae42552b451cb364",
+      "mmproj_sha256": "71f3cbc1f7cc0f30d09d41cfa924c0060827ebc33bf15ace7e86661e856f0160",
+      "model_sha256": "55983c5a75a1ab969824077b3bb3de4146e82a9234072b48ad4e8f92ad3fe9f1",
+      "preprocessing_path": "hf_image_processor",
+      "sve_n_embd": 2048,
+      "sve_n_rows_baseline": 240,
+      "tap_block": null
+    }
+  },
+  "holdout_metrics": {
+    "arousal_spearman_rho": 0.28867513459481287,
+    "expected_calibration_error": 0.4170567233808362,
+    "kendall_tau_novelty_arousal": 0.6324555320336759,
+    "loso_rho_std": 0.25753937681885636,
+    "novelty_spearman_rho": -0.25,
+    "scenes_evaluated": 5,
+    "valence_direction_agreement": 0.0
+  },
+  "thresholds": {
+    "max_ece": 0.1,
+    "min_direction_agreement": 0.6,
+    "min_holdout_scenes": 10,
+    "min_scenes_per_dimension": 5,
+    "min_spearman_rho": 0.3,
+    "min_total_scenes": 30,
+    "regression_tolerance": 0.05
+  },
+  "thresholds_source": "设计 §8 D2 草案值原样沿用（min_total_scenes=30 / min_holdout_scenes=10 / min_scenes_per_dimension=5 / min_spearman_rho=0.30 / max_ece=0.10 / min_direction_agreement=0.60 / regression_tolerance=0.05）；样本量不足时**不下调阈值**，结论保持 calibration_passed=false。",
+  "gate_results": {
+    "G1": {
+      "ok": true,
+      "reason": null,
+      "detail": "{\"in_trusted_versions\": true, \"status_active\": true, \"major_known\": true}"
+    },
+    "G2": {
+      "ok": true,
+      "reason": null,
+      "detail": "{\"evidence_version_eq\": true, \"manifest_sha_eq_recomputed\": true, \"manifest_sha\": \"3d0fbda0e1240efe\", \"recomputed_sha\": \"3d0fbda0e1240efe\"}"
+    },
+    "G3": {
+      "ok": false,
+      "reason": "visual_sample_insufficient:total(14<30)",
+      "detail": "{\"problems\": [\"visual_sample_insufficient:total(14<30)\", \"visual_sample_insufficient:holdout(5<10)\"]}"
+    },
+    "G4": {
+      "ok": false,
+      "reason": "visual_metric_below_threshold:ece(0.4171>0.1)",
+      "detail": "{\"problems\": [\"visual_metric_below_threshold:ece(0.4171>0.1)\"]}"
+    },
+    "G5": {
+      "ok": true,
+      "reason": null,
+      "detail": "{\"before_manifest_expiry\": true, \"before_revalidation_due\": true, \"before_evidence_expiry\": true}"
+    },
+    "G6": {
+      "ok": true,
+      "reason": null,
+      "detail": "{\"status_not_revoked\": true, \"id_not_in_crl\": true, \"version_not_superseded\": true}"
+    },
+    "G7": {
+      "ok": true,
+      "reason": null,
+      "detail": "ed25519 验签通过，key_scope 与环境匹配"
+    },
+    "G8": {
+      "ok": true,
+      "reason": null,
+      "detail": "{\"problems\": []}"
+    }
+  },
+  "gates_passed": [
+    "G1",
+    "G2",
+    "G5",
+    "G6",
+    "G7",
+    "G8"
+  ],
+  "gates_failed": [
+    "G3",
+    "G4"
+  ],
+  "sample_gate_detail": {
+    "scene_count": {
+      "actual": 14,
+      "required": 30,
+      "reached": false
+    },
+    "holdout_scenes": {
+      "actual": 5,
+      "required": 10,
+      "reached": false
+    },
+    "per_dimension": {
+      "arousal": {
+        "actual": 14,
+        "required": 5,
+        "reached": true
+      },
+      "novelty": {
+        "actual": 14,
+        "required": 5,
+        "reached": true
+      },
+      "valence_direction": {
+        "actual": 14,
+        "required": 5,
+        "reached": true
+      }
+    }
+  },
+  "fit_detail": {
+    "prototypes": {
+      "k_level": 5,
+      "k_polarity": 3,
+      "max_iter": 20,
+      "tol": 0.0001,
+      "params_bytes": 65536,
+      "sha256": "602bf5232649e606a6b9ebd6182c92ebb343b448bb4e3dd77e196e045db9d505",
+      "built_on_split": "train"
+    },
+    "robust_bounds": {
+      "q_low": 5.0,
+      "q_high": 95.0,
+      "change_q05": 0.008133697509765624,
+      "change_q95": 0.16798388957977292,
+      "novelty_q05": 0.0,
+      "novelty_q95": 0.27624582305117557,
+      "degenerate": {
+        "change": false,
+        "novelty": false
+      }
+    },
+    "logistic": {
+      "arousal": {
+        "a": 11.75009759435206,
+        "b": -7.14092590732942,
+        "usable": true,
+        "reason": null
+      },
+      "novelty": {
+        "a": 4.262468138372515,
+        "b": -1.826228607006991,
+        "usable": true,
+        "reason": null
+      }
+    },
+    "ece": {
+      "bins": 10,
+      "before_temperature": 0.4002141171701166,
+      "temperature": 3.0,
+      "after_temperature": 0.4170567233808362,
+      "detail": [
+        {
+          "n": 1,
+          "accuracy": 0.0,
+          "confidence": 0.0924981724829057,
+          "gap": 0.0924981724829057
+        },
+        {
+          "n": 1,
+          "accuracy": 0.0,
+          "confidence": 0.10126785351055585,
+          "gap": 0.10126785351055585
+        },
+        {
+          "n": 1,
+          "accuracy": 1.0,
+          "confidence": 0.1147626920815849,
+          "gap": 0.885237307918415
+        },
+        {
+          "n": 1,
+          "accuracy": 1.0,
+          "confidence": 0.1436276574278191,
+          "gap": 0.8563723425721809
+        },
+        {
+          "n": 1,
+          "accuracy": 0.0,
+          "confidence": 0.14990794042012356,
+          "gap": 0.14990794042012356
+        }
+      ]
+    },
+    "loso": {
+      "arousal_folds": 14,
+      "novelty_folds": 14,
+      "arousal_direction_hits": [
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "novelty_direction_hits": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "loso_rho_std": 0.25753937681885636,
+      "note": "单点留出无法算 ρ，改用「档位误差 ≤1 记命中」的方向代理；不替代独立留出集"
+    }
+  },
+  "negative_tests": {
+    "total": 17,
+    "passed": 17,
+    "all_passed": true,
+    "cases": [
+      {
+        "case_id": "C-01",
+        "name": "自封 calibration_passed=true 且版本不在受信集合",
+        "expect_reason": "visual_registry_untrusted",
+        "matched_reason": "visual_registry_untrusted",
+        "calibration_passed": false,
+        "reasons": [
+          "visual_registry_untrusted",
+          "visual_sample_insufficient:total(14<30)",
+          "visual_metric_below_threshold:ece(0.4171>0.1)"
+        ],
+        "assert_ok": true,
+        "audit": [
+          {
+            "event": "visual_calibration_self_claimed_rejected",
+            "reasons": [
+              "visual_registry_untrusted",
+              "visual_sample_insufficient:total(14<30)",
+              "visual_metric_below_threshold:ece(0.4171>0.1)"
+            ]
+          }
+        ]
+      },
+      {
+        "case_id": "C-01b",
+        "name": "自封 true 且 manifest 真实（本次样本量不足）",
+        "expect_reason": null,
+        "matched_reason": null,
+        "calibration_passed": false,
+        "reasons": [
+          "visual_sample_insufficient:total(14<30)",
+          "visual_metric_below_threshold:ece(0.4171>0.1)"
+        ],
+        "assert_ok": true,
+        "audit": [
+          {
+            "event": "visual_calibration_self_claimed_rejected",
+            "reasons": [
+              "visual_sample_insufficient:total(14<30)",
+              "visual_metric_below_threshold:ece(0.4171>0.1)"
+            ]
+          }
+        ]
+      },
+      {
+        "case_id": "C-02",
+        "name": "评估时刻 == manifest.expires_at（相等即过期）",
+        "expect_reason": "visual_calibration_expired",
+        "matched_reason": "visual_calibration_expired",
+        "calibration_passed": false,
+        "reasons": [
+          "visual_sample_insufficient:total(14<30)",
+          "visual_metric_below_threshold:ece(0.4171>0.1)",
+          "visual_calibration_expired"
+        ],
+        "assert_ok": true
+      },
+      {
+        "case_id": "C-02b",
+        "name": "超过 revalidation_due_at 未跑回归",
+        "expect_reason": "visual_calibration_expired",
+        "matched_reason": "visual_calibration_expired",
+        "calibration_passed": false,
+        "reasons": [
+          "visual_sample_insufficient:total(14<30)",
+          "visual_metric_below_threshold:ece(0.4171>0.1)",
+          "visual_calibration_expired"
+        ],
+        "assert_ok": true
+      },
+      {
+        "case_id": "C-03a",
+        "name": "signature_value 改一字节",
+        "expect_reason": "visual_signature_mismatch",
+        "matched_reason": "visual_signature_mismatch",
+        "calibration_passed": false,
+        "reasons": [
+          "visual_sample_insufficient:total(14<30)",
+          "visual_metric_below_threshold:ece(0.4171>0.1)",
+          "visual_signature_mismatch"
+        ],
+        "assert_ok": true
+      },
+      {
+        "case_id": "C-03b",
+        "name": "改被签字段但保留旧 signed_payload_sha256",
+        "expect_reason": "visual_signature_mismatch",
+        "matched_reason": "visual_signature_mismatch",
+        "calibration_passed": false,
+        "reasons": [
+          "visual_sample_insufficient:total(14<30)",
+          "visual_signature_mismatch"
+        ],
+        "assert_ok": true
+      },
+      {
+        "case_id": "C-03c",
+        "name": "key_id 不在公钥表",
+        "expect_reason": "visual_signature_key_unknown",
+        "matched_reason": "visual_signature_key_unknown",
+        "calibration_passed": false,
+        "reasons": [
+          "visual_sample_insufficient:total(14<30)",
+          "visual_metric_below_threshold:ece(0.4171>0.1)",
+          "visual_signature_key_unknown"
+        ],
+        "assert_ok": true
+      },
+      {
+        "case_id": "C-04",
+        "name": "scene_count 低于 min_total_scenes",
+        "expect_reason": "visual_sample_insufficient",
+        "matched_reason": "visual_sample_insufficient:total(29<30)",
+        "calibration_passed": false,
+        "reasons": [
+          "visual_sample_insufficient:total(29<30)",
+          "visual_metric_below_threshold:ece(0.4171>0.1)"
+        ],
+        "assert_ok": true
+      },
+      {
+        "case_id": "C-07a",
+        "name": "registry_id 进 CRL",
+        "expect_reason": "visual_calibration_revoked",
+        "matched_reason": "visual_calibration_revoked",
+        "calibration_passed": false,
+        "reasons": [
+          "visual_sample_insufficient:total(14<30)",
+          "visual_metric_below_threshold:ece(0.4171>0.1)",
+          "visual_calibration_revoked"
+        ],
+        "assert_ok": true
+      },
+      {
+        "case_id": "C-07b",
+        "name": "registry_version 被判 superseded",
+        "expect_reason": "visual_calibration_revoked",
+        "matched_reason": "visual_calibration_revoked",
+        "calibration_passed": false,
+        "reasons": [
+          "visual_sample_insufficient:total(14<30)",
+          "visual_metric_below_threshold:ece(0.4171>0.1)",
+          "visual_calibration_revoked"
+        ],
+        "assert_ok": true
+      },
+      {
+        "case_id": "C-07c",
+        "name": "manifest.status=revoked",
+        "expect_reason": "visual_calibration_revoked",
+        "matched_reason": "visual_calibration_revoked",
+        "calibration_passed": false,
+        "reasons": [
+          "visual_registry_untrusted",
+          "visual_sample_insufficient:total(14<30)",
+          "visual_metric_below_threshold:ece(0.4171>0.1)",
+          "visual_calibration_revoked"
+        ],
+        "assert_ok": true
+      },
+      {
+        "case_id": "C-08a",
+        "name": "fixture=false 却沿用 test_only key_scope（schema 层拒绝）",
+        "expect_reason": "schema_invalid",
+        "calibration_passed": null,
+        "reasons": [],
+        "assert_ok": true,
+        "schema_valid": false
+      },
+      {
+        "case_id": "C-08b",
+        "name": "test_only 签名在非 fixture 环境使用",
+        "expect_reason": "visual_fixture_not_trusted",
+        "matched_reason": "visual_fixture_not_trusted",
+        "calibration_passed": false,
+        "reasons": [
+          "visual_sample_insufficient:total(14<30)",
+          "visual_metric_below_threshold:ece(0.4171>0.1)",
+          "visual_fixture_not_trusted"
+        ],
+        "assert_ok": true
+      },
+      {
+        "case_id": "C-09",
+        "name": "encoder_build_sha256 变化",
+        "expect_reason": "visual_fingerprint_mismatch",
+        "matched_reason": "visual_fingerprint_mismatch:encoder_build_sha256",
+        "calibration_passed": false,
+        "reasons": [
+          "visual_sample_insufficient:total(14<30)",
+          "visual_metric_below_threshold:ece(0.4171>0.1)",
+          "visual_fingerprint_mismatch:encoder_build_sha256"
+        ],
+        "assert_ok": true
+      },
+      {
+        "case_id": "C-10",
+        "name": "holdout_metrics 出现 accuracy 键（schema 物理禁止）",
+        "expect_reason": "schema_invalid",
+        "calibration_passed": null,
+        "reasons": [],
+        "assert_ok": true,
+        "schema_valid": false
+      },
+      {
+        "case_id": "C-11a",
+        "name": "只改 evaluation_set_version",
+        "expect_reason": "visual_evaluation_set_mismatch",
+        "matched_reason": "visual_evaluation_set_mismatch",
+        "calibration_passed": false,
+        "reasons": [
+          "visual_evaluation_set_mismatch",
+          "visual_sample_insufficient:total(14<30)",
+          "visual_metric_below_threshold:ece(0.4171>0.1)"
+        ],
+        "assert_ok": true
+      },
+      {
+        "case_id": "C-11b",
+        "name": "只改 evaluation_set_sha256",
+        "expect_reason": "visual_evaluation_set_mismatch",
+        "matched_reason": "visual_evaluation_set_mismatch",
+        "calibration_passed": false,
+        "reasons": [
+          "visual_evaluation_set_mismatch",
+          "visual_sample_insufficient:total(14<30)",
+          "visual_metric_below_threshold:ece(0.4171>0.1)"
+        ],
+        "assert_ok": true
+      }
+    ],
+    "isolation_note": "为让被测门槛成为判据，涉及字段改动的负例均用夹具 key 重签后再判；但本次真实状态本就 G3/G4 不过，故同一条负例的 reasons 里会同时出现样本量/指标类原因，断言只要求「期望 reason 确实出现」，不要求它是第一条。"
+  },
+  "self_claimed_rejection": {
+    "claimed_true_discarded": true,
+    "resolved_calibration_passed": false,
+    "audit_events": [
+      {
+        "event": "visual_calibration_self_claimed_rejected",
+        "reasons": [
+          "visual_sample_insufficient:total(14<30)",
+          "visual_metric_below_threshold:ece(0.4171>0.1)"
+        ]
+      }
+    ],
+    "reasons": [
+      "visual_sample_insufficient:total(14<30)",
+      "visual_metric_below_threshold:ece(0.4171>0.1)"
+    ],
+    "rule": "入站 calibration_passed 一律丢弃；仅 resolve_calibration() 的 8 条门槛 AND 可置 true"
+  },
+  "claims": {
+    "accuracy_claimed": false,
+    "note": "holdout_metrics 不含 accuracy/precision/recall/f1（schema additionalProperties:false 物理禁止）；本报告的数值均为一致性/校准类指标，不是准确率。",
+    "prohibited": [
+      "视觉情绪识别准确率",
+      "视觉判定为中性",
+      "视觉驱动 STEER",
+      "新奇度分类 F1",
+      "真实场景覆盖"
+    ]
+  },
+  "missing": [
+    "样本量：scene_count=14（需 ≥30），holdout_scenes=5（需 ≥10）→ G3 必然失败",
+    "人工标注：本次 labeling_mode=rule（像素统计规则），设计 §2.3 限定 rule 只对 synthetic_rendered 合法；缺 human 标注与 Cohen's κ，无法支撑任何准确率类结论",
+    "评估集来源：provenance 全部为 internal_fixture，设计 §2.2 明确「只作冒烟，不单独构成评估集」；缺 self_captured / licensed_dataset / synthetic_rendered 的正规场景与 consent_ref",
+    "时间连续性：fixture 图无采集时间戳，Δt 只能取 1.0 s 合成口径，half_life_s=12 的 EWMA 无法被真实验证",
+    "数值路径：本次用 HF AutoImageProcessor（preprocessing_path=hf_image_processor）跑视觉塔，未使用 strata-vision CPU 编码器（cpp_smart_resize）；两者行数实测不同（shapes.png 240 vs 260），真机 SVE 标定需在编码器常驻链路重跑",
+    "签发方：issuer_role=delegated_calibrator 的授权链与生产公钥表未定（设计 §8 D3/D4），本次只有 test_only 夹具 key",
+    "维度：valence_direction 的规则极性标签极度不平衡（多数为 0），方向一致率无法构成证据；arousal 规则标签只有 0/4 两档"
+  ],
+  "evidence_files": [
+    "data/reports/motivation_v2/t10a_calibration_dataset.jsonl",
+    "data/reports/motivation_v2/t10a_calibration_dataset_meta.json",
+    "data/reports/motivation_v2/t10a_calibration_embeddings.npz",
+    "data/reports/motivation_v2/t10a_calibration_manifest.json",
+    "data/reports/motivation_v2/t10a_calibration_registry.json",
+    "data/reports/motivation_v2/t10a_calibration_fit_result.json",
+    "data/reports/motivation_v2/t10a_calibration_report.json"
+  ]
+}

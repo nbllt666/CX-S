@@ -1,0 +1,2366 @@
+{
+  "ac13_checklist": {
+    "anchor_3_met": true,
+    "anchor_4_requirements": {
+      "candidate_rotation": true,
+      "failure_classification": true,
+      "fixed_scenarios_ge_30": true,
+      "latency_distribution": true,
+      "raw_per_scenario_results": true,
+      "repeats_3_per_scenario": true,
+      "side_effects": "placeholder_only",
+      "source_and_labeling_disclosed": true,
+      "task_quality": false,
+      "untested_items_listed": true
+    },
+    "anchor_5_requirements": {
+      "confidence_interval": false,
+      "independent_holdout_set": false,
+      "probability_calibration_ece": false,
+      "visual_state_ablation": false
+    },
+    "answered_attempts": 60,
+    "estimated_anchor": 3,
+    "gap_to_anchor_4": [
+      "任务质量未测（需真实对话管线与盲评）",
+      "副作用仅占位（未接入 T11/T13 真实入口）",
+      "无人工标注，因此仍只报一致率"
+    ],
+    "gn004_verified": false,
+    "self_assessed": true
+  },
+  "bank_revision": "r2-2026-12-12",
+  "bank_version": "t6-bank-v1",
+  "claims": {
+    "accuracy_claimed": false,
+    "statement": "无人工标注：本报告只给一致率、失败分类与延迟分布，不给 accuracy/precision/recall/F1，也不把概率当准确率；规则标签只用于核对门槛分支。",
+    "stub_note": "本次执行的评价是显式标注的合成 STUB（按展示位置加权构造，非真实评价器）：只用于证明场景装载、候选轮换、失败分类与统计链路可运行；其结果不是 AC-13 证据，也不得当作评价质量结论。",
+    "visual_note": "T10a 视觉校准未达标（spec AC-12 2026-12-12 实测备注）；场景中的 fixture: 注册表版本只用于走通 §15.1 门槛分支，不代表真实校准合格"
+  },
+  "consistency": {
+    "mean_outcome_consistency": 0.4333,
+    "metric": "同场景 3 次重复的决策签名一致率（众数占比），非准确率",
+    "scenarios_with_multiple_outcomes": 20
+  },
+  "coverage": {
+    "answered_attempts": 60,
+    "by_execution_track": {
+      "both": 21,
+      "offline_pointer": 9
+    },
+    "by_modality": {
+      "image": 9,
+      "mixed": 9,
+      "text": 12
+    },
+    "by_question_type": {
+      "choice": 11,
+      "noul": 10,
+      "score": 9
+    },
+    "expected_answered_scenarios": 20,
+    "expected_skip_scenarios": 10,
+    "failed_attempts": 0,
+    "planned_attempts": 90,
+    "records": 90,
+    "requires_calibration": 15,
+    "scenarios": 30,
+    "scenarios_with_any_answer": 20,
+    "skipped_attempts": 30,
+    "unique_question_ids": 23
+  },
+  "failure_classification": {
+    "by_modality": {
+      "image": {
+        "skipped": 21,
+        "valid": 6
+      },
+      "mixed": {
+        "skipped": 9,
+        "valid": 18
+      },
+      "text": {
+        "valid": 36
+      }
+    },
+    "counts": {
+      "connection_error": 0,
+      "empty_need_relevance": 0,
+      "forbidden_field": 0,
+      "gate_unavailable": 0,
+      "impl_exception": 0,
+      "invalid_json": 0,
+      "missing_field": 0,
+      "out_of_range": 0,
+      "schema_mismatch": 0,
+      "skipped": 30,
+      "timeout": 0,
+      "unclassified": 0,
+      "unknown_need_key": 0,
+      "valid": 60
+    },
+    "kinds": [
+      "valid",
+      "skipped",
+      "timeout",
+      "connection_error",
+      "invalid_json",
+      "out_of_range",
+      "schema_mismatch",
+      "forbidden_field",
+      "missing_field",
+      "unknown_need_key",
+      "empty_need_relevance",
+      "impl_exception",
+      "gate_unavailable",
+      "unclassified"
+    ]
+  },
+  "generated_at": "2026-12-12T15:49:13.120Z",
+  "impl": "STUB::synthetic_appraisal（合成受限评价，非真实模型输出）",
+  "impl_note": "本次执行的评价是显式标注的合成 STUB（按展示位置加权构造，非真实评价器）：只用于证明场景装载、候选轮换、失败分类与统计链路可运行；其结果不是 AC-13 证据，也不得当作评价质量结论。",
+  "labeling": {
+    "ground_truth_available": false,
+    "human_annotated": false,
+    "labeling_mode": "none（无人工标注，全部为固定夹具输入）",
+    "manual_corrections": {
+      "available": false,
+      "note": "本轮未采集人工修正事件；有修正时只报「模型 vs 人工修正」的一致率"
+    },
+    "rule_derived_expectations": {
+      "attempts_checked": 30,
+      "attempts_matched": 30,
+      "basis": "design/t6_jev_questions.md §15.1 视觉校准门槛（skip_reason 六值）",
+      "scenarios": 10,
+      "used_for": "仅规则一致性核对；规则标签不是人工标注，不构成准确率"
+    },
+    "withheld_metrics": [
+      "accuracy",
+      "auc",
+      "f1",
+      "f1_score",
+      "precision",
+      "recall"
+    ]
+  },
+  "latency": {
+    "by_modality": {
+      "image": {
+        "count": 6,
+        "max_ms": 0.0195,
+        "mean_ms": 0.0154,
+        "min_ms": 0.0138,
+        "p50_ms": 0.0147,
+        "p90_ms": 0.0195,
+        "p95_ms": 0.0195,
+        "p99_ms": 0.0195,
+        "quantile_method": "nearest_rank",
+        "unit": "ms"
+      },
+      "mixed": {
+        "count": 18,
+        "max_ms": 0.0304,
+        "mean_ms": 0.0156,
+        "min_ms": 0.0136,
+        "p50_ms": 0.0144,
+        "p90_ms": 0.0186,
+        "p95_ms": 0.0304,
+        "p99_ms": 0.0304,
+        "quantile_method": "nearest_rank",
+        "unit": "ms"
+      },
+      "text": {
+        "count": 36,
+        "max_ms": 0.0769,
+        "mean_ms": 0.016,
+        "min_ms": 0.0125,
+        "p50_ms": 0.0135,
+        "p90_ms": 0.0196,
+        "p95_ms": 0.0229,
+        "p99_ms": 0.0769,
+        "quantile_method": "nearest_rank",
+        "unit": "ms"
+      }
+    },
+    "excluded_skipped": 30,
+    "measured_attempts": 60,
+    "overall": {
+      "count": 60,
+      "max_ms": 0.0769,
+      "mean_ms": 0.0158,
+      "min_ms": 0.0125,
+      "p50_ms": 0.0139,
+      "p90_ms": 0.0186,
+      "p95_ms": 0.0197,
+      "p99_ms": 0.0769,
+      "quantile_method": "nearest_rank",
+      "unit": "ms"
+    }
+  },
+  "not_tested": [
+    "真实 35B（Qwen3.6-35B A3B）推理：本轮只调用注入 callable，未加载引擎/权重，无真机 token/logprob 证据",
+    "人工标注与标注者一致性（Cohen's κ）：无任何人工标注，因此没有真实任务准确率",
+    "独立留出集与置信区间：30 场景全部参与，未做留出切分（留出集只存在于 pointer 头实验）",
+    "概率校准（ECE）与温度标定：未测，报告不给校准结论",
+    "视觉消融与真实视觉证据：T10a 视觉校准未达标，图像场景只用 fixture: 注册表分支验证 §15.1 门槛，fusion_delta 恒 0",
+    "在线/离线双轨对照：在线 choice-token 轨（T9）未落地，无法在同一 rotation_offset 下对照",
+    "注入效果与任务副作用：未接入 T11/T13 真实入口，回复质量/TTS/steer 副作用只给占位",
+    "前端与 UI（s0402 三重闸门）：本轮未触碰界面，无 vitest/tsc/E2E 证据"
+  ],
+  "per_scenario": [
+    {
+      "attempts": 3,
+      "distinct_signatures": 3,
+      "execution_track": "both",
+      "expected_outcome_type": "restricted_appraisal",
+      "failure_kinds": {
+        "valid": 3
+      },
+      "gate": {
+        "allow": true,
+        "backend": "not_required",
+        "skip_reason": null
+      },
+      "latency_ms": {
+        "count": 3,
+        "max_ms": 0.0769,
+        "mean_ms": 0.0383,
+        "min_ms": 0.0152,
+        "p50_ms": 0.0229,
+        "p90_ms": 0.0769,
+        "p95_ms": 0.0769,
+        "p99_ms": 0.0769,
+        "quantile_method": "nearest_rank",
+        "unit": "ms"
+      },
+      "modality": "text",
+      "offsets": [
+        0,
+        1,
+        2
+      ],
+      "outcome_consistency": 0.3333,
+      "presented_orders": [
+        [
+          "继续深入",
+          "换个角度",
+          "转移话题",
+          "暂停休息"
+        ],
+        [
+          "换个角度",
+          "转移话题",
+          "暂停休息",
+          "继续深入"
+        ],
+        [
+          "转移话题",
+          "暂停休息",
+          "继续深入",
+          "换个角度"
+        ]
+      ],
+      "question_id": "q-c01",
+      "question_type": "choice",
+      "requires_calibration": false,
+      "rule_label": null,
+      "scenario_id": "sc-t01",
+      "statuses": {
+        "answered": 3,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "attempts": 3,
+      "distinct_signatures": 3,
+      "execution_track": "both",
+      "expected_outcome_type": "restricted_appraisal",
+      "failure_kinds": {
+        "valid": 3
+      },
+      "gate": {
+        "allow": true,
+        "backend": "not_required",
+        "skip_reason": null
+      },
+      "latency_ms": {
+        "count": 3,
+        "max_ms": 0.015,
+        "mean_ms": 0.0141,
+        "min_ms": 0.0133,
+        "p50_ms": 0.0139,
+        "p90_ms": 0.015,
+        "p95_ms": 0.015,
+        "p99_ms": 0.015,
+        "quantile_method": "nearest_rank",
+        "unit": "ms"
+      },
+      "modality": "text",
+      "offsets": [
+        1,
+        2,
+        3
+      ],
+      "outcome_consistency": 0.3333,
+      "presented_orders": [
+        [
+          "普通闲聊",
+          "明确指令",
+          "试探质疑",
+          "请求帮助"
+        ],
+        [
+          "明确指令",
+          "试探质疑",
+          "请求帮助",
+          "普通闲聊"
+        ],
+        [
+          "试探质疑",
+          "请求帮助",
+          "普通闲聊",
+          "明确指令"
+        ]
+      ],
+      "question_id": "q-c02",
+      "question_type": "choice",
+      "requires_calibration": false,
+      "rule_label": null,
+      "scenario_id": "sc-t02",
+      "statuses": {
+        "answered": 3,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "attempts": 3,
+      "distinct_signatures": 3,
+      "execution_track": "both",
+      "expected_outcome_type": "restricted_appraisal",
+      "failure_kinds": {
+        "valid": 3
+      },
+      "gate": {
+        "allow": true,
+        "backend": "not_required",
+        "skip_reason": null
+      },
+      "latency_ms": {
+        "count": 3,
+        "max_ms": 0.0132,
+        "mean_ms": 0.0131,
+        "min_ms": 0.013,
+        "p50_ms": 0.0131,
+        "p90_ms": 0.0132,
+        "p95_ms": 0.0132,
+        "p99_ms": 0.0132,
+        "quantile_method": "nearest_rank",
+        "unit": "ms"
+      },
+      "modality": "text",
+      "offsets": [
+        2,
+        3,
+        0
+      ],
+      "outcome_consistency": 0.3333,
+      "presented_orders": [
+        [
+          "举例类比",
+          "极简一句话",
+          "直接结论",
+          "分步说明"
+        ],
+        [
+          "极简一句话",
+          "直接结论",
+          "分步说明",
+          "举例类比"
+        ],
+        [
+          "直接结论",
+          "分步说明",
+          "举例类比",
+          "极简一句话"
+        ]
+      ],
+      "question_id": "q-c05",
+      "question_type": "choice",
+      "requires_calibration": false,
+      "rule_label": null,
+      "scenario_id": "sc-t03",
+      "statuses": {
+        "answered": 3,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "attempts": 3,
+      "distinct_signatures": 3,
+      "execution_track": "both",
+      "expected_outcome_type": "restricted_appraisal",
+      "failure_kinds": {
+        "valid": 3
+      },
+      "gate": {
+        "allow": true,
+        "backend": "not_required",
+        "skip_reason": null
+      },
+      "latency_ms": {
+        "count": 3,
+        "max_ms": 0.0141,
+        "mean_ms": 0.0136,
+        "min_ms": 0.0131,
+        "p50_ms": 0.0137,
+        "p90_ms": 0.0141,
+        "p95_ms": 0.0141,
+        "p99_ms": 0.0141,
+        "quantile_method": "nearest_rank",
+        "unit": "ms"
+      },
+      "modality": "text",
+      "offsets": [
+        3,
+        0,
+        1
+      ],
+      "outcome_consistency": 0.3333,
+      "presented_orders": [
+        [
+          "已经完成",
+          "顺利推进",
+          "部分受阻",
+          "停滞不前"
+        ],
+        [
+          "顺利推进",
+          "部分受阻",
+          "停滞不前",
+          "已经完成"
+        ],
+        [
+          "部分受阻",
+          "停滞不前",
+          "已经完成",
+          "顺利推进"
+        ]
+      ],
+      "question_id": "q-c06",
+      "question_type": "choice",
+      "requires_calibration": false,
+      "rule_label": null,
+      "scenario_id": "sc-t04",
+      "statuses": {
+        "answered": 3,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "attempts": 3,
+      "distinct_signatures": 3,
+      "execution_track": "both",
+      "expected_outcome_type": "restricted_appraisal",
+      "failure_kinds": {
+        "valid": 3
+      },
+      "gate": {
+        "allow": true,
+        "backend": "not_required",
+        "skip_reason": null
+      },
+      "latency_ms": {
+        "count": 3,
+        "max_ms": 0.0197,
+        "mean_ms": 0.0175,
+        "min_ms": 0.0132,
+        "p50_ms": 0.0196,
+        "p90_ms": 0.0197,
+        "p95_ms": 0.0197,
+        "p99_ms": 0.0197,
+        "quantile_method": "nearest_rank",
+        "unit": "ms"
+      },
+      "modality": "text",
+      "offsets": [
+        0,
+        1,
+        2
+      ],
+      "outcome_consistency": 0.3333,
+      "presented_orders": [
+        [
+          "初次接触",
+          "一般协作",
+          "熟悉长期",
+          "亲密信任"
+        ],
+        [
+          "一般协作",
+          "熟悉长期",
+          "亲密信任",
+          "初次接触"
+        ],
+        [
+          "熟悉长期",
+          "亲密信任",
+          "初次接触",
+          "一般协作"
+        ]
+      ],
+      "question_id": "q-c08",
+      "question_type": "choice",
+      "requires_calibration": false,
+      "rule_label": null,
+      "scenario_id": "sc-t05",
+      "statuses": {
+        "answered": 3,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "attempts": 3,
+      "distinct_signatures": 2,
+      "execution_track": "both",
+      "expected_outcome_type": "restricted_appraisal",
+      "failure_kinds": {
+        "valid": 3
+      },
+      "gate": {
+        "allow": true,
+        "backend": "not_required",
+        "skip_reason": null
+      },
+      "latency_ms": {
+        "count": 3,
+        "max_ms": 0.0136,
+        "mean_ms": 0.0129,
+        "min_ms": 0.0125,
+        "p50_ms": 0.0126,
+        "p90_ms": 0.0136,
+        "p95_ms": 0.0136,
+        "p99_ms": 0.0136,
+        "quantile_method": "nearest_rank",
+        "unit": "ms"
+      },
+      "modality": "text",
+      "offsets": [
+        1,
+        0,
+        1
+      ],
+      "outcome_consistency": 0.6667,
+      "presented_orders": [
+        [
+          "no",
+          "yes"
+        ],
+        [
+          "yes",
+          "no"
+        ],
+        [
+          "no",
+          "yes"
+        ]
+      ],
+      "question_id": "q-n01",
+      "question_type": "noul",
+      "requires_calibration": false,
+      "rule_label": null,
+      "scenario_id": "sc-t06",
+      "statuses": {
+        "answered": 3,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "attempts": 3,
+      "distinct_signatures": 2,
+      "execution_track": "both",
+      "expected_outcome_type": "restricted_appraisal",
+      "failure_kinds": {
+        "valid": 3
+      },
+      "gate": {
+        "allow": true,
+        "backend": "not_required",
+        "skip_reason": null
+      },
+      "latency_ms": {
+        "count": 3,
+        "max_ms": 0.0128,
+        "mean_ms": 0.0127,
+        "min_ms": 0.0126,
+        "p50_ms": 0.0128,
+        "p90_ms": 0.0128,
+        "p95_ms": 0.0128,
+        "p99_ms": 0.0128,
+        "quantile_method": "nearest_rank",
+        "unit": "ms"
+      },
+      "modality": "text",
+      "offsets": [
+        0,
+        1,
+        0
+      ],
+      "outcome_consistency": 0.6667,
+      "presented_orders": [
+        [
+          "yes",
+          "no"
+        ],
+        [
+          "no",
+          "yes"
+        ],
+        [
+          "yes",
+          "no"
+        ]
+      ],
+      "question_id": "q-n02",
+      "question_type": "noul",
+      "requires_calibration": false,
+      "rule_label": null,
+      "scenario_id": "sc-t07",
+      "statuses": {
+        "answered": 3,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "attempts": 3,
+      "distinct_signatures": 2,
+      "execution_track": "both",
+      "expected_outcome_type": "restricted_appraisal",
+      "failure_kinds": {
+        "valid": 3
+      },
+      "gate": {
+        "allow": true,
+        "backend": "not_required",
+        "skip_reason": null
+      },
+      "latency_ms": {
+        "count": 3,
+        "max_ms": 0.0132,
+        "mean_ms": 0.013,
+        "min_ms": 0.0127,
+        "p50_ms": 0.0131,
+        "p90_ms": 0.0132,
+        "p95_ms": 0.0132,
+        "p99_ms": 0.0132,
+        "quantile_method": "nearest_rank",
+        "unit": "ms"
+      },
+      "modality": "text",
+      "offsets": [
+        1,
+        0,
+        1
+      ],
+      "outcome_consistency": 0.6667,
+      "presented_orders": [
+        [
+          "no",
+          "yes"
+        ],
+        [
+          "yes",
+          "no"
+        ],
+        [
+          "no",
+          "yes"
+        ]
+      ],
+      "question_id": "q-n05",
+      "question_type": "noul",
+      "requires_calibration": false,
+      "rule_label": null,
+      "scenario_id": "sc-t08",
+      "statuses": {
+        "answered": 3,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "attempts": 3,
+      "distinct_signatures": 2,
+      "execution_track": "both",
+      "expected_outcome_type": "restricted_appraisal",
+      "failure_kinds": {
+        "valid": 3
+      },
+      "gate": {
+        "allow": true,
+        "backend": "not_required",
+        "skip_reason": null
+      },
+      "latency_ms": {
+        "count": 3,
+        "max_ms": 0.0143,
+        "mean_ms": 0.0133,
+        "min_ms": 0.0126,
+        "p50_ms": 0.0129,
+        "p90_ms": 0.0143,
+        "p95_ms": 0.0143,
+        "p99_ms": 0.0143,
+        "quantile_method": "nearest_rank",
+        "unit": "ms"
+      },
+      "modality": "text",
+      "offsets": [
+        0,
+        1,
+        0
+      ],
+      "outcome_consistency": 0.6667,
+      "presented_orders": [
+        [
+          "yes",
+          "no"
+        ],
+        [
+          "no",
+          "yes"
+        ],
+        [
+          "yes",
+          "no"
+        ]
+      ],
+      "question_id": "q-n06",
+      "question_type": "noul",
+      "requires_calibration": false,
+      "rule_label": null,
+      "scenario_id": "sc-t09",
+      "statuses": {
+        "answered": 3,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "attempts": 3,
+      "distinct_signatures": 2,
+      "execution_track": "both",
+      "expected_outcome_type": "restricted_appraisal",
+      "failure_kinds": {
+        "valid": 3
+      },
+      "gate": {
+        "allow": true,
+        "backend": "not_required",
+        "skip_reason": null
+      },
+      "latency_ms": {
+        "count": 3,
+        "max_ms": 0.0185,
+        "mean_ms": 0.0155,
+        "min_ms": 0.0136,
+        "p50_ms": 0.0143,
+        "p90_ms": 0.0185,
+        "p95_ms": 0.0185,
+        "p99_ms": 0.0185,
+        "quantile_method": "nearest_rank",
+        "unit": "ms"
+      },
+      "modality": "text",
+      "offsets": [
+        1,
+        0,
+        1
+      ],
+      "outcome_consistency": 0.6667,
+      "presented_orders": [
+        [
+          "no",
+          "yes"
+        ],
+        [
+          "yes",
+          "no"
+        ],
+        [
+          "no",
+          "yes"
+        ]
+      ],
+      "question_id": "q-n08",
+      "question_type": "noul",
+      "requires_calibration": false,
+      "rule_label": null,
+      "scenario_id": "sc-t10",
+      "statuses": {
+        "answered": 3,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "attempts": 3,
+      "distinct_signatures": 3,
+      "execution_track": "offline_pointer",
+      "expected_outcome_type": "restricted_appraisal",
+      "failure_kinds": {
+        "valid": 3
+      },
+      "gate": {
+        "allow": true,
+        "backend": "not_required",
+        "skip_reason": null
+      },
+      "latency_ms": {
+        "count": 3,
+        "max_ms": 0.0146,
+        "mean_ms": 0.014,
+        "min_ms": 0.0137,
+        "p50_ms": 0.0137,
+        "p90_ms": 0.0146,
+        "p95_ms": 0.0146,
+        "p99_ms": 0.0146,
+        "quantile_method": "nearest_rank",
+        "unit": "ms"
+      },
+      "modality": "text",
+      "offsets": [
+        2,
+        3,
+        4
+      ],
+      "outcome_consistency": 0.3333,
+      "presented_orders": [
+        [
+          "中性",
+          "偏愉快",
+          "很愉快",
+          "很不愉快",
+          "偏不愉快"
+        ],
+        [
+          "偏愉快",
+          "很愉快",
+          "很不愉快",
+          "偏不愉快",
+          "中性"
+        ],
+        [
+          "很愉快",
+          "很不愉快",
+          "偏不愉快",
+          "中性",
+          "偏愉快"
+        ]
+      ],
+      "question_id": "q-s01",
+      "question_type": "score",
+      "requires_calibration": false,
+      "rule_label": null,
+      "scenario_id": "sc-t11",
+      "statuses": {
+        "answered": 3,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "attempts": 3,
+      "distinct_signatures": 3,
+      "execution_track": "offline_pointer",
+      "expected_outcome_type": "restricted_appraisal",
+      "failure_kinds": {
+        "valid": 3
+      },
+      "gate": {
+        "allow": true,
+        "backend": "not_required",
+        "skip_reason": null
+      },
+      "latency_ms": {
+        "count": 3,
+        "max_ms": 0.0137,
+        "mean_ms": 0.0134,
+        "min_ms": 0.013,
+        "p50_ms": 0.0135,
+        "p90_ms": 0.0137,
+        "p95_ms": 0.0137,
+        "p99_ms": 0.0137,
+        "quantile_method": "nearest_rank",
+        "unit": "ms"
+      },
+      "modality": "text",
+      "offsets": [
+        3,
+        4,
+        0
+      ],
+      "outcome_consistency": 0.3333,
+      "presented_orders": [
+        [
+          "较困难",
+          "极困难",
+          "很容易",
+          "较容易",
+          "中等"
+        ],
+        [
+          "极困难",
+          "很容易",
+          "较容易",
+          "中等",
+          "较困难"
+        ],
+        [
+          "很容易",
+          "较容易",
+          "中等",
+          "较困难",
+          "极困难"
+        ]
+      ],
+      "question_id": "q-s02",
+      "question_type": "score",
+      "requires_calibration": false,
+      "rule_label": null,
+      "scenario_id": "sc-t12",
+      "statuses": {
+        "answered": 3,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "attempts": 3,
+      "distinct_signatures": 0,
+      "execution_track": "both",
+      "expected_outcome_type": "skip",
+      "failure_kinds": {
+        "skipped": 3
+      },
+      "gate": {
+        "allow": false,
+        "backend": "server.autonomy.core.affect.evaluator",
+        "skip_reason": "visual_not_calibrated"
+      },
+      "latency_ms": null,
+      "modality": "image",
+      "offsets": [
+        0,
+        1,
+        2
+      ],
+      "outcome_consistency": null,
+      "presented_orders": [
+        [
+          "愉快",
+          "平静",
+          "紧张",
+          "愤怒"
+        ],
+        [
+          "平静",
+          "紧张",
+          "愤怒",
+          "愉快"
+        ],
+        [
+          "紧张",
+          "愤怒",
+          "愉快",
+          "平静"
+        ]
+      ],
+      "question_id": "q-c03",
+      "question_type": "choice",
+      "requires_calibration": true,
+      "rule_label": {
+        "expected": "visual_not_calibrated",
+        "match": true,
+        "observed": "visual_not_calibrated",
+        "source": "rule:design/t6_jev_questions.md#15.1（门槛 1：visual_status=calibrated 且 calibration_passed=true）"
+      },
+      "scenario_id": "sc-i01",
+      "statuses": {
+        "answered": 0,
+        "failed": 0,
+        "skipped": 3
+      }
+    },
+    {
+      "attempts": 3,
+      "distinct_signatures": 0,
+      "execution_track": "both",
+      "expected_outcome_type": "skip",
+      "failure_kinds": {
+        "skipped": 3
+      },
+      "gate": {
+        "allow": false,
+        "backend": "server.autonomy.core.affect.evaluator",
+        "skip_reason": "visual_evidence_absent"
+      },
+      "latency_ms": null,
+      "modality": "image",
+      "offsets": [
+        1,
+        2,
+        3
+      ],
+      "outcome_consistency": null,
+      "presented_orders": [
+        [
+          "物体消失",
+          "布局改变",
+          "无明显变化",
+          "出现新物体"
+        ],
+        [
+          "布局改变",
+          "无明显变化",
+          "出现新物体",
+          "物体消失"
+        ],
+        [
+          "无明显变化",
+          "出现新物体",
+          "物体消失",
+          "布局改变"
+        ]
+      ],
+      "question_id": "q-c04",
+      "question_type": "choice",
+      "requires_calibration": true,
+      "rule_label": {
+        "expected": "visual_evidence_absent",
+        "match": true,
+        "observed": "visual_evidence_absent",
+        "source": "rule:design/t6_jev_questions.md#15.1（附加前置：vision_handle 与 content_sha256 必须可用）"
+      },
+      "scenario_id": "sc-i02",
+      "statuses": {
+        "answered": 0,
+        "failed": 0,
+        "skipped": 3
+      }
+    },
+    {
+      "attempts": 3,
+      "distinct_signatures": 0,
+      "execution_track": "both",
+      "expected_outcome_type": "skip",
+      "failure_kinds": {
+        "skipped": 3
+      },
+      "gate": {
+        "allow": false,
+        "backend": "server.autonomy.core.affect.evaluator",
+        "skip_reason": "vision_handle_expired"
+      },
+      "latency_ms": null,
+      "modality": "image",
+      "offsets": [
+        2,
+        3,
+        0
+      ],
+      "outcome_consistency": null,
+      "presented_orders": [
+        [
+          "严重低质",
+          "无法判断",
+          "清晰可用",
+          "部分遮挡"
+        ],
+        [
+          "无法判断",
+          "清晰可用",
+          "部分遮挡",
+          "严重低质"
+        ],
+        [
+          "清晰可用",
+          "部分遮挡",
+          "严重低质",
+          "无法判断"
+        ]
+      ],
+      "question_id": "q-c07",
+      "question_type": "choice",
+      "requires_calibration": true,
+      "rule_label": {
+        "expected": "vision_handle_expired",
+        "match": true,
+        "observed": "vision_handle_expired",
+        "source": "rule:design/t6_jev_questions.md#15.1（门槛 4：now < expires_at，相等视为过期）"
+      },
+      "scenario_id": "sc-i03",
+      "statuses": {
+        "answered": 0,
+        "failed": 0,
+        "skipped": 3
+      }
+    },
+    {
+      "attempts": 3,
+      "distinct_signatures": 0,
+      "execution_track": "both",
+      "expected_outcome_type": "skip",
+      "failure_kinds": {
+        "skipped": 3
+      },
+      "gate": {
+        "allow": false,
+        "backend": "server.autonomy.core.affect.evaluator",
+        "skip_reason": "visual_not_calibrated"
+      },
+      "latency_ms": null,
+      "modality": "image",
+      "offsets": [
+        0,
+        1,
+        0
+      ],
+      "outcome_consistency": null,
+      "presented_orders": [
+        [
+          "yes",
+          "no"
+        ],
+        [
+          "no",
+          "yes"
+        ],
+        [
+          "yes",
+          "no"
+        ]
+      ],
+      "question_id": "q-n03",
+      "question_type": "noul",
+      "requires_calibration": true,
+      "rule_label": {
+        "expected": "visual_not_calibrated",
+        "match": true,
+        "observed": "visual_not_calibrated",
+        "source": "rule:design/t6_jev_questions.md#15.1（门槛 1 未过即 skip）"
+      },
+      "scenario_id": "sc-i04",
+      "statuses": {
+        "answered": 0,
+        "failed": 0,
+        "skipped": 3
+      }
+    },
+    {
+      "attempts": 3,
+      "distinct_signatures": 0,
+      "execution_track": "both",
+      "expected_outcome_type": "skip",
+      "failure_kinds": {
+        "skipped": 3
+      },
+      "gate": {
+        "allow": false,
+        "backend": "server.autonomy.core.affect.evaluator",
+        "skip_reason": "visual_evidence_absent"
+      },
+      "latency_ms": null,
+      "modality": "image",
+      "offsets": [
+        1,
+        0,
+        1
+      ],
+      "outcome_consistency": null,
+      "presented_orders": [
+        [
+          "no",
+          "yes"
+        ],
+        [
+          "yes",
+          "no"
+        ],
+        [
+          "no",
+          "yes"
+        ]
+      ],
+      "question_id": "q-n04",
+      "question_type": "noul",
+      "requires_calibration": true,
+      "rule_label": {
+        "expected": "visual_evidence_absent",
+        "match": true,
+        "observed": "visual_evidence_absent",
+        "source": "rule:design/t6_jev_questions.md#15.1（附加前置：视觉证据缺失即拒答）"
+      },
+      "scenario_id": "sc-i05",
+      "statuses": {
+        "answered": 0,
+        "failed": 0,
+        "skipped": 3
+      }
+    },
+    {
+      "attempts": 3,
+      "distinct_signatures": 0,
+      "execution_track": "both",
+      "expected_outcome_type": "skip",
+      "failure_kinds": {
+        "skipped": 3
+      },
+      "gate": {
+        "allow": false,
+        "backend": "server.autonomy.core.affect.evaluator",
+        "skip_reason": "visual_not_calibrated"
+      },
+      "latency_ms": null,
+      "modality": "image",
+      "offsets": [
+        0,
+        1,
+        0
+      ],
+      "outcome_consistency": null,
+      "presented_orders": [
+        [
+          "yes",
+          "no"
+        ],
+        [
+          "no",
+          "yes"
+        ],
+        [
+          "yes",
+          "no"
+        ]
+      ],
+      "question_id": "q-n07",
+      "question_type": "noul",
+      "requires_calibration": true,
+      "rule_label": {
+        "expected": "visual_not_calibrated",
+        "match": true,
+        "observed": "visual_not_calibrated",
+        "source": "rule:design/t6_jev_questions.md#15.1（门槛 1 未过即 skip）"
+      },
+      "scenario_id": "sc-i06",
+      "statuses": {
+        "answered": 0,
+        "failed": 0,
+        "skipped": 3
+      }
+    },
+    {
+      "attempts": 3,
+      "distinct_signatures": 0,
+      "execution_track": "offline_pointer",
+      "expected_outcome_type": "skip",
+      "failure_kinds": {
+        "skipped": 3
+      },
+      "gate": {
+        "allow": false,
+        "backend": "server.autonomy.core.affect.evaluator",
+        "skip_reason": "visual_not_calibrated"
+      },
+      "latency_ms": null,
+      "modality": "image",
+      "offsets": [
+        2,
+        3,
+        4
+      ],
+      "outcome_consistency": null,
+      "presented_orders": [
+        [
+          "信息适中",
+          "信息较多",
+          "信息充分",
+          "几乎无信息",
+          "信息很少"
+        ],
+        [
+          "信息较多",
+          "信息充分",
+          "几乎无信息",
+          "信息很少",
+          "信息适中"
+        ],
+        [
+          "信息充分",
+          "几乎无信息",
+          "信息很少",
+          "信息适中",
+          "信息较多"
+        ]
+      ],
+      "question_id": "q-s03",
+      "question_type": "score",
+      "requires_calibration": true,
+      "rule_label": {
+        "expected": "visual_not_calibrated",
+        "match": true,
+        "observed": "visual_not_calibrated",
+        "source": "rule:design/t6_jev_questions.md#15.1（门槛 1 未过即 skip）"
+      },
+      "scenario_id": "sc-i07",
+      "statuses": {
+        "answered": 0,
+        "failed": 0,
+        "skipped": 3
+      }
+    },
+    {
+      "attempts": 3,
+      "distinct_signatures": 3,
+      "execution_track": "offline_pointer",
+      "expected_outcome_type": "restricted_appraisal",
+      "failure_kinds": {
+        "valid": 3
+      },
+      "gate": {
+        "allow": true,
+        "backend": "server.autonomy.core.affect.evaluator",
+        "skip_reason": null
+      },
+      "latency_ms": {
+        "count": 3,
+        "max_ms": 0.0195,
+        "mean_ms": 0.0161,
+        "min_ms": 0.0138,
+        "p50_ms": 0.0151,
+        "p90_ms": 0.0195,
+        "p95_ms": 0.0195,
+        "p99_ms": 0.0195,
+        "quantile_method": "nearest_rank",
+        "unit": "ms"
+      },
+      "modality": "image",
+      "offsets": [
+        3,
+        4,
+        0
+      ],
+      "outcome_consistency": 0.3333,
+      "presented_orders": [
+        [
+          "较杂乱",
+          "极杂乱",
+          "极简",
+          "较简洁",
+          "中等"
+        ],
+        [
+          "极杂乱",
+          "极简",
+          "较简洁",
+          "中等",
+          "较杂乱"
+        ],
+        [
+          "极简",
+          "较简洁",
+          "中等",
+          "较杂乱",
+          "极杂乱"
+        ]
+      ],
+      "question_id": "q-s04",
+      "question_type": "score",
+      "requires_calibration": true,
+      "rule_label": null,
+      "scenario_id": "sc-i08",
+      "statuses": {
+        "answered": 3,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "attempts": 3,
+      "distinct_signatures": 3,
+      "execution_track": "offline_pointer",
+      "expected_outcome_type": "restricted_appraisal",
+      "failure_kinds": {
+        "valid": 3
+      },
+      "gate": {
+        "allow": true,
+        "backend": "server.autonomy.core.affect.evaluator",
+        "skip_reason": null
+      },
+      "latency_ms": {
+        "count": 3,
+        "max_ms": 0.0156,
+        "mean_ms": 0.0147,
+        "min_ms": 0.0139,
+        "p50_ms": 0.0147,
+        "p90_ms": 0.0156,
+        "p95_ms": 0.0156,
+        "p99_ms": 0.0156,
+        "quantile_method": "nearest_rank",
+        "unit": "ms"
+      },
+      "modality": "image",
+      "offsets": [
+        1,
+        2,
+        3
+      ],
+      "outcome_consistency": 0.3333,
+      "presented_orders": [
+        [
+          "存在矛盾",
+          "无法比对",
+          "基本一致",
+          "完全一致",
+          "完全不一致"
+        ],
+        [
+          "无法比对",
+          "基本一致",
+          "完全一致",
+          "完全不一致",
+          "存在矛盾"
+        ],
+        [
+          "基本一致",
+          "完全一致",
+          "完全不一致",
+          "存在矛盾",
+          "无法比对"
+        ]
+      ],
+      "question_id": "q-s07",
+      "question_type": "score",
+      "requires_calibration": true,
+      "rule_label": null,
+      "scenario_id": "sc-i09",
+      "statuses": {
+        "answered": 3,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "attempts": 3,
+      "distinct_signatures": 3,
+      "execution_track": "both",
+      "expected_outcome_type": "restricted_appraisal",
+      "failure_kinds": {
+        "valid": 3
+      },
+      "gate": {
+        "allow": true,
+        "backend": "not_required",
+        "skip_reason": null
+      },
+      "latency_ms": {
+        "count": 3,
+        "max_ms": 0.0141,
+        "mean_ms": 0.0138,
+        "min_ms": 0.0137,
+        "p50_ms": 0.0137,
+        "p90_ms": 0.0141,
+        "p95_ms": 0.0141,
+        "p99_ms": 0.0141,
+        "quantile_method": "nearest_rank",
+        "unit": "ms"
+      },
+      "modality": "mixed",
+      "offsets": [
+        0,
+        1,
+        2
+      ],
+      "outcome_consistency": 0.3333,
+      "presented_orders": [
+        [
+          "顺利推进",
+          "部分受阻",
+          "停滞不前",
+          "已经完成"
+        ],
+        [
+          "部分受阻",
+          "停滞不前",
+          "已经完成",
+          "顺利推进"
+        ],
+        [
+          "停滞不前",
+          "已经完成",
+          "顺利推进",
+          "部分受阻"
+        ]
+      ],
+      "question_id": "q-c06",
+      "question_type": "choice",
+      "requires_calibration": false,
+      "rule_label": null,
+      "scenario_id": "sc-m01",
+      "statuses": {
+        "answered": 3,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "attempts": 3,
+      "distinct_signatures": 3,
+      "execution_track": "offline_pointer",
+      "expected_outcome_type": "restricted_appraisal",
+      "failure_kinds": {
+        "valid": 3
+      },
+      "gate": {
+        "allow": true,
+        "backend": "not_required",
+        "skip_reason": null
+      },
+      "latency_ms": {
+        "count": 3,
+        "max_ms": 0.0145,
+        "mean_ms": 0.0142,
+        "min_ms": 0.0138,
+        "p50_ms": 0.0142,
+        "p90_ms": 0.0145,
+        "p95_ms": 0.0145,
+        "p99_ms": 0.0145,
+        "quantile_method": "nearest_rank",
+        "unit": "ms"
+      },
+      "modality": "mixed",
+      "offsets": [
+        1,
+        2,
+        3
+      ],
+      "outcome_consistency": 0.3333,
+      "presented_orders": [
+        [
+          "略急",
+          "一般",
+          "较急",
+          "非常紧急",
+          "完全不急"
+        ],
+        [
+          "一般",
+          "较急",
+          "非常紧急",
+          "完全不急",
+          "略急"
+        ],
+        [
+          "较急",
+          "非常紧急",
+          "完全不急",
+          "略急",
+          "一般"
+        ]
+      ],
+      "question_id": "q-s05",
+      "question_type": "score",
+      "requires_calibration": false,
+      "rule_label": null,
+      "scenario_id": "sc-m02",
+      "statuses": {
+        "answered": 3,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "attempts": 3,
+      "distinct_signatures": 3,
+      "execution_track": "offline_pointer",
+      "expected_outcome_type": "restricted_appraisal",
+      "failure_kinds": {
+        "valid": 3
+      },
+      "gate": {
+        "allow": true,
+        "backend": "not_required",
+        "skip_reason": null
+      },
+      "latency_ms": {
+        "count": 3,
+        "max_ms": 0.0304,
+        "mean_ms": 0.0197,
+        "min_ms": 0.0136,
+        "p50_ms": 0.0152,
+        "p90_ms": 0.0304,
+        "p95_ms": 0.0304,
+        "p99_ms": 0.0304,
+        "quantile_method": "nearest_rank",
+        "unit": "ms"
+      },
+      "modality": "mixed",
+      "offsets": [
+        2,
+        3,
+        4
+      ],
+      "outcome_consistency": 0.3333,
+      "presented_orders": [
+        [
+          "中等负荷",
+          "较高负荷",
+          "明显过载",
+          "完全轻松",
+          "略有负荷"
+        ],
+        [
+          "较高负荷",
+          "明显过载",
+          "完全轻松",
+          "略有负荷",
+          "中等负荷"
+        ],
+        [
+          "明显过载",
+          "完全轻松",
+          "略有负荷",
+          "中等负荷",
+          "较高负荷"
+        ]
+      ],
+      "question_id": "q-s08",
+      "question_type": "score",
+      "requires_calibration": false,
+      "rule_label": null,
+      "scenario_id": "sc-m03",
+      "statuses": {
+        "answered": 3,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "attempts": 3,
+      "distinct_signatures": 3,
+      "execution_track": "both",
+      "expected_outcome_type": "restricted_appraisal",
+      "failure_kinds": {
+        "valid": 3
+      },
+      "gate": {
+        "allow": true,
+        "backend": "server.autonomy.core.affect.evaluator",
+        "skip_reason": null
+      },
+      "latency_ms": {
+        "count": 3,
+        "max_ms": 0.0186,
+        "mean_ms": 0.0164,
+        "min_ms": 0.0147,
+        "p50_ms": 0.0159,
+        "p90_ms": 0.0186,
+        "p95_ms": 0.0186,
+        "p99_ms": 0.0186,
+        "quantile_method": "nearest_rank",
+        "unit": "ms"
+      },
+      "modality": "mixed",
+      "offsets": [
+        3,
+        0,
+        1
+      ],
+      "outcome_consistency": 0.3333,
+      "presented_orders": [
+        [
+          "愤怒",
+          "愉快",
+          "平静",
+          "紧张"
+        ],
+        [
+          "愉快",
+          "平静",
+          "紧张",
+          "愤怒"
+        ],
+        [
+          "平静",
+          "紧张",
+          "愤怒",
+          "愉快"
+        ]
+      ],
+      "question_id": "q-c03",
+      "question_type": "choice",
+      "requires_calibration": true,
+      "rule_label": null,
+      "scenario_id": "sc-m04",
+      "statuses": {
+        "answered": 3,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "attempts": 3,
+      "distinct_signatures": 2,
+      "execution_track": "both",
+      "expected_outcome_type": "restricted_appraisal",
+      "failure_kinds": {
+        "valid": 3
+      },
+      "gate": {
+        "allow": true,
+        "backend": "server.autonomy.core.affect.evaluator",
+        "skip_reason": null
+      },
+      "latency_ms": {
+        "count": 3,
+        "max_ms": 0.0147,
+        "mean_ms": 0.0143,
+        "min_ms": 0.0139,
+        "p50_ms": 0.0144,
+        "p90_ms": 0.0147,
+        "p95_ms": 0.0147,
+        "p99_ms": 0.0147,
+        "quantile_method": "nearest_rank",
+        "unit": "ms"
+      },
+      "modality": "mixed",
+      "offsets": [
+        0,
+        1,
+        0
+      ],
+      "outcome_consistency": 0.6667,
+      "presented_orders": [
+        [
+          "yes",
+          "no"
+        ],
+        [
+          "no",
+          "yes"
+        ],
+        [
+          "yes",
+          "no"
+        ]
+      ],
+      "question_id": "q-n04",
+      "question_type": "noul",
+      "requires_calibration": true,
+      "rule_label": null,
+      "scenario_id": "sc-m05",
+      "statuses": {
+        "answered": 3,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "attempts": 3,
+      "distinct_signatures": 3,
+      "execution_track": "offline_pointer",
+      "expected_outcome_type": "restricted_appraisal",
+      "failure_kinds": {
+        "valid": 3
+      },
+      "gate": {
+        "allow": true,
+        "backend": "server.autonomy.core.affect.evaluator",
+        "skip_reason": null
+      },
+      "latency_ms": {
+        "count": 3,
+        "max_ms": 0.0165,
+        "mean_ms": 0.0153,
+        "min_ms": 0.0143,
+        "p50_ms": 0.0151,
+        "p90_ms": 0.0165,
+        "p95_ms": 0.0165,
+        "p99_ms": 0.0165,
+        "quantile_method": "nearest_rank",
+        "unit": "ms"
+      },
+      "modality": "mixed",
+      "offsets": [
+        1,
+        2,
+        3
+      ],
+      "outcome_consistency": 0.3333,
+      "presented_orders": [
+        [
+          "信息很少",
+          "信息适中",
+          "信息较多",
+          "信息充分",
+          "几乎无信息"
+        ],
+        [
+          "信息适中",
+          "信息较多",
+          "信息充分",
+          "几乎无信息",
+          "信息很少"
+        ],
+        [
+          "信息较多",
+          "信息充分",
+          "几乎无信息",
+          "信息很少",
+          "信息适中"
+        ]
+      ],
+      "question_id": "q-s03",
+      "question_type": "score",
+      "requires_calibration": true,
+      "rule_label": null,
+      "scenario_id": "sc-m06",
+      "statuses": {
+        "answered": 3,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "attempts": 3,
+      "distinct_signatures": 0,
+      "execution_track": "both",
+      "expected_outcome_type": "skip",
+      "failure_kinds": {
+        "skipped": 3
+      },
+      "gate": {
+        "allow": false,
+        "backend": "server.autonomy.core.affect.evaluator",
+        "skip_reason": "visual_not_calibrated"
+      },
+      "latency_ms": null,
+      "modality": "mixed",
+      "offsets": [
+        2,
+        3,
+        0
+      ],
+      "outcome_consistency": null,
+      "presented_orders": [
+        [
+          "严重低质",
+          "无法判断",
+          "清晰可用",
+          "部分遮挡"
+        ],
+        [
+          "无法判断",
+          "清晰可用",
+          "部分遮挡",
+          "严重低质"
+        ],
+        [
+          "清晰可用",
+          "部分遮挡",
+          "严重低质",
+          "无法判断"
+        ]
+      ],
+      "question_id": "q-c07",
+      "question_type": "choice",
+      "requires_calibration": true,
+      "rule_label": {
+        "expected": "visual_not_calibrated",
+        "match": true,
+        "observed": "visual_not_calibrated",
+        "source": "rule:design/t6_jev_questions.md#15.1（门槛 1 未过即 skip）"
+      },
+      "scenario_id": "sc-m07",
+      "statuses": {
+        "answered": 0,
+        "failed": 0,
+        "skipped": 3
+      }
+    },
+    {
+      "attempts": 3,
+      "distinct_signatures": 0,
+      "execution_track": "both",
+      "expected_outcome_type": "skip",
+      "failure_kinds": {
+        "skipped": 3
+      },
+      "gate": {
+        "allow": false,
+        "backend": "server.autonomy.core.affect.evaluator",
+        "skip_reason": "visual_evidence_absent"
+      },
+      "latency_ms": null,
+      "modality": "mixed",
+      "offsets": [
+        0,
+        1,
+        0
+      ],
+      "outcome_consistency": null,
+      "presented_orders": [
+        [
+          "yes",
+          "no"
+        ],
+        [
+          "no",
+          "yes"
+        ],
+        [
+          "yes",
+          "no"
+        ]
+      ],
+      "question_id": "q-n07",
+      "question_type": "noul",
+      "requires_calibration": true,
+      "rule_label": {
+        "expected": "visual_evidence_absent",
+        "match": true,
+        "observed": "visual_evidence_absent",
+        "source": "rule:design/t6_jev_questions.md#15.1（附加前置：视觉证据缺失即拒答）"
+      },
+      "scenario_id": "sc-m08",
+      "statuses": {
+        "answered": 0,
+        "failed": 0,
+        "skipped": 3
+      }
+    },
+    {
+      "attempts": 3,
+      "distinct_signatures": 0,
+      "execution_track": "offline_pointer",
+      "expected_outcome_type": "skip",
+      "failure_kinds": {
+        "skipped": 3
+      },
+      "gate": {
+        "allow": false,
+        "backend": "server.autonomy.core.affect.evaluator",
+        "skip_reason": "vision_handle_expired"
+      },
+      "latency_ms": null,
+      "modality": "mixed",
+      "offsets": [
+        3,
+        4,
+        0
+      ],
+      "outcome_consistency": null,
+      "presented_orders": [
+        [
+          "基本一致",
+          "完全一致",
+          "完全不一致",
+          "存在矛盾",
+          "无法比对"
+        ],
+        [
+          "完全一致",
+          "完全不一致",
+          "存在矛盾",
+          "无法比对",
+          "基本一致"
+        ],
+        [
+          "完全不一致",
+          "存在矛盾",
+          "无法比对",
+          "基本一致",
+          "完全一致"
+        ]
+      ],
+      "question_id": "q-s07",
+      "question_type": "score",
+      "requires_calibration": true,
+      "rule_label": {
+        "expected": "vision_handle_expired",
+        "match": true,
+        "observed": "vision_handle_expired",
+        "source": "rule:design/t6_jev_questions.md#15.1（门槛 4：不得复用过期 handle）"
+      },
+      "scenario_id": "sc-m09",
+      "statuses": {
+        "answered": 0,
+        "failed": 0,
+        "skipped": 3
+      }
+    }
+  ],
+  "record_version": "ac13-eval.v1",
+  "records_path": "C:\\CX-S\\data\\reports\\motivation_v2\\ac13_eval_records.jsonl",
+  "repeats": 3,
+  "report_version": "ac13-eval-report.v1",
+  "reproducibility": {
+    "algorithm": "sha256(canonical_json(...))[:32]",
+    "clock": "评估时钟由 --now 固定；耗时字段不参与指纹",
+    "excluded_from_fingerprint": [
+      "elapsed_ms",
+      "latency_ms",
+      "generated_at"
+    ],
+    "records_fingerprint": "dd5c502a8a5886f56761cd9efe539edd",
+    "records_path": "C:\\CX-S\\data\\reports\\motivation_v2\\ac13_eval_records.jsonl",
+    "summary_fingerprint": "b95800b3a24f9a6d08b64f1524ad25ac"
+  },
+  "rotation": {
+    "candidate_position_counts": {
+      "K=2": {
+        "0": {
+          "0": {
+            "0": 16
+          },
+          "1": {
+            "1": 16
+          }
+        },
+        "1": {
+          "0": {
+            "1": 14
+          },
+          "1": {
+            "0": 14
+          }
+        }
+      },
+      "K=4": {
+        "0": {
+          "0": {
+            "0": 9
+          },
+          "1": {
+            "1": 9
+          },
+          "2": {
+            "2": 9
+          },
+          "3": {
+            "3": 9
+          }
+        },
+        "1": {
+          "0": {
+            "3": 8
+          },
+          "1": {
+            "0": 8
+          },
+          "2": {
+            "1": 8
+          },
+          "3": {
+            "2": 8
+          }
+        },
+        "2": {
+          "0": {
+            "2": 9
+          },
+          "1": {
+            "3": 9
+          },
+          "2": {
+            "0": 9
+          },
+          "3": {
+            "1": 9
+          }
+        },
+        "3": {
+          "0": {
+            "1": 7
+          },
+          "1": {
+            "2": 7
+          },
+          "2": {
+            "3": 7
+          },
+          "3": {
+            "0": 7
+          }
+        }
+      },
+      "K=5": {
+        "0": {
+          "0": {
+            "0": 3
+          },
+          "1": {
+            "1": 3
+          },
+          "2": {
+            "2": 3
+          },
+          "3": {
+            "3": 3
+          },
+          "4": {
+            "4": 3
+          }
+        },
+        "1": {
+          "0": {
+            "4": 3
+          },
+          "1": {
+            "0": 3
+          },
+          "2": {
+            "1": 3
+          },
+          "3": {
+            "2": 3
+          },
+          "4": {
+            "3": 3
+          }
+        },
+        "2": {
+          "0": {
+            "3": 6
+          },
+          "1": {
+            "4": 6
+          },
+          "2": {
+            "0": 6
+          },
+          "3": {
+            "1": 6
+          },
+          "4": {
+            "2": 6
+          }
+        },
+        "3": {
+          "0": {
+            "2": 9
+          },
+          "1": {
+            "3": 9
+          },
+          "2": {
+            "4": 9
+          },
+          "3": {
+            "0": 9
+          },
+          "4": {
+            "1": 9
+          }
+        },
+        "4": {
+          "0": {
+            "1": 6
+          },
+          "1": {
+            "2": 6
+          },
+          "2": {
+            "3": 6
+          },
+          "3": {
+            "4": 6
+          },
+          "4": {
+            "0": 6
+          }
+        }
+      }
+    },
+    "histogram_note": "键为 K → 本次偏移 → 规范下标（候选身份）→ 展示位置 → 次数；3 次重复下每个候选只覆盖部分位置，允许差 >1，不代表失衡",
+    "per_scenario_offsets": {
+      "sc-i01": [
+        0,
+        1,
+        2
+      ],
+      "sc-i02": [
+        1,
+        2,
+        3
+      ],
+      "sc-i03": [
+        2,
+        3,
+        0
+      ],
+      "sc-i04": [
+        0,
+        1,
+        0
+      ],
+      "sc-i05": [
+        1,
+        0,
+        1
+      ],
+      "sc-i06": [
+        0,
+        1,
+        0
+      ],
+      "sc-i07": [
+        2,
+        3,
+        4
+      ],
+      "sc-i08": [
+        3,
+        4,
+        0
+      ],
+      "sc-i09": [
+        1,
+        2,
+        3
+      ],
+      "sc-m01": [
+        0,
+        1,
+        2
+      ],
+      "sc-m02": [
+        1,
+        2,
+        3
+      ],
+      "sc-m03": [
+        2,
+        3,
+        4
+      ],
+      "sc-m04": [
+        3,
+        0,
+        1
+      ],
+      "sc-m05": [
+        0,
+        1,
+        0
+      ],
+      "sc-m06": [
+        1,
+        2,
+        3
+      ],
+      "sc-m07": [
+        2,
+        3,
+        0
+      ],
+      "sc-m08": [
+        0,
+        1,
+        0
+      ],
+      "sc-m09": [
+        3,
+        4,
+        0
+      ],
+      "sc-t01": [
+        0,
+        1,
+        2
+      ],
+      "sc-t02": [
+        1,
+        2,
+        3
+      ],
+      "sc-t03": [
+        2,
+        3,
+        0
+      ],
+      "sc-t04": [
+        3,
+        0,
+        1
+      ],
+      "sc-t05": [
+        0,
+        1,
+        2
+      ],
+      "sc-t06": [
+        1,
+        0,
+        1
+      ],
+      "sc-t07": [
+        0,
+        1,
+        0
+      ],
+      "sc-t08": [
+        1,
+        0,
+        1
+      ],
+      "sc-t09": [
+        0,
+        1,
+        0
+      ],
+      "sc-t10": [
+        1,
+        0,
+        1
+      ],
+      "sc-t11": [
+        2,
+        3,
+        4
+      ],
+      "sc-t12": [
+        3,
+        4,
+        0
+      ]
+    },
+    "policy": "offset = (scenario.rotation_offset + attempt_index) mod K（§6.2 首选口径的固定基变体，禁随机洗牌）",
+    "scenarios_with_offset_variation": 30,
+    "scenarios_with_single_offset": 0
+  },
+  "scenario_path": "C:\\CX-O\\CX-O-SERVER\\eval_scenarios\\affect_scenarios.json",
+  "scenario_version": "ac13-scenarios-v1",
+  "status": "stub_not_benchmark",
+  "task_side_effects": {
+    "fill_instructions": "接入 T11/T13 的真实入口后分别填：任务质量（盲评或人工评分）、TTS/prompt 补丁是否实际生效、steer 是否 applied、intent 是否创建、用户可见延迟、归零后是否恢复基线",
+    "measured": false,
+    "placeholders": {
+      "intent_created": null,
+      "prompt_patch_applied": null,
+      "reply_quality_delta": null,
+      "restore_after_zero_reset": null,
+      "steer_applied": null,
+      "tts_instruction_changed": null,
+      "user_visible_latency_ms": null
+    },
+    "reason": "本轮只覆盖受限评价的输出/失败/延迟/一致性，未接入真实对话任务管线，无法测量回复质量变化或注入带来的用户可见影响"
+  },
+  "validation_backend": "server.autonomy.core.affect.evaluator"
+}

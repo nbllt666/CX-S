@@ -1,0 +1,476 @@
+{
+  "generator": "cuda/steer_scalar_cuda_test.cu",
+  "contract": "cx_steer::compose_step(p_dev, p_bar, inv_sigma, alpha_abs, g, clamp_lo, clamp_hi) -> p_pre/p_tgt/dp_eff/hit_lo/hit_hi",
+  "note": "inputs / *_bits 均为 IEEE-754 binary32 位模式十六进制串（可无损表达 ±INF）；host 输出由同一份 scalar_step.hpp 的 host 编译产物产出，Python 侧按 cx_steer.scalar.compose_step 复算对拍。",
+  "n_cases": 26,
+  "cases": [
+    {
+      "case": 0,
+      "tag": "g=1 且 p_dev=p_bar（add 侧唯一贡献），双侧 ±INF",
+      "inputs": {
+        "p_dev": "0x3e99999a",
+        "p_bar": "0x3e99999a",
+        "inv_sigma": "0x40000000",
+        "alpha_abs": "0x3d4ccccd",
+        "g": "0x3f800000",
+        "clamp_lo": "0xff800000",
+        "clamp_hi": "0x7f800000"
+      },
+      "p_pre_bits": "0x3eb33334",
+      "p_tgt_bits": "0x3eb33334",
+      "dp_eff_bits": "0x3d4cccd0",
+      "hit_lo": 0,
+      "hit_hi": 0
+    },
+    {
+      "case": 1,
+      "tag": "g>1 放大档 neg_finite：clamp_lo 有限 / clamp_hi=+INF",
+      "inputs": {
+        "p_dev": "0x3ed70a3d",
+        "p_bar": "0x3e99999a",
+        "inv_sigma": "0x40000000",
+        "alpha_abs": "0x3d4ccccd",
+        "g": "0x3fe66666",
+        "clamp_lo": "0xbf99999a",
+        "clamp_hi": "0x7f800000"
+      },
+      "p_pre_bits": "0x3ee45a1c",
+      "p_tgt_bits": "0x3ee45a1c",
+      "dp_eff_bits": "0x3e158104",
+      "hit_lo": 0,
+      "hit_hi": 0
+    },
+    {
+      "case": 2,
+      "tag": "g<1 阻尼档 pos_finite：clamp_lo=−INF / clamp_hi 有限",
+      "inputs": {
+        "p_dev": "0x3e800000",
+        "p_bar": "0x3e99999a",
+        "inv_sigma": "0x40000000",
+        "alpha_abs": "0x3d4ccccd",
+        "g": "0x3f000000",
+        "clamp_lo": "0xff800000",
+        "clamp_hi": "0x3fe66666"
+      },
+      "p_pre_bits": "0x3ec00000",
+      "p_tgt_bits": "0x3ec00000",
+      "dp_eff_bits": "0x3d999998",
+      "hit_lo": 0,
+      "hit_hi": 0
+    },
+    {
+      "case": 3,
+      "tag": "both 双侧有限窄区间（0.29, 0.31）",
+      "inputs": {
+        "p_dev": "0x3e99999a",
+        "p_bar": "0x3e99999a",
+        "inv_sigma": "0x40000000",
+        "alpha_abs": "0x3d4ccccd",
+        "g": "0x3f800000",
+        "clamp_lo": "0x3e947ae1",
+        "clamp_hi": "0x3e9eb852"
+      },
+      "p_pre_bits": "0x3eb33334",
+      "p_tgt_bits": "0x3e9eb852",
+      "dp_eff_bits": "0x3c23d700",
+      "hit_lo": 0,
+      "hit_hi": 1
+    },
+    {
+      "case": 4,
+      "tag": "负 p_bar + 负 alpha_abs",
+      "inputs": {
+        "p_dev": "0x411deb85",
+        "p_bar": "0xbfa00000",
+        "inv_sigma": "0x3f400000",
+        "alpha_abs": "0xbc54fdf4",
+        "g": "0x40200000",
+        "clamp_lo": "0xc0000000",
+        "clamp_hi": "0x40000000"
+      },
+      "p_pre_bits": "0x40979581",
+      "p_tgt_bits": "0x40000000",
+      "dp_eff_bits": "0x40500000",
+      "hit_lo": 0,
+      "hit_hi": 1
+    },
+    {
+      "case": 5,
+      "tag": "p_dev 越上安全界（被 Step 4 拽回 p̄+3σ）",
+      "inputs": {
+        "p_dev": "0x40a00000",
+        "p_bar": "0x3e99999a",
+        "inv_sigma": "0x40000000",
+        "alpha_abs": "0x3d4ccccd",
+        "g": "0x3fc00000",
+        "clamp_lo": "0xff800000",
+        "clamp_hi": "0x3fe66666"
+      },
+      "p_pre_bits": "0x3f8ccccd",
+      "p_tgt_bits": "0x3f8ccccd",
+      "dp_eff_bits": "0x3f4ccccd",
+      "hit_lo": 0,
+      "hit_hi": 0
+    },
+    {
+      "case": 6,
+      "tag": "p_dev 越下安全界（被 Step 4 拽回 p̄−3σ）",
+      "inputs": {
+        "p_dev": "0xc0a00000",
+        "p_bar": "0x3e99999a",
+        "inv_sigma": "0x40000000",
+        "alpha_abs": "0x3d4ccccd",
+        "g": "0x3f333333",
+        "clamp_lo": "0xbf99999a",
+        "clamp_hi": "0x7f800000"
+      },
+      "p_pre_bits": "0x3f4ccccd",
+      "p_tgt_bits": "0x3f4ccccd",
+      "dp_eff_bits": "0x3f000000",
+      "hit_lo": 0,
+      "hit_hi": 0
+    },
+    {
+      "case": 7,
+      "tag": "alpha_abs 大正值（Δp 主导）",
+      "inputs": {
+        "p_dev": "0x3e99999a",
+        "p_bar": "0x3e99999a",
+        "inv_sigma": "0x40000000",
+        "alpha_abs": "0x449a5000",
+        "g": "0x3f800000",
+        "clamp_lo": "0xff800000",
+        "clamp_hi": "0x7f800000"
+      },
+      "p_pre_bits": "0x449a599a",
+      "p_tgt_bits": "0x449a599a",
+      "dp_eff_bits": "0x449a5000",
+      "hit_lo": 0,
+      "hit_hi": 0
+    },
+    {
+      "case": 8,
+      "tag": "alpha_abs 大负值（Δp 主导、方向相反）",
+      "inputs": {
+        "p_dev": "0x3e99999a",
+        "p_bar": "0x3e99999a",
+        "inv_sigma": "0x40000000",
+        "alpha_abs": "0xc476d000",
+        "g": "0x40400000",
+        "clamp_lo": "0xff800000",
+        "clamp_hi": "0x7f800000"
+      },
+      "p_pre_bits": "0xc476bccd",
+      "p_tgt_bits": "0xc476bccd",
+      "dp_eff_bits": "0xc476d000",
+      "hit_lo": 0,
+      "hit_hi": 0
+    },
+    {
+      "case": 9,
+      "tag": "极小 inv_sigma：安全界极宽，p_dev 在界内",
+      "inputs": {
+        "p_dev": "0x3e99999a",
+        "p_bar": "0x3e99999a",
+        "inv_sigma": "0x38d1b717",
+        "alpha_abs": "0x3d4ccccd",
+        "g": "0x3f99999a",
+        "clamp_lo": "0xff800000",
+        "clamp_hi": "0x7f800000"
+      },
+      "p_pre_bits": "0x3eb33334",
+      "p_tgt_bits": "0x3eb33334",
+      "dp_eff_bits": "0x3d4cccd0",
+      "hit_lo": 0,
+      "hit_hi": 0
+    },
+    {
+      "case": 10,
+      "tag": "极小 inv_sigma + p_dev 远越上安全界",
+      "inputs": {
+        "p_dev": "0x49742400",
+        "p_bar": "0x3e99999a",
+        "inv_sigma": "0x38d1b717",
+        "alpha_abs": "0x3d4ccccd",
+        "g": "0x3f99999a",
+        "clamp_lo": "0xff800000",
+        "clamp_hi": "0x7f800000"
+      },
+      "p_pre_bits": "0x45bb82cf",
+      "p_tgt_bits": "0x45bb82cf",
+      "dp_eff_bits": "0x45bb8069",
+      "hit_lo": 0,
+      "hit_hi": 0
+    },
+    {
+      "case": 11,
+      "tag": "极小 inv_sigma + p_dev 远越下安全界",
+      "inputs": {
+        "p_dev": "0xc9742400",
+        "p_bar": "0x3e99999a",
+        "inv_sigma": "0x38d1b717",
+        "alpha_abs": "0x3d4ccccd",
+        "g": "0x3f99999a",
+        "clamp_lo": "0xff800000",
+        "clamp_hi": "0x7f800000"
+      },
+      "p_pre_bits": "0xc5bb7d37",
+      "p_tgt_bits": "0xc5bb7d37",
+      "dp_eff_bits": "0xc5bb7f9d",
+      "hit_lo": 0,
+      "hit_hi": 0
+    },
+    {
+      "case": 12,
+      "tag": "全零输入（κ→0 整体恒等基线）",
+      "inputs": {
+        "p_dev": "0x00000000",
+        "p_bar": "0x00000000",
+        "inv_sigma": "0x3f800000",
+        "alpha_abs": "0x00000000",
+        "g": "0x3f800000",
+        "clamp_lo": "0xff800000",
+        "clamp_hi": "0x7f800000"
+      },
+      "p_pre_bits": "0x00000000",
+      "p_tgt_bits": "0x00000000",
+      "dp_eff_bits": "0x00000000",
+      "hit_lo": 0,
+      "hit_hi": 0
+    },
+    {
+      "case": 13,
+      "tag": "clamp_lo=clamp_hi=p_bar（both 退化单点）",
+      "inputs": {
+        "p_dev": "0x3e99999a",
+        "p_bar": "0x3e99999a",
+        "inv_sigma": "0x40000000",
+        "alpha_abs": "0x00000000",
+        "g": "0x3f800000",
+        "clamp_lo": "0x3e99999a",
+        "clamp_hi": "0x3e99999a"
+      },
+      "p_pre_bits": "0x3e99999a",
+      "p_tgt_bits": "0x3e99999a",
+      "dp_eff_bits": "0x00000000",
+      "hit_lo": 0,
+      "hit_hi": 0
+    },
+    {
+      "case": 14,
+      "tag": "极大量级 1e30（同号相消）",
+      "inputs": {
+        "p_dev": "0x7149f2ca",
+        "p_bar": "0xf149f2ca",
+        "inv_sigma": "0x40400000",
+        "alpha_abs": "0x7149f2ca",
+        "g": "0x40a00000",
+        "clamp_lo": "0xff800000",
+        "clamp_hi": "0x7f800000"
+      },
+      "p_pre_bits": "0x00000000",
+      "p_tgt_bits": "0x00000000",
+      "dp_eff_bits": "0x7149f2ca",
+      "hit_lo": 0,
+      "hit_hi": 0
+    },
+    {
+      "case": 15,
+      "tag": "极大量级 1e30（反向相消）",
+      "inputs": {
+        "p_dev": "0xf149f2ca",
+        "p_bar": "0x7149f2ca",
+        "inv_sigma": "0x40400000",
+        "alpha_abs": "0xf149f2ca",
+        "g": "0x3e800000",
+        "clamp_lo": "0xff800000",
+        "clamp_hi": "0x7f800000"
+      },
+      "p_pre_bits": "0x00000000",
+      "p_tgt_bits": "0x00000000",
+      "dp_eff_bits": "0xf149f2ca",
+      "hit_lo": 0,
+      "hit_hi": 0
+    },
+    {
+      "case": 16,
+      "tag": "p_dev=+INF（安全界上沿钳住，不产生 NaN）",
+      "inputs": {
+        "p_dev": "0x7f800000",
+        "p_bar": "0x3e99999a",
+        "inv_sigma": "0x40000000",
+        "alpha_abs": "0x3d4ccccd",
+        "g": "0x3f800000",
+        "clamp_lo": "0xff800000",
+        "clamp_hi": "0x7f800000"
+      },
+      "p_pre_bits": "0x3eb33334",
+      "p_tgt_bits": "0x3eb33334",
+      "dp_eff_bits": "0x3d4cccd0",
+      "hit_lo": 0,
+      "hit_hi": 0
+    },
+    {
+      "case": 17,
+      "tag": "p_dev=−INF（安全界下沿钳住，不产生 NaN）",
+      "inputs": {
+        "p_dev": "0xff800000",
+        "p_bar": "0x3e99999a",
+        "inv_sigma": "0x40000000",
+        "alpha_abs": "0x3d4ccccd",
+        "g": "0x3f800000",
+        "clamp_lo": "0xff800000",
+        "clamp_hi": "0x7f800000"
+      },
+      "p_pre_bits": "0x3eb33334",
+      "p_tgt_bits": "0x3eb33334",
+      "dp_eff_bits": "0x3d4cccd0",
+      "hit_lo": 0,
+      "hit_hi": 0
+    },
+    {
+      "case": 18,
+      "tag": "clamp_hi 低于 p_pre → hit_hi（上侧饱和）",
+      "inputs": {
+        "p_dev": "0x3e99999a",
+        "p_bar": "0x3e99999a",
+        "inv_sigma": "0x40000000",
+        "alpha_abs": "0x3d4ccccd",
+        "g": "0x3f800000",
+        "clamp_lo": "0xff800000",
+        "clamp_hi": "0x3dcccccd"
+      },
+      "p_pre_bits": "0x3eb33334",
+      "p_tgt_bits": "0x3dcccccd",
+      "dp_eff_bits": "0xbe4cccce",
+      "hit_lo": 0,
+      "hit_hi": 1
+    },
+    {
+      "case": 19,
+      "tag": "clamp_lo 高于 p_pre → hit_lo（下侧饱和）",
+      "inputs": {
+        "p_dev": "0x3e99999a",
+        "p_bar": "0x3e99999a",
+        "inv_sigma": "0x40000000",
+        "alpha_abs": "0x3d4ccccd",
+        "g": "0x3f800000",
+        "clamp_lo": "0x3f666666",
+        "clamp_hi": "0x7f800000"
+      },
+      "p_pre_bits": "0x3eb33334",
+      "p_tgt_bits": "0x3f666666",
+      "dp_eff_bits": "0x3f199999",
+      "hit_lo": 1,
+      "hit_hi": 0
+    },
+    {
+      "case": 20,
+      "tag": "inv_sigma=0.5（中等 σ）",
+      "inputs": {
+        "p_dev": "0x40000000",
+        "p_bar": "0x3f000000",
+        "inv_sigma": "0x3f000000",
+        "alpha_abs": "0x3dcccccd",
+        "g": "0x3ff33333",
+        "clamp_lo": "0xff800000",
+        "clamp_hi": "0x7f800000"
+      },
+      "p_pre_bits": "0x3ff99999",
+      "p_tgt_bits": "0x3ff99999",
+      "dp_eff_bits": "0x3fb99999",
+      "hit_lo": 0,
+      "hit_hi": 0
+    },
+    {
+      "case": 21,
+      "tag": "大 inv_sigma=100（小 σ，安全界收窄）",
+      "inputs": {
+        "p_dev": "0x3dcccccd",
+        "p_bar": "0x3dcccccd",
+        "inv_sigma": "0x42c80000",
+        "alpha_abs": "0x3a83126f",
+        "g": "0x3f866666",
+        "clamp_lo": "0xff800000",
+        "clamp_hi": "0x7f800000"
+      },
+      "p_pre_bits": "0x3dced917",
+      "p_tgt_bits": "0x3dced917",
+      "dp_eff_bits": "0x3a831280",
+      "hit_lo": 0,
+      "hit_hi": 0
+    },
+    {
+      "case": 22,
+      "tag": "极窄 both 区间（相邻 float）",
+      "inputs": {
+        "p_dev": "0x3e99999a",
+        "p_bar": "0x3e99999a",
+        "inv_sigma": "0x40000000",
+        "alpha_abs": "0x3d4ccccd",
+        "g": "0x3f800000",
+        "clamp_lo": "0x3e99999a",
+        "clamp_hi": "0x3e99999d"
+      },
+      "p_pre_bits": "0x3eb33334",
+      "p_tgt_bits": "0x3e99999d",
+      "dp_eff_bits": "0x33c00000",
+      "hit_lo": 0,
+      "hit_hi": 1
+    },
+    {
+      "case": 23,
+      "tag": "负零 p_dev（±0 位模式独立）",
+      "inputs": {
+        "p_dev": "0x80000000",
+        "p_bar": "0x00000000",
+        "inv_sigma": "0x40000000",
+        "alpha_abs": "0x00000000",
+        "g": "0x3f800000",
+        "clamp_lo": "0xff800000",
+        "clamp_hi": "0x7f800000"
+      },
+      "p_pre_bits": "0x00000000",
+      "p_tgt_bits": "0x00000000",
+      "dp_eff_bits": "0x00000000",
+      "hit_lo": 0,
+      "hit_hi": 0
+    },
+    {
+      "case": 24,
+      "tag": "g=0（g<1 极值档，阻尼拉满）",
+      "inputs": {
+        "p_dev": "0x3e99999a",
+        "p_bar": "0x3e99999a",
+        "inv_sigma": "0x40000000",
+        "alpha_abs": "0x3d4ccccd",
+        "g": "0x00000000",
+        "clamp_lo": "0xff800000",
+        "clamp_hi": "0x7f800000"
+      },
+      "p_pre_bits": "0x3eb33334",
+      "p_tgt_bits": "0x3eb33334",
+      "dp_eff_bits": "0x3d4cccd0",
+      "hit_lo": 0,
+      "hit_hi": 0
+    },
+    {
+      "case": 25,
+      "tag": "微小量级 1e-30（次正规附近）",
+      "inputs": {
+        "p_dev": "0x0da24260",
+        "p_bar": "0x0da24260",
+        "inv_sigma": "0x358637bd",
+        "alpha_abs": "0x0da24260",
+        "g": "0x3f800000",
+        "clamp_lo": "0xff800000",
+        "clamp_hi": "0x7f800000"
+      },
+      "p_pre_bits": "0x0e224260",
+      "p_tgt_bits": "0x0e224260",
+      "dp_eff_bits": "0x0da24260",
+      "hit_lo": 0,
+      "hit_hi": 0
+    }
+  ]
+}

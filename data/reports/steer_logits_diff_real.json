@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "model": "qwen3.6:35a3b",
+  "engine": "build/engine/strata-q36 (STEER v1 patched)",
+  "calib_dir": "data/generated/calib_qwen36",
+  "steer_line": "data/generated/calib_qwen36/steer_line_layer31_valence_pos.txt",
+  "prompt_tokens": 14,
+  "decode_tokens": 8,
+  "vocab": 248320,
+  "notes": "同一 prompt、同一引擎、temperature=0 贪心；pos0 是 prompt 相位（不注入），pos1+ 是 decode 相位（注入）",
+  "top1_flips": 0,
+  "rows": [
+    {
+      "pos": 0,
+      "phase": "prompt",
+      "kl_steer_vs_identity": 0.0,
+      "kl_reverse": 0.0,
+      "js": -2.5663148866005248e-17,
+      "max_abs_dlogit": 0.0,
+      "top1_identity": 8160,
+      "top1_steer": 8160,
+      "bitwise_identical": true
+    },
+    {
+      "pos": 1,
+      "phase": "decode",
+      "kl_steer_vs_identity": 1.2889642365259663e-07,
+      "kl_reverse": 1.2025341610271933e-07,
+      "js": 3.107906831981147e-08,
+      "max_abs_dlogit": 0.4707326889038086,
+      "top1_identity": 579,
+      "top1_steer": 579,
+      "bitwise_identical": false
+    },
+    {
+      "pos": 2,
+      "phase": "decode",
+      "kl_steer_vs_identity": 2.3650659349696536e-06,
+      "kl_reverse": 2.5853812631854076e-06,
+      "js": 6.169238228087701e-07,
+      "max_abs_dlogit": 0.45387232303619385,
+      "top1_identity": 264,
+      "top1_steer": 264,
+      "bitwise_identical": false
+    },
+    {
+      "pos": 3,
+      "phase": "decode",
+      "kl_steer_vs_identity": 6.240811187813495e-09,
+      "kl_reverse": 6.430282416991174e-09,
+      "js": 1.5829127751477517e-09,
+      "max_abs_dlogit": 0.5411186218261719,
+      "top1_identity": 7047,
+      "top1_steer": 7047,
+      "bitwise_identical": false
+    },
+    {
+      "pos": 4,
+      "phase": "decode",
+      "kl_steer_vs_identity": 5.80977288211081e-08,
+      "kl_reverse": 6.060295108239357e-08,
+      "js": 1.4813639004744771e-08,
+      "max_abs_dlogit": 0.7217229604721069,
+      "top1_identity": 1817,
+      "top1_steer": 1817,
+      "bitwise_identical": false
+    },
+    {
+      "pos": 5,
+      "phase": "decode",
+      "kl_steer_vs_identity": 2.6643443619574464e-07,
+      "kl_reverse": 2.8106568020035274e-07,
+      "js": 6.833414120969577e-08,
+      "max_abs_dlogit": 0.537999153137207,
+      "top1_identity": 25,
+      "top1_steer": 25,
+      "bitwise_identical": false
+    },
+    {
+      "pos": 6,
+      "phase": "decode",
+      "kl_steer_vs_identity": 3.2931214053542295e-06,
+      "kl_reverse": 2.9892733730064114e-06,
+      "js": 7.814642636729295e-07,
+      "max_abs_dlogit": 0.3929767608642578,
+      "top1_identity": 271,
+      "top1_steer": 271,
+      "bitwise_identical": false
+    },
+    {
+      "pos": 7,
+      "phase": "decode",
+      "kl_steer_vs_identity": 8.658814037588278e-07,
+      "kl_reverse": 8.994957751638135e-07,
+      "js": 2.2052243684916388e-07,
+      "max_abs_dlogit": 0.4032857418060303,
+      "top1_identity": 16,
+      "top1_steer": 16,
+      "bitwise_identical": false
+    }
+  ],
+  "summary": {
+    "max_kl_decode": 3.2931214053542295e-06,
+    "max_js_decode": 7.814642636729295e-07,
+    "max_abs_dlogit_decode": 0.7217229604721069,
+    "pos0_bitwise_identical": true
+  }
+}

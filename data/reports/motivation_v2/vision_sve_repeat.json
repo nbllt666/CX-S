@@ -1,0 +1,23 @@
+{
+  "source": "command measured, CPU SVE projected output, NOT ViT internal hidden",
+  "image": "vendor/strata/terminal/tools/qwen35/pictures/shapes.png",
+  "header_a": [
+    826627667,
+    240,
+    20,
+    12,
+    2048
+  ],
+  "header_b": [
+    826627667,
+    240,
+    20,
+    12,
+    2048
+  ],
+  "floats": 491520,
+  "cos": 1.0,
+  "nrmse": 0.0,
+  "zero_vector": false,
+  "bytes": 1966100
+}

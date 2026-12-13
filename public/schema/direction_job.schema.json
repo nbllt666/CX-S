@@ -1,0 +1,77 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://cx-s.local/public/schema/direction_job.schema.json",
+  "title": "DirectionJob",
+  "description": "自定义方向标定作业文档（job.json）。状态机 queued→probing→calibrating→validating→done|failed。",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "state",
+    "stage",
+    "request",
+    "slot",
+    "slot_neg",
+    "layers",
+    "stages",
+    "error"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "id": {"type": "string", "minLength": 1},
+    "name": {"type": "string", "minLength": 1},
+    "slug": {"type": "string"},
+    "model": {"type": "string"},
+    "state": {"enum": ["queued", "probing", "calibrating", "validating", "done", "failed"]},
+    "stage": {"enum": ["queued", "probing", "calibrating", "validating", "done", "failed", null]},
+    "stage_detail": {"type": ["string", "null"]},
+    "error": {
+      "type": ["object", "null"],
+      "required": ["code", "message"],
+      "properties": {
+        "code": {"type": "string"},
+        "message": {"type": "string"}
+      },
+      "additionalProperties": true
+    },
+    "request": {
+      "type": "object",
+      "required": ["name", "layers", "alpha_norm", "g_raw", "kappa"],
+      "properties": {
+        "name": {"type": "string"},
+        "slot": {"type": ["integer", "null"], "minimum": 0, "maximum": 255},
+        "layers": {"description": "'all' 或非空整数数组", "oneOf": [{"const": "all"}, {"type": "array", "items": {"type": "integer", "minimum": 1}, "minItems": 1}]},
+        "alpha_norm": {"type": "number", "minimum": 0},
+        "g_raw": {"type": "number", "exclusiveMinimum": 0},
+        "kappa": {"type": "number", "minimum": 0, "maximum": 1}
+      },
+      "additionalProperties": true
+    },
+    "slot": {"type": "integer", "minimum": 0, "maximum": 255},
+    "slot_neg": {"type": "integer", "minimum": 0, "maximum": 255},
+    "layers": {
+      "type": "array",
+      "items": {"type": "integer", "minimum": 1},
+      "minItems": 1,
+      "description": "必须同时覆盖 GDN(linear) 与 QSA(full) 两组，否则 τ 无法标定"
+    },
+    "stages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["stage", "started_at", "finished_at"],
+        "properties": {
+          "stage": {"type": "string"},
+          "started_at": {"type": ["string", "null"]},
+          "finished_at": {"type": ["string", "null"]},
+          "detail": {"type": "string"}
+        },
+        "additionalProperties": true
+      }
+    },
+    "artifacts": {"type": "object"},
+    "metrics": {"type": "object"},
+    "registered": {"type": "boolean"},
+    "dump_removed": {"type": "boolean"}
+  }
+}

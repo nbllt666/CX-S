@@ -1,0 +1,18 @@
+# ninja log v5
+131	1272	1797059376067496000	CMakeFiles/strata-vision.dir/strata_vision.cpp.o	e33decf0f9c95b96
+150	1558	1797059376377048200	own/CMakeFiles/strata_vit_own.dir/cpu_ops.cpp.o	46cee68c6a5676
+155	1722	1797059376556145300	own/CMakeFiles/strata_vit_own.dir/cpu_kernels_sse41.cpp.o	faf1a1137fb8c37b
+1742	1938	1797059376790913400	own/CMakeFiles/strata_vit_own.dir/cpu_kernels_neon.cpp.o	d93482ccd46c1cb
+140	2197	1797059377070715500	own/CMakeFiles/strata_vit_own.dir/image_resize.cpp.o	7f343e42a6f9eb1c
+152	2660	1797059377579058300	own/CMakeFiles/strata_vit_own.dir/cpu_kernels_scalar.cpp.o	b2d36853649a4c2
+135	2689	1797059377606867300	own/CMakeFiles/strata_vit_own.dir/vit_geometry.cpp.o	95a671f98a0d390e
+157	2985	1797059377930086800	own/CMakeFiles/strata_vit_own.dir/cpu_kernels_avx.cpp.o	b2a2cfe36d4c8368
+145	3214	1797059378180602100	own/CMakeFiles/strata_vit_own.dir/own_reader.cpp.o	95d3274309269b2b
+133	3287	1797059378248708900	own/CMakeFiles/strata_vit_own.dir/gguf_lite.cpp.o	cbe02452a276eca9
+1442	4407	1797059379470599700	own/CMakeFiles/strata_vit_own.dir/cpu_kernels_avx2.cpp.o	88b247201cb6f805
+1589	4654	1797059379743217600	own/CMakeFiles/strata_vit_own.dir/cpu_kernels_avx512.cpp.o	7feeb36cbad86234
+148	5299	1797059380445727500	own/CMakeFiles/strata_vit_own.dir/vit_cpu.cpp.o	203fc58a038ca808
+143	5627	1797059380801944700	own/CMakeFiles/strata_vit_own.dir/vit_ref.cpp.o	7e1d5fd3a2d089b8
+138	6978	1797059382269613800	own/CMakeFiles/strata_vit_own.dir/image_prep.cpp.o	c968ac2d98cfed1f
+6996	7554	1797059382905206300	own/libstrata_vit_own.a	f5ffb4fa9eaa4052
+7557	8360	1797059383779340400	bin/strata-vision	41f5da3b4432f5fa

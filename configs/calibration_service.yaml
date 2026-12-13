@@ -1,0 +1,48 @@
+# cx_calib 自定义方向标定服务配置（spec: add-custom-direction-calibration-service）。
+# 路径一律相对仓库根书写，装载时解析为绝对路径；禁止 `..` 拼接。
+# 单用户、无鉴权、仅本机监听；引擎 probe 与在线推理共用一块 GPU，故 max_jobs 固定 1。
+
+# 本服务监听（FastAPI）
+host: 127.0.0.1
+port: 8090
+
+# 在线推理侧：激活时改写该模型档的 --steer-vectors（Task 3）
+model_config: configs/models/qwen36_wsl.yaml
+# 在线推理服务地址（/healthz 探活 + /v1/admin/steer/reload 调用）
+inference_base_url: http://127.0.0.1:8088
+
+# 方向产物根目录（每个方向一个子目录 + registry.json）
+directions_dir: data/generated/directions
+# 实验报告目录（custom_direction_<id>.{md,json} + calibration_experiments.md）
+reports_dir: data/reports
+
+# probe 阶段样本编码用的 tokenizer
+tokenizer: data/models/tokenizer_qwen36
+
+# 独立 probe 引擎进程：本机经 wsl.exe 拉起 Linux 引擎（与 configs/models/qwen36_wsl.yaml 同源，但不带 --serve）
+# 引擎只能读 WSL 内的路径：cx_calib 会把 Windows 路径自动转成 /mnt/<drive>/...
+engine_exe: C:\Windows\System32\wsl.exe
+engine_args:
+  - -d
+  - Ubuntu-24.04
+  - -u
+  - root
+  - --
+  - /mnt/c/CX-S/build/engine/strata-q36
+  - --native
+  - /opt/models/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf
+  - --chunk
+  - "2048"
+  - --max-context
+  - "2048"
+  - --kv
+  - int8
+  - --mtp
+  - "0"
+  - --expert-vram
+  - "8"
+
+# 单个 probe 作业等待上限（秒）
+probe_timeout_s: 600
+# 并发作业上限（单卡环境必须为 1，串行）
+max_jobs: 1

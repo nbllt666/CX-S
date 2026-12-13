@@ -1,0 +1,18 @@
+===CPU===
+32
+Model name:                              Intel(R) Xeon(R) CPU E5-2697A v4 @ 2.60GHz
+Thread(s) per core:                      2
+Core(s) per socket:                      16
+Socket(s):                               1
+===MODEL_SHA===
+55983c5a75a1ab969824077b3bb3de4146e82a9234072b48ad4e8f92ad3fe9f1  /opt/models/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf
+===CURL_HF===
+curl: (35) Recv failure: Connection reset by peer
+
+HTTP=000 time=0.266764
+===CURL_MIRROR===
+
+HTTP=200 time=1.475282
+===CURL_MS===
+
+HTTP=200 time=0.336137

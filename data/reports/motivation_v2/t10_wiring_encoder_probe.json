@@ -1,0 +1,41 @@
+{
+  "image": "vendor/strata/terminal/tools/qwen35/pictures/shapes.png",
+  "image_bytes": 7153,
+  "image_size": "640x400",
+  "content_sha256": "8ce5152cfb9377dcbfa0591c4c9da4c5c18f02f4b6350fd5081b8b54291bfc6d",
+  "vision_handle": "8ce5152cfb9377dcbfa0591c4c9da4c5",
+  "engine_img_key": "8ce5152cfb9377dc",
+  "n_rows": 260,
+  "nx": 20,
+  "ny": 13,
+  "sve_bytes": 2129940,
+  "encode_ms_ok_field": 1823.0,
+  "startup_ms_spawn_to_ready": 55339.236,
+  "encoder_state": "cold",
+  "wall_ms_cold_total": 57270.9,
+  "sve_header": [
+    826627667,
+    260,
+    20,
+    13,
+    2048
+  ],
+  "counters": {
+    "vision_encode_calls": 1,
+    "vision_encode_ok": 1,
+    "vision_encode_errors": 0,
+    "vision_cache_hits": 0,
+    "vision_wakeups": 1
+  },
+  "merged_engine_path": "/mnt/c/CX-S/data/vision_cache/merged-c00cdc82f6d6444dbaef26e5be28275a.sve",
+  "launcher": [
+    "wsl.exe",
+    "-d",
+    "Ubuntu-24.04",
+    "-u",
+    "root",
+    "--"
+  ],
+  "mmproj": "data/models/motivation_v2/mmproj-F16.gguf",
+  "note": "encode_ms 只取 OK 行第 5 字段；startup_ms 是 spawn→READY，两者分开计（vision_protocol §5.4）"
+}

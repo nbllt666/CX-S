@@ -1,0 +1,433 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://cx-s.local/specs/expand-emotion-directions-171/drafts/motivation_dynamics.schema.json",
+  "title": "MotivationDynamicsConfig",
+  "description": "动机动力学模型配置（T0 草案，未写入 public/）。对应 spec「可自定义动机动力学模型」与 T6a 的 `DynamicsConfig`：needs 目录 + 耦合矩阵 W + 冲量矩阵 I + 演化曲线枚举 + 非线性参数 + episode 参数 + 情绪映射 + 插件钩子。**字段对齐**（`cx_o` 侧 `server/autonomy/core/affect/dynamics.py` 尚未落地，本草案以三处既有实现/契约为准）：needs 段是 `public/schema/motivation_v2_ext.schema.json#/definitions/needsCatalog` 的**超集**（冻结的 8 项 needDescriptor 原样合法，动力学字段 setpoint / decay_rate_per_hour / growth_curve 为可选补充）；emotion_mapping 与 nonlinear 段复用 `cx_serve/affect_decision.py::DEFAULT_CONFIG` 的键名（top_k / prior_bonus / category_bonus / exclude_special / gamma / c_max / global_c_max / max_delta_per_min）；曲线枚举与 spec「非线性动力学」一致。所有数值禁止 NaN/Infinity（序列化 allow_nan=False）；根对象 additionalProperties=false。",
+  "type": "object",
+  "required": ["schema_version", "config_version", "preset", "needs", "coupling", "impulse"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "config_version": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "配置内容版本；热加载后进入审计与判定结果（spec AC-7/AC-8 要求每次输出可回指版本）。"
+    },
+    "preset": {
+      "enum": ["linear", "nonlinear"],
+      "description": "预设档。linear = 全线性（旧行为，可一键回退）；nonlinear = 默认档（耦合/冲量带饱和、增长带承载上限）。preset=linear 时下方 allOf 强制所有曲线为 linear 且耦合/冲量为线性。"
+    },
+    "needs": {
+      "type": "array",
+      "minItems": 8,
+      "maxItems": 8,
+      "uniqueItems": true,
+      "description": "needs 目录，固定 8 项且 need_id 两两互异（与冻结的 needsCatalog 同口径：uniqueItems 只拦完全相同对象，另用 8 条 contains 配合 minItems=maxItems=8 按鸽巢原理等价于「每个 need_id 恰好一次」）。",
+      "items": {"$ref": "#/definitions/needSpec"}
+    },
+    "coupling": {"$ref": "#/definitions/couplingMatrix"},
+    "impulse": {"$ref": "#/definitions/impulseMatrix"},
+    "nonlinear": {"$ref": "#/definitions/nonlinearParams"},
+    "episode": {"$ref": "#/definitions/episodeParams"},
+    "emotion_mapping": {"$ref": "#/definitions/emotionMapping"},
+    "plugins": {"$ref": "#/definitions/pluginHooks"}
+  },
+  "definitions": {
+    "needId": {
+      "enum": ["curiosity", "social_need", "creative_drive", "fatigue", "belonging", "competence", "autonomy", "safety"]
+    },
+    "needSpec": {
+      "type": "object",
+      "required": [
+        "need_id",
+        "initial_value",
+        "min_value",
+        "max_value",
+        "time_evolution_per_hour",
+        "cooldown_s",
+        "max_delta_per_min",
+        "legacy_field",
+        "steer_mappable"
+      ],
+      "additionalProperties": false,
+      "description": "单个 need 的目录条目。必填集合与冻结的 needsCatalog.needDescriptor 完全一致（旧文件原样合法）；setpoint / decay_rate_per_hour / growth_curve / growth_rate_per_hour 是本草案新增的**可选**动力学字段，缺省时按下方 default 取值（setpoint 缺省=initial_value，decay_rate_per_hour 缺省=0，growth_curve 缺省=linear），不得由实现静默改成别的口径。",
+      "properties": {
+        "need_id": {"$ref": "#/definitions/needId"},
+        "initial_value": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "冷启动初值（∈[0,1]）。"
+        },
+        "min_value": {"type": "number", "minimum": 0, "maximum": 1},
+        "max_value": {"type": "number", "minimum": 0, "maximum": 1},
+        "setpoint": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "稳态设定点 s_i（动力学 `− d_i·(n_i − s_i)` 的锚点）。缺省 = initial_value。"
+        },
+        "decay_rate_per_hour": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10,
+          "description": "回归设定点速率 d_i（1/h）。缺省 0（不回归）。"
+        },
+        "growth_rate_per_hour": {
+          "type": "number",
+          "minimum": -1,
+          "maximum": 1,
+          "description": "增长项 g_i 的速率（线性曲线下的常量；指数/ logistic 下为基速率）。与 time_evolution_per_hour 的正负号必须一致（见本定义 allOf）。"
+        },
+        "growth_curve": {
+          "enum": ["linear", "exponential", "logistic"],
+          "default": "linear",
+          "description": "该 need 的演化曲线：linear = g_i 常量；exponential = 按当前值指数增长（带钳制）；logistic = 带承载上限的 S 型饱和。缺省 linear；preset=linear 时被强制为 linear。"
+        },
+        "time_evolution_per_hour": {
+          "type": "number",
+          "minimum": -1,
+          "maximum": 1,
+          "description": "旧口径的自然演化率（冻结字段，符号=方向）；保留以兼容 needsCatalog。"
+        },
+        "success_feedback_ratio": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+        "success_feedback_delta": {"type": ["number", "null"], "minimum": -1, "maximum": 1},
+        "failure_feedback_delta": {"type": ["number", "null"], "minimum": -1, "maximum": 1},
+        "manual_offset_max": {"type": "number", "minimum": 0, "maximum": 1},
+        "cooldown_s": {"type": "integer", "minimum": 0, "maximum": 3600},
+        "max_delta_per_min": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "单位时间最大变化量（防震荡放大，spec「边界安全」）。"
+        },
+        "legacy_field": {"type": ["string", "null"], "maxLength": 64},
+        "steer_mappable": {"type": "boolean"},
+        "homeostasis_target": {"type": "number", "minimum": 0, "maximum": 1},
+        "homeostasis_rate_per_hour": {"type": "number", "minimum": 0, "maximum": 1}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"need_id": {"const": "safety"}}, "required": ["need_id"]},
+          "then": {"required": ["homeostasis_target", "homeostasis_rate_per_hour"]},
+          "description": "safety 必须给稳态通道（与冻结 needDescriptor 同一条约束）。"
+        },
+        {
+          "if": {
+            "properties": {"time_evolution_per_hour": {"minimum": 0}},
+            "required": ["time_evolution_per_hour"]
+          },
+          "then": {"properties": {"growth_rate_per_hour": {"minimum": 0}}},
+          "description": "演化率为正（自然上升）⇒ 增长项不得为负，反之亦然：禁止两个方向相反的「同义字段」互相打架。"
+        },
+        {
+          "if": {
+            "properties": {"time_evolution_per_hour": {"maximum": 0}},
+            "required": ["time_evolution_per_hour"]
+          },
+          "then": {"properties": {"growth_rate_per_hour": {"maximum": 0}}}
+        }
+      ]
+    },
+    "couplingMatrix": {
+      "type": "object",
+      "required": ["mode", "matrix"],
+      "additionalProperties": false,
+      "description": "needs 之间的耦合（W）。`matrix[a][b]` = b 的变化对 a 的促进(+) / 抑制(−) 权重；未出现的键等价于 0（稀疏表达，不强制 8×8 全量）。",
+      "properties": {
+        "mode": {
+          "enum": ["linear", "tanh"],
+          "default": "linear",
+          "description": "线性 `W·Δn` 或饱和 `tanh(scale·W·Δn)`；preset=linear 时强制 linear。"
+        },
+        "scale": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 10,
+          "default": 1.0,
+          "description": "tanh 前的放大系数（仅 mode=tanh 生效）。"
+        },
+        "matrix": {
+          "type": "object",
+          "propertyNames": {"enum": ["curiosity", "social_need", "creative_drive", "fatigue", "belonging", "competence", "autonomy", "safety"]},
+          "additionalProperties": {
+            "type": "object",
+            "propertyNames": {"enum": ["curiosity", "social_need", "creative_drive", "fatigue", "belonging", "competence", "autonomy", "safety"]},
+            "additionalProperties": {"type": "number", "minimum": -1, "maximum": 1},
+            "minProperties": 1,
+            "maxProperties": 8
+          },
+          "minProperties": 1,
+          "maxProperties": 8,
+          "description": "W 矩阵：1..8 个源 need，每行 1..8 个目标 need，权重 ∈[-1,1]。"
+        }
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"mode": {"const": "tanh"}}, "required": ["mode"]},
+          "then": {"required": ["scale"]},
+          "description": "tanh 模式必须显式给出 scale（不允许隐式默认放大倍数）。"
+        }
+      ]
+    },
+    "impulseMatrix": {
+      "type": "object",
+      "required": ["mode", "matrix"],
+      "additionalProperties": false,
+      "description": "事件冲量（I）。`matrix[event_type][need_id]` = 该事件对该 need 的冲量；未出现的键等价于 0。",
+      "properties": {
+        "mode": {
+          "enum": ["linear", "tanh"],
+          "default": "linear",
+          "description": "线性或饱和 `tanh(saturation·I)`；preset=linear 时强制 linear。"
+        },
+        "saturation": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 10,
+          "default": 1.0,
+          "description": "tanh 饱和前的放大系数（仅 mode=tanh 生效）。"
+        },
+        "matrix": {
+          "type": "object",
+          "propertyNames": {
+            "enum": [
+              "observation.text",
+              "observation.asr",
+              "observation.visual",
+              "action.result",
+              "appraisal.created",
+              "calibration.manual",
+              "lifecycle",
+              "deletion.tombstone",
+              "feedback",
+              "calibration.affect",
+              "tick"
+            ]
+          },
+          "additionalProperties": {
+            "type": "object",
+            "propertyNames": {"enum": ["curiosity", "social_need", "creative_drive", "fatigue", "belonging", "competence", "autonomy", "safety"]},
+            "additionalProperties": {"type": "number", "minimum": -1, "maximum": 1},
+            "minProperties": 1,
+            "maxProperties": 8
+          },
+          "minProperties": 1,
+          "maxProperties": 11,
+          "description": "事件类型取 `motivation_v2` 事件信封 type 的 10 类 + `tick`（无事件时间步）；未知事件类型必须被拒（不得静默丢弃冲量）。"
+        }
+      }
+    },
+    "nonlinearParams": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "非线性参数（spec「非线性动力学」）。全部有默认值，切换 preset 不改这些数。",
+      "properties": {
+        "logistic_capacity": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 10,
+          "default": 1.0,
+          "description": "logistic 曲线的承载上限（超过 max_value 时由钳制收口）。"
+        },
+        "logistic_steepness": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 50,
+          "default": 8.0,
+          "description": "logistic 陡度 k（越大越接近阶跃）。"
+        },
+        "tanh_scale": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 10,
+          "default": 1.0,
+          "description": "耦合/冲量 tanh 的共享放大系数（单侧 coupling.scale / impulse.saturation 缺省时回落此值）。"
+        },
+        "impulse_saturation": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 10,
+          "default": 1.0,
+          "description": "冲量饱和上限（tanh 输出的绝对值上界）。"
+        },
+        "softening_epsilon": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.1,
+          "default": 0.0,
+          "description": "软钳制余量：钳制前先按 `hi − ε` 软化，避免长时间贴边锁死（spec「不锁死」）。"
+        },
+        "gamma": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 10,
+          "default": 2.0,
+          "description": "强度旋钮指数（`c = c_max × knob^γ`）；与 affect_decision.DEFAULT_GAMMA / MIN_GAMMA / MAX_GAMMA 同值同界。"
+        },
+        "c_max": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "default": 0.3,
+          "description": "单层注入系数上限；与 affect_decision.DEFAULT_C_MAX 同值。"
+        },
+        "global_c_max": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "default": 1.0,
+          "description": "全局硬上限；与 affect_decision.MAX_C_MAX 同值。"
+        },
+        "max_delta_per_min": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "default": 0.5,
+          "description": "旋钮变化率上限；与 affect_decision.DEFAULT_MAX_DELTA_PER_MIN 同值。"
+        }
+      }
+    },
+    "episodeParams": {
+      "type": "object",
+      "required": ["trigger_threshold", "peak", "half_life_s"],
+      "additionalProperties": false,
+      "description": "episode 参数（spec「episode 参数：触发阈值、峰值、半衰期、合并/覆盖规则」）。",
+      "properties": {
+        "trigger_threshold": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "触发新 episode 的强度阈值（∈[0,1]，与 needs 同量纲）。"
+        },
+        "peak": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "episode 峰值强度上限；必须 ≥ trigger_threshold（运行时校验，draft-07 无跨字段比较）。"
+        },
+        "half_life_s": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 3600,
+          "description": "峰值衰减半衰期（秒）；0 或负值必须被拒（不得用 0 冒充「不衰减」）。"
+        },
+        "merge_rule": {
+          "enum": ["max", "replace", "merge", "weighted"],
+          "default": "max",
+          "description": "同 need 上 episode 重叠时的合并规则：max 取大 / replace 覆盖 / merge 相加后钳制 / weighted 按 weight 加权。"
+        },
+        "override_rule": {
+          "enum": ["replace", "keep_max", "keep_latest"],
+          "default": "keep_max",
+          "description": "不同 need 的 episode 竞争同一注入位时的覆盖规则。"
+        },
+        "weight": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "default": 1.0,
+          "description": "merge_rule=weighted 时的权重。"
+        },
+        "max_duration_s": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 86400,
+          "description": "单个 episode 最长持续时间（超时强制收敛，防「锁死」）。"
+        }
+      }
+    },
+    "emotionMapping": {
+      "type": "object",
+      "required": ["mode"],
+      "additionalProperties": false,
+      "description": "动力学状态 + appraisal → (valence, arousal, intensity) → 情绪词分布 → 方向选择。键名与 cx_serve/affect_decision.py 的 selection 配置同名。",
+      "properties": {
+        "mode": {
+          "enum": ["nearest", "softmax", "power"],
+          "default": "nearest",
+          "description": "选择算法：nearest 最近邻 / softmax（温度可配）/ power（幂律）。"
+        },
+        "temperature": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 10,
+          "default": 1.0,
+          "description": "softmax 温度（越小越尖锐）。"
+        },
+        "exponent": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 10,
+          "default": 1.0,
+          "description": "power 幂律指数。"
+        },
+        "top_k": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2,
+          "default": 1,
+          "description": "每次最多选择的方向数；上界 2 与 affect_decision.MAX_TOP_K 一致。"
+        },
+        "prior_bonus": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "default": 0.02,
+          "description": "目录 prior=true 项的加分；与 affect_decision.DEFAULT_CONFIG['prior_bonus'] 同值。"
+        },
+        "category_bonus": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "default": 0.05,
+          "description": "同类别聚集加分；与 affect_decision.DEFAULT_CONFIG['category_bonus'] 同值。"
+        },
+        "exclude_special": {
+          "type": "boolean",
+          "default": true,
+          "description": "是否排除 category=special（「奶茶」语义未定）；与 affect_decision 缺省一致。"
+        }
+      }
+    },
+    "pluginHooks": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "插件钩子（spec「插件钩子」）：以点号路径字符串声明可覆盖默认实现的函数；缺省不启用。",
+      "properties": {
+        "on_event_impulse": {"type": ["string", "null"], "maxLength": 256},
+        "on_decay": {"type": ["string", "null"], "maxLength": 256},
+        "on_emotion_map": {"type": ["string", "null"], "maxLength": 256},
+        "failure_policy": {
+          "const": "fallback_default",
+          "description": "钩子异常时必须回落默认实现并记录，不得阻断主循环（spec「插件可扩展」）。"
+        }
+      }
+    }
+  },
+  "allOf": [
+    {"properties": {"needs": {"contains": {"properties": {"need_id": {"const": "curiosity"}}, "required": ["need_id"]}}}},
+    {"properties": {"needs": {"contains": {"properties": {"need_id": {"const": "social_need"}}, "required": ["need_id"]}}}},
+    {"properties": {"needs": {"contains": {"properties": {"need_id": {"const": "creative_drive"}}, "required": ["need_id"]}}}},
+    {"properties": {"needs": {"contains": {"properties": {"need_id": {"const": "fatigue"}}, "required": ["need_id"]}}}},
+    {"properties": {"needs": {"contains": {"properties": {"need_id": {"const": "belonging"}}, "required": ["need_id"]}}}},
+    {"properties": {"needs": {"contains": {"properties": {"need_id": {"const": "competence"}}, "required": ["need_id"]}}}},
+    {"properties": {"needs": {"contains": {"properties": {"need_id": {"const": "autonomy"}}, "required": ["need_id"]}}}},
+    {"properties": {"needs": {"contains": {"properties": {"need_id": {"const": "safety"}}, "required": ["need_id"]}}}},
+    {
+      "if": {"properties": {"preset": {"const": "linear"}}, "required": ["preset"]},
+      "then": {
+        "properties": {
+          "coupling": {"properties": {"mode": {"const": "linear"}}},
+          "impulse": {"properties": {"mode": {"const": "linear"}}},
+          "needs": {"items": {"properties": {"growth_curve": {"enum": ["linear", null]}}}}
+        }
+      },
+      "description": "preset=linear 必须是一套全线性配置：否则「一键回退线性」无法保证旧行为（spec「回退线性」）。"
+    }
+  ]
+}

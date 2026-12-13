@@ -1,0 +1,39 @@
+{
+  "scenario": "payload.calibration_affect",
+  "input": {
+    "event": {
+      "schema_version": 1,
+      "event_id": "evt-calib-affect-1",
+      "cxo_agent_id": "agent-default",
+      "session_id": "session-1",
+      "seq": 18,
+      "ts": "2026-12-12T12:04:00Z",
+      "type": "calibration.affect",
+      "privacy_class": "local_metadata",
+      "causation_id": null,
+      "evidence_refs": [{ "kind": "trace", "ref": "trace-manual-affect-1", "sha256": null }],
+      "state_version": 21,
+      "payload": {
+        "target": "valence",
+        "before": 0.4,
+        "after": -0.2,
+        "reason": "人工确认：本轮情绪过亮",
+        "confirmed_by_human": true,
+        "cooldown_s": 60,
+        "state_version": 21
+      }
+    }
+  },
+  "expected": {
+    "error_code": null,
+    "http_status": 200,
+    "accepted": true,
+    "state_version_advanced_to": 21,
+    "payload_definition": "calibrationAffectPayload（ext）",
+    "event_payload_union_accepts": true,
+    "target_enum": ["valence", "arousal"],
+    "confirmed_by_human_const_true": true,
+    "negative_arousal_rejected": true,
+    "control_and_certainty_not_overridable": true
+  }
+}

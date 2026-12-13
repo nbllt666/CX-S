@@ -1,0 +1,22 @@
+{
+  "healthz": {
+    "compat_sha256": "18dbe0fa361f23d13db390e8f367f69af75d6a82a16207f9c9c68775c931f8d3",
+    "engine_state": "READY",
+    "status": "ok"
+  },
+  "engine_log": "engine-qwen36_wsl-20261205-181218.log",
+  "schema_version": 1,
+  "chat": {
+    "degraded": false,
+    "applied": true,
+    "restore_calls": 0,
+    "http": 200,
+    "units": 2,
+    "ttft_ms": 422.985
+  },
+  "engine_lines": [
+    "18:13:16 [stderr] strata-q36: steer tables data/generated/calib_qwen36/steer_vectors.json (json): 16 dirs x 40 layers x 2048 hidden; audit 8192 x 64 slots",
+    "18:13:47 << INFO steer_audit {\"request_id\":1,\"enabled\":true,\"units\":2,\"loaded_dirs\":2,\"injected_layers\":11,\"tokens\":11,\"samples\":22,\"clamp_hit_neg\":0,\"clamp_hit_pos\":0,\"clamp_hit_both\":0,\"clamp_hit_sat\":0,\"clamp_hit_pos_upper\":0,\"audit_truncated\":false,\"audit_overflow_tokens\":0,\"identity_ok\":true,\"message\":\"\",\"inject_failures\":0}"
+  ],
+  "checked_at": "2026-12-05 18:12 (Asia/Shanghai)"
+}
