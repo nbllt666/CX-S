@@ -1,8 +1,13 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-13T21:34:24.014465+08:00",
-  "note": "仅可在人类显式授权契约变更后通过 --update-baseline 更新；普通开发禁止修改。2026-12-13 人类已批准槽位扩槽 256：direction_job / direction_registry / motivation_v2_ext 的 slot / slot_neg / dir_slot 上界 15→255（MINOR，运行时取值域放宽，旧产物仍合法）；依据 .trae/specs/expand-emotion-directions-171/drafts/public_schema_slot_change_s0601.md。另：2026-12-13 补全 interface_stub/cx_serve/affect.pyi 的 prepare(knob) 与 DEFAULT_KNOB_POLICY（契约文本追赶 T6d 实现，MINOR，仅新增可选参数）。",
+  "updated_at": "2026-12-20T06:32:19.340332+08:00",
+  "note": "仅可在人类显式授权契约变更后通过 --update-baseline 更新；普通开发禁止修改。",
   "files": [
+    {
+      "path": "schema/CHANGELOG.md",
+      "sha256": "9cb94190f36c0a7328540006aacb979a4c5711f3b33c0ddff08f975df2f68776",
+      "bytes": 3232
+    },
     {
       "path": "schema/direction_job.schema.json",
       "sha256": "d993e2dd17e66bcd3ce0da9562e6a349a8ffc09e6092137c71b0e1d82f89d4b4",
@@ -14,9 +19,19 @@
       "bytes": 1481
     },
     {
+      "path": "schema/emotion_direction_catalog.schema.json",
+      "sha256": "932f302e58e66cff6aa87e83a60426bcdecadbe5025330c7f989b73cbf4d308b",
+      "bytes": 6942
+    },
+    {
       "path": "schema/gain_audit_entry.schema.json",
       "sha256": "2c63c85469146a6c0ef3c350165d13faa1d3710309dd4f4b97d4f63b32cd2293",
       "bytes": 1756
+    },
+    {
+      "path": "schema/motivation_dynamics.schema.json",
+      "sha256": "a4c642a528ba222c8ee15f22155330c8e23c55b9528f8bfa4d5bcefddbebec75",
+      "bytes": 19637
     },
     {
       "path": "schema/motivation_v2.schema.json",

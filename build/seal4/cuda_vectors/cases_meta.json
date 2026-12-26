@@ -1,0 +1,53 @@
+{
+  "schema": "seal4.sealkv_cuda_vectors/1",
+  "cases": [
+    {
+      "name": "real_p05_l3_k",
+      "n_tokens": 128,
+      "n_kv_heads": 2,
+      "file": "build/seal4/cuda_vectors/real_p05_l3_k.bin",
+      "sha256": "cb62505f48c7974c4dc1e9d907ca6111526e3748ddc3269d481e108f163755eb",
+      "bytes": 131072
+    },
+    {
+      "name": "real_p06_l15_v",
+      "n_tokens": 128,
+      "n_kv_heads": 2,
+      "file": "build/seal4/cuda_vectors/real_p06_l15_v.bin",
+      "sha256": "4e76f1f62775b5647a6ceee45f8197672d3dc54c3e8627f6aab6a46170e48527",
+      "bytes": 131072
+    },
+    {
+      "name": "gauss_L0_k_f16",
+      "n_tokens": 128,
+      "n_kv_heads": 2,
+      "file": "build/seal4/cuda_vectors/gauss_L0_k_f16.bin",
+      "sha256": "f997434174b650d75efda4e073bd5e921acaff3d2ab5cb889a0b9753ade4a8a3",
+      "bytes": 131072
+    },
+    {
+      "name": "gauss_L1_v_f16",
+      "n_tokens": 128,
+      "n_kv_heads": 2,
+      "file": "build/seal4/cuda_vectors/gauss_L1_v_f16.bin",
+      "sha256": "7eb30402b9294afc0fff5f395446615fe5fd0408bca1efd6b2749d87791df09b",
+      "bytes": 131072
+    },
+    {
+      "name": "synth_rand_f16",
+      "n_tokens": 128,
+      "n_kv_heads": 2,
+      "file": "build/seal4/cuda_vectors/synth_rand_f16.bin",
+      "sha256": "72c330816e322670aebac813e39ec56bce7a05f9cf5901f3842f448bbb3bdd89",
+      "bytes": 131072
+    },
+    {
+      "name": "small_n3_f16",
+      "n_tokens": 3,
+      "n_kv_heads": 2,
+      "file": "build/seal4/cuda_vectors/small_n3_f16.bin",
+      "sha256": "fa5116c73a80edd68b108e4868f00082225ccada6f5b857890036d5271ff4ef7",
+      "bytes": 3072
+    }
+  ]
+}

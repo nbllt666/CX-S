@@ -1,8 +1,8 @@
 # T5 方向注册（12 词 pilot）报告
 
-- 时间：2026-12-13 12:56（注册脚本单次执行 0.08 s；测试 0.85 s）
-- 范围：新增 `build/motivation_v2/emotion171/register_directions.py`、`tests/test_emotion171_registry.py`；产物落 `data/generated/emotion171/`；**未改 `public/`、未改 `cx_steer`/`cx_serve`/`cx_calib` 源码、未改 `vendor/`、未改 `configs/`**
-- 一句话结论：**注册完成但未标定**——12 个已提取方向按目录 slot 写入 `pairs.json` / `steer_vectors.json` / `presets.json`（`max_dirs=256`，`residual_norm_typical=3.7017`）；T4 最佳轮 0.4583 < 0.60 → 12 词全部保持 `draft`、`injectable=0`；单请求裁剪规则落地为 ≤16 方向 / ≤64 units
+- 时间：2026-12-13 12:56 首版；**2026-12-19 07:23 层映射与标定门槛更新后重跑（当前有效版本）**
+- 范围：`build/motivation_v2/emotion171/register_directions.py`、`tests/test_emotion171_registry.py`；产物落 `data/generated/emotion171/`；**未改 `public/`、未改 `cx_steer`/`cx_serve`/`cx_calib` 源码、未改 `vendor/`、未改 `configs/`**
+- 一句话结论：**注册完成但未标定**——12 词按目录 slot 写入 `pairs.json` / `steer_vectors.json` / `presets.json`（`max_dirs=256`，`residual_norm_typical=3.7017`）；2026-12-19 起 **engine layer 19**（源 HF `hidden_states[20]`，T4e 实测对齐 0.9986）为唯一已注册层，`pairs` 层组 QSA；按 2026-12-18 人类裁决 0.60 不再作闸门，标定门槛改为「复算 cosine ∧ 行为层验收报告通过」，行为报告缺失 → 12 词保持 `draft`、`injectable=0`、reason=`behavior_acceptance_pending`；单请求裁剪 ≤16 方向 / ≤64 units
 
 ## (1) 工程过程
 
@@ -13,9 +13,9 @@
    - `load_directions()` 读 npz 并做几何校验（词唯一、全 finite、行范数偏差 ≤1e-4）；
    - `build_slot_map()`：正向 slot 直接取目录 `dir_slot`；反向 slot 落保留带 `[128,256)`（`NEG_SLOT_BASE+序号`），与 106 个正向词（0..105）不重叠；
    - `build_pairs_doc()`：每词一对 `bipolar`（`<word>` / `<word>_neg`，`cos=-1.0`，`cos_source="synthesized_negation"`）——`bipolar` 编译为单轴单侧 1 unit，符合“一个情绪词 = 一个方向”；
-   - `build_steer_vectors_doc()`：A10 方向表 `directions.<slot>.<layer>`，只含 `"20"`，正/负互为取负，附 `residual_norm_typical=3.7017` 与 `engine_loadable=false`；
-   - `build_presets_doc()`：`emotion12_l20` 预设（`k_add=1.0`、`epsilon{GDN:0.05,QSA:0.07}`）+ agent 绑定 + `request_budget`；
-   - `evaluate_calibration()`：`status` 升级门槛 = 复算 cosine ≥0.999 **且** T4 最佳轮 ≥0.60，任一不满足即 `draft`；
+   - `build_steer_vectors_doc()`：A10 方向表 `directions.<slot>.<layer>`，只含 `"19"`（源 HF hidden_states[20] 映射到 engine layer 19），正/负互为取负，附 `residual_norm_typical=3.7017`、`source_direction_layer=20`、`layer_mapping_note` 与 `engine_loadable=false`；
+   - `build_presets_doc()`：`emotion12_l19` 预设（`k_add=1.0`、`epsilon{GDN:0.05,QSA:0.07}`）+ agent 绑定 + `request_budget` + `layer=19`、`source_direction_layer=20`；
+   - `evaluate_calibration()`：`status` 升级门槛 = 复算 cosine ≥0.999 **且** 行为层验收报告 `behavior_acceptance_12.json` 的 `pass=true`；T4 最佳轮只记录（`t4_gate_active=false`），不再作闸门；行为报告缺失 → `draft`、reason=`behavior_acceptance_pending`；
    - `select_for_request()`：单请求裁剪（详见 §(3)）；
    - 所有 JSON 原子写（`cx_steer._atomic.replace_with_retry`），`dir_registry_sha256` 由真实 `load_pairs()` 复算。
 3. **执行注册**：`python build/motivation_v2/emotion171/register_directions.py` → 5 份产物；`status=draft`、24 slots、`sha=c8ae63381f51…`。
@@ -33,8 +33,9 @@
 | `residual_norm_typical=3.7017` | 已闭合 | `steer_vectors.json` / `presets.json` 字段 |
 | 单请求裁剪规则（≤16 方向 / ≤64 units） | 已闭合 | `select_for_request()` + 3 例测试 |
 | 旧 16 产物兼容 | 已闭合 | 测试 `test_legacy_16_artifacts_still_load`（真实 `calib_qwen36/pairs.json` + 旧 `max_dirs=16`） |
-| 未标定不可注入 | 已闭合（**结论为“全部未标定”**） | 测试 `test_uncalibrated_candidates_are_rejected` / `test_registration_stays_draft_until_t4_gate` |
-| `status` 升 `calibrated` | 未开始（门槛未达，按设计不升级） | `calibration.gate.promotion_applied=false` |
+| 未标定不可注入 | 已闭合（**结论为“全部未标定”**） | 测试 `test_uncalibrated_candidates_are_rejected` / `test_registration_stays_draft_until_behavior_gate` |
+| layer 映射（源 20 → engine 19） | 已闭合（2026-12-19） | `steer_vectors.json` 仅 `"19"`、`source_direction_layer=20`；`pairs.json` layer 19 / layer_group QSA |
+| `status` 升 `calibrated` | 未开始（行为层验收报告缺失，按设计不升级） | `calibration.gate.promotion_applied=false`、`behavior_pass=false`、reason=`behavior_acceptance_pending` |
 | 106 词全量注册 | 未开始 | 见 §(3) 待办 |
 | 其它 39 层标定 | 未开始 | `engine_loadable=false` |
 
@@ -44,11 +45,11 @@
 
 | 文件 | 内容 |
 |---|---|
-| `pairs.json`（3.5 KB） | `version=1`、`max_dirs=256`、24 slots、12 对 `bipolar`（`cos=-1.0`、`layer_group=GDN`、`cos_source=synthesized_negation`） |
-| `steer_vectors.json`（1.0 MB） | `hidden=2048`、`num_layers=40`、`max_dirs=256`、`directions.<slot> = {"20": [2048]}`（仅 layer 20）、`residual_norm_typical=3.7017`、`engine_loadable=false` |
-| `presets.json`（615 B） | `emotion12_l20`（`k_add=1.0`、`epsilon{GDN 0.05, QSA 0.07}`）、`max_dirs=256`、`request_budget{16,64}` |
-| `directions_12_calibration.json`（5.0 KB） | 逐词 `status/injectable/reason`（12 条均为 `draft` / `false` / `t4_accuracy_below_0.6`） |
-| `registration.json`（2.9 KB） | 摘要：slots、`dir_registry_sha256`、门槛读数、未标定清单、106 全量待办 |
+| `pairs.json`（3.5 KB） | `version=1`、`max_dirs=256`、24 slots、12 对 `bipolar`（`cos=-1.0`、`layer_group=QSA`、`layer=19`、`source_direction_layer=20`、`cos_source=synthesized_negation`） |
+| `steer_vectors.json`（1.0 MB） | `hidden=2048`、`num_layers=40`、`max_dirs=256`、`directions.<slot> = {"19": [2048]}`（仅 engine layer 19；源 HF hidden_states[20]）、`residual_norm_typical=3.7017`、`engine_loadable=false` |
+| `presets.json`（~630 B） | `emotion12_l19`（`k_add=1.0`、`epsilon{GDN 0.05, QSA 0.07}`）、`layer=19`、`source_direction_layer=20`、`max_dirs=256`、`request_budget{16,64}` |
+| `directions_12_calibration.json`（~5.4 KB） | 逐词 `status/injectable/reason`（12 条均为 `draft` / `false` / `behavior_acceptance_failed`；行为层内部 pilot `behavior_acceptance_12.json` `pass=false`、`accepted_words=[]`；`layer=19`、`source_direction_layer=20`；`t4_pass=false`、`t4_gate_active=false`） |
+| `registration.json`（~3.1 KB） | 摘要：slots、`dir_registry_sha256`、`layer=19`/`source_direction_layer=20`/`layer_group=QSA`、门槛读数、未标定清单、106 全量待办 |
 
 **slot 映射**（正向 = 目录 `dir_slot`；反向 = 128 + 序号）：
 
@@ -67,22 +68,23 @@
 
 规则（实现于 `register_directions.py`）：
 
-1. **过滤未标定**：`status != "calibrated"` → 拒，原因 `direction_uncalibrated`；层集合与已标定层（默认 `{20}`）求交后为空 → 拒，原因 `layer_uncalibrated`。
+1. **过滤未标定**：`status != "calibrated"` → 拒，原因 `direction_uncalibrated`；层集合与已标定层（默认 `{19}`，engine layer）求交后为空 → 拒，原因 `layer_uncalibrated`。
 2. **排序**：`(weight 降序, dir_id 升序)`，确定性。
 3. **每方向 unit 计法**：每留 1 层 = 1 unit（`bipolar`/无配对单轴）；`mode="independent"` 每层 2 unit（A + derived B）。
 4. **双硬闸**：方向数 ≤ `min(max_dirs, 16)`（16 取自 public 契约 `maxItems`）；unit 数 ≤ `max_units`（默认 `MAX_UNITS=64`）。预算用尽时先**截断该方向的层数**（取 `layers` 前缀），不足 1 层才整方向拒（`max_units`/`max_dirs`）。
 5. 返回 `selected/rejected/dir_count/units/truncated`。
 
-单层（layer 20）下 12 个已标定方向 = **12 units < 64**，16 方向上限不触发；上限真正约束的是多层注入（例：19 层/方向 → 3 个方向 57 units + 第 4 个仅 7 层 = 64；39 层 × `independent` → 1 个方向 32 层 = 64）。
+单层（engine layer 19）下 12 个已标定方向 = **12 units < 64**，16 方向上限不触发；上限真正约束的是多层注入（例：19 层/方向 → 3 个方向 57 units + 第 4 个仅 7 层 = 64；39 层 × `independent` → 1 个方向 32 层 = 64）。
 
 ### 未标定项（为什么全部是 draft）
 
-| 门槛 | 读数 | 判定 |
+| 门槛（2026-12-18 裁决后） | 读数 | 判定 |
 |---|---|---|
 | 复算 cosine ≥0.999（TR-3.2） | 最小 0.999463 | PASS |
-| T4 留出 12 选 1 ≥0.60 | 最佳轮 `centered_cos` **0.4583**（`raw_cos` 0.1417、`euclid_mu` 0.4417；基线 0.0833） | **FAIL** |
+| 行为层验收报告 `behavior_acceptance_12.json` | 内部 pilot（10 条自建意图脑 prompt）`pass=false`、`accepted_words=[]`（见 `t7_behavior_ab_pilot.md`） | **FAIL（保持 draft）** |
+| T4 留出 12 选 1（仅记录，不作闸门） | 最佳轮 `centered_cos` 0.4583（`raw_cos` 0.1417、`euclid_mu` 0.4417；基线 0.0833） | 记录（`t4_gate_active=false`） |
 
-→ 12 词全部 `status=draft`、`injectable=false`；`catalog.json` 未被改写（仍 106 条全 `draft`，测试断言字节不变）。脚本保留 `--promote` 通路：门槛通过才写 catalog。
+→ 12 词全部 `status=draft`、`injectable=false`、reason=`behavior_acceptance_pending`；`catalog.json` 未被改写（仍 106 条全 `draft`，测试断言字节不变）。脚本保留 `--promote` 通路：行为层报告 `pass=true` 才写 catalog（新增 `test_behavior_report_pass_allows_calibration` 以临时报告验证，不改真实 catalog）。
 
 ### 106 全量待办
 

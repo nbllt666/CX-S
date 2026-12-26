@@ -1,0 +1,97 @@
+{
+  "schema": "seal4.kvseal_tables/1",
+  "format_name": "KVSeal-style lossless BF16 page format",
+  "logical_version": 1,
+  "task": "T2 KVSeal 式无损页格式（固定表与字节布局固化）",
+  "design_doc": ".trae/documents/20261220_模块0_seal4_KV压缩设计.md",
+  "geometry": {
+    "n_kv_heads": 2,
+    "head_dim": 256,
+    "values_per_cell": 512,
+    "note": "q36 实测 QSA 几何；页头不存几何，v1 固定为 HKV=2, HD=256（head_dim!=256 fail-fast，见设计文档 §2.4）"
+  },
+  "page": {
+    "page_cells": 16,
+    "values_per_full_page": 8192,
+    "value_order": "[kvh][cell_in_page][head_dim]（与 q36 连续池 [kvh][ctx][HD] 的页切片同序）",
+    "k_v_separate_pages": true,
+    "independent": true,
+    "no_cross_page_dependency": true
+  },
+  "exp_table": [120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134],
+  "exp_table_semantics": "4-bit 指数码 0..14 映射到 BF16 8-bit 无符号指数 EXP_TABLE[code]；码 15 = 逃逸，存完整 BF16 位型到逃逸表",
+  "escape_code": 15,
+  "esc_cap": 512,
+  "value_code_bits": {
+    "total": 12,
+    "fields_msb_to_lsb": [
+      {"name": "sign", "bits": 1, "bit_range": [11, 11]},
+      {"name": "mantissa", "bits": 7, "bit_range": [10, 4]},
+      {"name": "exp_code", "bits": 4, "bit_range": [3, 0]}
+    ],
+    "code12_formula": "(sign << 11) | (mantissa << 4) | exp_code",
+    "bit_packing": "12-bit code 按索引 i 顺序写入小端位流：code i 占位 [12*i, 12*i+12)，低位先写（字节 j 的 bit k 对应位流第 8*j+k 位）；等价于每对 code0/code1 打包为 3 字节：b0=code0&0xFF, b1=(code0>>8)|((code1&0xF)<<4), b2=code1>>4",
+    "escape_code_carries": "exp_code==15 时主码流的 sign/mantissa 仍存原值（canonical 编码器行为），解码器遇到 15 时忽略主码低 11 位并按出现顺序读取逃逸表完整 u16"
+  },
+  "header": {
+    "bytes": 32,
+    "endian": "little",
+    "crc32": "IEEE 802.3 (zlib) over payload bytes, poly 0xEDB88320, init 0xFFFFFFFF, xorout 0xFFFFFFFF",
+    "magic_ascii": "S4L1",
+    "magic_u32_le": 827077715,
+    "magic_hex": "0x314C3453",
+    "version": 1,
+    "flags": {"bit0": "RAW (1=uncompressed raw payload)", "bits1_7": "must be 0"},
+    "fields": [
+      {"offset": 0, "size": 4, "type": "u32", "name": "magic", "value": "0x314C3453 ('S4L1')"},
+      {"offset": 4, "size": 1, "type": "u8", "name": "version", "value": 1},
+      {"offset": 5, "size": 1, "type": "u8", "name": "flags", "value": "bit0 RAW; bits1-7 = 0"},
+      {"offset": 6, "size": 2, "type": "u16", "name": "layer", "value": "attention layer id"},
+      {"offset": 8, "size": 1, "type": "u8", "name": "kv", "value": "0=K, 1=V"},
+      {"offset": 9, "size": 1, "type": "u8", "name": "reserved0", "value": 0},
+      {"offset": 10, "size": 4, "type": "u32", "name": "token_start", "value": "first token cell index of page"},
+      {"offset": 14, "size": 2, "type": "u16", "name": "n_cells", "value": "1..16; full page=16"},
+      {"offset": 16, "size": 2, "type": "u16", "name": "n_esc", "value": "escape count; 0 for RAW"},
+      {"offset": 18, "size": 4, "type": "u32", "name": "payload_len", "value": "payload bytes"},
+      {"offset": 22, "size": 4, "type": "u32", "name": "crc32", "value": "CRC32 over payload"},
+      {"offset": 26, "size": 4, "type": "u32", "name": "pad", "value": 0},
+      {"offset": 30, "size": 2, "type": "u16", "name": "reserved1", "value": 0}
+    ],
+    "deviation_note": "设计文档 §2.1.1 声明页头固定 32 B，但所列字段（magic/version/flags/layer/kv/reserved/token_start/n_cells/n_esc/payload_len/crc32/pad）合计 30 B；实现保留全部字段类型/偏移/取值不变，并在末尾补 2 B reserved1(u16=0) 使页头恰为 32 B（解码时校验 reserved1==0）。"
+  },
+  "payload": {
+    "compressed": {
+      "requires_n_cells": 16,
+      "main_stream_bytes": 12288,
+      "main_stream_formula": "ceil(12 * 8192 / 8) = 12288",
+      "escape_table": "n_esc 个 u16 little-endian 原 BF16 位型，按值索引出现顺序排列，紧随主码流",
+      "n_esc_range": "0..512",
+      "pad": "4 字节对齐零填充：pad_bytes = (4 - ((12288 + 2*n_esc) % 4)) % 4",
+      "payload_len_formula": "12288 + 2*n_esc + pad_bytes",
+      "page_bytes_formula": "32 + payload_len",
+      "min_page_bytes": 12320,
+      "max_page_bytes": 13344
+    },
+    "raw": {
+      "trigger": "n_cells < 16（尾部未满页，按设计 §2.2 以 RAW 暂存） 或 n_esc > ESC_CAP(512) 或 force_raw",
+      "n_esc": 0,
+      "payload": "n_values = n_cells*512 个 u16 little-endian 原 BF16 位型，按 [kvh][cell_in_page][head_dim] 顺序",
+      "payload_len_formula": "n_cells * 512 * 2",
+      "full_page_bytes": 16416,
+      "partial_page_bytes_formula": "32 + n_cells * 1024 (1<=n_cells<=15)"
+    },
+    "slot_sizing": {
+      "compressed_worst_case_page_bytes": 13344,
+      "raw_full_page_bytes": 16416,
+      "raw_overflow_note": "RAW 溢出页（n_esc>512 或部分页）大于压缩页固定槽；T4 池分配需按设计 §2.2 明确独立 raw 槽/双槽策略并计入 bytes/token"
+    }
+  },
+  "billing": {
+    "reference_bytes_per_token_layer": 2048,
+    "reference_formula": "HKV * HD * 2(K,V) * 2(bytes per 16-bit value) = 2*256*2*2 = 2048",
+    "compression_ratio": "reference_bytes_per_token / (total_serialized_page_bytes / n_tokens)",
+    "real_kv_target_ratio_min": 1.2,
+    "random_bf16_note": "随机 BF16 不设压缩率下限；逃逸膨胀/RAW 回退如实记录"
+  },
+  "scope_note": "页格式定义在 BF16 位型上；fp16->bf16（RNE）输入转换有损，不属于本格式无损承诺，须与 codec 对 BF16 位型 100% bit-exact 分开报告。"
+}

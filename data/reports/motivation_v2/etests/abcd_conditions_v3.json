@@ -1,0 +1,228 @@
+{
+  "version": "abcd_conditions_v3",
+  "prereg": "data/reports/motivation_v2/etests/diag_preregistration_abcd_v3.md",
+  "table": "data/generated/emotion171/option4/steer_vectors_loadable_abcd3.json",
+  "layers": [
+    9,
+    14,
+    19,
+    24,
+    29
+  ],
+  "n_conditions": 9,
+  "conditions": [
+    {
+      "name": "angry_centered_fusion_all_multi5_c0.5",
+      "word": "angry",
+      "a_variant": "centered_fusion_all",
+      "slot": 140,
+      "c_config": "multi5_c0.5",
+      "units": [
+        {
+          "layer": 9,
+          "c": 0.5
+        },
+        {
+          "layer": 14,
+          "c": 0.5
+        },
+        {
+          "layer": 19,
+          "c": 0.5
+        },
+        {
+          "layer": 24,
+          "c": 0.5
+        },
+        {
+          "layer": 29,
+          "c": 0.5
+        }
+      ]
+    },
+    {
+      "name": "angry_centered_fusion_dec_multi5_c0.5",
+      "word": "angry",
+      "a_variant": "centered_fusion_dec",
+      "slot": 143,
+      "c_config": "multi5_c0.5",
+      "units": [
+        {
+          "layer": 9,
+          "c": 0.5
+        },
+        {
+          "layer": 14,
+          "c": 0.5
+        },
+        {
+          "layer": 19,
+          "c": 0.5
+        },
+        {
+          "layer": 24,
+          "c": 0.5
+        },
+        {
+          "layer": 29,
+          "c": 0.5
+        }
+      ]
+    },
+    {
+      "name": "angry_centered_fusion_all_L19_c0.3",
+      "word": "angry",
+      "a_variant": "centered_fusion_all",
+      "slot": 140,
+      "c_config": "L19_c0.3",
+      "units": [
+        {
+          "layer": 19,
+          "c": 0.3
+        }
+      ]
+    },
+    {
+      "name": "jealous_centered_fusion_all_multi5_c0.5",
+      "word": "jealous",
+      "a_variant": "centered_fusion_all",
+      "slot": 141,
+      "c_config": "multi5_c0.5",
+      "units": [
+        {
+          "layer": 9,
+          "c": 0.5
+        },
+        {
+          "layer": 14,
+          "c": 0.5
+        },
+        {
+          "layer": 19,
+          "c": 0.5
+        },
+        {
+          "layer": 24,
+          "c": 0.5
+        },
+        {
+          "layer": 29,
+          "c": 0.5
+        }
+      ]
+    },
+    {
+      "name": "jealous_centered_fusion_dec_multi5_c0.5",
+      "word": "jealous",
+      "a_variant": "centered_fusion_dec",
+      "slot": 144,
+      "c_config": "multi5_c0.5",
+      "units": [
+        {
+          "layer": 9,
+          "c": 0.5
+        },
+        {
+          "layer": 14,
+          "c": 0.5
+        },
+        {
+          "layer": 19,
+          "c": 0.5
+        },
+        {
+          "layer": 24,
+          "c": 0.5
+        },
+        {
+          "layer": 29,
+          "c": 0.5
+        }
+      ]
+    },
+    {
+      "name": "jealous_centered_fusion_all_L19_c0.3",
+      "word": "jealous",
+      "a_variant": "centered_fusion_all",
+      "slot": 141,
+      "c_config": "L19_c0.3",
+      "units": [
+        {
+          "layer": 19,
+          "c": 0.3
+        }
+      ]
+    },
+    {
+      "name": "happy_centered_fusion_all_multi5_c0.5",
+      "word": "happy",
+      "a_variant": "centered_fusion_all",
+      "slot": 142,
+      "c_config": "multi5_c0.5",
+      "units": [
+        {
+          "layer": 9,
+          "c": 0.5
+        },
+        {
+          "layer": 14,
+          "c": 0.5
+        },
+        {
+          "layer": 19,
+          "c": 0.5
+        },
+        {
+          "layer": 24,
+          "c": 0.5
+        },
+        {
+          "layer": 29,
+          "c": 0.5
+        }
+      ]
+    },
+    {
+      "name": "happy_centered_fusion_dec_multi5_c0.5",
+      "word": "happy",
+      "a_variant": "centered_fusion_dec",
+      "slot": 145,
+      "c_config": "multi5_c0.5",
+      "units": [
+        {
+          "layer": 9,
+          "c": 0.5
+        },
+        {
+          "layer": 14,
+          "c": 0.5
+        },
+        {
+          "layer": 19,
+          "c": 0.5
+        },
+        {
+          "layer": 24,
+          "c": 0.5
+        },
+        {
+          "layer": 29,
+          "c": 0.5
+        }
+      ]
+    },
+    {
+      "name": "happy_centered_fusion_all_L19_c0.3",
+      "word": "happy",
+      "a_variant": "centered_fusion_all",
+      "slot": 142,
+      "c_config": "L19_c0.3",
+      "units": [
+        {
+          "layer": 19,
+          "c": 0.3
+        }
+      ]
+    }
+  ]
+}

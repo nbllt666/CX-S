@@ -1,0 +1,365 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-12-20T00:12:08Z",
+  "task": "T6",
+  "status": "environment_prepared",
+  "clones": {
+    "GSQ": {
+      "path": "/root/quant/GSQ",
+      "remote": "https://github.com/IST-DASLab/GSQ.git",
+      "head": "03fc16484c369e3127225615d5e03e8d3a6043e3",
+      "branch": "main",
+      "commit_date": "2026-07-05T17:18:11+02:00"
+    },
+    "RCO": {
+      "path": "/root/quant/RCO",
+      "remote": "https://github.com/IST-DASLab/RCO.git",
+      "head": "9a1e09c07d468109cbe60a1b87d5036034a79d10",
+      "branch": "main",
+      "commit_date": "2026-06-13T12:15:46+02:00"
+    },
+    "vendor_src_copy": "/mnt/c/CX-S/build/weight_quant/vendor_src",
+    "clone_logs": {
+      "GSQ": "data/reports/weight_quant/clone_gsq.log",
+      "RCO": "data/reports/weight_quant/clone_rco.log"
+    }
+  },
+  "opt_vv_snapshot": {
+    "python": "3.12.3",
+    "snapshot_time_utc": "2026-12-20T00:12:08Z",
+    "site_packages": "/opt/vv/lib/python3.12/site-packages",
+    "packages": {
+      "vllm": {
+        "version": "0.20.2",
+        "dist_info": "/opt/vv/lib/python3.12/site-packages/vllm-0.34.0.dist-info",
+        "metadata_sha256": "e49898cce18b89b041bb28b90154c9737d9ae0856a0edca8ef96c27c2963d581",
+        "record_sha256": "d808e2df414c98467f438e598fdaf19430eecec0afff7bc6a136bc2df705719b"
+      },
+      "humming-kernels": {
+        "version": "0.1.19",
+        "dist_info": "/opt/vv/lib/python3.12/site-packages/humming_kernels-0.1.19.dist-info",
+        "metadata_sha256": "fc970538b065b28526d07ca79a2d4a31e1cd57d1ad879e68b9d3a571af978e69",
+        "record_sha256": "f5d76604d3bcb2b310cf2d34ebb7f2211a0d8eb1e27abc80806ff6cf4790a008"
+      },
+      "vllm-gguf-plugin": {
+        "version": null,
+        "dist_info": "/opt/vv/lib/python3.12/site-packages/vllm_gguf_plugin-0.0.5.dist-info",
+        "metadata_sha256": "70ed443ff2795bb475f9e5a5f01cc4ce16f20b8b66d505dd176e99de7b9ac1ad",
+        "record_sha256": "50e0f8aa90623dfe75e09e9923e63c1ed4b31f1295a746b8bfb4229f60c56481"
+      },
+      "cxs-residual-hook": {
+        "version": null,
+        "dist_info": "/opt/vv/lib/python3.12/site-packages/cxs_residual_hook-0.0.1.dist-info",
+        "metadata_sha256": "9d5ca4105a0403441db8ab63796fb1e6e4caba1ae979631fa048af2535a0f2a9",
+        "record_sha256": null
+      }
+    },
+    "cxs_repo_plugins_pth": {
+      "path": "/opt/vv/lib/python3.12/site-packages/cxs_repo_plugins.pth",
+      "sha256": "f3cfe4250078001b1d2a6e6278b4c5672c4745ff2e527d0fb8204afdb825b298",
+      "content": "/mnt/c/CX-S/build/motivation_v2/emotion171"
+    },
+    "modified_by_t6": false,
+    "snapshot_log": "data/reports/weight_quant/opt_vv_snapshot.log",
+    "pip_freeze_log": "data/reports/weight_quant/opt_vv_pip_freeze.log"
+  },
+  "venv_checks": {
+    "venv_path": "/root/quant/venv",
+    "python": "3.12.3",
+    "python_executable": "/root/quant/venv/bin/python",
+    "uv": "uv 0.14.0 (x86_64-unknown-linux-gnu)",
+    "git": "git version 2.43.0",
+    "installed_key_packages": {
+      "torch": "2.11.0+cu130",
+      "torchvision": "0.26.0+cu130",
+      "vllm": "0.20.2",
+      "transformers": "5.8.1",
+      "accelerate": "1.13.0",
+      "datasets": "4.8.5",
+      "safetensors": "0.7.0",
+      "compressed-tensors": "0.15.0.1",
+      "lion-pytorch": "0.2.4",
+      "humming-kernels": "0.1.19",
+      "lm-eval": "0.4.12",
+      "lighteval": "0.13.0",
+      "ray": "2.55.1",
+      "wandb": "0.26.1",
+      "numpy": "2.3.5",
+      "tiktoken": "0.12.0",
+      "flashinfer-python": "0.6.8.post1",
+      "flash-attn": null,
+      "triton": "3.6.0",
+      "pyarrow": "24.0.0"
+    },
+    "torch": {
+      "torch_version": "2.11.0+cu130",
+      "torch_cuda_build": "13.0",
+      "cuda_available": true,
+      "device_count": 1,
+      "cuda_visible_devices": "1",
+      "device0_name": "NVIDIA GeForce RTX 3080",
+      "device0_capability": [
+        8,
+        6
+      ],
+      "sm86_ok": true,
+      "minimal_cuda_tensor_check": {
+        "ok": true,
+        "sum": 8.0
+      }
+    },
+    "humming_import_check": {
+      "cmd": [
+        "/root/quant/venv/bin/python",
+        "-c",
+        "import humming, importlib.metadata as m; from humming.layer import HummingLayer; print(m.version('humming-kernels')); print(humming.__file__)"
+      ],
+      "rc": 0,
+      "stdout": "0.1.19\n/root/quant/venv/lib/python3.12/site-packages/humming/__init__.py",
+      "stderr": ""
+    },
+    "module_spec_present": {
+      "torch": true,
+      "transformers": true,
+      "accelerate": true,
+      "datasets": true,
+      "safetensors": true,
+      "compressed_tensors": true,
+      "lion_pytorch": true,
+      "wandb": true,
+      "tqdm": true,
+      "yaml": true,
+      "dotenv": true,
+      "tiktoken": true,
+      "pyarrow": true,
+      "lm_eval": true,
+      "vllm": true,
+      "humming": true,
+      "flash_attn": false
+    },
+    "flash_attn": {
+      "installed": false,
+      "version": null,
+      "note": "SKIP_FLASH_ATTN=1 used intentionally; GSQ training/save/convert/eval_humming_model code does not import flash_attn (grep over src/ main.py save_model.py convert_to_humming.py empty); setup_env.sh treats flash-attn as optional."
+    },
+    "rco_in_gsq_venv": {
+      "imports_ok": [
+        "common",
+        "metrics",
+        "grouping",
+        "store",
+        "models",
+        "data",
+        "manifold"
+      ],
+      "cli_help_ok": [
+        "rco_search_quant.py",
+        "run_build_checkpoint.py quant"
+      ],
+      "dependency_drift_vs_RCO_requirements": {
+        "torch": "GSQ venv 2.11.0+cu130 vs RCO requirements 2.11.0+cu126",
+        "transformers": "GSQ venv 5.8.1 vs RCO requirements 5.7.0",
+        "lm_eval": "GSQ venv 0.4.12 vs RCO requirements 0.4.11",
+        "accelerate": "1.13.0 == 1.13.0",
+        "datasets": "4.8.5 == 4.8.5",
+        "compressed-tensors": "0.15.0.1 == 0.15.0.1"
+      },
+      "note": "RCO not installed in a separate venv; imports and CLI --help work in GSQ venv; no RCO search run in T6."
+    },
+    "pytest_available": false,
+    "cli_smoke_log": "data/reports/weight_quant/cli_smoke.log"
+  },
+  "small_model_manifest": {
+    "schema_version": 1,
+    "model_id": "Qwen/Qwen3-0.6B",
+    "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+    "endpoint": "https://hf-mirror.com",
+    "local_path": "/root/quant/models/Qwen3-0.6B",
+    "downloaded_at_utc": "2026-12-20T00:07:15Z",
+    "file_count": 7,
+    "total_bytes": 1519182365,
+    "files": [
+      {
+        "path": "config.json",
+        "size": 726,
+        "sha256": "660db3b73d788119c04535e48cf9be5f55bc3100841a718637ae695b442f27dd"
+      },
+      {
+        "path": "generation_config.json",
+        "size": 239,
+        "sha256": "2325da0f15bb848e018c5ae071b7943332e9f871d6b60e2ed22ca97d4cb993d2"
+      },
+      {
+        "path": "merges.txt",
+        "size": 1671853,
+        "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5"
+      },
+      {
+        "path": "model.safetensors",
+        "size": 1503300328,
+        "sha256": "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b",
+        "hf_lfs_oid": "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b",
+        "lfs_match": true
+      },
+      {
+        "path": "tokenizer.json",
+        "size": 11422654,
+        "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+        "hf_lfs_oid": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+        "lfs_match": true
+      },
+      {
+        "path": "tokenizer_config.json",
+        "size": 9732,
+        "sha256": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101"
+      },
+      {
+        "path": "vocab.json",
+        "size": 2776833,
+        "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+      }
+    ],
+    "cache_artifacts_excluded": 17,
+    "lfs_verified": {
+      "model.safetensors_sha256_matches_hf_lfs_oid": true,
+      "tokenizer.json_sha256_matches_hf_lfs_oid": true
+    },
+    "note": "Downloaded via https://hf-mirror.com (huggingface.co timed out from WSL) with HF_HUB_DISABLE_XET=1 using /opt/vv/bin/python (huggingface_hub 2.6.0, read-only usage)."
+  },
+  "dataset_manifest": {
+    "schema_version": 1,
+    "created_at_utc": "2026-12-20T00:10:00Z",
+    "endpoint": "https://hf-mirror.com",
+    "tokenizer": {
+      "model_id": "Qwen/Qwen3-0.6B",
+      "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+      "local_path": "/root/quant/models/Qwen3-0.6B"
+    },
+    "sources": {
+      "wikitext": {
+        "dataset_id": "Salesforce/wikitext",
+        "dataset_sha": "b08601e04326c79dfdd32d625aee71d232d685c3",
+        "config": "wikitext-2-raw-v1",
+        "split": "test",
+        "url": "https://hf-mirror.com/datasets/Salesforce/wikitext/resolve/main/wikitext-2-raw-v1/test-00000-of-00001.parquet",
+        "raw": {
+          "path": "/root/quant/data/raw/wikitext-2-raw-v1_test.parquet",
+          "size": 732610,
+          "sha256": "5f1bea067869d04849c0f975a2b29c4ff47d867f484f5010ea5e861eab246d91",
+          "hf_lfs_oid": "5f1bea067869d04849c0f975a2b29c4ff47d867f484f5010ea5e861eab246d91"
+        },
+        "lfs_sha_match": true
+      },
+      "c4_train": {
+        "dataset_id": "allenai/c4",
+        "dataset_sha": "1588ec454efa1a09f29cd18ddd04fe05fc8653a2",
+        "split": "train",
+        "shard": "en/c4-train.00000-of-01024.json.gz",
+        "url": "https://hf-mirror.com/datasets/allenai/c4/resolve/main/en/c4-train.00000-of-01024.json.gz",
+        "raw": {
+          "path": "/root/quant/data/raw/c4-train.00000-of-01024.json.gz",
+          "size": 319308785,
+          "sha256": "8ef8d75b0e045dec4aa5123a671b4564466b0707086a7ed1ba8721626dfffbc9",
+          "hf_lfs_oid": "8ef8d75b0e045dec4aa5123a671b4564466b0707086a7ed1ba8721626dfffbc9"
+        },
+        "lfs_sha_match": true
+      },
+      "c4_validation": {
+        "dataset_id": "allenai/c4",
+        "dataset_sha": "1588ec454efa1a09f29cd18ddd04fe05fc8653a2",
+        "split": "validation",
+        "shard": "en/c4-validation.00000-of-00008.json.gz",
+        "url": "https://hf-mirror.com/datasets/allenai/c4/resolve/main/en/c4-validation.00000-of-00008.json.gz",
+        "raw": {
+          "path": "/root/quant/data/raw/c4-validation.00000-of-00008.json.gz",
+          "size": 40471190,
+          "sha256": "1f25b6af12da84115301d4ee93ea5246c8fea5bb4a2008472794d95b917cc97f",
+          "hf_lfs_oid": null
+        },
+        "lfs_sha_match": "not_checked (oid not in tree API response; sha256 self-computed)"
+      }
+    },
+    "slices": {
+      "wikitext2_test_txt": {
+        "path": "/root/quant/data/processed/wikitext2_test.txt",
+        "size": 1296370,
+        "sha256": "696cca6b65a171b0a358a4be6732cdfdf2dd6164a32e20fd70e3c13fc4dfae83",
+        "rows": 4358,
+        "chars": 1294336
+      },
+      "wikitext2_test_ids": {
+        "path": "/root/quant/data/processed/wikitext2_test_ids_8192.json",
+        "size": 46759,
+        "sha256": "6c8690b875d7ead7f4d0c4696188fdfa6c9a2a7813a93aca49077a09d72e7583"
+      },
+      "c4_calib_32x512": {
+        "path": "/root/quant/data/processed/c4_calib_32x512.json",
+        "size": 91773,
+        "sha256": "71609104758c45a64e0cea11ef415915a8924e6f1b52bb36f3da71d2a8b70984"
+      },
+      "c4_gptq_16x512": {
+        "path": "/root/quant/data/processed/c4_gptq_16x512.json",
+        "size": 45986,
+        "sha256": "1512007c445fd0552139304b5fec8bea82f0b4ff10a72c8805bfdf74a7db5c8d"
+      },
+      "c4_val_8x512": {
+        "path": "/root/quant/data/processed/c4_val_8x512.json",
+        "size": 23182,
+        "sha256": "cbe68469e27be99bc3462bd8e5e2853b848b37f73d9875f547afc9ec05ed2253"
+      },
+      "c4_selected_docs": {
+        "path": "/root/quant/data/processed/c4_selected_docs.jsonl",
+        "size": 299439,
+        "sha256": "3de6f81957880e64a966699bf170b4df5d9766759a3cd21927e370cfbf689b76",
+        "train_docs": 48,
+        "val_docs": 8
+      }
+    },
+    "counts": {
+      "c4_calib_chunks": 32,
+      "c4_gptq_chunks": 16,
+      "c4_val_chunks": 8,
+      "max_length": 512,
+      "wikitext_test_tokens": 8192
+    },
+    "note": "Slices are deterministic first-fit over gzip shard order with fixed start offsets; they are intended for T7 local calibration/eval and are not a benchmark reproduction."
+  },
+  "failures_and_fallbacks": [
+    {
+      "item": "huggingface.co direct from WSL",
+      "result": "TIMEOUT",
+      "fallback": "used https://hf-mirror.com for model and dataset downloads (API + resolve worked)"
+    },
+    {
+      "item": "flash-attn install",
+      "result": "skipped (SKIP_FLASH_ATTN=1)",
+      "fallback": "not imported by GSQ code under test; can be built later with nvcc if needed"
+    },
+    {
+      "item": "GSQ uv.lock humming-kernels pin",
+      "result": "lock pins 0.1.0 vs /opt/vv 0.1.19",
+      "fallback": "recorded; T8 may upgrade isolated venv humming-kernels[cu13] or fall back read-only to /opt/vv 0.1.19"
+    },
+    {
+      "item": "RCO rco-allocation.txt (spec wording)",
+      "result": "not present at RCO commit 9a1e09c0",
+      "fallback": "actual RCO output is projected_gumbel_<objective>_bw..._target...txt + .json under --layer-dir; documented in README_pipeline.md"
+    },
+    {
+      "item": "c4 validation LFS oid check",
+      "result": "not available from tree API path queried",
+      "fallback": "sha256 self-computed and recorded in dataset_manifest.json"
+    },
+    {
+      "item": "raw.githubusercontent.com from WSL",
+      "result": "TIMEOUT",
+      "fallback": "git clone over https://github.com worked; no raw.githubusercontent needed"
+    },
+    {
+      "item": "GPU check",
+      "result": "only GPU1 touched via CUDA_VISIBLE_DEVICES=1, minimal torch tensor check",
+      "fallback": "no inference/model load performed in T6"
+    }
+  ],
+  "gpu_policy": "At env-check time (2026-12-20 ~00:12 UTC) nvidia-smi showed GPU0 1179 MiB / 2% and GPU1 12907 MiB / 31% (concurrent T1 q36 dump likely). The only GPU touch in T6 was a minimal torch.ones(4, device='cuda') check with CUDA_VISIBLE_DEVICES=1; no model load/inference/quantization."
+}

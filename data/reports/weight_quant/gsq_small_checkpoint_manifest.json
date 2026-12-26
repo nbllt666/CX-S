@@ -1,0 +1,239 @@
+{
+  "schema_version": 1,
+  "task": "T7 GSQ 4-bit small model assembled compressed-tensors checkpoint manifest",
+  "generated_at_utc": "2026-12-20T01:32:22Z",
+  "checkpoint_dir": "/root/quant/checkpoints/qwen3_06b_gsq4",
+  "gsq_commit": "03fc16484c369e3127225615d5e03e8d3a6043e3",
+  "training_config_path": "/mnt/c/CX-S/build/weight_quant/configs/qwen3_06b_gsq4.yaml",
+  "training_config_sha256": "6d9e1f529a7ddf08bfa77c188ab1d6feb6375c10b5c110b955fdafe67f924105",
+  "run_dir": "/root/quant/gsq_ckpt/qwen3-06b-gsq4/20261220-092252_a67a2f/",
+  "file_count": 36,
+  "total_bytes": 1127008437,
+  "total_mib": 1074.799,
+  "quantization_config": {
+    "config_groups": {
+      "group_0": {
+        "input_activations": null,
+        "output_activations": null,
+        "targets": [
+          "Linear"
+        ],
+        "weights": {
+          "num_bits": 4,
+          "strategy": "group",
+          "group_size": 128,
+          "symmetric": true,
+          "type": "int"
+        }
+      }
+    },
+    "format": "pack-quantized",
+    "ignore": [
+      "lm_head",
+      "re:.*embed_tokens.*",
+      "re:.*self_attn.*",
+      "re:.*input_layernorm.*",
+      "re:.*post_attention_layernorm.*",
+      "re:.*\\.norm$"
+    ],
+    "quant_method": "compressed-tensors",
+    "quantization_status": "compressed"
+  },
+  "model_type": "qwen3",
+  "architectures": [
+    "Qwen3ForCausalLM"
+  ],
+  "index_metadata": {
+    "total_size": 1111033152
+  },
+  "tensor_count_in_index": 479,
+  "weight_packed_tensor_count": 84,
+  "files": [
+    {
+      "path": "config.json",
+      "size": 1410,
+      "sha256": "ee089eccf8d3cd278fe57b9297b9e48aba403c87fc2a6c95113d22b1f7622e67"
+    },
+    {
+      "path": "generation_config.json",
+      "size": 239,
+      "sha256": "2325da0f15bb848e018c5ae071b7943332e9f871d6b60e2ed22ca97d4cb993d2"
+    },
+    {
+      "path": "merges.txt",
+      "size": 1671853,
+      "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5"
+    },
+    {
+      "path": "model-00001-of-00029.safetensors",
+      "size": 622332192,
+      "sha256": "19bfd3638553dbd3651f565b7a742fa360278365093d4283f9071eaaff629775"
+    },
+    {
+      "path": "model-00002-of-00029.safetensors",
+      "size": 17455456,
+      "sha256": "dc6b0c9726b7402d8c0479710ead9663d4329d4fd99747aad3181a1290a257e4"
+    },
+    {
+      "path": "model-00003-of-00029.safetensors",
+      "size": 17455456,
+      "sha256": "9164f7067a418dd92f3d7e287981066f3a7a493733ac6b00062395b221765972"
+    },
+    {
+      "path": "model-00004-of-00029.safetensors",
+      "size": 17455456,
+      "sha256": "271e837f00f2b9c07ab5071e857e4b92a57530268b296ae9fe3d7b020d60829d"
+    },
+    {
+      "path": "model-00005-of-00029.safetensors",
+      "size": 17455456,
+      "sha256": "e183b37a50a0ae2b790f3440c6ad4acf388fa9e0ca19aa4ec7ca8683fa7d08d0"
+    },
+    {
+      "path": "model-00006-of-00029.safetensors",
+      "size": 17455456,
+      "sha256": "37fba853929df2a0c3bbf3991bf8b9935bb06a5538a45cbff23741fc9c3d87c8"
+    },
+    {
+      "path": "model-00007-of-00029.safetensors",
+      "size": 17455456,
+      "sha256": "27dc4f4fff7f6b3b8332841941110b77842575a72ccdb9f2da1e8215421648c4"
+    },
+    {
+      "path": "model-00008-of-00029.safetensors",
+      "size": 17455456,
+      "sha256": "f25734c98ab6e9ee88c5529576b0bc901ad935d00940979c9a3dad0bdf502907"
+    },
+    {
+      "path": "model-00009-of-00029.safetensors",
+      "size": 17455456,
+      "sha256": "2e1d7cd6ba45a444bc467593e29d612a019991bff530fd217a3dc5e5156cc5ec"
+    },
+    {
+      "path": "model-00010-of-00029.safetensors",
+      "size": 17455456,
+      "sha256": "a5ae8b4ed34d9633058e5184b01c8db9916440612f06c769113c07344cff7fa9"
+    },
+    {
+      "path": "model-00011-of-00029.safetensors",
+      "size": 17455456,
+      "sha256": "c0af8c4137ecfd4ce51cee2a78ffe85a93711f0d1b89ba7c5bc0a5236f764f00"
+    },
+    {
+      "path": "model-00012-of-00029.safetensors",
+      "size": 17455472,
+      "sha256": "40b7bda60632218136f61ca16fdf4a2ee8f29ff1fbe608fefcdcec63ab6eea9f"
+    },
+    {
+      "path": "model-00013-of-00029.safetensors",
+      "size": 17455472,
+      "sha256": "b03311a77233b2ee1a84582e689fb687eff06224b0f852546ac8890634e544e5"
+    },
+    {
+      "path": "model-00014-of-00029.safetensors",
+      "size": 17455472,
+      "sha256": "f5ac7f431a2c48c86ee92b2934b3db4b12cc1ac1e42ce9a3781187534456e0d0"
+    },
+    {
+      "path": "model-00015-of-00029.safetensors",
+      "size": 17455472,
+      "sha256": "95ddf474bda6c9ae6aaeb2e034423ccd19048147c7c673c4fef4c54b1b67977e"
+    },
+    {
+      "path": "model-00016-of-00029.safetensors",
+      "size": 17455472,
+      "sha256": "7426eeb2c2a7bdff11e1ab00e229458a22c8efbd2382c5314c06dba4490077dd"
+    },
+    {
+      "path": "model-00017-of-00029.safetensors",
+      "size": 17455472,
+      "sha256": "5128cd5386d81b780e3974578dff2b8b7021a55f0173da5cace643fd04649e9e"
+    },
+    {
+      "path": "model-00018-of-00029.safetensors",
+      "size": 17455472,
+      "sha256": "400023886ec33761920b463a2f69a7c90b45b191a8948fef932d297380d03024"
+    },
+    {
+      "path": "model-00019-of-00029.safetensors",
+      "size": 17455472,
+      "sha256": "f8e03644868fee739d921e8d5c862f1d1cdace6dedf18f464e04ea4383cb708e"
+    },
+    {
+      "path": "model-00020-of-00029.safetensors",
+      "size": 17455472,
+      "sha256": "79f8caea2e8fcb368893fdd80709ea394b2055971560516121373a849869272d"
+    },
+    {
+      "path": "model-00021-of-00029.safetensors",
+      "size": 17455472,
+      "sha256": "869bf859204ffed5d9f2f9e3f5f1c1084a797da82ff02a963445add32afffb81"
+    },
+    {
+      "path": "model-00022-of-00029.safetensors",
+      "size": 17455472,
+      "sha256": "e89b4d9e102db8f0649e7abcecc3062ad63e12faeb5195505f4efc475aaa1562"
+    },
+    {
+      "path": "model-00023-of-00029.safetensors",
+      "size": 17455472,
+      "sha256": "248942d23a7d7f63aeeab1e4b86769dbe741d75a023c1df8455bf8c71226fea8"
+    },
+    {
+      "path": "model-00024-of-00029.safetensors",
+      "size": 17455472,
+      "sha256": "65ae3299fdd3e2e5515054cd53dfc620f0618303da0dcfc28de8571fbe71729a"
+    },
+    {
+      "path": "model-00025-of-00029.safetensors",
+      "size": 17455472,
+      "sha256": "58866ca921521f082752867d052dcfd84d0efc9cfe295491248fc6987ebbf0b7"
+    },
+    {
+      "path": "model-00026-of-00029.safetensors",
+      "size": 17455472,
+      "sha256": "b674ed5518f20abfe625c346c985992c995f5d3302d429183c7b33bcc8e74604"
+    },
+    {
+      "path": "model-00027-of-00029.safetensors",
+      "size": 17455472,
+      "sha256": "c939d85628c38943822e8da162d8de5bc9322dac04d4c7a9fd2c6e2b2e4b7eca"
+    },
+    {
+      "path": "model-00028-of-00029.safetensors",
+      "size": 17455472,
+      "sha256": "443d7105499b8d46d5f56027abfe68e8b6c9af175a7845e0bc2dc0fd7d857246"
+    },
+    {
+      "path": "model-00029-of-00029.safetensors",
+      "size": 17455472,
+      "sha256": "99ae60d6b5c5fa2970f4c6171db328ca41f8098cc92f073a18ce4b6787f58e95"
+    },
+    {
+      "path": "model.safetensors.index.json",
+      "size": 40468,
+      "sha256": "c59ae6c880046265b64566cdafd9c716413862fa14844742393ef5f5be536999"
+    },
+    {
+      "path": "tokenizer.json",
+      "size": 11422654,
+      "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+    },
+    {
+      "path": "tokenizer_config.json",
+      "size": 9732,
+      "sha256": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101"
+    },
+    {
+      "path": "vocab.json",
+      "size": 2776833,
+      "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+    }
+  ],
+  "progress_json": {
+    "run_id": "20261220-092252_a67a2f",
+    "last_completed_layer": 27,
+    "wandb_run_id": null,
+    "timestamp": "2026-12-20T09:31:52"
+  }
+}

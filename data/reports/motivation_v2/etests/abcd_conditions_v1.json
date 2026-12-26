@@ -1,0 +1,823 @@
+{
+  "version": "abcd_conditions_v1",
+  "prereg": "data/reports/motivation_v2/etests/diag_preregistration_abcd_v1.md",
+  "table": "data/generated/emotion171/option4/steer_vectors_loadable_abcd.json",
+  "layers": [
+    9,
+    14,
+    19,
+    24,
+    29
+  ],
+  "a_variants": [
+    "best",
+    "fusion_all"
+  ],
+  "c_configs": [
+    "L19_c0.3",
+    "multi5_c0.2",
+    "multi5_c0.3",
+    "multi5_c0.5",
+    "multi5_late_c0.2"
+  ],
+  "chosen_a": {
+    "angry": {
+      "best_cell_by_2x2": "decision_thinking",
+      "best_abs_mean_delta_2x2": 0.3448,
+      "a_best_used": "decision_thinking",
+      "fallback": "decision_thinking",
+      "best_floor": 0.4
+    },
+    "jealous": {
+      "best_cell_by_2x2": "decision_thinking",
+      "best_abs_mean_delta_2x2": 0.4138,
+      "a_best_used": "decision_thinking",
+      "fallback": "decision_thinking",
+      "best_floor": 0.4
+    },
+    "happy": {
+      "best_cell_by_2x2": "rp_off",
+      "best_abs_mean_delta_2x2": 0.6333,
+      "a_best_used": "rp_off",
+      "fallback": "decision_thinking",
+      "best_floor": 0.4
+    }
+  },
+  "n_conditions": 30,
+  "conditions": [
+    {
+      "name": "angry_best_decision_thinking_L19_c0.3",
+      "word": "angry",
+      "a_variant": "best",
+      "slot": 245,
+      "c_config": "L19_c0.3",
+      "units": [
+        {
+          "layer": 19,
+          "c": 0.3
+        }
+      ]
+    },
+    {
+      "name": "angry_best_decision_thinking_multi5_c0.2",
+      "word": "angry",
+      "a_variant": "best",
+      "slot": 245,
+      "c_config": "multi5_c0.2",
+      "units": [
+        {
+          "layer": 9,
+          "c": 0.2
+        },
+        {
+          "layer": 14,
+          "c": 0.2
+        },
+        {
+          "layer": 19,
+          "c": 0.2
+        },
+        {
+          "layer": 24,
+          "c": 0.2
+        },
+        {
+          "layer": 29,
+          "c": 0.2
+        }
+      ]
+    },
+    {
+      "name": "angry_best_decision_thinking_multi5_c0.3",
+      "word": "angry",
+      "a_variant": "best",
+      "slot": 245,
+      "c_config": "multi5_c0.3",
+      "units": [
+        {
+          "layer": 9,
+          "c": 0.3
+        },
+        {
+          "layer": 14,
+          "c": 0.3
+        },
+        {
+          "layer": 19,
+          "c": 0.3
+        },
+        {
+          "layer": 24,
+          "c": 0.3
+        },
+        {
+          "layer": 29,
+          "c": 0.3
+        }
+      ]
+    },
+    {
+      "name": "angry_best_decision_thinking_multi5_c0.5",
+      "word": "angry",
+      "a_variant": "best",
+      "slot": 245,
+      "c_config": "multi5_c0.5",
+      "units": [
+        {
+          "layer": 9,
+          "c": 0.5
+        },
+        {
+          "layer": 14,
+          "c": 0.5
+        },
+        {
+          "layer": 19,
+          "c": 0.5
+        },
+        {
+          "layer": 24,
+          "c": 0.5
+        },
+        {
+          "layer": 29,
+          "c": 0.5
+        }
+      ]
+    },
+    {
+      "name": "angry_best_decision_thinking_multi5_late_c0.2",
+      "word": "angry",
+      "a_variant": "best",
+      "slot": 245,
+      "c_config": "multi5_late_c0.2",
+      "units": [
+        {
+          "layer": 24,
+          "c": 0.2
+        },
+        {
+          "layer": 29,
+          "c": 0.2
+        },
+        {
+          "layer": 34,
+          "c": 0.2
+        },
+        {
+          "layer": 36,
+          "c": 0.2
+        },
+        {
+          "layer": 39,
+          "c": 0.2
+        }
+      ]
+    },
+    {
+      "name": "angry_fusion_all_L19_c0.3",
+      "word": "angry",
+      "a_variant": "fusion_all",
+      "slot": 230,
+      "c_config": "L19_c0.3",
+      "units": [
+        {
+          "layer": 19,
+          "c": 0.3
+        }
+      ]
+    },
+    {
+      "name": "angry_fusion_all_multi5_c0.2",
+      "word": "angry",
+      "a_variant": "fusion_all",
+      "slot": 230,
+      "c_config": "multi5_c0.2",
+      "units": [
+        {
+          "layer": 9,
+          "c": 0.2
+        },
+        {
+          "layer": 14,
+          "c": 0.2
+        },
+        {
+          "layer": 19,
+          "c": 0.2
+        },
+        {
+          "layer": 24,
+          "c": 0.2
+        },
+        {
+          "layer": 29,
+          "c": 0.2
+        }
+      ]
+    },
+    {
+      "name": "angry_fusion_all_multi5_c0.3",
+      "word": "angry",
+      "a_variant": "fusion_all",
+      "slot": 230,
+      "c_config": "multi5_c0.3",
+      "units": [
+        {
+          "layer": 9,
+          "c": 0.3
+        },
+        {
+          "layer": 14,
+          "c": 0.3
+        },
+        {
+          "layer": 19,
+          "c": 0.3
+        },
+        {
+          "layer": 24,
+          "c": 0.3
+        },
+        {
+          "layer": 29,
+          "c": 0.3
+        }
+      ]
+    },
+    {
+      "name": "angry_fusion_all_multi5_c0.5",
+      "word": "angry",
+      "a_variant": "fusion_all",
+      "slot": 230,
+      "c_config": "multi5_c0.5",
+      "units": [
+        {
+          "layer": 9,
+          "c": 0.5
+        },
+        {
+          "layer": 14,
+          "c": 0.5
+        },
+        {
+          "layer": 19,
+          "c": 0.5
+        },
+        {
+          "layer": 24,
+          "c": 0.5
+        },
+        {
+          "layer": 29,
+          "c": 0.5
+        }
+      ]
+    },
+    {
+      "name": "angry_fusion_all_multi5_late_c0.2",
+      "word": "angry",
+      "a_variant": "fusion_all",
+      "slot": 230,
+      "c_config": "multi5_late_c0.2",
+      "units": [
+        {
+          "layer": 24,
+          "c": 0.2
+        },
+        {
+          "layer": 29,
+          "c": 0.2
+        },
+        {
+          "layer": 34,
+          "c": 0.2
+        },
+        {
+          "layer": 36,
+          "c": 0.2
+        },
+        {
+          "layer": 39,
+          "c": 0.2
+        }
+      ]
+    },
+    {
+      "name": "jealous_best_decision_thinking_L19_c0.3",
+      "word": "jealous",
+      "a_variant": "best",
+      "slot": 249,
+      "c_config": "L19_c0.3",
+      "units": [
+        {
+          "layer": 19,
+          "c": 0.3
+        }
+      ]
+    },
+    {
+      "name": "jealous_best_decision_thinking_multi5_c0.2",
+      "word": "jealous",
+      "a_variant": "best",
+      "slot": 249,
+      "c_config": "multi5_c0.2",
+      "units": [
+        {
+          "layer": 9,
+          "c": 0.2
+        },
+        {
+          "layer": 14,
+          "c": 0.2
+        },
+        {
+          "layer": 19,
+          "c": 0.2
+        },
+        {
+          "layer": 24,
+          "c": 0.2
+        },
+        {
+          "layer": 29,
+          "c": 0.2
+        }
+      ]
+    },
+    {
+      "name": "jealous_best_decision_thinking_multi5_c0.3",
+      "word": "jealous",
+      "a_variant": "best",
+      "slot": 249,
+      "c_config": "multi5_c0.3",
+      "units": [
+        {
+          "layer": 9,
+          "c": 0.3
+        },
+        {
+          "layer": 14,
+          "c": 0.3
+        },
+        {
+          "layer": 19,
+          "c": 0.3
+        },
+        {
+          "layer": 24,
+          "c": 0.3
+        },
+        {
+          "layer": 29,
+          "c": 0.3
+        }
+      ]
+    },
+    {
+      "name": "jealous_best_decision_thinking_multi5_c0.5",
+      "word": "jealous",
+      "a_variant": "best",
+      "slot": 249,
+      "c_config": "multi5_c0.5",
+      "units": [
+        {
+          "layer": 9,
+          "c": 0.5
+        },
+        {
+          "layer": 14,
+          "c": 0.5
+        },
+        {
+          "layer": 19,
+          "c": 0.5
+        },
+        {
+          "layer": 24,
+          "c": 0.5
+        },
+        {
+          "layer": 29,
+          "c": 0.5
+        }
+      ]
+    },
+    {
+      "name": "jealous_best_decision_thinking_multi5_late_c0.2",
+      "word": "jealous",
+      "a_variant": "best",
+      "slot": 249,
+      "c_config": "multi5_late_c0.2",
+      "units": [
+        {
+          "layer": 24,
+          "c": 0.2
+        },
+        {
+          "layer": 29,
+          "c": 0.2
+        },
+        {
+          "layer": 34,
+          "c": 0.2
+        },
+        {
+          "layer": 36,
+          "c": 0.2
+        },
+        {
+          "layer": 39,
+          "c": 0.2
+        }
+      ]
+    },
+    {
+      "name": "jealous_fusion_all_L19_c0.3",
+      "word": "jealous",
+      "a_variant": "fusion_all",
+      "slot": 231,
+      "c_config": "L19_c0.3",
+      "units": [
+        {
+          "layer": 19,
+          "c": 0.3
+        }
+      ]
+    },
+    {
+      "name": "jealous_fusion_all_multi5_c0.2",
+      "word": "jealous",
+      "a_variant": "fusion_all",
+      "slot": 231,
+      "c_config": "multi5_c0.2",
+      "units": [
+        {
+          "layer": 9,
+          "c": 0.2
+        },
+        {
+          "layer": 14,
+          "c": 0.2
+        },
+        {
+          "layer": 19,
+          "c": 0.2
+        },
+        {
+          "layer": 24,
+          "c": 0.2
+        },
+        {
+          "layer": 29,
+          "c": 0.2
+        }
+      ]
+    },
+    {
+      "name": "jealous_fusion_all_multi5_c0.3",
+      "word": "jealous",
+      "a_variant": "fusion_all",
+      "slot": 231,
+      "c_config": "multi5_c0.3",
+      "units": [
+        {
+          "layer": 9,
+          "c": 0.3
+        },
+        {
+          "layer": 14,
+          "c": 0.3
+        },
+        {
+          "layer": 19,
+          "c": 0.3
+        },
+        {
+          "layer": 24,
+          "c": 0.3
+        },
+        {
+          "layer": 29,
+          "c": 0.3
+        }
+      ]
+    },
+    {
+      "name": "jealous_fusion_all_multi5_c0.5",
+      "word": "jealous",
+      "a_variant": "fusion_all",
+      "slot": 231,
+      "c_config": "multi5_c0.5",
+      "units": [
+        {
+          "layer": 9,
+          "c": 0.5
+        },
+        {
+          "layer": 14,
+          "c": 0.5
+        },
+        {
+          "layer": 19,
+          "c": 0.5
+        },
+        {
+          "layer": 24,
+          "c": 0.5
+        },
+        {
+          "layer": 29,
+          "c": 0.5
+        }
+      ]
+    },
+    {
+      "name": "jealous_fusion_all_multi5_late_c0.2",
+      "word": "jealous",
+      "a_variant": "fusion_all",
+      "slot": 231,
+      "c_config": "multi5_late_c0.2",
+      "units": [
+        {
+          "layer": 24,
+          "c": 0.2
+        },
+        {
+          "layer": 29,
+          "c": 0.2
+        },
+        {
+          "layer": 34,
+          "c": 0.2
+        },
+        {
+          "layer": 36,
+          "c": 0.2
+        },
+        {
+          "layer": 39,
+          "c": 0.2
+        }
+      ]
+    },
+    {
+      "name": "happy_best_rp_off_L19_c0.3",
+      "word": "happy",
+      "a_variant": "best",
+      "slot": 250,
+      "c_config": "L19_c0.3",
+      "units": [
+        {
+          "layer": 19,
+          "c": 0.3
+        }
+      ]
+    },
+    {
+      "name": "happy_best_rp_off_multi5_c0.2",
+      "word": "happy",
+      "a_variant": "best",
+      "slot": 250,
+      "c_config": "multi5_c0.2",
+      "units": [
+        {
+          "layer": 9,
+          "c": 0.2
+        },
+        {
+          "layer": 14,
+          "c": 0.2
+        },
+        {
+          "layer": 19,
+          "c": 0.2
+        },
+        {
+          "layer": 24,
+          "c": 0.2
+        },
+        {
+          "layer": 29,
+          "c": 0.2
+        }
+      ]
+    },
+    {
+      "name": "happy_best_rp_off_multi5_c0.3",
+      "word": "happy",
+      "a_variant": "best",
+      "slot": 250,
+      "c_config": "multi5_c0.3",
+      "units": [
+        {
+          "layer": 9,
+          "c": 0.3
+        },
+        {
+          "layer": 14,
+          "c": 0.3
+        },
+        {
+          "layer": 19,
+          "c": 0.3
+        },
+        {
+          "layer": 24,
+          "c": 0.3
+        },
+        {
+          "layer": 29,
+          "c": 0.3
+        }
+      ]
+    },
+    {
+      "name": "happy_best_rp_off_multi5_c0.5",
+      "word": "happy",
+      "a_variant": "best",
+      "slot": 250,
+      "c_config": "multi5_c0.5",
+      "units": [
+        {
+          "layer": 9,
+          "c": 0.5
+        },
+        {
+          "layer": 14,
+          "c": 0.5
+        },
+        {
+          "layer": 19,
+          "c": 0.5
+        },
+        {
+          "layer": 24,
+          "c": 0.5
+        },
+        {
+          "layer": 29,
+          "c": 0.5
+        }
+      ]
+    },
+    {
+      "name": "happy_best_rp_off_multi5_late_c0.2",
+      "word": "happy",
+      "a_variant": "best",
+      "slot": 250,
+      "c_config": "multi5_late_c0.2",
+      "units": [
+        {
+          "layer": 24,
+          "c": 0.2
+        },
+        {
+          "layer": 29,
+          "c": 0.2
+        },
+        {
+          "layer": 34,
+          "c": 0.2
+        },
+        {
+          "layer": 36,
+          "c": 0.2
+        },
+        {
+          "layer": 39,
+          "c": 0.2
+        }
+      ]
+    },
+    {
+      "name": "happy_fusion_all_L19_c0.3",
+      "word": "happy",
+      "a_variant": "fusion_all",
+      "slot": 232,
+      "c_config": "L19_c0.3",
+      "units": [
+        {
+          "layer": 19,
+          "c": 0.3
+        }
+      ]
+    },
+    {
+      "name": "happy_fusion_all_multi5_c0.2",
+      "word": "happy",
+      "a_variant": "fusion_all",
+      "slot": 232,
+      "c_config": "multi5_c0.2",
+      "units": [
+        {
+          "layer": 9,
+          "c": 0.2
+        },
+        {
+          "layer": 14,
+          "c": 0.2
+        },
+        {
+          "layer": 19,
+          "c": 0.2
+        },
+        {
+          "layer": 24,
+          "c": 0.2
+        },
+        {
+          "layer": 29,
+          "c": 0.2
+        }
+      ]
+    },
+    {
+      "name": "happy_fusion_all_multi5_c0.3",
+      "word": "happy",
+      "a_variant": "fusion_all",
+      "slot": 232,
+      "c_config": "multi5_c0.3",
+      "units": [
+        {
+          "layer": 9,
+          "c": 0.3
+        },
+        {
+          "layer": 14,
+          "c": 0.3
+        },
+        {
+          "layer": 19,
+          "c": 0.3
+        },
+        {
+          "layer": 24,
+          "c": 0.3
+        },
+        {
+          "layer": 29,
+          "c": 0.3
+        }
+      ]
+    },
+    {
+      "name": "happy_fusion_all_multi5_c0.5",
+      "word": "happy",
+      "a_variant": "fusion_all",
+      "slot": 232,
+      "c_config": "multi5_c0.5",
+      "units": [
+        {
+          "layer": 9,
+          "c": 0.5
+        },
+        {
+          "layer": 14,
+          "c": 0.5
+        },
+        {
+          "layer": 19,
+          "c": 0.5
+        },
+        {
+          "layer": 24,
+          "c": 0.5
+        },
+        {
+          "layer": 29,
+          "c": 0.5
+        }
+      ]
+    },
+    {
+      "name": "happy_fusion_all_multi5_late_c0.2",
+      "word": "happy",
+      "a_variant": "fusion_all",
+      "slot": 232,
+      "c_config": "multi5_late_c0.2",
+      "units": [
+        {
+          "layer": 24,
+          "c": 0.2
+        },
+        {
+          "layer": 29,
+          "c": 0.2
+        },
+        {
+          "layer": 34,
+          "c": 0.2
+        },
+        {
+          "layer": 36,
+          "c": 0.2
+        },
+        {
+          "layer": 39,
+          "c": 0.2
+        }
+      ]
+    }
+  ]
+}

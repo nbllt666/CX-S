@@ -1,0 +1,11 @@
+{
+  "task": "行为层验收（12 词 pilot / 首版 3 词内部 pilot）",
+  "scope": "internal_pilot",
+  "generated_at": "2026-12-19T08:49:00+0800",
+  "pass": false,
+  "accepted_words": [],
+  "criterion": "任一轴 |mean_delta|>=1.0 且同向>=7/10，且 |mean_delta| > baseline_b 噪声 + 0.3",
+  "evidence": "data/reports/motivation_v2/t7_behavior_ab_pilot.json",
+  "evidence_md": "data/reports/motivation_v2/t7_behavior_ab_pilot.md",
+  "notes": "自建 10 条意图脑风格 prompt；engine layer 19；3 词 × c∈{0.1,0.2,0.3}；--fixed-experts greedy；baseline 两次逐字一致（噪声地板 0）。各条件相对 baseline 三维均值差最大 |0.7|（jealous decision c0.1 -0.7），无词达到判据；不满足升 calibrated 条件，12 词保持 draft。"
+}

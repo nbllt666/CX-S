@@ -1,0 +1,71 @@
+{
+  "schema": "seal4.kvseal_cuda_result/1",
+  "device": "NVIDIA GeForce RTX 3080",
+  "cuda": "runtime 13.3 / driver 13.4",
+  "gpu_available": true,
+  "selftests": {
+    "exp_table_contiguous": true,
+    "crc32_vector_123456789": true,
+    "sizes_and_constants": true,
+    "billing": true,
+    "all_pass": true
+  },
+  "error_path_tests_cpu": [
+    {"name": "bad_magic", "expect": "bad_magic", "actual": "bad_magic", "pass": true},
+    {"name": "bad_version", "expect": "bad_version", "actual": "bad_version", "pass": true},
+    {"name": "bad_flags", "expect": "bad_flags", "actual": "bad_flags", "pass": true},
+    {"name": "bad_reserved0", "expect": "bad_reserved", "actual": "bad_reserved", "pass": true},
+    {"name": "bad_pad", "expect": "bad_reserved", "actual": "bad_reserved", "pass": true},
+    {"name": "bad_reserved1", "expect": "bad_reserved", "actual": "bad_reserved", "pass": true},
+    {"name": "bad_kv", "expect": "bad_header_field", "actual": "bad_header_field", "pass": true},
+    {"name": "bad_n_cells_compressed", "expect": "bad_header_field", "actual": "bad_header_field", "pass": true},
+    {"name": "payload_len_mismatch", "expect": "payload_len_mismatch", "actual": "payload_len_mismatch", "pass": true},
+    {"name": "crc_mismatch", "expect": "crc_mismatch", "actual": "crc_mismatch", "pass": true},
+    {"name": "truncated_header", "expect": "truncated_page", "actual": "truncated_page", "pass": true},
+    {"name": "truncated_payload", "expect": "truncated_page", "actual": "truncated_page", "pass": true},
+    {"name": "trailing_bytes", "expect": "trailing_bytes", "actual": "trailing_bytes", "pass": true},
+    {"name": "output_too_small", "expect": "output_too_small", "actual": "output_too_small", "pass": true},
+    {"name": "bad_padding", "expect": "bad_padding", "actual": "bad_padding", "pass": true},
+    {"name": "escape_count_mismatch", "expect": "escape_count_mismatch", "actual": "escape_count_mismatch", "pass": true},
+    {"name": "raw_with_esc", "expect": "bad_header_field", "actual": "bad_header_field", "pass": true},
+    {"name": "decode_page_at_two_pages", "expect": "ok", "actual": "ok", "pass": true},
+    {"name": "decode_page_at_offset_eof", "expect": "out_of_bounds", "actual": "out_of_bounds", "pass": true},
+    {"name": "decode_page_at_offset_truncated", "expect": "truncated_page", "actual": "truncated_page", "pass": true}
+  ],
+  "error_path_tests_cuda": [
+    {"name": "gpu_crc_mismatch", "expect": "crc_mismatch", "actual": "crc_mismatch", "pass": true},
+    {"name": "gpu_bad_magic", "expect": "bad_magic", "actual": "bad_magic", "pass": true},
+    {"name": "gpu_truncated", "expect": "truncated_page", "actual": "truncated_page", "pass": true},
+    {"name": "gpu_output_too_small", "expect": "output_too_small", "actual": "output_too_small", "pass": true}
+  ],
+  "cases": [
+    {"name": "real_p01_l3_k_page0", "n_cells": 16, "layer": 3, "kv": 0, "token_start": 0, "force_raw": false, "input_values": 8192, "expected_page_bytes": 12416, "expected_raw": false, "expected_n_esc": 47, "cpu_encode_equal": true, "gpu_encode_equal": true, "cpu_decode_equal": true, "gpu_decode_equal": true, "gpu_written": 12416, "gpu_encode_status": "ok", "gpu_decode_status": "ok", "pass": true},
+    {"name": "real_p01_l3_v_page3", "n_cells": 16, "layer": 3, "kv": 1, "token_start": 48, "force_raw": false, "input_values": 8192, "expected_page_bytes": 12560, "expected_raw": false, "expected_n_esc": 119, "cpu_encode_equal": true, "gpu_encode_equal": true, "cpu_decode_equal": true, "gpu_decode_equal": true, "gpu_written": 12560, "gpu_encode_status": "ok", "gpu_decode_status": "ok", "pass": true},
+    {"name": "real_p05_l39_k_page10", "n_cells": 16, "layer": 39, "kv": 0, "token_start": 160, "force_raw": false, "input_values": 8192, "expected_page_bytes": 12604, "expected_raw": false, "expected_n_esc": 142, "cpu_encode_equal": true, "gpu_encode_equal": true, "cpu_decode_equal": true, "gpu_decode_equal": true, "gpu_written": 12604, "gpu_encode_status": "ok", "gpu_decode_status": "ok", "pass": true},
+    {"name": "real_p05_l39_v_page20", "n_cells": 16, "layer": 39, "kv": 1, "token_start": 320, "force_raw": false, "input_values": 8192, "expected_page_bytes": 12440, "expected_raw": false, "expected_n_esc": 59, "cpu_encode_equal": true, "gpu_encode_equal": true, "cpu_decode_equal": true, "gpu_decode_equal": true, "gpu_written": 12440, "gpu_encode_status": "ok", "gpu_decode_status": "ok", "pass": true},
+    {"name": "real_p06_l15_k_page5", "n_cells": 16, "layer": 15, "kv": 0, "token_start": 80, "force_raw": false, "input_values": 8192, "expected_page_bytes": 12412, "expected_raw": false, "expected_n_esc": 45, "cpu_encode_equal": true, "gpu_encode_equal": true, "cpu_decode_equal": true, "gpu_decode_equal": true, "gpu_written": 12412, "gpu_encode_status": "ok", "gpu_decode_status": "ok", "pass": true},
+    {"name": "real_p03_l27_v_page1", "n_cells": 16, "layer": 27, "kv": 1, "token_start": 16, "force_raw": false, "input_values": 8192, "expected_page_bytes": 12612, "expected_raw": false, "expected_n_esc": 145, "cpu_encode_equal": true, "gpu_encode_equal": true, "cpu_decode_equal": true, "gpu_decode_equal": true, "gpu_written": 12612, "gpu_encode_status": "ok", "gpu_decode_status": "ok", "pass": true},
+    {"name": "real_p01_l3_k_tail2", "n_cells": 2, "layer": 3, "kv": 0, "token_start": 128, "force_raw": false, "input_values": 1024, "expected_page_bytes": 2080, "expected_raw": true, "expected_n_esc": 0, "cpu_encode_equal": true, "gpu_encode_equal": true, "cpu_decode_equal": true, "gpu_decode_equal": true, "gpu_written": 2080, "gpu_encode_status": "ok", "gpu_decode_status": "ok", "pass": true},
+    {"name": "gauss_l0_k_page0", "n_cells": 16, "layer": 0, "kv": 0, "token_start": 0, "force_raw": false, "input_values": 8192, "expected_page_bytes": 12436, "expected_raw": false, "expected_n_esc": 58, "cpu_encode_equal": true, "gpu_encode_equal": true, "cpu_decode_equal": true, "gpu_decode_equal": true, "gpu_written": 12436, "gpu_encode_status": "ok", "gpu_decode_status": "ok", "pass": true},
+    {"name": "gauss_l3_v_page7", "n_cells": 16, "layer": 3, "kv": 1, "token_start": 112, "force_raw": false, "input_values": 8192, "expected_page_bytes": 12412, "expected_raw": false, "expected_n_esc": 46, "cpu_encode_equal": true, "gpu_encode_equal": true, "cpu_decode_equal": true, "gpu_decode_equal": true, "gpu_written": 12412, "gpu_encode_status": "ok", "gpu_decode_status": "ok", "pass": true},
+    {"name": "rand_uniform_k_page0", "n_cells": 16, "layer": 40, "kv": 0, "token_start": 0, "force_raw": false, "input_values": 8192, "expected_page_bytes": 16416, "expected_raw": true, "expected_n_esc": 0, "cpu_encode_equal": true, "gpu_encode_equal": true, "cpu_decode_equal": true, "gpu_decode_equal": true, "gpu_written": 16416, "gpu_encode_status": "ok", "gpu_decode_status": "ok", "pass": true},
+    {"name": "rand_uniform_v_page1", "n_cells": 16, "layer": 40, "kv": 1, "token_start": 16, "force_raw": false, "input_values": 8192, "expected_page_bytes": 16416, "expected_raw": true, "expected_n_esc": 0, "cpu_encode_equal": true, "gpu_encode_equal": true, "cpu_decode_equal": true, "gpu_decode_equal": true, "gpu_written": 16416, "gpu_encode_status": "ok", "gpu_decode_status": "ok", "pass": true},
+    {"name": "boundary_esc512_compressed", "n_cells": 16, "layer": 3, "kv": 0, "token_start": 0, "force_raw": false, "input_values": 8192, "expected_page_bytes": 13344, "expected_raw": false, "expected_n_esc": 512, "cpu_encode_equal": true, "gpu_encode_equal": true, "cpu_decode_equal": true, "gpu_decode_equal": true, "gpu_written": 13344, "gpu_encode_status": "ok", "gpu_decode_status": "ok", "pass": true},
+    {"name": "boundary_esc513_raw", "n_cells": 16, "layer": 3, "kv": 0, "token_start": 0, "force_raw": false, "input_values": 8192, "expected_page_bytes": 16416, "expected_raw": true, "expected_n_esc": 0, "cpu_encode_equal": true, "gpu_encode_equal": true, "cpu_decode_equal": true, "gpu_decode_equal": true, "gpu_written": 16416, "gpu_encode_status": "ok", "gpu_decode_status": "ok", "pass": true},
+    {"name": "boundary_special_values_compressed", "n_cells": 16, "layer": 39, "kv": 1, "token_start": 160, "force_raw": false, "input_values": 8192, "expected_page_bytes": 12672, "expected_raw": false, "expected_n_esc": 176, "cpu_encode_equal": true, "gpu_encode_equal": true, "cpu_decode_equal": true, "gpu_decode_equal": true, "gpu_written": 12672, "gpu_encode_status": "ok", "gpu_decode_status": "ok", "pass": true},
+    {"name": "boundary_partial_7cells_raw", "n_cells": 7, "layer": 1, "kv": 0, "token_start": 16, "force_raw": false, "input_values": 3584, "expected_page_bytes": 7200, "expected_raw": true, "expected_n_esc": 0, "cpu_encode_equal": true, "gpu_encode_equal": true, "cpu_decode_equal": true, "gpu_decode_equal": true, "gpu_written": 7200, "gpu_encode_status": "ok", "gpu_decode_status": "ok", "pass": true},
+    {"name": "boundary_all_zero_raw", "n_cells": 16, "layer": 2, "kv": 1, "token_start": 0, "force_raw": false, "input_values": 8192, "expected_page_bytes": 16416, "expected_raw": true, "expected_n_esc": 0, "cpu_encode_equal": true, "gpu_encode_equal": true, "cpu_decode_equal": true, "gpu_decode_equal": true, "gpu_written": 16416, "gpu_encode_status": "ok", "gpu_decode_status": "ok", "pass": true},
+    {"name": "boundary_all_table_no_escape", "n_cells": 16, "layer": 0, "kv": 0, "token_start": 32, "force_raw": false, "input_values": 8192, "expected_page_bytes": 12320, "expected_raw": false, "expected_n_esc": 0, "cpu_encode_equal": true, "gpu_encode_equal": true, "cpu_decode_equal": true, "gpu_decode_equal": true, "gpu_written": 12320, "gpu_encode_status": "ok", "gpu_decode_status": "ok", "pass": true},
+    {"name": "boundary_forced_raw_full", "n_cells": 16, "layer": 15, "kv": 0, "token_start": 0, "force_raw": true, "input_values": 8192, "expected_page_bytes": 16416, "expected_raw": true, "expected_n_esc": 0, "cpu_encode_equal": true, "gpu_encode_equal": true, "cpu_decode_equal": true, "gpu_decode_equal": true, "gpu_written": 16416, "gpu_encode_status": "ok", "gpu_decode_status": "ok", "pass": true}
+  ],
+  "summary": {
+    "n_cases": 18,
+    "n_cases_pass": 18,
+    "n_cpu_error_tests": 20,
+    "n_cuda_error_tests": 4,
+    "cpu_error_tests_pass": true,
+    "cuda_error_tests_pass": true,
+    "all_case_encode_decode_equal": true,
+    "all_pass": true
+  }
+}

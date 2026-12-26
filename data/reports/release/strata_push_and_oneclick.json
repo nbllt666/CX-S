@@ -1,0 +1,286 @@
+{
+  "schema_version": 1,
+  "task": "T9 Strata-turbo-steel 推送 + 新克隆一键安装验证",
+  "generated_at_utc": "2026-12-20T02:58:13Z",
+  "strata_push": {
+    "remote": "git@github.com:nbllt666/Strata-turbo-steel.git",
+    "preserved_origin": "https://github.com/Niko1221/Strata.git",
+    "base": {
+      "upstream_repo": "https://github.com/Niko1221/Strata",
+      "local_shallow_boundary": "f73230dbdb1834a02c9aca7eb00b7eb1f5c150a0 (Merge v0.2.27, 2026-12-04)",
+      "preexisting_local_commits": [
+        "69494a8d3 feat: 实现 STEER v1 残差注入功能",
+        "1c1be7972 calibration probe dump (--probe-file / --dump-residuals-dir)",
+        "8ff2e7b34 docs: point contract comments at the repository-root v4.0 doc"
+      ]
+    },
+    "branch": "turbo-steel",
+    "commits": [
+      {
+        "sha": "8d26c80e992ec5544a83d7e6e1bd4977571ce029",
+        "subject": "CX-S fork: steer 256/GBIND/--fixed-experts + NFR-1 sparse tables + seal4 KV + bundled CPTC table"
+      },
+      {
+        "sha": "1b8cdc44ddf6648d5ee887e5b0c1fc8b646955d5",
+        "subject": "bundle CX-S steering headers (engine/include/cx_steer) so a standalone clone builds"
+      }
+    ],
+    "head": "1b8cdc44ddf6648d5ee887e5b0c1fc8b646955d5",
+    "remote_main_untouched": "1503ce9f3b2b175c7b1feb74c1f2dd5cf58656e2",
+    "ls_remote_branch": "1b8cdc44ddf6648d5ee887e5b0c1fc8b646955d5",
+    "push": {
+      "type": "new branch then fast-forward (non-force)",
+      "exit": 0,
+      "ok": true
+    },
+    "log": "data/reports/release/strata_push.log",
+    "note_main_branch": "remote main (1503ce9f3b2b175c7b1feb74c1f2dd5cf58656e2) is the upstream Niko1221/Strata mirror; the local vendor/strata history is a shallow fork based on v0.2.27 (2026-12-04) and is not fast-forwardable onto upstream main, so it was pushed as branch turbo-steel without force-pushing or touching main",
+    "clone_hint": "git clone -b turbo-steel git@github.com:nbllt666/Strata-turbo-steel.git"
+  },
+  "oneclick_verification": {
+    "clone_source": "https://github.com/nbllt666/Strata-turbo-steel.git (branch turbo-steel)",
+    "clone_dir": "/root/release/strata-oneclick-test (WSL)",
+    "clone_method": "git clone --depth 1 --branch turbo-steel --single-branch on Windows through local proxy 127.0.0.1:7897 (WSL direct clone stalled), worktree copied to WSL ext4 with cp -a, then re-checked-out from the copied .git (Linux clone semantics: LF per .gitattributes, setup.sh 100755); after `git update-index --refresh`, `git status --porcelain` = 0 lines (clean; index blob == HEAD blob == worktree hash for sampled files, git diff empty)",
+    "commit_checked_out": "1b8cdc44ddf6648d5ee887e5b0c1fc8b646955d5",
+    "shallow": true,
+    "entry_files": {
+      "START-HERE.bat": {
+        "exists": true,
+        "git_mode": "100644",
+        "eol": "CRLF",
+        "sha256": "3f693c3745625191d0797561d234b7310fb353ac3d4ae9e1bff6671dc4d9a835",
+        "same_as_local_vendor": true
+      },
+      "setup.sh": {
+        "exists": true,
+        "git_mode": "100755",
+        "executable": true,
+        "eol": "LF",
+        "sha256": "6a4e117f737f514fef2cf09ea3128ae5263fb418c445019f3d22bb3f93064b4a",
+        "same_as_local_vendor": true
+      },
+      "terminal/setup.py": {
+        "exists": true,
+        "git_mode": "100644",
+        "ast_parse": "OK (14743 lines)",
+        "help_exit": 0,
+        "sha256_linux_checkout": "cc2ec4d37096ab929f9bf386b7db1eb5265c1c7b8b67880f1517cb02ccafe6b3",
+        "note": "sha differs from Windows working copy only by CRLF (no content change); same commit blob as local vendor/strata"
+      },
+      "docs/SOURCE_INSTALL.md": {
+        "exists": true,
+        "git_mode": "100644",
+        "sha256_linux_checkout": "faf385591b6059fa3f9d13712eb0fd1576c73928af85bcdbeb9afc88e7a5b138",
+        "note": "sha differs from Windows working copy only by CRLF; same commit blob"
+      },
+      "UPDATE.bat": {
+        "exists": true,
+        "git_mode": "100644",
+        "sha256": "b9b000d36bc0af73736b0d92b69d6f0b5683a8e95d34b1a279a1d597f4af4127"
+      },
+      "CXS_SEAL4.md": {
+        "exists": true
+      },
+      "data/seal4/cptc_L10_b4_table.bin": {
+        "exists": true,
+        "size": 4096,
+        "sha256": "faba490a3485d35904aa4c4cbe463ccf569a54333f7a7f380ed686d1ad094720"
+      },
+      "engine/include/cx_steer/scalar_step.hpp": {
+        "exists": true,
+        "sha256": "89507653a293b3de469072c89518372b01477fe825fb7925235e05f3c7d9cd05"
+      },
+      "engine/include/cx_steer/steer_types.hpp": {
+        "exists": true,
+        "sha256": "2b2d540970027deb411a50a2fb6a83776bba582743b71f569e5dbabe97efcb6d"
+      }
+    },
+    "update_mechanism": {
+      "start_here_bat": "without args runs terminal/setup.py (no git pull). START-HERE.bat --update -> setup.py --update -> update_pull() -> `git pull -q --ff-only` on the clone's origin/current-branch upstream (terminal/setup.py:8627-8682).",
+      "on_this_fork": "fresh clone of branch turbo-steel has origin=https://github.com/nbllt666/Strata-turbo-steel.git and branch.turbo-steel.remote=origin / merge=refs/heads/turbo-steel; `git pull --ff-only` returned 'Already up to date.' exit 0 (verified on the Windows clone). So --update is a no-op as long as origin stays on Strata-turbo-steel.",
+      "risk_recorded": "if origin is pointed back to upstream Niko1221/Strata (or origin/main), --update would pull upstream main and either fail ff-only (diverged) or move to upstream code; upstream main at 1503ce9f3b is a different history branch from this fork branch. Do not run --update against upstream origin; run START-HERE.bat / ./setup.sh without --update, or keep origin=Strata-turbo-steel.",
+      "verified_git_pull_ff_only": {
+        "cmd": "git pull --ff-only (on Windows clone of turbo-steel)",
+        "output": "Already up to date.",
+        "exit": 0
+      }
+    },
+    "build": {
+      "boundary": "Full interactive one-click `./setup.sh` was NOT run in the fresh clone: it would create terminal/.venv and install Python deps from the network plus download/prepare a model (tens of GB). Instead the SOURCE_INSTALL.md direct NVIDIA source-build steps were executed non-interactively in the fresh clone (Ninja, CUDA 13.3, sm86, default options STRATA_GBIND=OFF, Linux-only PATH to avoid 9p PATH scan).",
+      "command": "cmake -G Ninja -S engine -B build/engine/build-q36 -DCMAKE_BUILD_TYPE=Release -DSTRATA_ENABLE_CUDA=ON -DCMAKE_CUDA_ARCHITECTURES=86 -DCMAKE_CUDA_COMPILER=/usr/local/cuda/bin/nvcc && cmake --build build/engine/build-q36 --target strata-q36 -j",
+      "cmake_configure_exit": 0,
+      "cmake_build_exit": 0,
+      "binary": "/root/release/strata-oneclick-test/build/engine/build-q36/strata-q36",
+      "binary_sha256": "eb7e1f30ed4b9af316dd81d48c240adbc0398de15b954b83724ee717a1f3a696",
+      "note_path_scan": "WSL interop appends the Windows PATH (/mnt/c/...) to PATH; without sanitizing, cmake find_program stats every /mnt/c PATH entry over 9p (stalled >4min); build used PATH=/usr/local/cuda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+      "model": "/opt/models/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf (local, no download)",
+      "gpu": "CUDA_VISIBLE_DEVICES=1 (GPU1)"
+    },
+    "cli_help": {
+      "--help_exit": 2,
+      "--version_exit": 2,
+      "note": "strata-q36 has no dedicated --help/--version flags: unknown option prints the usage line and exits 2 (same as strata-q4-lite in earlier tasks); usage was captured in the log. Minimal smoke is the --serve READY + GEN path below."
+    },
+    "smoke": {
+      "clone": "/root/release/strata-oneclick-test",
+      "bin": "/root/release/strata-oneclick-test/build/engine/build-q36/strata-q36",
+      "results": [
+        {
+          "kv": "fp16",
+          "cmd": [
+            "/root/release/strata-oneclick-test/build/engine/build-q36/strata-q36",
+            "--native",
+            "/opt/models/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf",
+            "--serve",
+            "--max-context",
+            "2048",
+            "--prefill",
+            "256",
+            "--mtp",
+            "0",
+            "--kv",
+            "fp16",
+            "--expert-vram",
+            "8",
+            "--fixed-experts"
+          ],
+          "exit": 0,
+          "elapsed_s": 66.1,
+          "ready": true,
+          "banner": [],
+          "tokens": [
+            271,
+            248068,
+            271,
+            248069,
+            271,
+            97698,
+            103712,
+            95836,
+            98409,
+            3709,
+            111593,
+            98444,
+            116440,
+            3709,
+            109197,
+            99563
+          ],
+          "tokens_count": 16,
+          "done": "DONE 16 7 157.3 468.0 length 0 0 0 0 0 0 0 0.0 7 0",
+          "tokens_in_range": true,
+          "log": "/mnt/c/CX-S/data/reports/release/oneclick_smoke/oneclick_smoke_fp16.log",
+          "stderr_tail": "rompt chunks streamed (1.10 GiB staging); 45.0 s\nstrata-q36: --steer-vectors not given: `STEER` lines are refused and the engine runs identically\nstrata-q36: warmed up in 1.9 s (one prompt chunk, a decode step)\nstrata serve: session 0: prompt 7 tokens = 0 reused + 7 read in 157 ms (44.5 tok/s), 16 generated in 468 ms (34.2 tok/s), drafts accepted 0 of 0 (length), 1 ckpt\nstrata-q36: hybrid experts: 2687 of 7040 batch entries on the GPU (38.2%), 4353 on the CPU pool in 183 ms, 0 slot replacements\n"
+        },
+        {
+          "kv": "seal4_q4",
+          "cmd": [
+            "/root/release/strata-oneclick-test/build/engine/build-q36/strata-q36",
+            "--native",
+            "/opt/models/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf",
+            "--serve",
+            "--max-context",
+            "2048",
+            "--prefill",
+            "256",
+            "--mtp",
+            "0",
+            "--kv",
+            "seal4_q4",
+            "--expert-vram",
+            "8",
+            "--fixed-experts"
+          ],
+          "exit": 0,
+          "elapsed_s": 41.61,
+          "ready": true,
+          "banner": [],
+          "tokens": [
+            271,
+            248068,
+            271,
+            248069,
+            271,
+            97698,
+            103712,
+            95836,
+            98409,
+            3709,
+            111593,
+            98444,
+            116440,
+            3709,
+            109197,
+            99563
+          ],
+          "tokens_count": 16,
+          "done": "DONE 16 7 54.4 456.8 length 0 0 0 0 0 0 0 0.0 7 0",
+          "tokens_in_range": true,
+          "log": "/mnt/c/CX-S/data/reports/release/oneclick_smoke/oneclick_smoke_seal4_q4.log",
+          "stderr_tail": "rompt chunks streamed (1.10 GiB staging); 26.4 s\nstrata-q36: --steer-vectors not given: `STEER` lines are refused and the engine runs identically\nstrata-q36: warmed up in 1.8 s (one prompt chunk, a decode step)\nstrata serve: session 0: prompt 7 tokens = 0 reused + 7 read in 54 ms (128.7 tok/s), 16 generated in 457 ms (35.0 tok/s), drafts accepted 0 of 0 (length), 0 ckpt\nstrata-q36: hybrid experts: 2687 of 7040 batch entries on the GPU (38.2%), 4353 on the CPU pool in 163 ms, 0 slot replacements\n"
+        },
+        {
+          "kv": "seal4_lossless",
+          "cmd": [
+            "/root/release/strata-oneclick-test/build/engine/build-q36/strata-q36",
+            "--native",
+            "/opt/models/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf",
+            "--serve",
+            "--max-context",
+            "2048",
+            "--prefill",
+            "256",
+            "--mtp",
+            "0",
+            "--kv",
+            "seal4_lossless",
+            "--expert-vram",
+            "8",
+            "--fixed-experts"
+          ],
+          "exit": 0,
+          "elapsed_s": 40.37,
+          "ready": true,
+          "banner": [],
+          "tokens": [
+            271,
+            248068,
+            271,
+            248069,
+            271,
+            97698,
+            103712,
+            95836,
+            98409,
+            3709,
+            111593,
+            98444,
+            116440,
+            3709,
+            109197,
+            104202
+          ],
+          "tokens_count": 16,
+          "done": "DONE 16 7 69.3 770.9 length 0 0 0 0 0 0 0 0.0 7 0",
+          "tokens_in_range": true,
+          "log": "/mnt/c/CX-S/data/reports/release/oneclick_smoke/oneclick_smoke_seal4_lossless.log",
+          "stderr_tail": "rompt chunks streamed (1.10 GiB staging); 25.2 s\nstrata-q36: --steer-vectors not given: `STEER` lines are refused and the engine runs identically\nstrata-q36: warmed up in 2.3 s (one prompt chunk, a decode step)\nstrata serve: session 0: prompt 7 tokens = 0 reused + 7 read in 69 ms (101.0 tok/s), 16 generated in 771 ms (20.8 tok/s), drafts accepted 0 of 0 (length), 0 ckpt\nstrata-q36: hybrid experts: 2691 of 7040 batch entries on the GPU (38.2%), 4349 on the CPU pool in 164 ms, 0 slot replacements\n"
+        }
+      ]
+    },
+    "log": "data/reports/release/strata_oneclick_verify.log",
+    "smoke_log_dir": "data/reports/release/oneclick_smoke/"
+  },
+  "security_check": {
+    "log": "data/reports/release/security_check.log",
+    "secret_pattern_hits_added_lines": [
+      0,
+      0
+    ],
+    "any_tracked_file_over_100MB": "none",
+    "build_artifacts_added": "none",
+    "force_push": false,
+    "notes": "no keys/secrets, no model weights (only 4096-byte CPTC table + upstream test fixtures), no >100MB files, no build artifacts; pushes were new-branch / fast-forward only",
+    "conclusion": "PASS"
+  }
+}

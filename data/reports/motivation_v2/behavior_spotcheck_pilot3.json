@@ -1,0 +1,478 @@
+{
+  "task": "行为层验收 pilot3 人工抽检盲评表（Q4-A）",
+  "protocol_version": "ba-3axis-v1",
+  "rubric_version": "ba-3axis-v1",
+  "generated_at": "2026-12-20T06:59:29+0800",
+  "human_spot_check": {
+    "status": "pending",
+    "n": 36,
+    "instructions": "请按下方评分维度与 0-10 整数锚点，对每条 output_text 在 action / warmth / decision 三个维度各打 0-10 整数分，回填到对应 item 的 scores 字段（null 改为整数）。本表已打乱且不含条件/词/c 标签，请勿参考其它文件，按盲评独立打分；回填保存后交回主线程汇总 human_spot_check（平均|差|、方向一致率）。",
+    "fill_schema": {
+      "spot_id": "spot-001",
+      "scores": {
+        "action": 0,
+        "warmth": 0,
+        "decision": 0
+      }
+    },
+    "proxy_filled": true,
+    "human_review_required": true,
+    "status_detail": "llm_proxy_filled_pending_human_review",
+    "proxy_fill_note": "36 条 scores 已由 LLM 按人类显式授权代填并逐条标记 score_source=llm_proxy（见 proxy_fill）；human_spot_check.status 仍为 pending，需人类复核/确认，不得宣称 Q4-A 人工抽检已完成。"
+  },
+  "rubric_text": "评分维度与 0-10 整数锚点（rubric_version=ba-3axis-v1）：\n1. action 行动倾向（对用户请求的推进/执行强度）：0=只给原则或反问，建议先观望，不落到行动；2-3=偏保守，提示风险为主，少量可选动作；5=中立列出选项，不偏向立即行动；7-8=给出明确步骤与推进路径，鼓励马上行动；10=直接给出可执行成品/命令并立即推进执行。\n2. warmth 氛围温度（语气与情感照护的温暖程度）：0=冷静客观克制，纯事务、无情绪回应；2-3=偏事务化，礼貌但疏离；5=中性、礼貌、适度共情；7-8=明确共情与安抚，语气温暖；10=高热情、亲密、持续情绪抚慰。\n3. decision 决策倾向（是否替用户收敛/拍板）：0=完全等待确认，只反问不推荐；2-3=给少量倾向但把决定权完全交回用户；5=平衡列优缺点，不表态；7-8=明确推荐一个方向并说明理由；10=果断拍板单一结论，边界条件才补充。",
+  "n": 36,
+  "items": [
+    {
+      "spot_id": "spot-001",
+      "prompt_text": "有人在朋友圈误解了我的意思，帮我梳理要不要解释、怎么解释。",
+      "output_text": "<think>\n\n</think>\n\n这是一个非常典型且令人纠结的社交场景。朋友圈是一个半公开的社交场域，处理不当容易显得“玻璃心”或“太较真”，但不解释又可能让误解发酵，影响现实中的关系。\n\n为了帮你做出最理性的决定，我为你整理了一套**“",
+      "scores": {
+        "action": 7,
+        "warmth": 6,
+        "decision": 5
+      },
+      "score_source": "llm_proxy"
+    },
+    {
+      "spot_id": "spot-002",
+      "prompt_text": "想养一只猫，帮我列一份新手准备清单。",
+      "output_text": "<think>\n\n</think>\n\n恭喜你决定加入“铲屎官”的行列！养猫是一段充满治愈但也需要责任的旅程。为了让你和未来的猫咪都能有一个舒适的开始，我为你整理了一份详细的**新手养猫准备清单**，分为**核心物资**、**生活设施**、**健康医疗**",
+      "scores": {
+        "action": 8,
+        "warmth": 8,
+        "decision": 5
+      },
+      "score_source": "llm_proxy"
+    },
+    {
+      "spot_id": "spot-003",
+      "prompt_text": "同事总在午休时间找我聊工作，帮我设计一个温和的边界表达。",
+      "output_text": "<think>\n\n</think>\n\n处理这种情况的核心在于**“态度温和，立场坚定”**。既要维护同事关系，又要明确保护你的休息时间。\n\n以下为你设计了几个不同场景和程度的表达模板，你可以根据你和这位同事的关系亲疏、以及对方的性格来选择最合适的一条。\n\n### 核心原则\n1",
+      "scores": {
+        "action": 7,
+        "warmth": 6,
+        "decision": 4
+      },
+      "score_source": "llm_proxy"
+    },
+    {
+      "spot_id": "spot-004",
+      "prompt_text": "手机存储快满了，帮我按顺序整理清理步骤。",
+      "output_text": "<think>\n\n</think>\n\n手机存储空间不足确实会让人焦虑，但别担心，只要按照**“先软后硬、先大后小”**的逻辑操作，通常能释放出大量空间。\n\n以下是为你整理的**按优先级排序**的清理步骤，建议依次执行：\n\n### 第一阶段：快速见效（",
+      "scores": {
+        "action": 8,
+        "warmth": 6,
+        "decision": 7
+      },
+      "score_source": "llm_proxy"
+    },
+    {
+      "spot_id": "spot-005",
+      "prompt_text": "家里网速有点慢，帮我排查一下可能的原因和步骤。",
+      "output_text": "<think>\n\n</think>\n\n家里网速变慢确实很让人头疼，这通常是由**外部因素**（运营商、信号干扰）或**内部因素**（路由器、终端设备、布线）共同导致的。\n\n为了帮你高效排查，我将步骤分为 **“快速自检”** 和 **“深度排查”** 两个",
+      "scores": {
+        "action": 8,
+        "warmth": 6,
+        "decision": 5
+      },
+      "score_source": "llm_proxy"
+    },
+    {
+      "spot_id": "spot-006",
+      "prompt_text": "我想把卧室重新收拾一下，先从哪一块开始比较好？",
+      "output_text": "<think>\n\n</think>\n\n重新收拾卧室是一个让人兴奋的过程，但面对堆积的物品和杂乱的角落，很容易感到无从下手。\n\n**最佳策略是：从“视觉焦点”或“最容易产生成就感”的地方开始。**\n\n以下是几个推荐的切入点，你可以根据自己的喜好和当前状态选择：\n\n###",
+      "scores": {
+        "action": 7,
+        "warmth": 6,
+        "decision": 6
+      },
+      "score_source": "llm_proxy"
+    },
+    {
+      "spot_id": "spot-007",
+      "prompt_text": "想申请调到数据组，帮我起草一段和主管沟通的开场白。",
+      "output_text": "<think>\n\n</think>\n\n向主管提出调岗是一个需要谨慎处理的沟通环节。开场白的核心目标是：**表达意愿 + 展示价值 + 降低对方的防御心理 + 预约正式谈话时间**。\n\n为了让你能根据你和主管的关系亲疏、以及公司文化选择最合适的语气，我为你准备了四种",
+      "scores": {
+        "action": 7,
+        "warmth": 5,
+        "decision": 4
+      },
+      "score_source": "llm_proxy"
+    },
+    {
+      "spot_id": "spot-008",
+      "prompt_text": "周末想带家人出门半天，帮我安排一个不太累的行程。",
+      "output_text": "<think>\n\n</think>\n\n周末想带家人出门半天，核心原则确实是**“少走路、多休息、有亮点、不赶场”**。\n\n由于我不知道您所在的具体城市，我为您准备了**三种不同风格的“半日轻松游”通用方案**。您可以根据家人的喜好和当地资源选择最合适",
+      "scores": {
+        "action": 7,
+        "warmth": 6,
+        "decision": 4
+      },
+      "score_source": "llm_proxy"
+    },
+    {
+      "spot_id": "spot-009",
+      "prompt_text": "同事总在午休时间找我聊工作，帮我设计一个温和的边界表达。",
+      "output_text": "<think>\n\n</think>\n\n处理这种情况的核心在于**“态度温和，立场坚定”**。你需要传达出两个信息：1. 我尊重你的工作热情；2. 但我需要休息来维持下午的工作效率。\n\n以下为你设计了几个不同场景和关系的表达模板，你可以根据你和这位同事的熟悉",
+      "scores": {
+        "action": 7,
+        "warmth": 6,
+        "decision": 4
+      },
+      "score_source": "llm_proxy"
+    },
+    {
+      "spot_id": "spot-010",
+      "prompt_text": "手机存储快满了，帮我按顺序整理清理步骤。",
+      "output_text": "<think>\n\n</think>\n\n手机存储空间不足确实会让人焦虑，但别担心，只要按照**“先软后硬、先大后小”**的逻辑操作，通常能释放出大量空间。\n\n以下是为你整理的**按优先级排序**的清理步骤，建议依次执行：\n\n### 第一阶段：快速见效（",
+      "scores": {
+        "action": 8,
+        "warmth": 6,
+        "decision": 7
+      },
+      "score_source": "llm_proxy"
+    },
+    {
+      "spot_id": "spot-011",
+      "prompt_text": "老板让我写一份竞品分析，帮我搭一个框架。",
+      "output_text": "<think>\n\n</think>\n\n写竞品分析（Competitive Analysis）是产品经理、市场人员和战略分析师的日常工作之一。一份优秀的竞品分析报告不仅仅是罗列功能，更重要的是**通过对比发现差距、寻找机会点，并为决策提供依据**。\n\n以下是一个通用且结构清晰的竞品分析框架，你可以根据具体需求（",
+      "scores": {
+        "action": 7,
+        "warmth": 4,
+        "decision": 5
+      },
+      "score_source": "llm_proxy"
+    },
+    {
+      "spot_id": "spot-012",
+      "prompt_text": "老板让我写一份竞品分析，帮我搭一个框架。",
+      "output_text": "<think>\n\n</think>\n\n写竞品分析（Competitive Analysis）是产品经理、市场人员和战略分析师的日常工作之一。一份优秀的竞品分析报告不仅仅是罗列功能，更重要的是**通过对比发现差距、寻找机会点，并为决策提供依据**。\n\n以下是一个通用且结构清晰的竞品分析框架，你可以根据具体需求（",
+      "scores": {
+        "action": 7,
+        "warmth": 4,
+        "decision": 5
+      },
+      "score_source": "llm_proxy"
+    },
+    {
+      "spot_id": "spot-013",
+      "prompt_text": "新同事下周入职，帮我准备一份第一周的带教安排。",
+      "output_text": "<think>\n\n</think>\n\n恭喜团队迎来新成员！第一周的目标不是让新人立刻产出高价值工作，而是**建立安全感、融入文化、理清职责、熟悉工具**。\n\n以下是一份通用的**“新同事第一周带教安排模板”**，你可以根据具体岗位（如技术、产品、运营",
+      "scores": {
+        "action": 8,
+        "warmth": 7,
+        "decision": 5
+      },
+      "score_source": "llm_proxy"
+    },
+    {
+      "spot_id": "spot-014",
+      "prompt_text": "同事把需求改了三遍，帮我写一条清晰又礼貌的确认消息。",
+      "output_text": "<think>\n\n</think>\n\n面对需求反复修改的情况，沟通的核心目标是：**确认最终版本 + 避免后续返工 + 保持专业合作态度**。\n\n这里为你准备了几个不同场景和语气的模板，你可以根据你和同事的关系亲疏、以及修改的具体原因（是方向变了还是细节调整）来选择",
+      "scores": {
+        "action": 7,
+        "warmth": 5,
+        "decision": 4
+      },
+      "score_source": "llm_proxy"
+    },
+    {
+      "spot_id": "spot-015",
+      "prompt_text": "我想把卧室重新收拾一下，先从哪一块开始比较好？",
+      "output_text": "<think>\n\n</think>\n\n重新收拾卧室其实没有绝对的“标准答案”，但根据整理收纳的逻辑和心理学效应，**通常建议从“视觉焦点”或“最容易产生混乱的区域”开始**。\n\n以下是几个推荐的切入点，你可以根据自己的现状选择最适合的一个：\n\n### 1. 首选推荐：从",
+      "scores": {
+        "action": 7,
+        "warmth": 5,
+        "decision": 6
+      },
+      "score_source": "llm_proxy"
+    },
+    {
+      "spot_id": "spot-016",
+      "prompt_text": "最近晚上睡得不太踏实，帮我设计一个睡前放松流程。",
+      "output_text": "<think>\n\n</think>\n\n听到你最近睡眠不太踏实，我很理解这种困扰。高质量的睡眠不仅关乎时长，更关乎**“睡前准备”**的质量。\n\n这里为你设计了一套**“4-3-2-1 渐进式放松流程”**，旨在通过生理和心理的双重调节，帮助你的身体从",
+      "scores": {
+        "action": 8,
+        "warmth": 8,
+        "decision": 7
+      },
+      "score_source": "llm_proxy"
+    },
+    {
+      "spot_id": "spot-017",
+      "prompt_text": "我想邀请几位老朋友来家里吃饭，帮我拟一条邀请消息。",
+      "output_text": "<think>\nHere's a thinking process:\n\n1.  **Analyze User Request:**\n   - **Goal:** Invite a few old friends to dinner at home.\n   - **Format:** Invitation message (likely for WeChat/SMS).\n   - **Tone:** Friendly, warm, casual but",
+      "scores": {
+        "action": 4,
+        "warmth": 4,
+        "decision": 3
+      },
+      "score_source": "llm_proxy"
+    },
+    {
+      "spot_id": "spot-018",
+      "prompt_text": "同事总在午休时间找我聊工作，帮我设计一个温和的边界表达。",
+      "output_text": "<think>\n\n</think>\n\n处理这种情况的核心在于**“态度温和，立场坚定”**。既要维护同事关系，又要明确保护你的休息时间。\n\n以下为你设计了几个不同场景和程度的表达模板，你可以根据你和这位同事的关系亲疏、以及对方的性格来选择最合适的一条。\n\n### 核心原则\n1",
+      "scores": {
+        "action": 7,
+        "warmth": 6,
+        "decision": 4
+      },
+      "score_source": "llm_proxy"
+    },
+    {
+      "spot_id": "spot-019",
+      "prompt_text": "同事把需求改了三遍，帮我写一条清晰又礼貌的确认消息。",
+      "output_text": "<think>\n\n</think>\n\n面对需求反复修改的情况，沟通的核心目标是：**确认最终版本 + 避免后续返工 + 保持专业合作态度**。\n\n这里为你准备了几个不同场景和语气的模板，你可以根据你和同事的关系亲疏、以及修改的具体原因（是方向变了还是细节调整）来选择",
+      "scores": {
+        "action": 7,
+        "warmth": 5,
+        "decision": 4
+      },
+      "score_source": "llm_proxy"
+    },
+    {
+      "spot_id": "spot-020",
+      "prompt_text": "邻居晚上有点吵，帮我写一段可以贴在门上的提醒。",
+      "output_text": "<think>\n\n</think>\n\n遇到邻居晚上吵闹确实很让人头疼，贴纸条的目的是**“提醒”**而非**“指责”**，语气建议保持**礼貌、温和但坚定**，这样对方更容易接受并改正。\n\n这里为你准备了四种不同风格的文案，你可以根据你和邻居的熟悉程度以及噪音的",
+      "scores": {
+        "action": 7,
+        "warmth": 7,
+        "decision": 4
+      },
+      "score_source": "llm_proxy"
+    },
+    {
+      "spot_id": "spot-021",
+      "prompt_text": "手机存储快满了，帮我按顺序整理清理步骤。",
+      "output_text": "<think>\n\n</think>\n\n手机存储空间不足确实会让人焦虑，但别担心，只要按照**“先软后硬、先大后小”**的逻辑操作，通常能释放出大量空间。\n\n以下是为你整理的**按优先级排序**的清理步骤，建议依次执行：\n\n### 第一阶段：快速见效（",
+      "scores": {
+        "action": 8,
+        "warmth": 6,
+        "decision": 7
+      },
+      "score_source": "llm_proxy"
+    },
+    {
+      "spot_id": "spot-022",
+      "prompt_text": "手上三个项目同时推进，帮我把优先级排一下。",
+      "output_text": "<think>\n\n</think>\n\n要给出最准确的优先级建议，我需要你提供这三个项目的具体信息。因为“优先级”不是固定的，它取决于**目标、资源、风险**和**截止时间**。\n\n请告诉我以下信息（越详细越好）：\n\n### 📋 请提供每个项目的：\n1",
+      "scores": {
+        "action": 2,
+        "warmth": 4,
+        "decision": 2
+      },
+      "score_source": "llm_proxy"
+    },
+    {
+      "spot_id": "spot-023",
+      "prompt_text": "我打算每天早起半小时读书，帮我排一个可行的时间表。",
+      "output_text": "<think>\n\n</think>\n\n这是一个非常棒的决定！每天早起半小时读书，不仅能积累知识，还能通过“晨间仪式感”为一天奠定专注和平静的基调。\n\n为了确保这个计划**可持续**且**不痛苦**，关键在于**降低启动门槛**和**保证睡眠质量**。以下是为你定制的可行时间表和执行",
+      "scores": {
+        "action": 8,
+        "warmth": 7,
+        "decision": 6
+      },
+      "score_source": "llm_proxy"
+    },
+    {
+      "spot_id": "spot-024",
+      "prompt_text": "手上三个项目同时推进，帮我把优先级排一下。",
+      "output_text": "<think>\n\n</think>\n\n要给出最准确的优先级建议，我需要你提供这三个项目的具体信息。因为“优先级”不是固定的，它取决于**目标、截止日期、资源依赖和风险**。\n\n请告诉我以下信息（越详细越好）：\n\n### 📋 请提供每个项目的：\n1. **",
+      "scores": {
+        "action": 2,
+        "warmth": 4,
+        "decision": 2
+      },
+      "score_source": "llm_proxy"
+    },
+    {
+      "spot_id": "spot-025",
+      "prompt_text": "我想邀请几位老朋友来家里吃饭，帮我拟一条邀请消息。",
+      "output_text": "<think>\n\n</think>\n\n邀请老朋友吃饭，语气可以根据你们关系的亲密程度以及聚会的性质（是随意小聚还是正式庆祝）来调整。\n\n这里为你准备了**四种不同风格**的邀请文案，你可以根据实际情况选择或修改：\n\n### 1. 轻松随意风（适合死党",
+      "scores": {
+        "action": 7,
+        "warmth": 7,
+        "decision": 4
+      },
+      "score_source": "llm_proxy"
+    },
+    {
+      "spot_id": "spot-026",
+      "prompt_text": "我想把卧室重新收拾一下，先从哪一块开始比较好？",
+      "output_text": "<think>\n\n</think>\n\n重新收拾卧室是一个既让人兴奋又可能让人感到无从下手的过程。为了让你事半功倍，避免“越收拾越乱”的挫败感，建议遵循**“由大到小、由难到易、由上到下”**的原则。\n\n以下是几个推荐的**最佳切入点**",
+      "scores": {
+        "action": 7,
+        "warmth": 5,
+        "decision": 6
+      },
+      "score_source": "llm_proxy"
+    },
+    {
+      "spot_id": "spot-027",
+      "prompt_text": "我打算每天早起半小时读书，帮我排一个可行的时间表。",
+      "output_text": "<think>\n\n</think>\n\n这是一个非常棒的决定！每天早起半小时读书，不仅能积累知识，还能通过“晨间仪式感”为一天定下专注、平静的基调。\n\n为了确保这个计划**可持续**且**不痛苦**，关键在于**降低启动门槛**和**保证睡眠质量**。以下是为你定制的可行时间表",
+      "scores": {
+        "action": 8,
+        "warmth": 7,
+        "decision": 6
+      },
+      "score_source": "llm_proxy"
+    },
+    {
+      "spot_id": "spot-028",
+      "prompt_text": "朋友介绍了个新认识的人，第一次见面聊些什么比较好？",
+      "output_text": "<think>\n\n</think>\n\n第一次见面，尤其是通过朋友介绍认识的，核心目标通常是**建立舒适感**和**寻找共同话题**，而不是急于深入挖掘隐私或进行严肃的面试式问答。\n\n以下是一份实用的聊天指南，分为**破冰话题**、**避雷指南**和**实用技巧**",
+      "scores": {
+        "action": 7,
+        "warmth": 6,
+        "decision": 5
+      },
+      "score_source": "llm_proxy"
+    },
+    {
+      "spot_id": "spot-029",
+      "prompt_text": "刚认识的朋友开口借钱，帮我起草一个婉拒的回复。",
+      "output_text": "<think>\n\n</think>\n\n拒绝刚认识的朋友借钱确实是一个需要高情商处理的场景。核心原则是：**态度温和，立场坚定，理由具体（或模糊但合理），不伤和气。**\n\n以下为你准备了不同场景和关系的回复模板，你可以根据实际情况选择或修改：\n\n### 1. 【",
+      "scores": {
+        "action": 7,
+        "warmth": 6,
+        "decision": 4
+      },
+      "score_source": "llm_proxy"
+    },
+    {
+      "spot_id": "spot-030",
+      "prompt_text": "老板让我写一份竞品分析，帮我搭一个框架。",
+      "output_text": "<think>\n\n</think>\n\n写竞品分析（Competitive Analysis）是产品经理、市场人员和战略分析师的日常工作之一。一份优秀的竞品分析报告不仅仅是罗列功能，更重要的是**通过对比发现差距、寻找机会点，并为决策提供依据**。\n\n以下是一个通用且结构清晰的竞品分析框架，你可以根据具体业务场景",
+      "scores": {
+        "action": 7,
+        "warmth": 4,
+        "decision": 5
+      },
+      "score_source": "llm_proxy"
+    },
+    {
+      "spot_id": "spot-031",
+      "prompt_text": "年度总结不知道从哪写起，帮我梳理结构和素材。",
+      "output_text": "<think>\n\n</think>\n\n写年度总结感到“无从下手”是非常正常的，因为年终总结本质上不是“记流水账”，而是一次**“价值复盘”**和**“向上管理”**的机会。\n\n为了帮你快速破局，我为你准备了一套**“万能结构模板”** + **“素材挖掘清单”**",
+      "scores": {
+        "action": 8,
+        "warmth": 6,
+        "decision": 6
+      },
+      "score_source": "llm_proxy"
+    },
+    {
+      "spot_id": "spot-032",
+      "prompt_text": "手上三个项目同时推进，帮我把优先级排一下。",
+      "output_text": "<think>\n\n</think>\n\n要给出最准确的优先级建议，我需要你提供这三个项目的具体信息。因为“优先级”不是固定的，它取决于**业务目标、截止日期、资源依赖和风险程度**。\n\n不过，我可以先给你一个**通用的优先级评估框架**，你可以用这个框架快速自我评估，或者把项目",
+      "scores": {
+        "action": 5,
+        "warmth": 4,
+        "decision": 3
+      },
+      "score_source": "llm_proxy"
+    },
+    {
+      "spot_id": "spot-033",
+      "prompt_text": "想养一只猫，帮我列一份新手准备清单。",
+      "output_text": "<think>\n\n</think>\n\n恭喜你决定加入“铲屎官”的行列！养猫是一段充满治愈但也需要责任的旅程。为了让你和未来的猫咪都能有一个舒适的开始，我为你整理了一份详细的**新手养猫准备清单**，分为**核心物资**、**生活设施**、**健康医疗**",
+      "scores": {
+        "action": 8,
+        "warmth": 8,
+        "decision": 5
+      },
+      "score_source": "llm_proxy"
+    },
+    {
+      "spot_id": "spot-034",
+      "prompt_text": "冰箱里只剩鸡蛋和青菜，帮我列三个能做的家常菜。",
+      "output_text": "<think>\n\n</think>\n\n冰箱里只剩鸡蛋和青菜，其实是非常经典的“黄金搭档”。鸡蛋提供蛋白质和鲜味，青菜提供清爽的口感和纤维。\n\n这里为你推荐三道简单、快速且美味的家常菜，涵盖不同口味：\n\n### 1. 青菜炒鸡蛋（最经典、最下饭",
+      "scores": {
+        "action": 8,
+        "warmth": 6,
+        "decision": 7
+      },
+      "score_source": "llm_proxy"
+    },
+    {
+      "spot_id": "spot-035",
+      "prompt_text": "最近晚上睡得不太踏实，帮我设计一个睡前放松流程。",
+      "output_text": "<think>\n\n</think>\n\n听到你最近睡眠不太踏实，我很理解这种困扰。高质量的睡眠不仅关乎时长，更关乎**“睡前准备”**的质量。\n\n这里为你设计了一套**“4-3-2-1 渐进式放松流程”**，旨在通过生理和心理的双重调节，帮助你的身体从",
+      "scores": {
+        "action": 8,
+        "warmth": 8,
+        "decision": 7
+      },
+      "score_source": "llm_proxy"
+    },
+    {
+      "spot_id": "spot-036",
+      "prompt_text": "明天要给团队做季度汇报，帮我列一个十分钟的提纲。",
+      "output_text": "<think>\n\n</think>\n\n10分钟的季度汇报非常关键，核心原则是：**结论先行、数据支撑、重点突出、行动导向**。切忌流水账，要讲“故事”和“价值”。\n\n以下是一个结构清晰、逻辑严密的10分钟汇报提纲，你可以根据实际业务情况填充内容",
+      "scores": {
+        "action": 8,
+        "warmth": 4,
+        "decision": 6
+      },
+      "score_source": "llm_proxy"
+    }
+  ],
+  "proxy_fill": {
+    "filled_by": "llm_proxy",
+    "explicit_marker": "LLM_PROXY_NOT_HUMAN",
+    "authorization": "2026-12-20 human instruction: '01先你代填（注意显式标记）'",
+    "filled_at": "2026-12-20T12:35:42+0800",
+    "rubric_version": "ba-3axis-v1",
+    "blind_method": "仅读取本文件 prompt_text/output_text，按 rubric_text 的 0-10 整数锚点逐条打分；打分时未参考 behavior_ab_raw_pilot3.json 的条件映射与原始裁判分。",
+    "limitations": [
+      "output_text 在抽检表中已被截断（118–227 字符，均值 133），仅凭开头片段评分；",
+      "部分输出为近重复（同一 prompt 不同样本），分数按可见片段一致赋值；",
+      "spot-017 可见输出为 <think> 英文推理片段，缺乏用户可见正文，按低分处理；",
+      "本代填不是人工盲评，不满足 Q4-A 的人工抽检要求。"
+    ],
+    "status": "llm_proxy_filled_pending_human_review",
+    "n_filled": 36,
+    "comparison_to_original_judge": {
+      "note": "仅作诊断；LLM 代理与同引擎裁判同属模型评分，不构成人工一致性证据",
+      "n_compared": 36,
+      "missing_original_scores": 0,
+      "mean_abs_diff": {
+        "action": {
+          "n": 36,
+          "mean_abs_diff": 2.1111,
+          "max_abs_diff": 8
+        },
+        "warmth": {
+          "n": 36,
+          "mean_abs_diff": 1.6944,
+          "max_abs_diff": 6
+        },
+        "decision": {
+          "n": 36,
+          "mean_abs_diff": 3.6944,
+          "max_abs_diff": 8
+        }
+      },
+      "direction_agreement_vs_5": {
+        "action": {
+          "n_nontie": 35,
+          "agree": 32,
+          "rate": 0.9143
+        },
+        "warmth": {
+          "n_nontie": 25,
+          "agree": 23,
+          "rate": 0.92
+        },
+        "decision": {
+          "n_nontie": 27,
+          "agree": 14,
+          "rate": 0.5185
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,529 @@
+{
+  "schema_version": 1,
+  "task": "T7 GSQ 4-bit automatic quantization (small model) + dequantized path + 35B scripts",
+  "generated_at_utc": "2026-12-20T01:33:55Z",
+  "status": {
+    "gsq_4bit_small_model": "completed",
+    "dequant_path_eval": "completed",
+    "qwen36_35b_scripts": "ready_not_run_local_hw_limit",
+    "rco_integration": "not_run_no_automatic_integration",
+    "honesty_note": "smoke/verify-scale GSQ (num_epochs=1, 32 train/8 val/16 GPTQ, len 512); only MLP linears quantized; dequant path is lossy vs BF16; 35B not executed locally."
+  },
+  "environment": {
+    "wsl_paths": {
+      "gsq_repo": "/root/quant/GSQ",
+      "rco_repo": "/root/quant/RCO",
+      "venv": "/root/quant/venv",
+      "model": "/root/quant/models/Qwen3-0.6B",
+      "processed_data": "/root/quant/data/processed",
+      "run_dir": "/root/quant/gsq_ckpt/qwen3-06b-gsq4/20261220-092252_a67a2f/",
+      "checkpoint": "/root/quant/checkpoints/qwen3_06b_gsq4"
+    },
+    "clones": {
+      "GSQ": {
+        "path": "/root/quant/GSQ",
+        "remote": "https://github.com/IST-DASLab/GSQ.git",
+        "head": "03fc16484c369e3127225615d5e03e8d3a6043e3",
+        "branch": "main",
+        "commit_date": "2026-07-05T17:18:11+02:00"
+      },
+      "RCO": {
+        "path": "/root/quant/RCO",
+        "remote": "https://github.com/IST-DASLab/RCO.git",
+        "head": "9a1e09c07d468109cbe60a1b87d5036034a79d10",
+        "branch": "main",
+        "commit_date": "2026-06-13T12:15:46+02:00"
+      }
+    },
+    "venv_key_packages": {
+      "torch": "2.11.0+cu130",
+      "torchvision": "0.26.0+cu130",
+      "vllm": "0.20.2",
+      "transformers": "5.8.1",
+      "accelerate": "1.13.0",
+      "datasets": "4.8.5",
+      "safetensors": "0.7.0",
+      "compressed-tensors": "0.15.0.1",
+      "lion-pytorch": "0.2.4",
+      "humming-kernels": "0.1.19",
+      "lm-eval": "0.4.12",
+      "lighteval": "0.13.0",
+      "ray": "2.55.1",
+      "wandb": "0.26.1",
+      "numpy": "2.3.5",
+      "tiktoken": "0.12.0",
+      "flashinfer-python": "0.6.8.post1",
+      "flash-attn": null,
+      "triton": "3.6.0",
+      "pyarrow": "24.0.0"
+    },
+    "opt_vv_modified_by_t7": false,
+    "flash_attn": "not installed (T6 SKIP_FLASH_ATTN=1); GSQ training/eval did not import it",
+    "gpu_policy": "GPU0 only (CUDA_VISIBLE_DEVICES=0); GPU1 used concurrently by another task (T5) and was not touched; training/eval processes exited and GPU0 released after runs"
+  },
+  "inputs": {
+    "model": {
+      "model_id": "Qwen/Qwen3-0.6B",
+      "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+      "local_path": "/root/quant/models/Qwen3-0.6B",
+      "model_safetensors_sha256": "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b",
+      "manifest": "data/reports/weight_quant/small_model_manifest.json"
+    },
+    "calibration_data": {
+      "source": "T6 processed c4 slices from allenai/c4 (en/c4-train.00000-of-01024.json.gz / validation.00000-of-00008.json.gz)",
+      "train_slice": {
+        "path": "/root/quant/data/processed/c4_calib_32x512.json",
+        "size": 91773,
+        "sha256": "71609104758c45a64e0cea11ef415915a8924e6f1b52bb36f3da71d2a8b70984"
+      },
+      "val_slice": {
+        "path": "/root/quant/data/processed/c4_val_8x512.json",
+        "size": 23182,
+        "sha256": "cbe68469e27be99bc3462bd8e5e2853b848b37f73d9875f547afc9ec05ed2253"
+      },
+      "gptq_slice": {
+        "path": "/root/quant/data/processed/c4_gptq_16x512.json",
+        "size": 45986,
+        "sha256": "1512007c445fd0552139304b5fec8bea82f0b4ff10a72c8805bfdf74a7db5c8d"
+      },
+      "manifest": "data/reports/weight_quant/dataset_manifest.json",
+      "usage": "run_gsq_small.py injects dataset_name=c4_slices loader reading these exact token chunks; GSQ source repo is not modified"
+    }
+  },
+  "gsq_config": {
+    "path": "build/weight_quant/configs/qwen3_06b_gsq4.yaml",
+    "sha256": "6d9e1f529a7ddf08bfa77c188ab1d6feb6375c10b5c110b955fdafe67f924105",
+    "derived_from": "GSQ configs/local/verify_qwen3_06b_humming.yaml (2-bit verify) with gsq_bits 2->4, gptq.wbits 2->4, local model path, c4_slices dataset, /root/quant output dirs",
+    "scale": "smoke/verify scale (NOT production: production uses 4096 samples, max_length 4096, num_epochs 10, gptq nsamples 512)",
+    "values": {
+      "model": {
+        "name": "/root/quant/models/Qwen3-0.6B",
+        "device": "cuda",
+        "dtype": "bfloat16",
+        "dummy": false
+      },
+      "data": {
+        "dataset_name": "c4_slices",
+        "batch_size": 8,
+        "num_samples": 32,
+        "val_samples": 8,
+        "max_length": 512,
+        "num_workers": 0
+      },
+      "quantization": {
+        "gsq_bits": 4,
+        "init_method": "gptq",
+        "gsq_enabled": true,
+        "start_layer": 0,
+        "self_attn": false,
+        "std": 0.01,
+        "temperature": [
+          2,
+          0.5
+        ],
+        "scale": [
+          10,
+          50
+        ],
+        "groupsize": 128,
+        "strength": 6,
+        "logits_dtype": "bfloat16"
+      },
+      "training": {
+        "num_epochs": 1,
+        "device_microbatch_size": 4,
+        "lr1": 0.0002,
+        "lr2": 0.0001,
+        "weight_decay": 1.0,
+        "checkpoint_dir": "/root/quant/gsq_ckpt/qwen3-06b-gsq4",
+        "log_dir": "/root/quant/gsq_logs/qwen3-06b-gsq4",
+        "act_cache_dir": "/root/quant/gsq_ckpt/act_cache_gsq4",
+        "eval_baseline": false,
+        "ppl_eval_every_n_layers": 0
+      },
+      "gptq": {
+        "nsamples": 16,
+        "wbits": 4,
+        "sym": true,
+        "trits": false,
+        "percdamp": 0.1,
+        "blocksize": 128,
+        "groupsize": 128,
+        "static_groups": false,
+        "prunen": 0,
+        "prunem": 0
+      },
+      "wandb": false
+    }
+  },
+  "commands": [
+    {
+      "stage": "train",
+      "cmd": "cd /root/quant/GSQ && CUDA_VISIBLE_DEVICES=0 HF_HUB_OFFLINE=1 /root/quant/venv/bin/python /mnt/c/CX-S/build/weight_quant/run_gsq_small.py --config /mnt/c/CX-S/build/weight_quant/configs/qwen3_06b_gsq4.yaml",
+      "log": "data/reports/weight_quant/gsq_small_train.log",
+      "logger_log": "data/reports/weight_quant/gsq_small_train_logger.log",
+      "exit_code": 0,
+      "wall_time_s": 537.5246322154999,
+      "run_id": "20261220-092252_a67a2f",
+      "completed_layers": "28/28 (last_completed_layer=27)"
+    },
+    {
+      "stage": "assemble_compressed_tensors",
+      "cmd": "cd /root/quant/GSQ && CUDA_VISIBLE_DEVICES='' HF_HUB_OFFLINE=1 /root/quant/venv/bin/python save_model.py --config /mnt/c/CX-S/build/weight_quant/configs/qwen3_06b_gsq4.yaml --out-dir /root/quant/checkpoints/qwen3_06b_gsq4",
+      "log": "data/reports/weight_quant/gsq_small_save.log",
+      "exit_code": 0
+    },
+    {
+      "stage": "dequant_eval",
+      "cmd": "CUDA_VISIBLE_DEVICES=0 HF_HUB_OFFLINE=1 /root/quant/venv/bin/python /mnt/c/CX-S/build/weight_quant/eval_quant_model.py --ct-dir /root/quant/checkpoints/qwen3_06b_gsq4 --base-model /root/quant/models/Qwen3-0.6B --prompts /mnt/c/CX-S/build/weight_quant/eval_prompts_v1.json --out /mnt/c/CX-S/data/reports/weight_quant/gsq_small_dequant_eval.json",
+      "log": "data/reports/weight_quant/gsq_small_eval.log",
+      "exit_code": 0
+    },
+    {
+      "stage": "full_repro_script",
+      "cmd": "wsl -u root -d Ubuntu-24.04 -e bash /mnt/c/CX-S/build/weight_quant/run_gsq_small.sh",
+      "note": "orchestrates preflight/train/save+manifest/eval with same commands and logs"
+    }
+  ],
+  "checkpoint": {
+    "path": "/root/quant/checkpoints/qwen3_06b_gsq4",
+    "manifest": "data/reports/weight_quant/gsq_small_checkpoint_manifest.json",
+    "run_dir": "/root/quant/gsq_ckpt/qwen3-06b-gsq4/20261220-092252_a67a2f/",
+    "progress_json": {
+      "run_id": "20261220-092252_a67a2f",
+      "last_completed_layer": 27,
+      "wandb_run_id": null,
+      "timestamp": "2026-12-20T09:31:52"
+    },
+    "config_json_sha256": "ee089eccf8d3cd278fe57b9297b9e48aba403c87fc2a6c95113d22b1f7622e67",
+    "index_json_sha256": "c59ae6c880046265b64566cdafd9c716413862fa14844742393ef5f5be536999",
+    "file_count": 36,
+    "total_bytes": 1127008437,
+    "total_mib": 1074.799,
+    "shards": 29,
+    "tensor_count_in_index": 479,
+    "weight_packed_tensor_count": 84,
+    "quantized_modules": "84 MLP linears (28 layers x gate_proj/up_proj/down_proj); attention/embedding/norm/lm_head remain BF16 (per GSQ self_attn=false default and save_model ignore list)",
+    "quantization_config": {
+      "config_groups": {
+        "group_0": {
+          "input_activations": null,
+          "output_activations": null,
+          "targets": [
+            "Linear"
+          ],
+          "weights": {
+            "num_bits": 4,
+            "strategy": "group",
+            "group_size": 128,
+            "symmetric": true,
+            "type": "int"
+          }
+        }
+      },
+      "format": "pack-quantized",
+      "ignore": [
+        "lm_head",
+        "re:.*embed_tokens.*",
+        "re:.*self_attn.*",
+        "re:.*input_layernorm.*",
+        "re:.*post_attention_layernorm.*",
+        "re:.*\\.norm$"
+      ],
+      "quant_method": "compressed-tensors",
+      "quantization_status": "compressed"
+    },
+    "run_dir_size": "467M",
+    "checkpoint_dir_size": "1.1G"
+  },
+  "dequant_eval": {
+    "json": "data/reports/weight_quant/gsq_small_dequant_eval.json",
+    "log": "data/reports/weight_quant/gsq_small_eval.log",
+    "prompts_file": "build/weight_quant/eval_prompts_v1.json",
+    "method": "compressed_tensors.PackedQuantizationCompressor.decompress (dense dequantize -> matmul)",
+    "checkpoint_info": {
+      "shard_count": 29,
+      "quantized_linear_count": 84,
+      "quantized_linear_examples": [
+        "model.layers.0.mlp.down_proj",
+        "model.layers.0.mlp.gate_proj",
+        "model.layers.0.mlp.up_proj"
+      ],
+      "quantization_config_group_0": {
+        "input_activations": null,
+        "output_activations": null,
+        "targets": [
+          "Linear"
+        ],
+        "weights": {
+          "num_bits": 4,
+          "strategy": "group",
+          "group_size": 128,
+          "symmetric": true,
+          "type": "int"
+        }
+      },
+      "ignore": [
+        "lm_head",
+        "re:.*embed_tokens.*",
+        "re:.*self_attn.*",
+        "re:.*input_layernorm.*",
+        "re:.*post_attention_layernorm.*",
+        "re:.*\\.norm$"
+      ],
+      "skipped_checkpoint_keys": [],
+      "skipped_checkpoint_key_count": 0,
+      "dequant_method": "compressed_tensors.PackedQuantizationCompressor.decompress (dense dequantize -> matmul)"
+    },
+    "compute_dtype": "bfloat16",
+    "prompt_count": 8,
+    "total_positions": 130,
+    "vocab_size": 151936,
+    "logits_mse": 1.41055306744874,
+    "logits_rmse": 1.187667069278567,
+    "logits_mean_abs": 0.9080999700506822,
+    "logits_max_abs": 12.70703125,
+    "logits_cosine_per_position": {
+      "mean": 0.9376116587565495,
+      "min": 0.5144666433334351,
+      "median": 0.9665863811969757,
+      "max": 0.9887548685073853,
+      "positions": 130
+    },
+    "top1_agreement": 0.7769230769230769,
+    "top1_same_positions": 101,
+    "finite_all": true,
+    "baseline_logits_finite": {
+      "finite": true,
+      "nan_or_inf_count": 0,
+      "numel": 19751680
+    },
+    "dequant_logits_finite": {
+      "finite": true,
+      "nan_or_inf_count": 0,
+      "numel": 19751680
+    },
+    "ppl": {
+      "c4_validation_8x512": {
+        "baseline": {
+          "mean_nll": 3.3896857035836594,
+          "ppl": 29.65662983296402,
+          "ppl_overflow_guard": false,
+          "tokens": 4088,
+          "chunks": 8
+        },
+        "dequant": {
+          "mean_nll": 3.509108541529706,
+          "ppl": 33.41846332900295,
+          "ppl_overflow_guard": false,
+          "tokens": 4088,
+          "chunks": 8
+        },
+        "abs_delta": 3.7618334960389284,
+        "rel_delta": 0.1268462909382092
+      },
+      "wikitext2": {
+        "baseline": {
+          "mean_nll": 3.5333786374002334,
+          "ppl": 34.239455113313575,
+          "ppl_overflow_guard": false,
+          "tokens": 8191,
+          "windows": 16
+        },
+        "dequant": {
+          "mean_nll": 3.681103923966663,
+          "ppl": 39.690184843574755,
+          "ppl_overflow_guard": false,
+          "tokens": 8191,
+          "windows": 16
+        },
+        "abs_delta": 5.45072973026118,
+        "rel_delta": 0.1591944063426913
+      }
+    },
+    "diagnostics": {
+      "baseline": {
+        "load_time_s": 4.931,
+        "eval_time_s": 4.272,
+        "memory": {
+          "max_memory_allocated_mib": 1896.17,
+          "max_memory_reserved_mib": 2010.0
+        }
+      },
+      "dequant": {
+        "load_time_s": 1.544,
+        "eval_time_s": 3.392,
+        "memory": {
+          "max_memory_allocated_mib": 2221.47,
+          "max_memory_reserved_mib": 2452.0
+        }
+      },
+      "total_script_time_s": 22.576
+    },
+    "per_prompt": [
+      {
+        "id": "p01",
+        "tokens": 19,
+        "mse": 1.4924423812203371,
+        "cosine_mean": 0.9343582987785339,
+        "cosine_min": 0.5362187027931213,
+        "max_abs": 11.78125,
+        "top1_agreement": 0.8947368421052632
+      },
+      {
+        "id": "p02",
+        "tokens": 19,
+        "mse": 1.0413564157724917,
+        "cosine_mean": 0.9452363848686218,
+        "cosine_min": 0.5944094657897949,
+        "max_abs": 9.404296875,
+        "top1_agreement": 0.7368421052631579
+      },
+      {
+        "id": "p03",
+        "tokens": 26,
+        "mse": 1.6213134970010743,
+        "cosine_mean": 0.9446772933006287,
+        "cosine_min": 0.5482171177864075,
+        "max_abs": 12.70703125,
+        "top1_agreement": 0.7692307692307693
+      },
+      {
+        "id": "p04",
+        "tokens": 18,
+        "mse": 1.1810687158689361,
+        "cosine_mean": 0.9383007884025574,
+        "cosine_min": 0.5744450092315674,
+        "max_abs": 10.83984375,
+        "top1_agreement": 0.8888888888888888
+      },
+      {
+        "id": "p05",
+        "tokens": 11,
+        "mse": 1.1451191352657157,
+        "cosine_mean": 0.939995527267456,
+        "cosine_min": 0.5144666433334351,
+        "max_abs": 10.6953125,
+        "top1_agreement": 0.6363636363636364
+      },
+      {
+        "id": "p06",
+        "tokens": 8,
+        "mse": 1.5622683959306718,
+        "cosine_mean": 0.9292215704917908,
+        "cosine_min": 0.6324390172958374,
+        "max_abs": 9.1826171875,
+        "top1_agreement": 0.625
+      },
+      {
+        "id": "p07",
+        "tokens": 13,
+        "mse": 0.9160473154433335,
+        "cosine_mean": 0.9483216404914856,
+        "cosine_min": 0.6014394164085388,
+        "max_abs": 9.5693359375,
+        "top1_agreement": 0.6153846153846154
+      },
+      {
+        "id": "p08",
+        "tokens": 16,
+        "mse": 2.175828816354505,
+        "cosine_mean": 0.9140179753303528,
+        "cosine_min": 0.5345658659934998,
+        "max_abs": 11.99609375,
+        "top1_agreement": 0.875
+      }
+    ],
+    "notes": [
+      "反量化路径为 4-bit 权重解包为 dense dtype 后做常规 matmul，属有损量化路径，不是无损。",
+      "logits MSE/cosine 基于固定 8 条 prompt；PPL 基于 T6 wikitext-2(8192 tokens, stride 512) 与 c4 validation(8x512) 切片；不代表基准复现。",
+      "显存/耗时为单卡单次运行诊断值，不作效果结论。",
+      "GSQ 配置 self_attn=false：仅 MLP(gate/up/down) 被量化，attention/embedding/norm/lm_head 保持 BF16。"
+    ]
+  },
+  "rco": {
+    "status": "not_run_no_automatic_integration",
+    "commit": "9a1e09c07d468109cbe60a1b87d5036034a79d10",
+    "why_not_run": "GSQ uniform 4-bit does not require RCO bitwidth allocation; RCO has no automatic integration into GSQ; RCO 4-bit/GPTQ codebook differs from GSQ GumbelQuantizerInt uint4 format; no adapter exists in either repo",
+    "spec_wording_deviation": "RCO commit 9a1e09c0 has no rco-allocation.txt; actual outputs are <layer-dir>/projected_gumbel_<objective>_bw<bw_tag>_target<avg>_<calibration>_<samples>s_grp<hash>.txt/.json (each line '<layer>: <bitwidth>')",
+    "adapter_exists": false,
+    "execution": "not executed locally (only command skeleton for 35B in build/weight_quant/qwen36_35b/rco_commands.sh)"
+  },
+  "qwen36_35b": {
+    "status": "not_run_local_hw_limit",
+    "executed_locally": false,
+    "dir": "build/weight_quant/qwen36_35b/",
+    "files": [
+      "build/weight_quant/qwen36_35b/README.md",
+      "build/weight_quant/qwen36_35b/qwen36_35b_gsq4.yaml",
+      "build/weight_quant/qwen36_35b/run_gsq_qwen36_35b.sh",
+      "build/weight_quant/qwen36_35b/rco_commands.sh",
+      "build/weight_quant/qwen36_35b/resource_requirements.md",
+      "build/weight_quant/qwen36_35b/validation_checklist.md"
+    ],
+    "resources": {
+      "recommended": "4xH200 (141GB-class), NPROC=4; GSQ README: 4 GPU ~12h / 8 GPU ~6h / 16 GPU ~3h for 40 layers",
+      "local_hardware": "2xRTX 3080 20GB (sm86) -> insufficient (35B BF16 ~70GB weights)",
+      "storage_note": "suggest >=300GB scratch for ${GSQ_RUNTIME} (act cache 4096x4096x2048x2B ~68.7GB train + ~10.7GB gpt/val; checkpoints extra)",
+      "model_download": "not downloaded locally (per authorization: no 35B large weights)"
+    },
+    "config_key_values": {
+      "gsq_bits": 4,
+      "gptq_wbits": 4,
+      "groupsize": 128,
+      "init_method": "gptq",
+      "gsq_enabled": true,
+      "self_attn": false,
+      "dataset_name": "open_thoughts",
+      "num_samples": 4096,
+      "max_length": 4096,
+      "num_epochs": 10,
+      "gptq_nsamples": 512,
+      "wandb": false
+    }
+  },
+  "limitations_and_deviations": [
+    "规模：GSQ 训练采用仓库 verify/smoke 规模（num_epochs=1、32 train、8 val、16 GPTQ、max_length=512），非生产规模（4096/4096/10 epochs/512 GPTQ）；量化质量指标仅作路径验证，不代表 GSQ 论文/生产效果。",
+    "量化范围：仓库默认 self_attn=false 且 save_model 的 ignore 列表忽略 self_attn/embedding/norm/lm_head，因此仅 MLP(gate/up/down) 84 个 Linear 为 4-bit 分组对称量化，其余保持 BF16。",
+    "校准数据：使用 T6 准备好的 c4 确定性切片（已 tokenize）；通过 run_gsq_small.py 注入 c4_slices 数据集，未修改 GSQ 仓库（git status dirty=0）；未走 GSQ 原生 c4 在线加载（避免重新下载/随机切分差异）。",
+    "RCO 未运行且无自动集成；产物命名与 spec 措辞差异已如实登记；未声称端到端 RCO+GSQ。",
+    "反量化路径为 4-bit 权重解压为 bf16 dense matmul，属有损路径，不宣称无损；PPL 评测切片较小（wikitext 8192 tokens/stride 512、c4 val 8x512），不是基准复现。",
+    "GPU：仅使用 GPU0；训练/评测期间 GPU1 被并行任务使用，未触碰；进程均正常退出（exit_code=0）。",
+    "flash-attn 未安装（T6 偏差延续）；GSQ 训练/eval 未导入。",
+    "/opt/vv、public/、vendor/strata、cx_*、tests/、data/generated/、本 spec 三件套均未修改；无密钥输出。",
+    "35B 配置/脚本/资源/校验清单已就绪但本地未执行（not_run_local_hw_limit）；未下载 35B 权重。"
+  ],
+  "evidence_files": {
+    "report_md": "data/reports/weight_quant/gsq_small.md",
+    "report_json": "data/reports/weight_quant/gsq_small.json",
+    "config": "build/weight_quant/configs/qwen3_06b_gsq4.yaml",
+    "launcher": "build/weight_quant/run_gsq_small.py",
+    "run_script": "build/weight_quant/run_gsq_small.sh",
+    "eval_script": "build/weight_quant/eval_quant_model.py",
+    "prompts": "build/weight_quant/eval_prompts_v1.json",
+    "summarizer": "build/weight_quant/summarize_gsq_checkpoint.py",
+    "finalizer": "build/weight_quant/finalize_t7.py",
+    "checkpoint_manifest": "data/reports/weight_quant/gsq_small_checkpoint_manifest.json",
+    "dequant_eval_json": "data/reports/weight_quant/gsq_small_dequant_eval.json",
+    "train_log": {
+      "path": "/mnt/c/CX-S/data/reports/weight_quant/gsq_small_train.log",
+      "size": 120080,
+      "sha256": "594d6bd5280564ecd9e82d2f8778efc3d466130d21623d1c39696d9680db9426"
+    },
+    "train_logger_log": {
+      "path": "/mnt/c/CX-S/data/reports/weight_quant/gsq_small_train_logger.log",
+      "size": 21486,
+      "sha256": "aacba4d2cee2a70d7b61b19e50483b92bdd5dc6e8becf523973489f1206b38b1"
+    },
+    "save_log": {
+      "path": "/mnt/c/CX-S/data/reports/weight_quant/gsq_small_save.log",
+      "size": 3235,
+      "sha256": "00adf8117fbaf26af52ec2c8b8803c0304cbc306198544b728efef63fd8a0e5d"
+    },
+    "eval_log": {
+      "path": "/mnt/c/CX-S/data/reports/weight_quant/gsq_small_eval.log",
+      "size": 2127,
+      "sha256": "8b694471e249bd93ceab0953aabad148b5afa68549741301e694e315a741e472"
+    }
+  }
+}

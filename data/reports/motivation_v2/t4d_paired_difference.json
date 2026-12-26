@@ -1,0 +1,844 @@
+{
+  "task": "T4d 同主题质心配对差分重分析",
+  "generated_at": "2026-12-18T22:47:29+0800",
+  "data": {
+    "token_level": {
+      "n": 480,
+      "layers": [
+        10,
+        15,
+        20,
+        25,
+        30
+      ],
+      "aggregation": "content token mean",
+      "stories_per_word": 40,
+      "topics": 20,
+      "per_cell": 2
+    },
+    "story_level": {
+      "n": 120,
+      "layer": 20,
+      "token_start": 50,
+      "stories_per_word": 10,
+      "topics": 5,
+      "per_cell": 2
+    },
+    "shared_topics_across_words": true,
+    "topic_list": {
+      "0": "深夜便利店",
+      "1": "末班地铁",
+      "2": "旧照片",
+      "3": "雨天公交站",
+      "4": "搬家那天",
+      "5": "凌晨的厨房",
+      "6": "医院走廊",
+      "7": "毕业典礼",
+      "8": "第一次上班",
+      "9": "台风过境",
+      "10": "菜市场清晨",
+      "11": "婚礼现场",
+      "12": "火车站台",
+      "13": "山顶日出",
+      "14": "海边黄昏",
+      "15": "停电的夜晚",
+      "16": "屋顶天台",
+      "17": "老式理发店",
+      "18": "图书馆闭馆前",
+      "19": "修好的旧钟"
+    }
+  },
+  "representations": {
+    "token_L10_content_mean": {
+      "name": "token_L10_content_mean",
+      "n_stories": 480,
+      "dim": 2048,
+      "topic_word_pc5": {
+        "k": 5,
+        "pc_var_ratio": [
+          0.0679,
+          0.057,
+          0.0479,
+          0.0432,
+          0.0342
+        ],
+        "topic_eta2_mean": 0.6885,
+        "word_eta2_mean": 0.111,
+        "interaction_eta2_mean": 0.106,
+        "error_eta2_mean": 0.0945,
+        "topic_to_word_ratio": 6.2
+      },
+      "loo_centroid_global_centered": {
+        "mean_cos_to_topic_centroid": 0.5115,
+        "mean_cos_to_word_centroid": 0.139,
+        "fraction_topic_more_similar": 0.9208,
+        "var_explained_by_topic_centroid": 0.2653,
+        "var_explained_by_word_centroid": 0.0159
+      },
+      "paired_topic_centering": {
+        "mean_cos_to_word_centroid_after": 0.2097,
+        "var_explained_by_word_centroid_after": 0.0486,
+        "residual_norm_ratio_mean": 0.1787,
+        "note": "配对后主题侧指标代数退化（同主题 x' 之和为 0），已剔除不解读"
+      },
+      "classify_loo_topic": {
+        "n": 480,
+        "fold": "leave-one-topic-out (20 folds, 24 test each)",
+        "inductive_accuracy": 0.4,
+        "inductive_ci95": [
+          0.3571,
+          0.4445
+        ],
+        "paired_loo_accuracy": 0.5167,
+        "paired_loo_ci95": [
+          0.472,
+          0.5611
+        ],
+        "paired_all_accuracy": 0.5167,
+        "paired_all_ci95": [
+          0.472,
+          0.5611
+        ],
+        "paired_minus_inductive": 0.1167,
+        "per_class_accuracy": {
+          "inductive": {
+            "afraid": 0.75,
+            "angry": 0.475,
+            "calm": 0.375,
+            "exhausted": 0.225,
+            "happy": 0.575,
+            "hopeful": 0.075,
+            "jealous": 0.8,
+            "love": 0.475,
+            "nostalgic": 0.5,
+            "proud": 0.25,
+            "regret": 0.2,
+            "sad": 0.1
+          },
+          "paired_loo": {
+            "afraid": 0.75,
+            "angry": 0.625,
+            "calm": 0.65,
+            "exhausted": 0.375,
+            "happy": 0.725,
+            "hopeful": 0.1,
+            "jealous": 0.875,
+            "love": 0.6,
+            "nostalgic": 0.725,
+            "proud": 0.4,
+            "regret": 0.25,
+            "sad": 0.125
+          }
+        },
+        "direction_cos_paired_vs_global_mean": 1.0
+      },
+      "in_sample_leakage": {
+        "accuracy": 0.5833,
+        "ci95": [
+          0.5387,
+          0.6266
+        ]
+      }
+    },
+    "token_L15_content_mean": {
+      "name": "token_L15_content_mean",
+      "n_stories": 480,
+      "dim": 2048,
+      "topic_word_pc5": {
+        "k": 5,
+        "pc_var_ratio": [
+          0.0787,
+          0.0587,
+          0.0505,
+          0.0491,
+          0.0356
+        ],
+        "topic_eta2_mean": 0.7207,
+        "word_eta2_mean": 0.0986,
+        "interaction_eta2_mean": 0.094,
+        "error_eta2_mean": 0.0867,
+        "topic_to_word_ratio": 7.31
+      },
+      "loo_centroid_global_centered": {
+        "mean_cos_to_topic_centroid": 0.5512,
+        "mean_cos_to_word_centroid": 0.1477,
+        "fraction_topic_more_similar": 0.9271,
+        "var_explained_by_topic_centroid": 0.3078,
+        "var_explained_by_word_centroid": 0.0189
+      },
+      "paired_topic_centering": {
+        "mean_cos_to_word_centroid_after": 0.2306,
+        "var_explained_by_word_centroid_after": 0.0595,
+        "residual_norm_ratio_mean": 0.1741,
+        "note": "配对后主题侧指标代数退化（同主题 x' 之和为 0），已剔除不解读"
+      },
+      "classify_loo_topic": {
+        "n": 480,
+        "fold": "leave-one-topic-out (20 folds, 24 test each)",
+        "inductive_accuracy": 0.4292,
+        "inductive_ci95": [
+          0.3856,
+          0.4738
+        ],
+        "paired_loo_accuracy": 0.55,
+        "paired_loo_ci95": [
+          0.5053,
+          0.5939
+        ],
+        "paired_all_accuracy": 0.55,
+        "paired_all_ci95": [
+          0.5053,
+          0.5939
+        ],
+        "paired_minus_inductive": 0.1208,
+        "per_class_accuracy": {
+          "inductive": {
+            "afraid": 0.725,
+            "angry": 0.55,
+            "calm": 0.425,
+            "exhausted": 0.3,
+            "happy": 0.575,
+            "hopeful": 0.1,
+            "jealous": 0.775,
+            "love": 0.425,
+            "nostalgic": 0.525,
+            "proud": 0.4,
+            "regret": 0.3,
+            "sad": 0.05
+          },
+          "paired_loo": {
+            "afraid": 0.825,
+            "angry": 0.675,
+            "calm": 0.65,
+            "exhausted": 0.4,
+            "happy": 0.7,
+            "hopeful": 0.125,
+            "jealous": 0.925,
+            "love": 0.575,
+            "nostalgic": 0.75,
+            "proud": 0.475,
+            "regret": 0.325,
+            "sad": 0.175
+          }
+        },
+        "direction_cos_paired_vs_global_mean": 1.0
+      },
+      "in_sample_leakage": {
+        "accuracy": 0.575,
+        "ci95": [
+          0.5304,
+          0.6185
+        ]
+      }
+    },
+    "token_L20_content_mean": {
+      "name": "token_L20_content_mean",
+      "n_stories": 480,
+      "dim": 2048,
+      "topic_word_pc5": {
+        "k": 5,
+        "pc_var_ratio": [
+          0.0721,
+          0.0633,
+          0.0528,
+          0.0516,
+          0.0377
+        ],
+        "topic_eta2_mean": 0.7547,
+        "word_eta2_mean": 0.0931,
+        "interaction_eta2_mean": 0.0792,
+        "error_eta2_mean": 0.073,
+        "topic_to_word_ratio": 8.11
+      },
+      "loo_centroid_global_centered": {
+        "mean_cos_to_topic_centroid": 0.5751,
+        "mean_cos_to_word_centroid": 0.1433,
+        "fraction_topic_more_similar": 0.9396,
+        "var_explained_by_topic_centroid": 0.3349,
+        "var_explained_by_word_centroid": 0.0173
+      },
+      "paired_topic_centering": {
+        "mean_cos_to_word_centroid_after": 0.2333,
+        "var_explained_by_word_centroid_after": 0.0614,
+        "residual_norm_ratio_mean": 0.2071,
+        "note": "配对后主题侧指标代数退化（同主题 x' 之和为 0），已剔除不解读"
+      },
+      "classify_loo_topic": {
+        "n": 480,
+        "fold": "leave-one-topic-out (20 folds, 24 test each)",
+        "inductive_accuracy": 0.4437,
+        "inductive_ci95": [
+          0.3999,
+          0.4885
+        ],
+        "paired_loo_accuracy": 0.55,
+        "paired_loo_ci95": [
+          0.5053,
+          0.5939
+        ],
+        "paired_all_accuracy": 0.55,
+        "paired_all_ci95": [
+          0.5053,
+          0.5939
+        ],
+        "paired_minus_inductive": 0.1063,
+        "per_class_accuracy": {
+          "inductive": {
+            "afraid": 0.725,
+            "angry": 0.575,
+            "calm": 0.425,
+            "exhausted": 0.325,
+            "happy": 0.55,
+            "hopeful": 0.075,
+            "jealous": 0.825,
+            "love": 0.525,
+            "nostalgic": 0.575,
+            "proud": 0.45,
+            "regret": 0.25,
+            "sad": 0.025
+          },
+          "paired_loo": {
+            "afraid": 0.825,
+            "angry": 0.725,
+            "calm": 0.7,
+            "exhausted": 0.475,
+            "happy": 0.725,
+            "hopeful": 0.1,
+            "jealous": 0.9,
+            "love": 0.55,
+            "nostalgic": 0.75,
+            "proud": 0.475,
+            "regret": 0.3,
+            "sad": 0.075
+          }
+        },
+        "direction_cos_paired_vs_global_mean": 1.0
+      },
+      "in_sample_leakage": {
+        "accuracy": 0.575,
+        "ci95": [
+          0.5304,
+          0.6185
+        ]
+      }
+    },
+    "token_L25_content_mean": {
+      "name": "token_L25_content_mean",
+      "n_stories": 480,
+      "dim": 2048,
+      "topic_word_pc5": {
+        "k": 5,
+        "pc_var_ratio": [
+          0.0735,
+          0.0608,
+          0.05,
+          0.0493,
+          0.0384
+        ],
+        "topic_eta2_mean": 0.7146,
+        "word_eta2_mean": 0.1072,
+        "interaction_eta2_mean": 0.0938,
+        "error_eta2_mean": 0.0844,
+        "topic_to_word_ratio": 6.66
+      },
+      "loo_centroid_global_centered": {
+        "mean_cos_to_topic_centroid": 0.5514,
+        "mean_cos_to_word_centroid": 0.1508,
+        "fraction_topic_more_similar": 0.925,
+        "var_explained_by_topic_centroid": 0.3092,
+        "var_explained_by_word_centroid": 0.0202
+      },
+      "paired_topic_centering": {
+        "mean_cos_to_word_centroid_after": 0.2341,
+        "var_explained_by_word_centroid_after": 0.0617,
+        "residual_norm_ratio_mean": 0.1958,
+        "note": "配对后主题侧指标代数退化（同主题 x' 之和为 0），已剔除不解读"
+      },
+      "classify_loo_topic": {
+        "n": 480,
+        "fold": "leave-one-topic-out (20 folds, 24 test each)",
+        "inductive_accuracy": 0.4313,
+        "inductive_ci95": [
+          0.3877,
+          0.4759
+        ],
+        "paired_loo_accuracy": 0.5521,
+        "paired_loo_ci95": [
+          0.5074,
+          0.596
+        ],
+        "paired_all_accuracy": 0.5521,
+        "paired_all_ci95": [
+          0.5074,
+          0.596
+        ],
+        "paired_minus_inductive": 0.1208,
+        "per_class_accuracy": {
+          "inductive": {
+            "afraid": 0.75,
+            "angry": 0.525,
+            "calm": 0.425,
+            "exhausted": 0.275,
+            "happy": 0.575,
+            "hopeful": 0.05,
+            "jealous": 0.825,
+            "love": 0.475,
+            "nostalgic": 0.55,
+            "proud": 0.4,
+            "regret": 0.275,
+            "sad": 0.05
+          },
+          "paired_loo": {
+            "afraid": 0.8,
+            "angry": 0.725,
+            "calm": 0.7,
+            "exhausted": 0.5,
+            "happy": 0.75,
+            "hopeful": 0.075,
+            "jealous": 0.925,
+            "love": 0.575,
+            "nostalgic": 0.75,
+            "proud": 0.45,
+            "regret": 0.275,
+            "sad": 0.1
+          }
+        },
+        "direction_cos_paired_vs_global_mean": 1.0
+      },
+      "in_sample_leakage": {
+        "accuracy": 0.5875,
+        "ci95": [
+          0.5429,
+          0.6307
+        ]
+      }
+    },
+    "token_L30_content_mean": {
+      "name": "token_L30_content_mean",
+      "n_stories": 480,
+      "dim": 2048,
+      "topic_word_pc5": {
+        "k": 5,
+        "pc_var_ratio": [
+          0.0757,
+          0.063,
+          0.052,
+          0.0512,
+          0.0406
+        ],
+        "topic_eta2_mean": 0.705,
+        "word_eta2_mean": 0.1102,
+        "interaction_eta2_mean": 0.0964,
+        "error_eta2_mean": 0.0884,
+        "topic_to_word_ratio": 6.4
+      },
+      "loo_centroid_global_centered": {
+        "mean_cos_to_topic_centroid": 0.5502,
+        "mean_cos_to_word_centroid": 0.1592,
+        "fraction_topic_more_similar": 0.9083,
+        "var_explained_by_topic_centroid": 0.3096,
+        "var_explained_by_word_centroid": 0.0238
+      },
+      "paired_topic_centering": {
+        "mean_cos_to_word_centroid_after": 0.2431,
+        "var_explained_by_word_centroid_after": 0.0674,
+        "residual_norm_ratio_mean": 0.1982,
+        "note": "配对后主题侧指标代数退化（同主题 x' 之和为 0），已剔除不解读"
+      },
+      "classify_loo_topic": {
+        "n": 480,
+        "fold": "leave-one-topic-out (20 folds, 24 test each)",
+        "inductive_accuracy": 0.4354,
+        "inductive_ci95": [
+          0.3917,
+          0.4801
+        ],
+        "paired_loo_accuracy": 0.5563,
+        "paired_loo_ci95": [
+          0.5115,
+          0.6001
+        ],
+        "paired_all_accuracy": 0.5563,
+        "paired_all_ci95": [
+          0.5115,
+          0.6001
+        ],
+        "paired_minus_inductive": 0.1209,
+        "per_class_accuracy": {
+          "inductive": {
+            "afraid": 0.75,
+            "angry": 0.525,
+            "calm": 0.4,
+            "exhausted": 0.325,
+            "happy": 0.55,
+            "hopeful": 0.05,
+            "jealous": 0.775,
+            "love": 0.525,
+            "nostalgic": 0.575,
+            "proud": 0.45,
+            "regret": 0.225,
+            "sad": 0.075
+          },
+          "paired_loo": {
+            "afraid": 0.825,
+            "angry": 0.675,
+            "calm": 0.65,
+            "exhausted": 0.55,
+            "happy": 0.725,
+            "hopeful": 0.1,
+            "jealous": 0.9,
+            "love": 0.6,
+            "nostalgic": 0.8,
+            "proud": 0.45,
+            "regret": 0.25,
+            "sad": 0.15
+          }
+        },
+        "direction_cos_paired_vs_global_mean": 1.0
+      },
+      "in_sample_leakage": {
+        "accuracy": 0.5833,
+        "ci95": [
+          0.5387,
+          0.6266
+        ]
+      }
+    },
+    "story_L20_token_start50_120": {
+      "name": "story_L20_token_start50_120",
+      "n_stories": 120,
+      "dim": 2048,
+      "topic_word_pc5": {
+        "k": 5,
+        "pc_var_ratio": [
+          0.1077,
+          0.0663,
+          0.0467,
+          0.0428,
+          0.039
+        ],
+        "topic_eta2_mean": 0.5437,
+        "word_eta2_mean": 0.2056,
+        "interaction_eta2_mean": 0.1268,
+        "error_eta2_mean": 0.1238,
+        "topic_to_word_ratio": 2.64
+      },
+      "loo_centroid_global_centered": {
+        "mean_cos_to_topic_centroid": 0.3911,
+        "mean_cos_to_word_centroid": 0.1179,
+        "fraction_topic_more_similar": 0.8583,
+        "var_explained_by_topic_centroid": 0.1447,
+        "var_explained_by_word_centroid": -0.0534
+      },
+      "paired_topic_centering": {
+        "mean_cos_to_word_centroid_after": 0.2041,
+        "var_explained_by_word_centroid_after": -0.004,
+        "residual_norm_ratio_mean": 0.2642,
+        "note": "配对后主题侧指标代数退化（同主题 x' 之和为 0），已剔除不解读"
+      },
+      "classify_loo_topic": {
+        "n": 120,
+        "fold": "leave-one-topic-out (5 folds, 24 test each)",
+        "inductive_accuracy": 0.4583,
+        "inductive_ci95": [
+          0.3719,
+          0.5474
+        ],
+        "paired_loo_accuracy": 0.5333,
+        "paired_loo_ci95": [
+          0.4444,
+          0.6202
+        ],
+        "paired_all_accuracy": 0.5333,
+        "paired_all_ci95": [
+          0.4444,
+          0.6202
+        ],
+        "paired_minus_inductive": 0.075,
+        "per_class_accuracy": {
+          "inductive": {
+            "afraid": 0.5,
+            "angry": 0.9,
+            "calm": 0.5,
+            "exhausted": 0.0,
+            "happy": 0.7,
+            "hopeful": 0.0,
+            "jealous": 0.8,
+            "love": 0.5,
+            "nostalgic": 0.6,
+            "proud": 0.4,
+            "regret": 0.4,
+            "sad": 0.2
+          },
+          "paired_loo": {
+            "afraid": 0.6,
+            "angry": 1.0,
+            "calm": 0.7,
+            "exhausted": 0.0,
+            "happy": 0.9,
+            "hopeful": 0.1,
+            "jealous": 1.0,
+            "love": 0.6,
+            "nostalgic": 0.8,
+            "proud": 0.4,
+            "regret": 0.2,
+            "sad": 0.1
+          }
+        },
+        "direction_cos_paired_vs_global_mean": 1.0
+      },
+      "in_sample_leakage": {
+        "accuracy": 0.9167,
+        "ci95": [
+          0.8534,
+          0.9541
+        ]
+      }
+    },
+    "token_L20_content_mean_topics0_4_120": {
+      "name": "token_L20_content_mean_topics0_4_120",
+      "n_stories": 120,
+      "dim": 2048,
+      "topic_word_pc5": {
+        "k": 5,
+        "pc_var_ratio": [
+          0.1486,
+          0.0992,
+          0.0689,
+          0.0624,
+          0.0386
+        ],
+        "topic_eta2_mean": 0.7113,
+        "word_eta2_mean": 0.1439,
+        "interaction_eta2_mean": 0.0774,
+        "error_eta2_mean": 0.0674,
+        "topic_to_word_ratio": 4.94
+      },
+      "loo_centroid_global_centered": {
+        "mean_cos_to_topic_centroid": 0.533,
+        "mean_cos_to_word_centroid": 0.061,
+        "fraction_topic_more_similar": 0.9667,
+        "var_explained_by_topic_centroid": 0.2825,
+        "var_explained_by_word_centroid": -0.0789
+      },
+      "paired_topic_centering": {
+        "mean_cos_to_word_centroid_after": 0.2065,
+        "var_explained_by_word_centroid_after": 0.0017,
+        "residual_norm_ratio_mean": 0.2053,
+        "note": "配对后主题侧指标代数退化（同主题 x' 之和为 0），已剔除不解读"
+      },
+      "classify_loo_topic": {
+        "n": 120,
+        "fold": "leave-one-topic-out (5 folds, 24 test each)",
+        "inductive_accuracy": 0.375,
+        "inductive_ci95": [
+          0.2935,
+          0.4642
+        ],
+        "paired_loo_accuracy": 0.575,
+        "paired_loo_ci95": [
+          0.4856,
+          0.6598
+        ],
+        "paired_all_accuracy": 0.575,
+        "paired_all_ci95": [
+          0.4856,
+          0.6598
+        ],
+        "paired_minus_inductive": 0.2,
+        "per_class_accuracy": {
+          "inductive": {
+            "afraid": 0.5,
+            "angry": 0.8,
+            "calm": 0.4,
+            "exhausted": 0.0,
+            "happy": 0.4,
+            "hopeful": 0.0,
+            "jealous": 0.7,
+            "love": 0.3,
+            "nostalgic": 0.6,
+            "proud": 0.4,
+            "regret": 0.4,
+            "sad": 0.0
+          },
+          "paired_loo": {
+            "afraid": 0.6,
+            "angry": 1.0,
+            "calm": 0.8,
+            "exhausted": 0.3,
+            "happy": 0.7,
+            "hopeful": 0.0,
+            "jealous": 1.0,
+            "love": 0.5,
+            "nostalgic": 1.0,
+            "proud": 0.5,
+            "regret": 0.5,
+            "sad": 0.0
+          }
+        },
+        "direction_cos_paired_vs_global_mean": 1.0
+      },
+      "in_sample_leakage": {
+        "accuracy": 0.825,
+        "ci95": [
+          0.7472,
+          0.8826
+        ]
+      }
+    }
+  },
+  "learning_curve": {
+    "token_L20_content_mean": {
+      "curve": [
+        {
+          "m_train_topics": 2,
+          "mean_accuracy": 0.4144,
+          "n_evals": 12960
+        },
+        {
+          "m_train_topics": 4,
+          "mean_accuracy": 0.4824,
+          "n_evals": 11520
+        },
+        {
+          "m_train_topics": 8,
+          "mean_accuracy": 0.5251,
+          "n_evals": 8640
+        },
+        {
+          "m_train_topics": 12,
+          "mean_accuracy": 0.5347,
+          "n_evals": 5760
+        },
+        {
+          "m_train_topics": 16,
+          "mean_accuracy": 0.5396,
+          "n_evals": 2880
+        },
+        {
+          "m_train_topics": 19,
+          "mean_accuracy": 0.5236,
+          "n_evals": 720
+        }
+      ],
+      "fit_a_minus_b_m_pow_c": {
+        "a": 0.544,
+        "b": 0.3046,
+        "c": 1.22,
+        "mse": 4.4e-05
+      },
+      "extrapolate_m20": 0.5362,
+      "extrapolate_m99": 0.5429
+    },
+    "token_L30_content_mean": {
+      "curve": [
+        {
+          "m_train_topics": 2,
+          "mean_accuracy": 0.3959,
+          "n_evals": 12960
+        },
+        {
+          "m_train_topics": 4,
+          "mean_accuracy": 0.4569,
+          "n_evals": 11520
+        },
+        {
+          "m_train_topics": 8,
+          "mean_accuracy": 0.5122,
+          "n_evals": 8640
+        },
+        {
+          "m_train_topics": 12,
+          "mean_accuracy": 0.5208,
+          "n_evals": 5760
+        },
+        {
+          "m_train_topics": 16,
+          "mean_accuracy": 0.5295,
+          "n_evals": 2880
+        },
+        {
+          "m_train_topics": 19,
+          "mean_accuracy": 0.5431,
+          "n_evals": 720
+        }
+      ],
+      "fit_a_minus_b_m_pow_c": {
+        "a": 0.5938,
+        "b": 0.2971,
+        "c": 0.58,
+        "mse": 1.8e-05
+      },
+      "extrapolate_m20": 0.5415,
+      "extrapolate_m99": 0.5731
+    }
+  },
+  "answer": {
+    "story_level_120": {
+      "var_explained_word_raw": -0.0534,
+      "var_explained_word_paired": -0.004,
+      "sign_flipped": false,
+      "acc_inductive": 0.4583,
+      "acc_paired": 0.5333,
+      "in_sample_leakage": 0.9167
+    },
+    "token_level_480_L20": {
+      "var_explained_word_raw": 0.0173,
+      "var_explained_word_paired": 0.0614,
+      "sign_flipped": true,
+      "acc_inductive": 0.4437,
+      "acc_paired": 0.55,
+      "in_sample_leakage": 0.575
+    },
+    "learning_curve_L20_paired": {
+      "curve": [
+        {
+          "m_train_topics": 2,
+          "mean_accuracy": 0.4144,
+          "n_evals": 12960
+        },
+        {
+          "m_train_topics": 4,
+          "mean_accuracy": 0.4824,
+          "n_evals": 11520
+        },
+        {
+          "m_train_topics": 8,
+          "mean_accuracy": 0.5251,
+          "n_evals": 8640
+        },
+        {
+          "m_train_topics": 12,
+          "mean_accuracy": 0.5347,
+          "n_evals": 5760
+        },
+        {
+          "m_train_topics": 16,
+          "mean_accuracy": 0.5396,
+          "n_evals": 2880
+        },
+        {
+          "m_train_topics": 19,
+          "mean_accuracy": 0.5236,
+          "n_evals": 720
+        }
+      ],
+      "fit": {
+        "a": 0.544,
+        "b": 0.3046,
+        "c": 1.22,
+        "mse": 4.4e-05
+      },
+      "extrapolate_m20": 0.5362,
+      "extrapolate_m99": 0.5429,
+      "reaches_0_60_at_m99": false
+    },
+    "control_token_L20_topics0_4_120": {
+      "name": "token_L20_content_mean_topics0_4_120",
+      "var_explained_word_raw": -0.0789,
+      "var_explained_word_paired": 0.0017,
+      "acc_inductive": 0.375,
+      "acc_paired": 0.575
+    }
+  }
+}

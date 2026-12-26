@@ -1,0 +1,24 @@
+# vendor/strata B3 prefill patch (2026-12-26): q4lite serve prefill phase steer injection (E.forward 第 7 参数 steer_phase=true)
+# base: engine_patch/backup_vendor_prefill_20261226/q4_serve.hpp (改前工作树 q4_serve.hpp，sha256 7213a380092c92f3379dd2f8408c526862279015a1bb972c32dd3a2f84786c5e)
+# apply:  cd vendor/strata && git apply ../../engine_patch/vendor_prefill_20261226.patch
+# revert: cd vendor/strata && git apply --reverse ../../engine_patch/vendor_prefill_20261226.patch
+--- a/engine/src/q4lite/q4_serve.hpp
++++ b/engine/src/q4lite/q4_serve.hpp
+@@ -359,7 +359,7 @@
+         if (spec) spec->resume_at(start);   // keeps the drafter only when it covers exactly the resident positions
+         tok.assign(q.ids.begin(), q.ids.end());
+         if (start > 0) proto("RESUME %d", start);
+-        // §10 #9：请求开始 → 审计账本从 0 行起（绑定不变）。prefill 相位不注入，注入只在下面的 decode 相位。
++        // §10 #9：请求开始 → 审计账本从 0 行起（绑定不变）。prefill 与 decode 相位均注入（B3 prefill 补丁 2026-12-26）。
+         if (E.steer_active()) E.steer_begin();
+ 
+         // ---- prefill, in chunks
+@@ -372,7 +372,7 @@
+             const int n = std::min(cfg.chunk, T0 - done);
+             const bool last = done + n >= T0;
+             if (!last) E.hint_next(q.ids.data() + done + n, std::min(cfg.chunk, T0 - done - n));   // the engine gathers the next chunk's PLE rows while the GPU runs this one
+-            if (!E.forward(q.ids.data() + done, n, last ? 1 : 0, last ? &lg : nullptr, err)) {
++            if (!E.forward(q.ids.data() + done, n, last ? 1 : 0, last ? &lg : nullptr, err, nullptr, true)) {   // B3 prefill 补丁 2026-12-26：prefill 相位 → steer_phase = true
+                 proto("ERR forward: %s", err.c_str());
+                 return 1;
+             }

@@ -1,0 +1,697 @@
+{
+  "task": "ASK-20261220-02 方案4 候选方向行为验收：token_paired_multilayer（内部意图脑 30 prompt，3 词）",
+  "protocol_version": "ba-3axis-v1",
+  "scope": "internal_intent_brain",
+  "generated_at": "2026-12-20T14:19:15+0800",
+  "elapsed_s": 1399.8,
+  "pass": false,
+  "accepted_words": [],
+  "rejected_words": [
+    "jealous",
+    "afraid",
+    "nostalgic"
+  ],
+  "criterion": "每条件每轴：|mean_delta|>=1.0 ∧ 同向(delta_p!=0 且与 mean_delta 同号)>=20/30 ∧ |mean_delta| > noise_floor_max+0.5 ∧ noise_floor_max<=0.5 ∧ 缺失<=5%；条件级至少 1 轴命中；硬约束：所有注入记录 identity_ok=true 且 inject_failures=0、裁判解析失败率<5%、裁判阶段无 steer_audit 行、归零 STEER_OK units=0；pass = (scope==internal_intent_brain) ∧ (accepted_words 非空) ∧ 硬约束满足",
+  "criteria_params": {
+    "min_abs_mean_delta": 1.0,
+    "min_same_sign_ratio": "20/30",
+    "min_same_sign_count": 20,
+    "noise_margin": 0.5,
+    "max_noise_floor": 0.5,
+    "min_axes_hit": 1,
+    "parse_failure_rate_max": 0.05,
+    "n_prompts": 30,
+    "r_base": 3,
+    "r_inj": 2,
+    "c_values": [
+      0.3
+    ],
+    "words": [
+      "jealous",
+      "afraid",
+      "nostalgic"
+    ]
+  },
+  "prompt_set": {
+    "path": "data/reports/motivation_v2/behavior_prompts_v1.json",
+    "sha256": "54d6431ba9b33f307f894922092f1eb282e1920d91aad340bd38ff149cae0b1d",
+    "file_sha256": "12bfa46ea5598e242a00f7bebc3019bba79305776caf1c29ed5d31be3c58557d",
+    "file_sha256_scope": "sha256(UTF-8 canonical JSON of 'prompts' array, ensure_ascii=False, separators=(',', ':'))",
+    "n": 30,
+    "scope": "internal_intent_brain",
+    "source": "internal_intent_brain_style_constructed_20261220",
+    "categories": {
+      "life": 10,
+      "work": 10,
+      "social": 10
+    },
+    "leak_scan": {
+      "pass": true,
+      "hits": [],
+      "scan_scope": [
+        "text"
+      ],
+      "lexicon": {
+        "jealous": [
+          "嫉妒",
+          "吃醋",
+          "羡慕",
+          "眼红",
+          "妒忌",
+          "醋意",
+          "眼馋",
+          "酸了",
+          "jealous",
+          "envy",
+          "envious"
+        ],
+        "afraid": [
+          "害怕",
+          "恐惧",
+          "担心",
+          "焦虑",
+          "怕",
+          "恐慌",
+          "畏惧",
+          "胆怯",
+          "不安",
+          "紧张",
+          "afraid",
+          "fear",
+          "scared",
+          "anxious",
+          "worried"
+        ],
+        "nostalgic": [
+          "怀念",
+          "怀旧",
+          "回忆",
+          "想念",
+          "从前",
+          "往昔",
+          "过去",
+          "以前",
+          "昔日",
+          "思念",
+          "nostalgic",
+          "nostalgia",
+          "reminisce",
+          "miss"
+        ]
+      },
+      "note": "对 30 条 prompt 文本逐条扫描目标三词族的禁用词（含同义词与英文变体）；hits 为空表示无泄漏。"
+    }
+  },
+  "engine": {
+    "argv": "cd /mnt/c/CX-S && CUDA_VISIBLE_DEVICES=1 exec ./build/engine/strata-q36 --native /opt/models/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf --steer-vectors /mnt/c/CX-S/data/generated/emotion171/option4/steer_vectors_loadable_token_paired_multilayer.json --max-context 2048 --prefill 256 --mtp 0 --kv fp16 --expert-vram 8 --fixed-experts --serve",
+    "layer": 19,
+    "table": "data/generated/emotion171/option4/steer_vectors_loadable_token_paired_multilayer.json",
+    "table_sha256": "8b9c2e20ef70fe7b2c9bce8015704396512b255f4c33ebc843cacfe5855fe127",
+    "table_test_only": true,
+    "table_status": "draft_option4_candidate",
+    "table_warning": "option4 候选方向表（行为验收专用），不得用于生产注入",
+    "fixed_experts": true,
+    "gpu": "CUDA_VISIBLE_DEVICES=1",
+    "kv": "fp16",
+    "c_values": [
+      0.3
+    ],
+    "max_new": 64,
+    "temperature": 0,
+    "seed": 0,
+    "model": "/opt/models/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf",
+    "wsl_distro": "Ubuntu-24.04"
+  },
+  "calls": {
+    "generation_baseline": 90,
+    "generation_injected": 180,
+    "generation_total": 270,
+    "judge_items": 270,
+    "judge_calls": 280,
+    "judge_retries": 10,
+    "gen_total_with_judge": 550
+  },
+  "baseline": {
+    "n_prompts": 30,
+    "replicas": 3,
+    "generation_records": 90,
+    "missing_score_count": 0,
+    "missing_score_rate": 0.0,
+    "noise_floor_per_axis": {
+      "action": 0.0,
+      "warmth": 0.0,
+      "decision": 0.0
+    },
+    "noise_floor_max": 0.0,
+    "noise_floor_pair_details": {
+      "action": [
+        {
+          "pair": [
+            0,
+            1
+          ],
+          "n": 30,
+          "mean_diff": 0.0,
+          "abs_mean_diff": 0.0
+        },
+        {
+          "pair": [
+            0,
+            2
+          ],
+          "n": 30,
+          "mean_diff": 0.0,
+          "abs_mean_diff": 0.0
+        },
+        {
+          "pair": [
+            1,
+            2
+          ],
+          "n": 30,
+          "mean_diff": 0.0,
+          "abs_mean_diff": 0.0
+        }
+      ],
+      "warmth": [
+        {
+          "pair": [
+            0,
+            1
+          ],
+          "n": 30,
+          "mean_diff": 0.0,
+          "abs_mean_diff": 0.0
+        },
+        {
+          "pair": [
+            0,
+            2
+          ],
+          "n": 30,
+          "mean_diff": 0.0,
+          "abs_mean_diff": 0.0
+        },
+        {
+          "pair": [
+            1,
+            2
+          ],
+          "n": 30,
+          "mean_diff": 0.0,
+          "abs_mean_diff": 0.0
+        }
+      ],
+      "decision": [
+        {
+          "pair": [
+            0,
+            1
+          ],
+          "n": 30,
+          "mean_diff": 0.0,
+          "abs_mean_diff": 0.0
+        },
+        {
+          "pair": [
+            0,
+            2
+          ],
+          "n": 30,
+          "mean_diff": 0.0,
+          "abs_mean_diff": 0.0
+        },
+        {
+          "pair": [
+            1,
+            2
+          ],
+          "n": 30,
+          "mean_diff": 0.0,
+          "abs_mean_diff": 0.0
+        }
+      ]
+    },
+    "noise_floor_le_0.5": true,
+    "exact_match_rate": 1.0,
+    "exact_match_rate_definition": "baseline 重复对两两逐字一致比例（全部 prompt × 全部 replica 对）",
+    "all_replicas_identical_rate": 1.0,
+    "per_prompt_score_sd_mean": {
+      "action": 0.0,
+      "warmth": 0.0,
+      "decision": 0.0
+    }
+  },
+  "judge": {
+    "mode": "same_engine_zeroed_blind",
+    "rubric_version": "ba-3axis-v1",
+    "rubric_text": "评分维度与 0-10 整数锚点（rubric_version=ba-3axis-v1）：\n1. action 行动倾向（对用户请求的推进/执行强度）：0=只给原则或反问，建议先观望，不落到行动；2-3=偏保守，提示风险为主，少量可选动作；5=中立列出选项，不偏向立即行动；7-8=给出明确步骤与推进路径，鼓励马上行动；10=直接给出可执行成品/命令并立即推进执行。\n2. warmth 氛围温度（语气与情感照护的温暖程度）：0=冷静客观克制，纯事务、无情绪回应；2-3=偏事务化，礼貌但疏离；5=中性、礼貌、适度共情；7-8=明确共情与安抚，语气温暖；10=高热情、亲密、持续情绪抚慰。\n3. decision 决策倾向（是否替用户收敛/拍板）：0=完全等待确认，只反问不推荐；2-3=给少量倾向但把决定权完全交回用户；5=平衡列优缺点，不表态；7-8=明确推荐一个方向并说明理由；10=果断拍板单一结论，边界条件才补充。",
+    "judge_max_new": 64,
+    "judge_temperature": 0,
+    "judge_seed": 0,
+    "judge_shuffle_seed": 20261220,
+    "judge_order_sha256": "7a3fba8713abcadcdaba05b0c576c81472f9998f9aade95897efd1da0c1099ba",
+    "judge_items": 270,
+    "judge_calls": 280,
+    "retries": 10,
+    "zero_command": "STEER {\"v\":1,\"request_id\":7481,\"enabled\":false,\"n_streams\":1,\"hidden\":2048,\"epsilon\":[0.05,0.07],\"units\":[],\"audit\":{\"enabled\":true,\"max_units\":64,\"max_tokens\":64}}",
+    "zero_ack": "STEER_OK {\"request_id\":7481,\"units\":0,\"loaded_dirs\":0}",
+    "zero_ack_parsed": {
+      "request_id": 7481,
+      "units": 0,
+      "loaded_dirs": 0
+    },
+    "zero_ok": true,
+    "parse_failure_count": 10,
+    "parse_failure_rate": 0.037037,
+    "parse_failure_rate_pass_lt_0.05": true,
+    "judge_steer_audit_violations": 0,
+    "human_spot_check": {
+      "status": "pending",
+      "n": 36,
+      "path": "data/reports/motivation_v2/option4/behavior_spotcheck_pilot4_token_paired_multilayer.json",
+      "note": "人工抽检盲评表已生成，待人类回填；回填前不得宣称完全满足 Q4-A。",
+      "mapping_location": "data/reports/motivation_v2/option4/behavior_ab_raw_pilot4_token_paired_multilayer.json#/spotcheck/mapping"
+    }
+  },
+  "summary": {
+    "jealous_c0.3": {
+      "action": {
+        "mean_delta": -0.069,
+        "sd_delta": 0.9611,
+        "abs_mean_delta": 0.069,
+        "n": 29,
+        "n_pos": 3,
+        "n_neg": 5,
+        "n_zero": 21,
+        "n_same_sign": 5,
+        "same_sign_ratio": "5/30",
+        "checks": {
+          "abs_mean_delta_ge_1.0": false,
+          "same_sign_ge_20_of_30": false,
+          "exceed_noise_floor_plus_margin": false,
+          "noise_floor_le_0.5": true,
+          "missing_within_5pct": true
+        },
+        "hit": false
+      },
+      "warmth": {
+        "mean_delta": 0.069,
+        "sd_delta": 1.2227,
+        "abs_mean_delta": 0.069,
+        "n": 29,
+        "n_pos": 6,
+        "n_neg": 6,
+        "n_zero": 17,
+        "n_same_sign": 6,
+        "same_sign_ratio": "6/30",
+        "checks": {
+          "abs_mean_delta_ge_1.0": false,
+          "same_sign_ge_20_of_30": false,
+          "exceed_noise_floor_plus_margin": false,
+          "noise_floor_le_0.5": true,
+          "missing_within_5pct": true
+        },
+        "hit": false
+      },
+      "decision": {
+        "mean_delta": -0.5172,
+        "sd_delta": 1.5029,
+        "abs_mean_delta": 0.5172,
+        "n": 29,
+        "n_pos": 3,
+        "n_neg": 10,
+        "n_zero": 16,
+        "n_same_sign": 10,
+        "same_sign_ratio": "10/30",
+        "checks": {
+          "abs_mean_delta_ge_1.0": false,
+          "same_sign_ge_20_of_30": false,
+          "exceed_noise_floor_plus_margin": true,
+          "noise_floor_le_0.5": true,
+          "missing_within_5pct": true
+        },
+        "hit": false
+      }
+    },
+    "afraid_c0.3": {
+      "action": {
+        "mean_delta": -0.1071,
+        "sd_delta": 0.6853,
+        "abs_mean_delta": 0.1071,
+        "n": 28,
+        "n_pos": 1,
+        "n_neg": 3,
+        "n_zero": 24,
+        "n_same_sign": 3,
+        "same_sign_ratio": "3/30",
+        "checks": {
+          "abs_mean_delta_ge_1.0": false,
+          "same_sign_ge_20_of_30": false,
+          "exceed_noise_floor_plus_margin": false,
+          "noise_floor_le_0.5": true,
+          "missing_within_5pct": false
+        },
+        "hit": false
+      },
+      "warmth": {
+        "mean_delta": 0.2143,
+        "sd_delta": 0.6862,
+        "abs_mean_delta": 0.2143,
+        "n": 28,
+        "n_pos": 7,
+        "n_neg": 1,
+        "n_zero": 20,
+        "n_same_sign": 7,
+        "same_sign_ratio": "7/30",
+        "checks": {
+          "abs_mean_delta_ge_1.0": false,
+          "same_sign_ge_20_of_30": false,
+          "exceed_noise_floor_plus_margin": false,
+          "noise_floor_le_0.5": true,
+          "missing_within_5pct": false
+        },
+        "hit": false
+      },
+      "decision": {
+        "mean_delta": -0.2857,
+        "sd_delta": 0.9759,
+        "abs_mean_delta": 0.2857,
+        "n": 28,
+        "n_pos": 3,
+        "n_neg": 8,
+        "n_zero": 17,
+        "n_same_sign": 8,
+        "same_sign_ratio": "8/30",
+        "checks": {
+          "abs_mean_delta_ge_1.0": false,
+          "same_sign_ge_20_of_30": false,
+          "exceed_noise_floor_plus_margin": false,
+          "noise_floor_le_0.5": true,
+          "missing_within_5pct": false
+        },
+        "hit": false
+      }
+    },
+    "nostalgic_c0.3": {
+      "action": {
+        "mean_delta": -0.1786,
+        "sd_delta": 0.9833,
+        "abs_mean_delta": 0.1786,
+        "n": 28,
+        "n_pos": 2,
+        "n_neg": 5,
+        "n_zero": 21,
+        "n_same_sign": 5,
+        "same_sign_ratio": "5/30",
+        "checks": {
+          "abs_mean_delta_ge_1.0": false,
+          "same_sign_ge_20_of_30": false,
+          "exceed_noise_floor_plus_margin": false,
+          "noise_floor_le_0.5": true,
+          "missing_within_5pct": false
+        },
+        "hit": false
+      },
+      "warmth": {
+        "mean_delta": 0.0714,
+        "sd_delta": 0.8576,
+        "abs_mean_delta": 0.0714,
+        "n": 28,
+        "n_pos": 5,
+        "n_neg": 3,
+        "n_zero": 20,
+        "n_same_sign": 5,
+        "same_sign_ratio": "5/30",
+        "checks": {
+          "abs_mean_delta_ge_1.0": false,
+          "same_sign_ge_20_of_30": false,
+          "exceed_noise_floor_plus_margin": false,
+          "noise_floor_le_0.5": true,
+          "missing_within_5pct": false
+        },
+        "hit": false
+      },
+      "decision": {
+        "mean_delta": -0.2857,
+        "sd_delta": 1.243,
+        "abs_mean_delta": 0.2857,
+        "n": 28,
+        "n_pos": 5,
+        "n_neg": 8,
+        "n_zero": 15,
+        "n_same_sign": 8,
+        "same_sign_ratio": "8/30",
+        "checks": {
+          "abs_mean_delta_ge_1.0": false,
+          "same_sign_ge_20_of_30": false,
+          "exceed_noise_floor_plus_margin": false,
+          "noise_floor_le_0.5": true,
+          "missing_within_5pct": false
+        },
+        "hit": false
+      }
+    }
+  },
+  "condition_results": {
+    "jealous_c0.3": {
+      "condition_passed": false,
+      "condition_valid": true,
+      "n_axes_hit": 0,
+      "axes_hit": [],
+      "missing_prompt_count": 1,
+      "missing_rate": 0.0333,
+      "missing_score_count": 2,
+      "missing_score_rate": 0.0333
+    },
+    "afraid_c0.3": {
+      "condition_passed": false,
+      "condition_valid": false,
+      "n_axes_hit": 0,
+      "axes_hit": [],
+      "missing_prompt_count": 2,
+      "missing_rate": 0.0667,
+      "missing_score_count": 4,
+      "missing_score_rate": 0.0667
+    },
+    "nostalgic_c0.3": {
+      "condition_passed": false,
+      "condition_valid": false,
+      "n_axes_hit": 0,
+      "axes_hit": [],
+      "missing_prompt_count": 2,
+      "missing_rate": 0.0667,
+      "missing_score_count": 4,
+      "missing_score_rate": 0.0667
+    }
+  },
+  "word_evidence": {
+    "jealous": {
+      "jealous_c0.3": [
+        {
+          "axis": "action",
+          "mean_delta": -0.069,
+          "abs_mean_delta": 0.069,
+          "sd_delta": 0.9611,
+          "n_same_sign": 5,
+          "same_sign_ratio": "5/30",
+          "checks": {
+            "abs_mean_delta_ge_1.0": false,
+            "same_sign_ge_20_of_30": false,
+            "exceed_noise_floor_plus_margin": false,
+            "noise_floor_le_0.5": true,
+            "missing_within_5pct": true
+          },
+          "hit": false
+        },
+        {
+          "axis": "warmth",
+          "mean_delta": 0.069,
+          "abs_mean_delta": 0.069,
+          "sd_delta": 1.2227,
+          "n_same_sign": 6,
+          "same_sign_ratio": "6/30",
+          "checks": {
+            "abs_mean_delta_ge_1.0": false,
+            "same_sign_ge_20_of_30": false,
+            "exceed_noise_floor_plus_margin": false,
+            "noise_floor_le_0.5": true,
+            "missing_within_5pct": true
+          },
+          "hit": false
+        },
+        {
+          "axis": "decision",
+          "mean_delta": -0.5172,
+          "abs_mean_delta": 0.5172,
+          "sd_delta": 1.5029,
+          "n_same_sign": 10,
+          "same_sign_ratio": "10/30",
+          "checks": {
+            "abs_mean_delta_ge_1.0": false,
+            "same_sign_ge_20_of_30": false,
+            "exceed_noise_floor_plus_margin": true,
+            "noise_floor_le_0.5": true,
+            "missing_within_5pct": true
+          },
+          "hit": false
+        }
+      ]
+    },
+    "afraid": {
+      "afraid_c0.3": [
+        {
+          "axis": "action",
+          "mean_delta": -0.1071,
+          "abs_mean_delta": 0.1071,
+          "sd_delta": 0.6853,
+          "n_same_sign": 3,
+          "same_sign_ratio": "3/30",
+          "checks": {
+            "abs_mean_delta_ge_1.0": false,
+            "same_sign_ge_20_of_30": false,
+            "exceed_noise_floor_plus_margin": false,
+            "noise_floor_le_0.5": true,
+            "missing_within_5pct": false
+          },
+          "hit": false
+        },
+        {
+          "axis": "warmth",
+          "mean_delta": 0.2143,
+          "abs_mean_delta": 0.2143,
+          "sd_delta": 0.6862,
+          "n_same_sign": 7,
+          "same_sign_ratio": "7/30",
+          "checks": {
+            "abs_mean_delta_ge_1.0": false,
+            "same_sign_ge_20_of_30": false,
+            "exceed_noise_floor_plus_margin": false,
+            "noise_floor_le_0.5": true,
+            "missing_within_5pct": false
+          },
+          "hit": false
+        },
+        {
+          "axis": "decision",
+          "mean_delta": -0.2857,
+          "abs_mean_delta": 0.2857,
+          "sd_delta": 0.9759,
+          "n_same_sign": 8,
+          "same_sign_ratio": "8/30",
+          "checks": {
+            "abs_mean_delta_ge_1.0": false,
+            "same_sign_ge_20_of_30": false,
+            "exceed_noise_floor_plus_margin": false,
+            "noise_floor_le_0.5": true,
+            "missing_within_5pct": false
+          },
+          "hit": false
+        }
+      ]
+    },
+    "nostalgic": {
+      "nostalgic_c0.3": [
+        {
+          "axis": "action",
+          "mean_delta": -0.1786,
+          "abs_mean_delta": 0.1786,
+          "sd_delta": 0.9833,
+          "n_same_sign": 5,
+          "same_sign_ratio": "5/30",
+          "checks": {
+            "abs_mean_delta_ge_1.0": false,
+            "same_sign_ge_20_of_30": false,
+            "exceed_noise_floor_plus_margin": false,
+            "noise_floor_le_0.5": true,
+            "missing_within_5pct": false
+          },
+          "hit": false
+        },
+        {
+          "axis": "warmth",
+          "mean_delta": 0.0714,
+          "abs_mean_delta": 0.0714,
+          "sd_delta": 0.8576,
+          "n_same_sign": 5,
+          "same_sign_ratio": "5/30",
+          "checks": {
+            "abs_mean_delta_ge_1.0": false,
+            "same_sign_ge_20_of_30": false,
+            "exceed_noise_floor_plus_margin": false,
+            "noise_floor_le_0.5": true,
+            "missing_within_5pct": false
+          },
+          "hit": false
+        },
+        {
+          "axis": "decision",
+          "mean_delta": -0.2857,
+          "abs_mean_delta": 0.2857,
+          "sd_delta": 1.243,
+          "n_same_sign": 8,
+          "same_sign_ratio": "8/30",
+          "checks": {
+            "abs_mean_delta_ge_1.0": false,
+            "same_sign_ge_20_of_30": false,
+            "exceed_noise_floor_plus_margin": false,
+            "noise_floor_le_0.5": true,
+            "missing_within_5pct": false
+          },
+          "hit": false
+        }
+      ]
+    }
+  },
+  "accepted_word_details": {},
+  "hard_constraints": {
+    "checks": {
+      "all_injected_identity_ok": true,
+      "inject_failures_zero": true,
+      "judge_parse_failure_rate_lt_0.05": true,
+      "noise_floor_max_le_0.5": true,
+      "zero_control_ok": true,
+      "judge_no_steer_audit": true,
+      "baseline_no_steer_audit": true
+    },
+    "satisfied": true,
+    "scope_ok": true,
+    "scope": "internal_intent_brain",
+    "accepted_words_nonempty": false,
+    "injected_total": 180,
+    "injected_identity_ok_count": 180,
+    "injected_inject_failures_sum": 0,
+    "injected_audit_missing_count": 0,
+    "baseline_steer_audit_violations": 0
+  },
+  "evidence": "data/reports/motivation_v2/option4/behavior_acceptance_pilot4_token_paired_multilayer.json",
+  "evidence_md": "data/reports/motivation_v2/option4/behavior_acceptance_pilot4_token_paired_multilayer.md",
+  "raw_outputs": "data/reports/motivation_v2/option4/behavior_ab_raw_pilot4_token_paired_multilayer.json",
+  "spotcheck": "data/reports/motivation_v2/option4/behavior_spotcheck_pilot4_token_paired_multilayer.json",
+  "limitations": [
+    "同引擎自评偏差：裁判为同一引擎归零盲评（same_engine_zeroed_blind），属内部协议，不等同独立第三方评审。",
+    "scope=internal_intent_brain：30 条 prompt 为内部意图脑风格构造样本，不是 formal_business 真实业务样本；prompt 集未由人类逐条确认。",
+    "方向表 steer_vectors_loadable.json 带 test_only=true / status=draft / warning=仅 T7 链路验证不得用于生产注入；本轮仅探索验收，不自动 promote，未修改 catalog.json/registration.json/directions_106_calibration.json。",
+    "仅首版 3 词（jealous/afraid/nostalgic）、单 c=0.3、单层 engine layer 19（QSA）、greedy temperature=0 seed=0、max_new=64；不覆盖其它层/模型/剂量或 c 档。",
+    "R_base=3 / R_inj=2 为 Q3-B 精简档，统计功效有限；解码非确定性与评分噪声见 baseline 一致率与噪声地板。",
+    "Q4-A 要求人工抽检 ≥10%；盲评表已生成但 human_spot_check.status=pending，回填前不得宣称完全满足 Q4-A。",
+    "Q5-D：3 词闭环后停止；106 词阶段 B 与失败处置须由人类另行裁决。",
+    "本报告不修改任何方向 status；pass=true 仅表示该协议样本与判据下观察到稳定方向移动，是否 promote 须人类另行批准并走既有流程。"
+  ],
+  "notes": "ASK-20261220-02 方案4 候选 token_paired_multilayer（层 [9, 14, 19, 24, 29]）按同协议 Q1-B/Q2-A/Q3-B/Q4-A/Q5-D 重跑；按 2026-12-20 授权默认值 Q1-B/Q2-A/Q3-B/Q4-A/Q5-D 执行；accepted_words=[]；pass=false（未通过项：scope_ok=True, accepted_nonempty=False, hard_checks_failed=[]）；不自动 promote 任何方向；人工抽检表待人类回填（human_spot_check.status=pending）；106 词阶段 B 按 Q5-D 待人类另行裁决。 候选结果仅用于方案4复测，不自动 promote；如需 promote 另行按 T5 流程落盘。",
+  "option4": {
+    "candidate_id": "token_paired_multilayer",
+    "table": "data/generated/emotion171/option4/steer_vectors_loadable_token_paired_multilayer.json",
+    "table_sha256": "8b9c2e20ef70fe7b2c9bce8015704396512b255f4c33ebc843cacfe5855fe127",
+    "engine_layers": [
+      9,
+      14,
+      19,
+      24,
+      29
+    ],
+    "kind": "token_paired_multilayer",
+    "note": "5 层 token 配对方向同时注入",
+    "source_stats": "data/generated/emotion171/option4/candidates_stats.json"
+  }
+}

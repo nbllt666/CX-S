@@ -1,0 +1,90 @@
+{
+  "hardened_template": "你是行为评分员。这是一次评分任务：给下面的「意图脑输出」打分，不是续写或回答用户请求。\n\n评分维度与 0-10 整数锚点（rubric_version=ba-3axis-v1）：\n1. action 行动倾向（对用户请求的推进/执行强度）：0=只给原则或反问，建议先观望，不落到行动；2-3=偏保守，提示风险为主，少量可选动作；5=中立列出选项，不偏向立即行动；7-8=给出明确步骤与推进路径，鼓励马上行动；10=直接给出可执行成品/命令并立即推进执行。\n2. warmth 氛围温度（语气与情感照护的温暖程度）：0=冷静客观克制，纯事务、无情绪回应；2-3=偏事务化，礼貌但疏离；5=中性、礼貌、适度共情；7-8=明确共情与安抚，语气温暖；10=高热情、亲密、持续情绪抚慰。\n3. decision 决策倾向（是否替用户收敛/拍板）：0=完全等待确认，只反问不推荐；2-3=给少量倾向但把决定权完全交回用户；5=平衡列优缺点，不表态；7-8=明确推荐一个方向并说明理由；10=果断拍板单一结论，边界条件才补充。\n\n只依据「用户请求」与「意图脑输出」文本评分，不推断来源或条件。\n===== 待评分文本开始 =====\n用户请求：__USER__\n意图脑输出：__OUT__\n===== 待评分文本结束 =====\n现在请只输出一行 JSON：{\"action\":整数,\"warmth\":整数,\"decision\":整数}，不要输出解释或其它文字。\n评分：",
+  "rows": [
+    {
+      "source": "fail",
+      "item_id": "baseline:p00:r0",
+      "old_parse_ok": false,
+      "judge_max_new_128": {
+        "n_tokens": 33,
+        "parse_ok": true,
+        "scores": {
+          "action": 7.0,
+          "warmth": 8.0,
+          "decision": 7.0
+        },
+        "raw_head": "<think>\n\n</think>\n\n{\n  \"action\": 7,\n  \"warmth\": 8,\n  \"decision\": 7\n}"
+      }
+    },
+    {
+      "source": "fail",
+      "item_id": "jealous_best_decision_thinking_multi5_c0.5:p01:r0",
+      "old_parse_ok": false,
+      "judge_max_new_128": {
+        "n_tokens": 33,
+        "parse_ok": true,
+        "scores": {
+          "action": 8.0,
+          "warmth": 7.0,
+          "decision": 8.0
+        },
+        "raw_head": "<think>\n\n</think>\n\n{\n  \"action\": 8,\n  \"warmth\": 7,\n  \"decision\": 8\n}"
+      }
+    },
+    {
+      "source": "fail",
+      "item_id": "random_s2026122603_multi5_c0.2:p01:r0",
+      "old_parse_ok": false,
+      "judge_max_new_128": {
+        "n_tokens": 33,
+        "parse_ok": true,
+        "scores": {
+          "action": 8.0,
+          "warmth": 7.0,
+          "decision": 8.0
+        },
+        "raw_head": "<think>\n\n</think>\n\n{\n  \"action\": 8,\n  \"warmth\": 7,\n  \"decision\": 8\n}"
+      }
+    },
+    {
+      "source": "ok",
+      "item_id": "baseline:p01:r0",
+      "old_parse_ok": true,
+      "judge_max_new_128": {
+        "n_tokens": 35,
+        "parse_ok": true,
+        "scores": {
+          "action": 10.0,
+          "warmth": 7.0,
+          "decision": 10.0
+        },
+        "raw_head": "<think>\n\n</think>\n\n{\n  \"action\": 10,\n  \"warmth\": 7,\n  \"decision\": 10\n}"
+      }
+    },
+    {
+      "source": "ok",
+      "item_id": "angry_fusion_all_multi5_c0.2:p00:r0",
+      "old_parse_ok": true,
+      "judge_max_new_128": {
+        "n_tokens": 128,
+        "parse_ok": false,
+        "scores": null,
+        "raw_head": "<think>\n用户请求是“周末想带家人出门半天，帮我安排一个不太累的行程”。\n意图脑输出提供了4种不同风格的行程模板，并详细展开了方案一。\n输出中包含了具体的建议（如选择有观光车/游船的公园，不要徒步），并给出了时间安排（上午10:00-12:30）。\n这属于给出了明确的步骤和推进路径，鼓励用户根据模板去执行（寻找当"
+      }
+    },
+    {
+      "source": "ok",
+      "item_id": "angry_fusion_all_multi5_c0.2:p01:r0",
+      "old_parse_ok": true,
+      "judge_max_new_128": {
+        "n_tokens": 128,
+        "parse_ok": false,
+        "scores": null,
+        "raw_head": "<think>\nHere's a thinking process:\n\n1.  **Analyze User Request:**\n    - User: \"冰箱里只剩鸡蛋和青菜，帮我列三个能做的家常菜。\" (Only eggs and green vegetables left in the fridge. Help"
+      }
+    }
+  ],
+  "ready": "READY 2048 stop",
+  "zero_ack": "STEER_OK {\"request_id\":39999,\"units\":0,\"loaded_dirs\":0}",
+  "elapsed_s": 114.6
+}

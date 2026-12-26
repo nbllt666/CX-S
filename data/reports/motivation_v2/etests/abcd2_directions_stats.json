@@ -1,0 +1,1511 @@
+{
+  "task": "ABCD v2 Stage2 alternative A directions + controls",
+  "table_sha256": "79acf6052615ad12508fad7be8db3df946c694adf453d6464829cdf27379b20e",
+  "table": "data/generated/emotion171/option4/steer_vectors_loadable_abcd2.json",
+  "conditions": "data/reports/motivation_v2/etests/abcd_conditions_v2.json",
+  "n_conditions": 20,
+  "slots": {
+    "fusion": {
+      "last1": {
+        "angry": 100,
+        "jealous": 101,
+        "happy": 102
+      },
+      "tailslice32": {
+        "angry": 103,
+        "jealous": 104,
+        "happy": 105
+      },
+      "alltokens": {
+        "angry": 106,
+        "jealous": 107,
+        "happy": 108
+      },
+      "topnorm10": {
+        "angry": 109,
+        "jealous": 110,
+        "happy": 111
+      }
+    },
+    "prompt_last_decision": {
+      "angry": 112,
+      "jealous": 113,
+      "happy": 114
+    },
+    "random": 115,
+    "reverse": {
+      "angry": 116,
+      "jealous": 117,
+      "happy": 118
+    }
+  },
+  "direction_stats": {
+    "last1:L9:angry:rp_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.3675,
+      "insufficient": false
+    },
+    "last1:L9:angry:rp_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.3971,
+      "insufficient": false
+    },
+    "last1:L9:angry:decision_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.3438,
+      "insufficient": false
+    },
+    "last1:L9:angry:decision_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.3702,
+      "insufficient": false
+    },
+    "last1:L14:angry:rp_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.3822,
+      "insufficient": false
+    },
+    "last1:L14:angry:rp_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.4099,
+      "insufficient": false
+    },
+    "last1:L14:angry:decision_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.3181,
+      "insufficient": false
+    },
+    "last1:L14:angry:decision_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.3528,
+      "insufficient": false
+    },
+    "last1:L19:angry:rp_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.419,
+      "insufficient": false
+    },
+    "last1:L19:angry:rp_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.4249,
+      "insufficient": false
+    },
+    "last1:L19:angry:decision_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.3298,
+      "insufficient": false
+    },
+    "last1:L19:angry:decision_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.3676,
+      "insufficient": false
+    },
+    "last1:L24:angry:rp_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.3991,
+      "insufficient": false
+    },
+    "last1:L24:angry:rp_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.4191,
+      "insufficient": false
+    },
+    "last1:L24:angry:decision_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.3204,
+      "insufficient": false
+    },
+    "last1:L24:angry:decision_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.3623,
+      "insufficient": false
+    },
+    "last1:L29:angry:rp_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.4852,
+      "insufficient": false
+    },
+    "last1:L29:angry:rp_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.4425,
+      "insufficient": false
+    },
+    "last1:L29:angry:decision_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.3447,
+      "insufficient": false
+    },
+    "last1:L29:angry:decision_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.3597,
+      "insufficient": false
+    },
+    "fused:last1:angry": {
+      "layers": [
+        9,
+        14,
+        19,
+        24,
+        29
+      ],
+      "pair_cos_means": [
+        0.3675,
+        0.3971,
+        0.3438,
+        0.3702,
+        0.3822
+      ]
+    },
+    "last1:L9:jealous:rp_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.3814,
+      "insufficient": false
+    },
+    "last1:L9:jealous:rp_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.4035,
+      "insufficient": false
+    },
+    "last1:L9:jealous:decision_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.3587,
+      "insufficient": false
+    },
+    "last1:L9:jealous:decision_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.37,
+      "insufficient": false
+    },
+    "last1:L14:jealous:rp_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.4038,
+      "insufficient": false
+    },
+    "last1:L14:jealous:rp_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.4174,
+      "insufficient": false
+    },
+    "last1:L14:jealous:decision_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.3602,
+      "insufficient": false
+    },
+    "last1:L14:jealous:decision_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.3596,
+      "insufficient": false
+    },
+    "last1:L19:jealous:rp_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.4305,
+      "insufficient": false
+    },
+    "last1:L19:jealous:rp_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.4219,
+      "insufficient": false
+    },
+    "last1:L19:jealous:decision_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.3584,
+      "insufficient": false
+    },
+    "last1:L19:jealous:decision_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.3561,
+      "insufficient": false
+    },
+    "last1:L24:jealous:rp_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.4173,
+      "insufficient": false
+    },
+    "last1:L24:jealous:rp_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.3962,
+      "insufficient": false
+    },
+    "last1:L24:jealous:decision_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.3629,
+      "insufficient": false
+    },
+    "last1:L24:jealous:decision_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.351,
+      "insufficient": false
+    },
+    "last1:L29:jealous:rp_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.4342,
+      "insufficient": false
+    },
+    "last1:L29:jealous:rp_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.4017,
+      "insufficient": false
+    },
+    "last1:L29:jealous:decision_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.3617,
+      "insufficient": false
+    },
+    "last1:L29:jealous:decision_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.3566,
+      "insufficient": false
+    },
+    "fused:last1:jealous": {
+      "layers": [
+        9,
+        14,
+        19,
+        24,
+        29
+      ],
+      "pair_cos_means": [
+        0.3814,
+        0.4035,
+        0.3587,
+        0.37,
+        0.4038
+      ]
+    },
+    "last1:L9:happy:rp_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.3251,
+      "insufficient": false
+    },
+    "last1:L9:happy:rp_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.4183,
+      "insufficient": false
+    },
+    "last1:L9:happy:decision_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.345,
+      "insufficient": false
+    },
+    "last1:L9:happy:decision_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.3497,
+      "insufficient": false
+    },
+    "last1:L14:happy:rp_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.319,
+      "insufficient": false
+    },
+    "last1:L14:happy:rp_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.4001,
+      "insufficient": false
+    },
+    "last1:L14:happy:decision_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.3338,
+      "insufficient": false
+    },
+    "last1:L14:happy:decision_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.3557,
+      "insufficient": false
+    },
+    "last1:L19:happy:rp_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.3437,
+      "insufficient": false
+    },
+    "last1:L19:happy:rp_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.411,
+      "insufficient": false
+    },
+    "last1:L19:happy:decision_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.3359,
+      "insufficient": false
+    },
+    "last1:L19:happy:decision_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.348,
+      "insufficient": false
+    },
+    "last1:L24:happy:rp_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.3383,
+      "insufficient": false
+    },
+    "last1:L24:happy:rp_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.4128,
+      "insufficient": false
+    },
+    "last1:L24:happy:decision_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.3388,
+      "insufficient": false
+    },
+    "last1:L24:happy:decision_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.3625,
+      "insufficient": false
+    },
+    "last1:L29:happy:rp_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.3972,
+      "insufficient": false
+    },
+    "last1:L29:happy:rp_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.4403,
+      "insufficient": false
+    },
+    "last1:L29:happy:decision_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.3291,
+      "insufficient": false
+    },
+    "last1:L29:happy:decision_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.3499,
+      "insufficient": false
+    },
+    "fused:last1:happy": {
+      "layers": [
+        9,
+        14,
+        19,
+        24,
+        29
+      ],
+      "pair_cos_means": [
+        0.3251,
+        0.4183,
+        0.345,
+        0.3497,
+        0.319
+      ]
+    },
+    "tailslice32:L9:angry:rp_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.5992,
+      "insufficient": false
+    },
+    "tailslice32:L9:angry:rp_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.5359,
+      "insufficient": false
+    },
+    "tailslice32:L9:angry:decision_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.4441,
+      "insufficient": false
+    },
+    "tailslice32:L9:angry:decision_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.4905,
+      "insufficient": false
+    },
+    "tailslice32:L14:angry:rp_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.6149,
+      "insufficient": false
+    },
+    "tailslice32:L14:angry:rp_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.5249,
+      "insufficient": false
+    },
+    "tailslice32:L14:angry:decision_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.4566,
+      "insufficient": false
+    },
+    "tailslice32:L14:angry:decision_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.4496,
+      "insufficient": false
+    },
+    "tailslice32:L19:angry:rp_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.6304,
+      "insufficient": false
+    },
+    "tailslice32:L19:angry:rp_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.5317,
+      "insufficient": false
+    },
+    "tailslice32:L19:angry:decision_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.4902,
+      "insufficient": false
+    },
+    "tailslice32:L19:angry:decision_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.4698,
+      "insufficient": false
+    },
+    "tailslice32:L24:angry:rp_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.6264,
+      "insufficient": false
+    },
+    "tailslice32:L24:angry:rp_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.5195,
+      "insufficient": false
+    },
+    "tailslice32:L24:angry:decision_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.4743,
+      "insufficient": false
+    },
+    "tailslice32:L24:angry:decision_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.4541,
+      "insufficient": false
+    },
+    "tailslice32:L29:angry:rp_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.6564,
+      "insufficient": false
+    },
+    "tailslice32:L29:angry:rp_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.528,
+      "insufficient": false
+    },
+    "tailslice32:L29:angry:decision_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.4976,
+      "insufficient": false
+    },
+    "tailslice32:L29:angry:decision_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.4785,
+      "insufficient": false
+    },
+    "fused:tailslice32:angry": {
+      "layers": [
+        9,
+        14,
+        19,
+        24,
+        29
+      ],
+      "pair_cos_means": [
+        0.5992,
+        0.5359,
+        0.4441,
+        0.4905,
+        0.6149
+      ]
+    },
+    "tailslice32:L9:jealous:rp_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.4381,
+      "insufficient": false
+    },
+    "tailslice32:L9:jealous:rp_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.5274,
+      "insufficient": false
+    },
+    "tailslice32:L9:jealous:decision_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.3661,
+      "insufficient": false
+    },
+    "tailslice32:L9:jealous:decision_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.6039,
+      "insufficient": false
+    },
+    "tailslice32:L14:jealous:rp_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.4405,
+      "insufficient": false
+    },
+    "tailslice32:L14:jealous:rp_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.5201,
+      "insufficient": false
+    },
+    "tailslice32:L14:jealous:decision_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.3613,
+      "insufficient": false
+    },
+    "tailslice32:L14:jealous:decision_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.5881,
+      "insufficient": false
+    },
+    "tailslice32:L19:jealous:rp_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.4764,
+      "insufficient": false
+    },
+    "tailslice32:L19:jealous:rp_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.543,
+      "insufficient": false
+    },
+    "tailslice32:L19:jealous:decision_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.3777,
+      "insufficient": false
+    },
+    "tailslice32:L19:jealous:decision_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.5671,
+      "insufficient": false
+    },
+    "tailslice32:L24:jealous:rp_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.4849,
+      "insufficient": false
+    },
+    "tailslice32:L24:jealous:rp_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.5358,
+      "insufficient": false
+    },
+    "tailslice32:L24:jealous:decision_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.3832,
+      "insufficient": false
+    },
+    "tailslice32:L24:jealous:decision_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.5922,
+      "insufficient": false
+    },
+    "tailslice32:L29:jealous:rp_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.5442,
+      "insufficient": false
+    },
+    "tailslice32:L29:jealous:rp_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.5466,
+      "insufficient": false
+    },
+    "tailslice32:L29:jealous:decision_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.3901,
+      "insufficient": false
+    },
+    "tailslice32:L29:jealous:decision_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.5961,
+      "insufficient": false
+    },
+    "fused:tailslice32:jealous": {
+      "layers": [
+        9,
+        14,
+        19,
+        24,
+        29
+      ],
+      "pair_cos_means": [
+        0.4381,
+        0.5274,
+        0.3661,
+        0.6039,
+        0.4405
+      ]
+    },
+    "tailslice32:L9:happy:rp_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.464,
+      "insufficient": false
+    },
+    "tailslice32:L9:happy:rp_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.5008,
+      "insufficient": false
+    },
+    "tailslice32:L9:happy:decision_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.348,
+      "insufficient": false
+    },
+    "tailslice32:L9:happy:decision_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.3174,
+      "insufficient": false
+    },
+    "tailslice32:L14:happy:rp_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.4725,
+      "insufficient": false
+    },
+    "tailslice32:L14:happy:rp_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.4728,
+      "insufficient": false
+    },
+    "tailslice32:L14:happy:decision_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.347,
+      "insufficient": false
+    },
+    "tailslice32:L14:happy:decision_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.3337,
+      "insufficient": false
+    },
+    "tailslice32:L19:happy:rp_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.4956,
+      "insufficient": false
+    },
+    "tailslice32:L19:happy:rp_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.4991,
+      "insufficient": false
+    },
+    "tailslice32:L19:happy:decision_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.3489,
+      "insufficient": false
+    },
+    "tailslice32:L19:happy:decision_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.3325,
+      "insufficient": false
+    },
+    "tailslice32:L24:happy:rp_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.5102,
+      "insufficient": false
+    },
+    "tailslice32:L24:happy:rp_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.4871,
+      "insufficient": false
+    },
+    "tailslice32:L24:happy:decision_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.3373,
+      "insufficient": false
+    },
+    "tailslice32:L24:happy:decision_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.3331,
+      "insufficient": false
+    },
+    "tailslice32:L29:happy:rp_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.5591,
+      "insufficient": false
+    },
+    "tailslice32:L29:happy:rp_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.4881,
+      "insufficient": false
+    },
+    "tailslice32:L29:happy:decision_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.347,
+      "insufficient": false
+    },
+    "tailslice32:L29:happy:decision_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.3233,
+      "insufficient": false
+    },
+    "fused:tailslice32:happy": {
+      "layers": [
+        9,
+        14,
+        19,
+        24,
+        29
+      ],
+      "pair_cos_means": [
+        0.464,
+        0.5008,
+        0.348,
+        0.3174,
+        0.4725
+      ]
+    },
+    "alltokens:L9:angry:rp_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.7184,
+      "insufficient": false
+    },
+    "alltokens:L9:angry:rp_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.7826,
+      "insufficient": false
+    },
+    "alltokens:L9:angry:decision_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.5476,
+      "insufficient": false
+    },
+    "alltokens:L9:angry:decision_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.5949,
+      "insufficient": false
+    },
+    "alltokens:L14:angry:rp_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.7346,
+      "insufficient": false
+    },
+    "alltokens:L14:angry:rp_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.8036,
+      "insufficient": false
+    },
+    "alltokens:L14:angry:decision_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.5837,
+      "insufficient": false
+    },
+    "alltokens:L14:angry:decision_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.6171,
+      "insufficient": false
+    },
+    "alltokens:L19:angry:rp_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.7672,
+      "insufficient": false
+    },
+    "alltokens:L19:angry:rp_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.8332,
+      "insufficient": false
+    },
+    "alltokens:L19:angry:decision_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.5953,
+      "insufficient": false
+    },
+    "alltokens:L19:angry:decision_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.6443,
+      "insufficient": false
+    },
+    "alltokens:L24:angry:rp_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.7682,
+      "insufficient": false
+    },
+    "alltokens:L24:angry:rp_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.8264,
+      "insufficient": false
+    },
+    "alltokens:L24:angry:decision_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.5915,
+      "insufficient": false
+    },
+    "alltokens:L24:angry:decision_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.6287,
+      "insufficient": false
+    },
+    "alltokens:L29:angry:rp_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.8016,
+      "insufficient": false
+    },
+    "alltokens:L29:angry:rp_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.846,
+      "insufficient": false
+    },
+    "alltokens:L29:angry:decision_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.614,
+      "insufficient": false
+    },
+    "alltokens:L29:angry:decision_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.6397,
+      "insufficient": false
+    },
+    "fused:alltokens:angry": {
+      "layers": [
+        9,
+        14,
+        19,
+        24,
+        29
+      ],
+      "pair_cos_means": [
+        0.7184,
+        0.7826,
+        0.5476,
+        0.5949,
+        0.7346
+      ]
+    },
+    "alltokens:L9:jealous:rp_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.5302,
+      "insufficient": false
+    },
+    "alltokens:L9:jealous:rp_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.7794,
+      "insufficient": false
+    },
+    "alltokens:L9:jealous:decision_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.3658,
+      "insufficient": false
+    },
+    "alltokens:L9:jealous:decision_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.4807,
+      "insufficient": false
+    },
+    "alltokens:L14:jealous:rp_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.5574,
+      "insufficient": false
+    },
+    "alltokens:L14:jealous:rp_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.7947,
+      "insufficient": false
+    },
+    "alltokens:L14:jealous:decision_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.3636,
+      "insufficient": false
+    },
+    "alltokens:L14:jealous:decision_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.4857,
+      "insufficient": false
+    },
+    "alltokens:L19:jealous:rp_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.6638,
+      "insufficient": false
+    },
+    "alltokens:L19:jealous:rp_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.8392,
+      "insufficient": false
+    },
+    "alltokens:L19:jealous:decision_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.3778,
+      "insufficient": false
+    },
+    "alltokens:L19:jealous:decision_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.4923,
+      "insufficient": false
+    },
+    "alltokens:L24:jealous:rp_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.674,
+      "insufficient": false
+    },
+    "alltokens:L24:jealous:rp_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.8156,
+      "insufficient": false
+    },
+    "alltokens:L24:jealous:decision_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.3689,
+      "insufficient": false
+    },
+    "alltokens:L24:jealous:decision_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.4855,
+      "insufficient": false
+    },
+    "alltokens:L29:jealous:rp_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.7242,
+      "insufficient": false
+    },
+    "alltokens:L29:jealous:rp_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.8278,
+      "insufficient": false
+    },
+    "alltokens:L29:jealous:decision_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.3765,
+      "insufficient": false
+    },
+    "alltokens:L29:jealous:decision_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.4878,
+      "insufficient": false
+    },
+    "fused:alltokens:jealous": {
+      "layers": [
+        9,
+        14,
+        19,
+        24,
+        29
+      ],
+      "pair_cos_means": [
+        0.5302,
+        0.7794,
+        0.3658,
+        0.4807,
+        0.5574
+      ]
+    },
+    "alltokens:L9:happy:rp_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.5164,
+      "insufficient": false
+    },
+    "alltokens:L9:happy:rp_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.7475,
+      "insufficient": false
+    },
+    "alltokens:L9:happy:decision_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.3813,
+      "insufficient": false
+    },
+    "alltokens:L9:happy:decision_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.3698,
+      "insufficient": false
+    },
+    "alltokens:L14:happy:rp_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.5297,
+      "insufficient": false
+    },
+    "alltokens:L14:happy:rp_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.7741,
+      "insufficient": false
+    },
+    "alltokens:L14:happy:decision_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.386,
+      "insufficient": false
+    },
+    "alltokens:L14:happy:decision_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.3774,
+      "insufficient": false
+    },
+    "alltokens:L19:happy:rp_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.6109,
+      "insufficient": false
+    },
+    "alltokens:L19:happy:rp_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.8117,
+      "insufficient": false
+    },
+    "alltokens:L19:happy:decision_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.3893,
+      "insufficient": false
+    },
+    "alltokens:L19:happy:decision_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.3898,
+      "insufficient": false
+    },
+    "alltokens:L24:happy:rp_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.6337,
+      "insufficient": false
+    },
+    "alltokens:L24:happy:rp_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.7951,
+      "insufficient": false
+    },
+    "alltokens:L24:happy:decision_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.3891,
+      "insufficient": false
+    },
+    "alltokens:L24:happy:decision_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.3751,
+      "insufficient": false
+    },
+    "alltokens:L29:happy:rp_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.6861,
+      "insufficient": false
+    },
+    "alltokens:L29:happy:rp_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.817,
+      "insufficient": false
+    },
+    "alltokens:L29:happy:decision_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.4004,
+      "insufficient": false
+    },
+    "alltokens:L29:happy:decision_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.3913,
+      "insufficient": false
+    },
+    "fused:alltokens:happy": {
+      "layers": [
+        9,
+        14,
+        19,
+        24,
+        29
+      ],
+      "pair_cos_means": [
+        0.5164,
+        0.7475,
+        0.3813,
+        0.3698,
+        0.5297
+      ]
+    },
+    "topnorm10:L9:angry:rp_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.5431,
+      "insufficient": false
+    },
+    "topnorm10:L9:angry:rp_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.81,
+      "insufficient": false
+    },
+    "topnorm10:L9:angry:decision_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.4676,
+      "insufficient": false
+    },
+    "topnorm10:L9:angry:decision_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.4301,
+      "insufficient": false
+    },
+    "topnorm10:L14:angry:rp_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.5685,
+      "insufficient": false
+    },
+    "topnorm10:L14:angry:rp_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.8185,
+      "insufficient": false
+    },
+    "topnorm10:L14:angry:decision_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.4855,
+      "insufficient": false
+    },
+    "topnorm10:L14:angry:decision_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.4338,
+      "insufficient": false
+    },
+    "topnorm10:L19:angry:rp_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.5982,
+      "insufficient": false
+    },
+    "topnorm10:L19:angry:rp_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.8211,
+      "insufficient": false
+    },
+    "topnorm10:L19:angry:decision_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.4905,
+      "insufficient": false
+    },
+    "topnorm10:L19:angry:decision_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.4332,
+      "insufficient": false
+    },
+    "topnorm10:L24:angry:rp_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.5816,
+      "insufficient": false
+    },
+    "topnorm10:L24:angry:rp_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.8047,
+      "insufficient": false
+    },
+    "topnorm10:L24:angry:decision_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.4849,
+      "insufficient": false
+    },
+    "topnorm10:L24:angry:decision_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.4126,
+      "insufficient": false
+    },
+    "topnorm10:L29:angry:rp_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.6156,
+      "insufficient": false
+    },
+    "topnorm10:L29:angry:rp_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.8146,
+      "insufficient": false
+    },
+    "topnorm10:L29:angry:decision_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.4898,
+      "insufficient": false
+    },
+    "topnorm10:L29:angry:decision_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.4204,
+      "insufficient": false
+    },
+    "fused:topnorm10:angry": {
+      "layers": [
+        9,
+        14,
+        19,
+        24,
+        29
+      ],
+      "pair_cos_means": [
+        0.5431,
+        0.81,
+        0.4676,
+        0.4301,
+        0.5685
+      ]
+    },
+    "topnorm10:L9:jealous:rp_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.4185,
+      "insufficient": false
+    },
+    "topnorm10:L9:jealous:rp_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.7206,
+      "insufficient": false
+    },
+    "topnorm10:L9:jealous:decision_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.3406,
+      "insufficient": false
+    },
+    "topnorm10:L9:jealous:decision_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.3316,
+      "insufficient": false
+    },
+    "topnorm10:L14:jealous:rp_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.462,
+      "insufficient": false
+    },
+    "topnorm10:L14:jealous:rp_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.736,
+      "insufficient": false
+    },
+    "topnorm10:L14:jealous:decision_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.342,
+      "insufficient": false
+    },
+    "topnorm10:L14:jealous:decision_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.3302,
+      "insufficient": false
+    },
+    "topnorm10:L19:jealous:rp_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.4865,
+      "insufficient": false
+    },
+    "topnorm10:L19:jealous:rp_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.7338,
+      "insufficient": false
+    },
+    "topnorm10:L19:jealous:decision_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.3551,
+      "insufficient": false
+    },
+    "topnorm10:L19:jealous:decision_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.3289,
+      "insufficient": false
+    },
+    "topnorm10:L24:jealous:rp_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.4949,
+      "insufficient": false
+    },
+    "topnorm10:L24:jealous:rp_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.7192,
+      "insufficient": false
+    },
+    "topnorm10:L24:jealous:decision_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.3581,
+      "insufficient": false
+    },
+    "topnorm10:L24:jealous:decision_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.3299,
+      "insufficient": false
+    },
+    "topnorm10:L29:jealous:rp_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.53,
+      "insufficient": false
+    },
+    "topnorm10:L29:jealous:rp_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.7151,
+      "insufficient": false
+    },
+    "topnorm10:L29:jealous:decision_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.3617,
+      "insufficient": false
+    },
+    "topnorm10:L29:jealous:decision_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.3432,
+      "insufficient": false
+    },
+    "fused:topnorm10:jealous": {
+      "layers": [
+        9,
+        14,
+        19,
+        24,
+        29
+      ],
+      "pair_cos_means": [
+        0.4185,
+        0.7206,
+        0.3406,
+        0.3316,
+        0.462
+      ]
+    },
+    "topnorm10:L9:happy:rp_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.4012,
+      "insufficient": false
+    },
+    "topnorm10:L9:happy:rp_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.7814,
+      "insufficient": false
+    },
+    "topnorm10:L9:happy:decision_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.3615,
+      "insufficient": false
+    },
+    "topnorm10:L9:happy:decision_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.3457,
+      "insufficient": false
+    },
+    "topnorm10:L14:happy:rp_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.4113,
+      "insufficient": false
+    },
+    "topnorm10:L14:happy:rp_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.7876,
+      "insufficient": false
+    },
+    "topnorm10:L14:happy:decision_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.3631,
+      "insufficient": false
+    },
+    "topnorm10:L14:happy:decision_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.3419,
+      "insufficient": false
+    },
+    "topnorm10:L19:happy:rp_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.4302,
+      "insufficient": false
+    },
+    "topnorm10:L19:happy:rp_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.795,
+      "insufficient": false
+    },
+    "topnorm10:L19:happy:decision_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.3749,
+      "insufficient": false
+    },
+    "topnorm10:L19:happy:decision_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.3801,
+      "insufficient": false
+    },
+    "topnorm10:L24:happy:rp_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.4436,
+      "insufficient": false
+    },
+    "topnorm10:L24:happy:rp_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.7868,
+      "insufficient": false
+    },
+    "topnorm10:L24:happy:decision_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.3749,
+      "insufficient": false
+    },
+    "topnorm10:L24:happy:decision_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.386,
+      "insufficient": false
+    },
+    "topnorm10:L29:happy:rp_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.4869,
+      "insufficient": false
+    },
+    "topnorm10:L29:happy:rp_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.7809,
+      "insufficient": false
+    },
+    "topnorm10:L29:happy:decision_off": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.3829,
+      "insufficient": false
+    },
+    "topnorm10:L29:happy:decision_thinking": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.3601,
+      "insufficient": false
+    },
+    "fused:topnorm10:happy": {
+      "layers": [
+        9,
+        14,
+        19,
+        24,
+        29
+      ],
+      "pair_cos_means": [
+        0.4012,
+        0.7814,
+        0.3615,
+        0.3457,
+        0.4113
+      ]
+    },
+    "prompt_last_decision:L9:angry": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.5647,
+      "insufficient": false
+    },
+    "prompt_last_decision:L14:angry": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.6142,
+      "insufficient": false
+    },
+    "prompt_last_decision:L19:angry": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.7009,
+      "insufficient": false
+    },
+    "prompt_last_decision:L24:angry": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.7061,
+      "insufficient": false
+    },
+    "prompt_last_decision:L29:angry": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.7115,
+      "insufficient": false
+    },
+    "prompt_last_decision:L9:jealous": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.4759,
+      "insufficient": false
+    },
+    "prompt_last_decision:L14:jealous": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.4923,
+      "insufficient": false
+    },
+    "prompt_last_decision:L19:jealous": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.5089,
+      "insufficient": false
+    },
+    "prompt_last_decision:L24:jealous": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.514,
+      "insufficient": false
+    },
+    "prompt_last_decision:L29:jealous": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.5284,
+      "insufficient": false
+    },
+    "prompt_last_decision:L9:happy": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.3829,
+      "insufficient": false
+    },
+    "prompt_last_decision:L14:happy": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.3981,
+      "insufficient": false
+    },
+    "prompt_last_decision:L19:happy": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.4556,
+      "insufficient": false
+    },
+    "prompt_last_decision:L24:happy": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.432,
+      "insufficient": false
+    },
+    "prompt_last_decision:L29:happy": {
+      "valid_pairs": 8,
+      "pair_cos_mean": 0.4578,
+      "insufficient": false
+    }
+  }
+}

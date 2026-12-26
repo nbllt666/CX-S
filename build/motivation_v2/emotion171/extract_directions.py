@@ -83,8 +83,13 @@ def load_catalog(path: Path) -> dict:
     return {d["dir_id"]: d for d in data["directions"]}
 
 
-def load_stories(stories_dir: Path, words: list[str], max_per_word: int) -> dict:
-    """word -> list[record]（按 story_id 排序；残缺末行容忍跳过）。"""
+def load_stories(stories_dir: Path, words: list[str], max_per_word: int,
+                 sample_mode: str = "prefix") -> dict:
+    """word -> list[record]（按 story_id 排序；残缺末行容忍跳过）。
+
+    sample_mode="topic_balanced" 时按 topic_index 分层：topic 均分选取，每个 topic 取
+    排序最前的一篇故事（跨词共用同一 topic 集合，消除主题偏置）。
+    """
     out: dict[str, list[dict]] = {}
     for word in words:
         path = stories_dir / f"{word}.jsonl"
@@ -105,7 +110,17 @@ def load_stories(stories_dir: Path, words: list[str], max_per_word: int) -> dict
                     recs.append(rec)
         recs.sort(key=lambda r: r["story_id"])
         if max_per_word > 0:
-            recs = recs[:max_per_word]
+            if sample_mode == "topic_balanced":
+                groups: dict[int, list[dict]] = {}
+                for r in recs:
+                    groups.setdefault(int(r.get("topic_index", -1)), []).append(r)
+                topics = sorted(groups)
+                if max_per_word < len(topics):
+                    pick = sorted({int(i * len(topics) / max_per_word) for i in range(max_per_word)})
+                    topics = [topics[i] for i in pick]
+                recs = sorted((groups[t][0] for t in topics), key=lambda r: r["story_id"])
+            else:
+                recs = recs[:max_per_word]
         out[word] = recs
     return out
 
@@ -310,6 +325,8 @@ def main() -> int:
     ap.add_argument("--npz-name", default=NPZ_NAME, help=f"默认 {NPZ_NAME}")
     ap.add_argument("--stats-name", default=STATS_NAME, help=f"默认 {STATS_NAME}")
     ap.add_argument("--max-stories-per-word", type=int, default=0, help="0=all")
+    ap.add_argument("--sample-mode", choices=("prefix", "topic_balanced"), default="prefix",
+                    help="prefix=按 story_id 取前 N；topic_balanced=按 topic 分层选取（每 topic 1 篇）")
     ap.add_argument("--gpus", default="0,1",
                     help='参与 device_map 的显卡：\"0,1\" 或逐卡上限 \"0:5GiB,1:16GiB\"')
     ap.add_argument("--gpu-max-memory", default="17GiB")
@@ -331,7 +348,8 @@ def main() -> int:
     if unknown:
         raise SystemExit(f"unknown dir_id(s): {unknown}")
 
-    word_records = load_stories(args.stories_dir, words, args.max_stories_per_word)
+    word_records = load_stories(args.stories_dir, words, args.max_stories_per_word,
+                                args.sample_mode)
     if not word_records:
         raise SystemExit(f"no stories under {args.stories_dir}")
     n_total = sum(len(v) for v in word_records.values())

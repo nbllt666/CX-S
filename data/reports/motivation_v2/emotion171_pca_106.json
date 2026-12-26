@@ -1,0 +1,5414 @@
+{
+  "task": "T4-106 全量方向几何诊断 + 106 选 1 留出分类诊断",
+  "script": "C:\\CX-S\\build\\motivation_v2\\emotion171\\t4_full_geometry.py",
+  "command": "python build/motivation_v2/emotion171/t4_full_geometry.py",
+  "generated_at": "2026-12-19T21:05:33+0800",
+  "inputs": {
+    "directions_npz": "C:\\CX-S\\data\\generated\\emotion171\\directions.npz",
+    "catalog": "C:\\CX-S\\data\\generated\\emotion171\\catalog.json",
+    "story_vectors_npz": "C:\\CX-S\\data\\generated\\emotion171\\w4a16_story_vectors_127200.npz",
+    "legacy_100perword_npz": "C:\\CX-S\\data\\generated\\emotion171\\directions_100perword.npz",
+    "layer": 20,
+    "token_start": 50,
+    "n_words": 106,
+    "dim": 2048,
+    "words": [
+      "happy",
+      "joyful",
+      "ecstatic",
+      "content",
+      "satisfied",
+      "excited",
+      "enthusiastic",
+      "surprised",
+      "amused",
+      "playful",
+      "mischievous",
+      "smug",
+      "calm",
+      "peaceful",
+      "relaxed",
+      "comfortable",
+      "languid",
+      "relieved",
+      "reassured",
+      "at_ease",
+      "safe_secure",
+      "love",
+      "affectionate",
+      "tender",
+      "grateful",
+      "moved",
+      "trusting",
+      "sympathetic",
+      "pity",
+      "proud",
+      "self_confident",
+      "confident",
+      "determined",
+      "arrogant",
+      "rebellious",
+      "hopeful",
+      "optimistic",
+      "expectant",
+      "yearning",
+      "eager",
+      "curious",
+      "fascinated",
+      "inspired",
+      "awed",
+      "astonished",
+      "nostalgic",
+      "longing",
+      "homesick",
+      "sentimental",
+      "bittersweet",
+      "sad",
+      "melancholy",
+      "grief",
+      "heartbroken",
+      "lonely",
+      "disappointed",
+      "dejected",
+      "aggrieved",
+      "betrayed",
+      "helpless",
+      "despair",
+      "hopeless",
+      "depressed",
+      "empty",
+      "numb",
+      "regret",
+      "guilty",
+      "ashamed",
+      "embarrassed",
+      "shy",
+      "humiliated",
+      "jealous",
+      "envious",
+      "resentful",
+      "bitter",
+      "angry",
+      "furious",
+      "irritated",
+      "annoyed",
+      "indignant",
+      "impatient",
+      "disgusted",
+      "contemptuous",
+      "hateful",
+      "vengeful",
+      "afraid",
+      "fearful",
+      "panicked",
+      "anxious",
+      "nervous",
+      "worried",
+      "stressed",
+      "tense",
+      "restless",
+      "insecure",
+      "vulnerable",
+      "confused",
+      "bewildered",
+      "overwhelmed",
+      "hesitant",
+      "doubtful",
+      "wary",
+      "sleepy",
+      "exhausted",
+      "bored",
+      "bubble_tea"
+    ],
+    "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      91,
+      92,
+      93,
+      94,
+      95,
+      96,
+      97,
+      98,
+      99,
+      100,
+      101,
+      102,
+      103,
+      104,
+      105
+    ],
+    "source_route": "W4A16 vLLM run1（Qwen3.6-35B-A3B-W4A16，layers[19] hidden+residual = HF hidden_states[20]，token>=50 均值）"
+  },
+  "direction_stats": {
+    "shape": [
+      106,
+      2048
+    ],
+    "dtype_source": "float32",
+    "row_norms_min": 1.0,
+    "row_norms_max": 1.0,
+    "nan_count": 0,
+    "inf_count": 0
+  },
+  "geometry": {
+    "pairwise_cosine": {
+      "n_pairs": 5565,
+      "mean": -0.0044,
+      "median": -0.027161,
+      "std": 0.370148,
+      "min": -0.810526,
+      "max": 0.979279,
+      "n_pairs_abs_gt_0_5": 1106,
+      "n_pairs_gt_0_5": 595,
+      "n_pairs_abs_gt_0_3": 2645,
+      "top10_similar": [
+        {
+          "a": "afraid",
+          "a_slot": 85,
+          "b": "fearful",
+          "b_slot": 86,
+          "cos": 0.979279
+        },
+        {
+          "a": "angry",
+          "a_slot": 75,
+          "b": "furious",
+          "b_slot": 76,
+          "cos": 0.95038
+        },
+        {
+          "a": "afraid",
+          "a_slot": 85,
+          "b": "panicked",
+          "b_slot": 87,
+          "cos": 0.925907
+        },
+        {
+          "a": "proud",
+          "a_slot": 29,
+          "b": "self_confident",
+          "b_slot": 30,
+          "cos": 0.921452
+        },
+        {
+          "a": "panicked",
+          "a_slot": 87,
+          "b": "nervous",
+          "b_slot": 89,
+          "cos": 0.920393
+        },
+        {
+          "a": "afraid",
+          "a_slot": 85,
+          "b": "nervous",
+          "b_slot": 89,
+          "cos": 0.91417
+        },
+        {
+          "a": "fearful",
+          "a_slot": 86,
+          "b": "panicked",
+          "b_slot": 87,
+          "cos": 0.910309
+        },
+        {
+          "a": "lonely",
+          "a_slot": 54,
+          "b": "empty",
+          "b_slot": 63,
+          "cos": 0.908774
+        },
+        {
+          "a": "grateful",
+          "a_slot": 24,
+          "b": "moved",
+          "b_slot": 25,
+          "cos": 0.897995
+        },
+        {
+          "a": "melancholy",
+          "a_slot": 51,
+          "b": "empty",
+          "b_slot": 63,
+          "cos": 0.895506
+        }
+      ],
+      "top10_opposite": [
+        {
+          "a": "optimistic",
+          "a_slot": 36,
+          "b": "ashamed",
+          "b_slot": 67,
+          "cos": -0.810526
+        },
+        {
+          "a": "bittersweet",
+          "a_slot": 49,
+          "b": "afraid",
+          "b_slot": 85,
+          "cos": -0.808808
+        },
+        {
+          "a": "bittersweet",
+          "a_slot": 49,
+          "b": "panicked",
+          "b_slot": 87,
+          "cos": -0.800313
+        },
+        {
+          "a": "excited",
+          "a_slot": 5,
+          "b": "heartbroken",
+          "b_slot": 53,
+          "cos": -0.798892
+        },
+        {
+          "a": "bittersweet",
+          "a_slot": 49,
+          "b": "restless",
+          "b_slot": 93,
+          "cos": -0.790276
+        },
+        {
+          "a": "love",
+          "a_slot": 21,
+          "b": "stressed",
+          "b_slot": 91,
+          "cos": -0.790028
+        },
+        {
+          "a": "bittersweet",
+          "a_slot": 49,
+          "b": "furious",
+          "b_slot": 76,
+          "cos": -0.787963
+        },
+        {
+          "a": "at_ease",
+          "a_slot": 19,
+          "b": "humiliated",
+          "b_slot": 70,
+          "cos": -0.779341
+        },
+        {
+          "a": "bittersweet",
+          "a_slot": 49,
+          "b": "fearful",
+          "b_slot": 86,
+          "cos": -0.769149
+        },
+        {
+          "a": "excited",
+          "a_slot": 5,
+          "b": "disappointed",
+          "b_slot": 55,
+          "cos": -0.767114
+        }
+      ],
+      "diag_note": "对角线固定为 1，统计量仅取上三角 i<j（n=5565）"
+    },
+    "spectrum": {
+      "matrix": "directions[106, 2048]（行单位范数，未中心化）",
+      "singular_values_top10": [
+        5.4091,
+        4.4834,
+        4.0696,
+        2.2747,
+        2.048,
+        1.9235,
+        1.8335,
+        1.7035,
+        1.5355,
+        1.3505
+      ],
+      "energy_ratio_top10": [
+        0.276018,
+        0.189631,
+        0.156239,
+        0.048812,
+        0.039567,
+        0.034903,
+        0.031714,
+        0.027378,
+        0.022244,
+        0.017206
+      ],
+      "cumulative_energy_top10": [
+        0.276018,
+        0.465649,
+        0.621889,
+        0.670701,
+        0.710268,
+        0.745171,
+        0.776886,
+        0.804263,
+        0.826507,
+        0.843713
+      ],
+      "dims_for_90pct_energy": 16,
+      "dims_for_50pct_energy": 3,
+      "n_singular_values": 106,
+      "energy_90pct_note": "最小 k 使前 k 个奇异值能量占比累计 >= 0.90（有效秩口径）"
+    },
+    "pca": {
+      "method": "中心化后 SVD；scores = U * S；explained = S^2 / sum(S^2)（与旧 pca_geometry.py 同口径）",
+      "explained_variance_ratio_top5": [
+        0.277288,
+        0.190226,
+        0.155799,
+        0.04756,
+        0.039712
+      ],
+      "cumulative_top5": 0.710584,
+      "cumulative_top2": 0.467514,
+      "n_pc_nonzero": 105,
+      "correlations": {
+        "pc1": {
+          "pearson_vs_valence": -0.7255,
+          "spearman_vs_valence": -0.6904,
+          "pearson_vs_arousal": 0.365,
+          "spearman_vs_arousal": 0.4261,
+          "abs_r_valence": 0.7255,
+          "abs_r_arousal": 0.365
+        },
+        "pc2": {
+          "pearson_vs_valence": 0.5156,
+          "spearman_vs_valence": 0.5309,
+          "pearson_vs_arousal": 0.4017,
+          "spearman_vs_arousal": 0.4049,
+          "abs_r_valence": 0.5156,
+          "abs_r_arousal": 0.4017
+        },
+        "pc3": {
+          "pearson_vs_valence": 0.1861,
+          "spearman_vs_valence": 0.168,
+          "pearson_vs_arousal": -0.2978,
+          "spearman_vs_arousal": -0.2275,
+          "abs_r_valence": 0.1861,
+          "abs_r_arousal": 0.2978
+        },
+        "pc4": {
+          "pearson_vs_valence": 0.0082,
+          "spearman_vs_valence": 0.0499,
+          "pearson_vs_arousal": -0.1866,
+          "spearman_vs_arousal": -0.1672,
+          "abs_r_valence": 0.0082,
+          "abs_r_arousal": 0.1866
+        },
+        "pc5": {
+          "pearson_vs_valence": 0.0396,
+          "spearman_vs_valence": 0.0689,
+          "pearson_vs_arousal": -0.0195,
+          "spearman_vs_arousal": -0.0147,
+          "abs_r_valence": 0.0396,
+          "abs_r_arousal": 0.0195
+        }
+      },
+      "sign_note": "主成分符号任意，只有 |corr| 可解释",
+      "paper_expectation": "PC1≈valence、PC2≈arousal；与旧 pca_geometry.py 同判据：|r(PC1,valence)|>=0.6 且 |r(PC2,arousal)|>=0.6",
+      "meets_paper_geometry": false,
+      "coordinate_confound": {
+        "n_with_coords": 106,
+        "pearson_valence_arousal": -0.1503,
+        "spearman_valence_arousal": -0.1542,
+        "note": "catalog valence/arousal 为 draft 人工先验；相关系数衡量与先验的一致性"
+      },
+      "legacy_12_reference": {
+        "note": "旧 12 词 BF16 结果（directions_12.npz），仅对照不重算",
+        "pc1_explained": 0.189,
+        "pc2_explained": 0.1737,
+        "cumulative_top2": 0.3627,
+        "pc1_pearson_valence": -0.4988,
+        "pc1_pearson_arousal": -0.3788,
+        "pc2_pearson_valence": -0.719,
+        "pc2_pearson_arousal": 0.7301
+      },
+      "points": [
+        {
+          "word": "happy",
+          "slot": 0,
+          "category": "高兴",
+          "valence": 0.85,
+          "arousal": 0.6,
+          "pc1": -0.61223,
+          "pc2": 0.54635,
+          "pc3": -0.21879,
+          "pc4": 0.15736,
+          "pc5": -0.0456
+        },
+        {
+          "word": "joyful",
+          "slot": 1,
+          "category": "高兴",
+          "valence": 0.88,
+          "arousal": 0.62,
+          "pc1": -0.69721,
+          "pc2": 0.42784,
+          "pc3": 0.25198,
+          "pc4": 0.35216,
+          "pc5": 0.21104
+        },
+        {
+          "word": "ecstatic",
+          "slot": 2,
+          "category": "高兴",
+          "valence": 0.95,
+          "arousal": 0.9,
+          "pc1": -0.34105,
+          "pc2": 0.67803,
+          "pc3": -0.18779,
+          "pc4": 0.14893,
+          "pc5": 0.37442
+        },
+        {
+          "word": "content",
+          "slot": 3,
+          "category": "高兴",
+          "valence": 0.7,
+          "arousal": 0.3,
+          "pc1": -0.23673,
+          "pc2": -0.05634,
+          "pc3": 0.30337,
+          "pc4": -0.07531,
+          "pc5": 0.24962
+        },
+        {
+          "word": "satisfied",
+          "slot": 4,
+          "category": "高兴",
+          "valence": 0.72,
+          "arousal": 0.32,
+          "pc1": -0.7452,
+          "pc2": 0.19232,
+          "pc3": 0.436,
+          "pc4": 0.09435,
+          "pc5": 0.0799
+        },
+        {
+          "word": "excited",
+          "slot": 5,
+          "category": "高兴",
+          "valence": 0.82,
+          "arousal": 0.85,
+          "pc1": 0.0817,
+          "pc2": 0.88344,
+          "pc3": 0.10254,
+          "pc4": 0.20593,
+          "pc5": 0.29481
+        },
+        {
+          "word": "enthusiastic",
+          "slot": 6,
+          "category": "高兴",
+          "valence": 0.8,
+          "arousal": 0.75,
+          "pc1": -0.49104,
+          "pc2": 0.06194,
+          "pc3": 0.55859,
+          "pc4": 0.16467,
+          "pc5": -0.15268
+        },
+        {
+          "word": "surprised",
+          "slot": 7,
+          "category": "高兴",
+          "valence": 0.75,
+          "arousal": 0.8,
+          "pc1": -0.69415,
+          "pc2": 0.48069,
+          "pc3": -0.06075,
+          "pc4": -0.14502,
+          "pc5": 0.14535
+        },
+        {
+          "word": "amused",
+          "slot": 8,
+          "category": "高兴",
+          "valence": 0.78,
+          "arousal": 0.55,
+          "pc1": -0.46794,
+          "pc2": 0.21891,
+          "pc3": 0.03555,
+          "pc4": 0.24666,
+          "pc5": -0.52714
+        },
+        {
+          "word": "playful",
+          "slot": 9,
+          "category": "高兴",
+          "valence": 0.65,
+          "arousal": 0.65,
+          "pc1": -0.53022,
+          "pc2": 0.41045,
+          "pc3": -0.01743,
+          "pc4": -0.13269,
+          "pc5": -0.53336
+        },
+        {
+          "word": "mischievous",
+          "slot": 10,
+          "category": "高兴",
+          "valence": 0.55,
+          "arousal": 0.7,
+          "pc1": -0.45267,
+          "pc2": 0.38028,
+          "pc3": 0.07599,
+          "pc4": -0.16383,
+          "pc5": -0.62112
+        },
+        {
+          "word": "smug",
+          "slot": 11,
+          "category": "高兴",
+          "valence": 0.6,
+          "arousal": 0.5,
+          "pc1": -0.7097,
+          "pc2": 0.51523,
+          "pc3": -0.18117,
+          "pc4": 0.06233,
+          "pc5": -0.00548
+        },
+        {
+          "word": "calm",
+          "slot": 12,
+          "category": "平静",
+          "valence": 0.45,
+          "arousal": 0.15,
+          "pc1": -0.39708,
+          "pc2": -0.06891,
+          "pc3": 0.73171,
+          "pc4": -0.08931,
+          "pc5": -0.18464
+        },
+        {
+          "word": "peaceful",
+          "slot": 13,
+          "category": "平静",
+          "valence": 0.55,
+          "arousal": 0.1,
+          "pc1": -0.16022,
+          "pc2": -0.15793,
+          "pc3": 0.85781,
+          "pc4": 0.02156,
+          "pc5": -0.07167
+        },
+        {
+          "word": "relaxed",
+          "slot": 14,
+          "category": "平静",
+          "valence": 0.58,
+          "arousal": 0.12,
+          "pc1": -0.01314,
+          "pc2": 0.46633,
+          "pc3": 0.65996,
+          "pc4": 0.22946,
+          "pc5": 0.1632
+        },
+        {
+          "word": "comfortable",
+          "slot": 15,
+          "category": "平静",
+          "valence": 0.6,
+          "arousal": 0.15,
+          "pc1": -0.12307,
+          "pc2": -0.02705,
+          "pc3": 0.80609,
+          "pc4": 0.09752,
+          "pc5": -0.18024
+        },
+        {
+          "word": "languid",
+          "slot": 16,
+          "category": "平静",
+          "valence": 0.4,
+          "arousal": 0.08,
+          "pc1": -0.29219,
+          "pc2": -0.08224,
+          "pc3": 0.78743,
+          "pc4": 0.24248,
+          "pc5": -0.15815
+        },
+        {
+          "word": "relieved",
+          "slot": 17,
+          "category": "平静",
+          "valence": 0.65,
+          "arousal": 0.2,
+          "pc1": -0.57284,
+          "pc2": 0.38663,
+          "pc3": -0.14347,
+          "pc4": -0.2048,
+          "pc5": 0.24773
+        },
+        {
+          "word": "reassured",
+          "slot": 18,
+          "category": "平静",
+          "valence": 0.62,
+          "arousal": 0.18,
+          "pc1": -0.72825,
+          "pc2": -0.03642,
+          "pc3": -0.24217,
+          "pc4": -0.13381,
+          "pc5": 0.33356
+        },
+        {
+          "word": "at_ease",
+          "slot": 19,
+          "category": "平静",
+          "valence": 0.66,
+          "arousal": 0.15,
+          "pc1": -0.78591,
+          "pc2": 0.31021,
+          "pc3": 0.33245,
+          "pc4": 0.13113,
+          "pc5": 0.14032
+        },
+        {
+          "word": "safe_secure",
+          "slot": 20,
+          "category": "平静",
+          "valence": 0.7,
+          "arousal": 0.12,
+          "pc1": -0.4511,
+          "pc2": 0.43775,
+          "pc3": 0.42433,
+          "pc4": 0.26949,
+          "pc5": 0.04205
+        },
+        {
+          "word": "love",
+          "slot": 21,
+          "category": "爱",
+          "valence": 0.88,
+          "arousal": 0.55,
+          "pc1": -0.72322,
+          "pc2": 0.02759,
+          "pc3": -0.48767,
+          "pc4": -0.01844,
+          "pc5": -0.07874
+        },
+        {
+          "word": "affectionate",
+          "slot": 22,
+          "category": "爱",
+          "valence": 0.82,
+          "arousal": 0.45,
+          "pc1": -0.77601,
+          "pc2": 0.25583,
+          "pc3": -0.3358,
+          "pc4": 0.12088,
+          "pc5": -0.02909
+        },
+        {
+          "word": "tender",
+          "slot": 23,
+          "category": "爱",
+          "valence": 0.78,
+          "arousal": 0.3,
+          "pc1": -0.85319,
+          "pc2": 0.10107,
+          "pc3": 0.066,
+          "pc4": -0.0325,
+          "pc5": -0.21791
+        },
+        {
+          "word": "grateful",
+          "slot": 24,
+          "category": "爱",
+          "valence": 0.8,
+          "arousal": 0.35,
+          "pc1": -0.71134,
+          "pc2": 0.38255,
+          "pc3": -0.46997,
+          "pc4": 0.09526,
+          "pc5": 0.16654
+        },
+        {
+          "word": "moved",
+          "slot": 25,
+          "category": "爱",
+          "valence": 0.75,
+          "arousal": 0.4,
+          "pc1": -0.77993,
+          "pc2": 0.23936,
+          "pc3": -0.32809,
+          "pc4": 0.05312,
+          "pc5": 0.10265
+        },
+        {
+          "word": "trusting",
+          "slot": 26,
+          "category": "爱",
+          "valence": 0.72,
+          "arousal": 0.25,
+          "pc1": -0.43869,
+          "pc2": 0.48769,
+          "pc3": -0.47833,
+          "pc4": -0.09021,
+          "pc5": 0.05722
+        },
+        {
+          "word": "sympathetic",
+          "slot": 27,
+          "category": "爱",
+          "valence": 0.45,
+          "arousal": 0.35,
+          "pc1": -0.31851,
+          "pc2": -0.43157,
+          "pc3": -0.53395,
+          "pc4": 0.05068,
+          "pc5": -0.08098
+        },
+        {
+          "word": "pity",
+          "slot": 28,
+          "category": "爱",
+          "valence": 0.2,
+          "arousal": 0.3,
+          "pc1": -0.48348,
+          "pc2": -0.2606,
+          "pc3": -0.48636,
+          "pc4": 0.16825,
+          "pc5": -0.08543
+        },
+        {
+          "word": "proud",
+          "slot": 29,
+          "category": "骄傲",
+          "valence": 0.75,
+          "arousal": 0.55,
+          "pc1": -0.67679,
+          "pc2": 0.43215,
+          "pc3": -0.33842,
+          "pc4": 0.3312,
+          "pc5": 0.20277
+        },
+        {
+          "word": "self_confident",
+          "slot": 30,
+          "category": "骄傲",
+          "valence": 0.78,
+          "arousal": 0.5,
+          "pc1": -0.74636,
+          "pc2": 0.48113,
+          "pc3": -0.1534,
+          "pc4": 0.26763,
+          "pc5": 0.18317
+        },
+        {
+          "word": "confident",
+          "slot": 31,
+          "category": "骄傲",
+          "valence": 0.72,
+          "arousal": 0.45,
+          "pc1": -0.34619,
+          "pc2": 0.71966,
+          "pc3": -0.17573,
+          "pc4": 0.11686,
+          "pc5": 0.24074
+        },
+        {
+          "word": "determined",
+          "slot": 32,
+          "category": "骄傲",
+          "valence": 0.6,
+          "arousal": 0.6,
+          "pc1": -0.18145,
+          "pc2": 0.19246,
+          "pc3": 0.32906,
+          "pc4": -0.42025,
+          "pc5": 0.04433
+        },
+        {
+          "word": "arrogant",
+          "slot": 33,
+          "category": "骄傲",
+          "valence": 0.25,
+          "arousal": 0.55,
+          "pc1": 0.09401,
+          "pc2": 0.07228,
+          "pc3": -0.47914,
+          "pc4": 0.51901,
+          "pc5": -0.11526
+        },
+        {
+          "word": "rebellious",
+          "slot": 34,
+          "category": "骄傲",
+          "valence": 0.15,
+          "arousal": 0.65,
+          "pc1": 0.00927,
+          "pc2": -0.22981,
+          "pc3": -0.15322,
+          "pc4": -0.22628,
+          "pc5": -0.12187
+        },
+        {
+          "word": "hopeful",
+          "slot": 35,
+          "category": "期待",
+          "valence": 0.65,
+          "arousal": 0.5,
+          "pc1": -0.47242,
+          "pc2": -0.28109,
+          "pc3": 0.43597,
+          "pc4": -0.35484,
+          "pc5": 0.19142
+        },
+        {
+          "word": "optimistic",
+          "slot": 36,
+          "category": "期待",
+          "valence": 0.7,
+          "arousal": 0.45,
+          "pc1": -0.8194,
+          "pc2": 0.0158,
+          "pc3": 0.3363,
+          "pc4": 0.03581,
+          "pc5": 0.02891
+        },
+        {
+          "word": "expectant",
+          "slot": 37,
+          "category": "期待",
+          "valence": 0.6,
+          "arousal": 0.55,
+          "pc1": -0.51272,
+          "pc2": -0.0082,
+          "pc3": 0.2511,
+          "pc4": -0.53689,
+          "pc5": 0.08021
+        },
+        {
+          "word": "yearning",
+          "slot": 38,
+          "category": "期待",
+          "valence": 0.45,
+          "arousal": 0.65,
+          "pc1": 0.18537,
+          "pc2": 0.04769,
+          "pc3": -0.05549,
+          "pc4": -0.52207,
+          "pc5": 0.10442
+        },
+        {
+          "word": "eager",
+          "slot": 39,
+          "category": "期待",
+          "valence": 0.4,
+          "arousal": 0.75,
+          "pc1": 0.63979,
+          "pc2": 0.57718,
+          "pc3": 0.19772,
+          "pc4": -0.21706,
+          "pc5": 0.12388
+        },
+        {
+          "word": "curious",
+          "slot": 40,
+          "category": "期待",
+          "valence": 0.55,
+          "arousal": 0.6,
+          "pc1": 0.12793,
+          "pc2": 0.74102,
+          "pc3": -0.05469,
+          "pc4": -0.14859,
+          "pc5": 0.10065
+        },
+        {
+          "word": "fascinated",
+          "slot": 41,
+          "category": "期待",
+          "valence": 0.7,
+          "arousal": 0.65,
+          "pc1": 0.03318,
+          "pc2": 0.50568,
+          "pc3": 0.06966,
+          "pc4": 0.18076,
+          "pc5": 0.18031
+        },
+        {
+          "word": "inspired",
+          "slot": 42,
+          "category": "期待",
+          "valence": 0.72,
+          "arousal": 0.6,
+          "pc1": -0.55878,
+          "pc2": -0.13165,
+          "pc3": 0.33507,
+          "pc4": -0.12788,
+          "pc5": -0.16601
+        },
+        {
+          "word": "awed",
+          "slot": 43,
+          "category": "期待",
+          "valence": 0.6,
+          "arousal": 0.55,
+          "pc1": -0.12505,
+          "pc2": 0.3056,
+          "pc3": 0.58597,
+          "pc4": 0.20812,
+          "pc5": 0.17141
+        },
+        {
+          "word": "astonished",
+          "slot": 44,
+          "category": "期待",
+          "valence": 0.35,
+          "arousal": 0.8,
+          "pc1": 0.05299,
+          "pc2": 0.6245,
+          "pc3": -0.1542,
+          "pc4": -0.29186,
+          "pc5": 0.14671
+        },
+        {
+          "word": "nostalgic",
+          "slot": 45,
+          "category": "怀念",
+          "valence": 0.35,
+          "arousal": 0.3,
+          "pc1": -0.64722,
+          "pc2": -0.45536,
+          "pc3": -0.23754,
+          "pc4": -0.1655,
+          "pc5": 0.08691
+        },
+        {
+          "word": "longing",
+          "slot": 46,
+          "category": "怀念",
+          "valence": 0.2,
+          "arousal": 0.4,
+          "pc1": -0.42641,
+          "pc2": -0.59801,
+          "pc3": -0.32779,
+          "pc4": -0.17416,
+          "pc5": 0.00202
+        },
+        {
+          "word": "homesick",
+          "slot": 47,
+          "category": "怀念",
+          "valence": 0.1,
+          "arousal": 0.35,
+          "pc1": -0.29998,
+          "pc2": -0.42774,
+          "pc3": -0.22117,
+          "pc4": -0.09732,
+          "pc5": -0.13733
+        },
+        {
+          "word": "sentimental",
+          "slot": 48,
+          "category": "怀念",
+          "valence": 0.05,
+          "arousal": 0.3,
+          "pc1": -0.61892,
+          "pc2": -0.61909,
+          "pc3": 0.16621,
+          "pc4": -0.1919,
+          "pc5": -0.11088
+        },
+        {
+          "word": "bittersweet",
+          "slot": 49,
+          "category": "怀念",
+          "valence": 0.15,
+          "arousal": 0.35,
+          "pc1": -0.80455,
+          "pc2": -0.38048,
+          "pc3": 0.06902,
+          "pc4": -0.00911,
+          "pc5": -0.14454
+        },
+        {
+          "word": "sad",
+          "slot": 50,
+          "category": "难过",
+          "valence": -0.6,
+          "arousal": 0.35,
+          "pc1": 0.27123,
+          "pc2": -0.76557,
+          "pc3": -0.22811,
+          "pc4": 0.06709,
+          "pc5": 0.29095
+        },
+        {
+          "word": "melancholy",
+          "slot": 51,
+          "category": "难过",
+          "valence": -0.55,
+          "arousal": 0.25,
+          "pc1": -0.08982,
+          "pc2": -0.75727,
+          "pc3": 0.47914,
+          "pc4": 0.05668,
+          "pc5": 0.07595
+        },
+        {
+          "word": "grief",
+          "slot": 52,
+          "category": "难过",
+          "valence": -0.85,
+          "arousal": 0.55,
+          "pc1": 0.06793,
+          "pc2": -0.76931,
+          "pc3": -0.24421,
+          "pc4": -0.05538,
+          "pc5": 0.18461
+        },
+        {
+          "word": "heartbroken",
+          "slot": 53,
+          "category": "难过",
+          "valence": -0.9,
+          "arousal": 0.6,
+          "pc1": -0.12941,
+          "pc2": -0.82803,
+          "pc3": -0.30721,
+          "pc4": -0.17958,
+          "pc5": -0.05307
+        },
+        {
+          "word": "lonely",
+          "slot": 54,
+          "category": "难过",
+          "valence": -0.65,
+          "arousal": 0.3,
+          "pc1": -0.17809,
+          "pc2": -0.66275,
+          "pc3": 0.45049,
+          "pc4": -0.05142,
+          "pc5": -0.00523
+        },
+        {
+          "word": "disappointed",
+          "slot": 55,
+          "category": "难过",
+          "valence": -0.55,
+          "arousal": 0.35,
+          "pc1": -0.19938,
+          "pc2": -0.71555,
+          "pc3": -0.35142,
+          "pc4": -0.16849,
+          "pc5": 0.07246
+        },
+        {
+          "word": "dejected",
+          "slot": 56,
+          "category": "难过",
+          "valence": -0.6,
+          "arousal": 0.3,
+          "pc1": 0.50208,
+          "pc2": -0.68714,
+          "pc3": 0.10139,
+          "pc4": 0.24333,
+          "pc5": 0.14367
+        },
+        {
+          "word": "aggrieved",
+          "slot": 57,
+          "category": "难过",
+          "valence": -0.5,
+          "arousal": 0.45,
+          "pc1": 0.42439,
+          "pc2": -0.28025,
+          "pc3": -0.70142,
+          "pc4": 0.08792,
+          "pc5": -0.08918
+        },
+        {
+          "word": "betrayed",
+          "slot": 58,
+          "category": "难过",
+          "valence": -0.8,
+          "arousal": 0.55,
+          "pc1": -0.06553,
+          "pc2": -0.52273,
+          "pc3": -0.63655,
+          "pc4": -0.08435,
+          "pc5": 0.01036
+        },
+        {
+          "word": "helpless",
+          "slot": 59,
+          "category": "难过",
+          "valence": -0.7,
+          "arousal": 0.45,
+          "pc1": 0.60249,
+          "pc2": -0.4562,
+          "pc3": 0.36643,
+          "pc4": 0.02107,
+          "pc5": 0.14073
+        },
+        {
+          "word": "despair",
+          "slot": 60,
+          "category": "难过",
+          "valence": -0.95,
+          "arousal": 0.5,
+          "pc1": 0.46609,
+          "pc2": -0.70453,
+          "pc3": 0.28055,
+          "pc4": 0.08385,
+          "pc5": 0.22679
+        },
+        {
+          "word": "hopeless",
+          "slot": 61,
+          "category": "难过",
+          "valence": -0.9,
+          "arousal": 0.35,
+          "pc1": -0.0134,
+          "pc2": -0.78184,
+          "pc3": 0.32155,
+          "pc4": -0.07743,
+          "pc5": 0.06606
+        },
+        {
+          "word": "depressed",
+          "slot": 62,
+          "category": "难过",
+          "valence": -0.8,
+          "arousal": 0.2,
+          "pc1": 0.39198,
+          "pc2": -0.74947,
+          "pc3": 0.19797,
+          "pc4": 0.31079,
+          "pc5": 0.0608
+        },
+        {
+          "word": "empty",
+          "slot": 63,
+          "category": "难过",
+          "valence": -0.6,
+          "arousal": 0.15,
+          "pc1": -0.03903,
+          "pc2": -0.72321,
+          "pc3": 0.54557,
+          "pc4": 0.02775,
+          "pc5": -0.01783
+        },
+        {
+          "word": "numb",
+          "slot": 64,
+          "category": "难过",
+          "valence": -0.5,
+          "arousal": 0.1,
+          "pc1": 0.38423,
+          "pc2": -0.44263,
+          "pc3": 0.34698,
+          "pc4": 0.39347,
+          "pc5": 0.20705
+        },
+        {
+          "word": "regret",
+          "slot": 65,
+          "category": "自责",
+          "valence": -0.55,
+          "arousal": 0.4,
+          "pc1": -0.24169,
+          "pc2": -0.44121,
+          "pc3": -0.56868,
+          "pc4": -0.2477,
+          "pc5": 0.36331
+        },
+        {
+          "word": "guilty",
+          "slot": 66,
+          "category": "自责",
+          "valence": -0.65,
+          "arousal": 0.45,
+          "pc1": 0.45235,
+          "pc2": -0.42079,
+          "pc3": -0.66882,
+          "pc4": -0.10505,
+          "pc5": 0.06121
+        },
+        {
+          "word": "ashamed",
+          "slot": 67,
+          "category": "自责",
+          "valence": -0.7,
+          "arousal": 0.5,
+          "pc1": 0.68033,
+          "pc2": 0.13335,
+          "pc3": -0.63399,
+          "pc4": 0.12381,
+          "pc5": -0.13158
+        },
+        {
+          "word": "embarrassed",
+          "slot": 68,
+          "category": "自责",
+          "valence": -0.4,
+          "arousal": 0.55,
+          "pc1": 0.49069,
+          "pc2": 0.3232,
+          "pc3": -0.26122,
+          "pc4": -0.01452,
+          "pc5": -0.52207
+        },
+        {
+          "word": "shy",
+          "slot": 69,
+          "category": "自责",
+          "valence": -0.15,
+          "arousal": 0.5,
+          "pc1": 0.08482,
+          "pc2": 0.64496,
+          "pc3": -0.47051,
+          "pc4": -0.00892,
+          "pc5": -0.23251
+        },
+        {
+          "word": "humiliated",
+          "slot": 70,
+          "category": "自责",
+          "valence": -0.8,
+          "arousal": 0.6,
+          "pc1": 0.68478,
+          "pc2": -0.26045,
+          "pc3": -0.3413,
+          "pc4": 0.1712,
+          "pc5": -0.1889
+        },
+        {
+          "word": "jealous",
+          "slot": 71,
+          "category": "嫉妒",
+          "valence": -0.55,
+          "arousal": 0.6,
+          "pc1": 0.19234,
+          "pc2": -0.07707,
+          "pc3": -0.74488,
+          "pc4": 0.22424,
+          "pc5": -0.28942
+        },
+        {
+          "word": "envious",
+          "slot": 72,
+          "category": "嫉妒",
+          "valence": -0.2,
+          "arousal": 0.5,
+          "pc1": -0.24432,
+          "pc2": -0.11365,
+          "pc3": -0.43648,
+          "pc4": 0.39965,
+          "pc5": -0.4
+        },
+        {
+          "word": "resentful",
+          "slot": 73,
+          "category": "嫉妒",
+          "valence": -0.7,
+          "arousal": 0.65,
+          "pc1": -0.21677,
+          "pc2": -0.74264,
+          "pc3": -0.38334,
+          "pc4": -0.08097,
+          "pc5": 0.08532
+        },
+        {
+          "word": "bitter",
+          "slot": 74,
+          "category": "嫉妒",
+          "valence": -0.5,
+          "arousal": 0.45,
+          "pc1": -0.34824,
+          "pc2": -0.75768,
+          "pc3": 0.08494,
+          "pc4": -0.24832,
+          "pc5": -0.20464
+        },
+        {
+          "word": "angry",
+          "slot": 75,
+          "category": "生气",
+          "valence": -0.7,
+          "arousal": 0.8,
+          "pc1": 0.78956,
+          "pc2": 0.22424,
+          "pc3": -0.34871,
+          "pc4": 0.04195,
+          "pc5": 0.11199
+        },
+        {
+          "word": "furious",
+          "slot": 76,
+          "category": "生气",
+          "valence": -0.85,
+          "arousal": 0.95,
+          "pc1": 0.78611,
+          "pc2": 0.27394,
+          "pc3": -0.30326,
+          "pc4": 0.08534,
+          "pc5": 0.1182
+        },
+        {
+          "word": "irritated",
+          "slot": 77,
+          "category": "生气",
+          "valence": -0.45,
+          "arousal": 0.65,
+          "pc1": 0.82227,
+          "pc2": 0.17989,
+          "pc3": -0.28621,
+          "pc4": 0.00704,
+          "pc5": -0.18895
+        },
+        {
+          "word": "annoyed",
+          "slot": 78,
+          "category": "生气",
+          "valence": -0.4,
+          "arousal": 0.6,
+          "pc1": 0.8595,
+          "pc2": 0.0719,
+          "pc3": 0.09022,
+          "pc4": -0.01576,
+          "pc5": -0.20456
+        },
+        {
+          "word": "indignant",
+          "slot": 79,
+          "category": "生气",
+          "valence": -0.35,
+          "arousal": 0.7,
+          "pc1": 0.62686,
+          "pc2": -0.0383,
+          "pc3": -0.35505,
+          "pc4": 0.10404,
+          "pc5": 0.0698
+        },
+        {
+          "word": "impatient",
+          "slot": 80,
+          "category": "生气",
+          "valence": -0.35,
+          "arousal": 0.65,
+          "pc1": 0.60222,
+          "pc2": 0.21017,
+          "pc3": -0.29946,
+          "pc4": -0.08885,
+          "pc5": -0.26779
+        },
+        {
+          "word": "disgusted",
+          "slot": 81,
+          "category": "讨厌",
+          "valence": -0.8,
+          "arousal": 0.55,
+          "pc1": 0.65668,
+          "pc2": -0.14271,
+          "pc3": -0.33267,
+          "pc4": 0.35951,
+          "pc5": -0.20644
+        },
+        {
+          "word": "contemptuous",
+          "slot": 82,
+          "category": "讨厌",
+          "valence": -0.65,
+          "arousal": 0.4,
+          "pc1": -0.18896,
+          "pc2": -0.19605,
+          "pc3": -0.52859,
+          "pc4": 0.12764,
+          "pc5": -0.3524
+        },
+        {
+          "word": "hateful",
+          "slot": 83,
+          "category": "讨厌",
+          "valence": -0.9,
+          "arousal": 0.75,
+          "pc1": 0.15502,
+          "pc2": -0.50528,
+          "pc3": -0.47239,
+          "pc4": 0.18032,
+          "pc5": 0.26251
+        },
+        {
+          "word": "vengeful",
+          "slot": 84,
+          "category": "讨厌",
+          "valence": -0.75,
+          "arousal": 0.7,
+          "pc1": 0.1018,
+          "pc2": -0.00264,
+          "pc3": -0.76079,
+          "pc4": 0.07292,
+          "pc5": 0.25228
+        },
+        {
+          "word": "afraid",
+          "slot": 85,
+          "category": "害怕",
+          "valence": -0.6,
+          "arousal": 0.75,
+          "pc1": 0.8371,
+          "pc2": 0.42153,
+          "pc3": 0.11777,
+          "pc4": 0.04501,
+          "pc5": 0.09407
+        },
+        {
+          "word": "fearful",
+          "slot": 86,
+          "category": "害怕",
+          "valence": -0.75,
+          "arousal": 0.85,
+          "pc1": 0.8522,
+          "pc2": 0.32875,
+          "pc3": 0.19061,
+          "pc4": 0.06818,
+          "pc5": 0.1148
+        },
+        {
+          "word": "panicked",
+          "slot": 87,
+          "category": "害怕",
+          "valence": -0.7,
+          "arousal": 0.95,
+          "pc1": 0.77947,
+          "pc2": 0.53116,
+          "pc3": 0.11242,
+          "pc4": -0.08297,
+          "pc5": 0.10649
+        },
+        {
+          "word": "anxious",
+          "slot": 88,
+          "category": "害怕",
+          "valence": -0.55,
+          "arousal": 0.75,
+          "pc1": 0.88552,
+          "pc2": 0.17035,
+          "pc3": 0.13688,
+          "pc4": 0.0156,
+          "pc5": -0.04351
+        },
+        {
+          "word": "nervous",
+          "slot": 89,
+          "category": "害怕",
+          "valence": -0.4,
+          "arousal": 0.7,
+          "pc1": 0.73976,
+          "pc2": 0.56318,
+          "pc3": 0.21924,
+          "pc4": -0.08176,
+          "pc5": 0.0368
+        },
+        {
+          "word": "worried",
+          "slot": 90,
+          "category": "害怕",
+          "valence": -0.45,
+          "arousal": 0.6,
+          "pc1": 0.6362,
+          "pc2": 0.43437,
+          "pc3": -0.22733,
+          "pc4": -0.36091,
+          "pc5": 0.06868
+        },
+        {
+          "word": "stressed",
+          "slot": 91,
+          "category": "害怕",
+          "valence": -0.5,
+          "arousal": 0.7,
+          "pc1": 0.75764,
+          "pc2": 0.14822,
+          "pc3": 0.51497,
+          "pc4": 0.13578,
+          "pc5": -0.06258
+        },
+        {
+          "word": "tense",
+          "slot": 92,
+          "category": "害怕",
+          "valence": -0.45,
+          "arousal": 0.8,
+          "pc1": 0.397,
+          "pc2": 0.37514,
+          "pc3": 0.63554,
+          "pc4": -0.22296,
+          "pc5": -0.19993
+        },
+        {
+          "word": "restless",
+          "slot": 93,
+          "category": "害怕",
+          "valence": -0.4,
+          "arousal": 0.85,
+          "pc1": 0.86933,
+          "pc2": 0.3212,
+          "pc3": 0.03058,
+          "pc4": -0.15061,
+          "pc5": -0.11535
+        },
+        {
+          "word": "insecure",
+          "slot": 94,
+          "category": "害怕",
+          "valence": -0.55,
+          "arousal": 0.55,
+          "pc1": 0.74708,
+          "pc2": -0.0506,
+          "pc3": -0.00354,
+          "pc4": 0.12101,
+          "pc5": -0.15782
+        },
+        {
+          "word": "vulnerable",
+          "slot": 95,
+          "category": "害怕",
+          "valence": -0.35,
+          "arousal": 0.45,
+          "pc1": 0.51427,
+          "pc2": -0.36368,
+          "pc3": -0.03335,
+          "pc4": 0.07818,
+          "pc5": 0.09575
+        },
+        {
+          "word": "confused",
+          "slot": 96,
+          "category": "拿不准",
+          "valence": -0.2,
+          "arousal": 0.5,
+          "pc1": 0.52904,
+          "pc2": -0.0936,
+          "pc3": 0.39518,
+          "pc4": -0.13973,
+          "pc5": 0.15499
+        },
+        {
+          "word": "bewildered",
+          "slot": 97,
+          "category": "拿不准",
+          "valence": -0.3,
+          "arousal": 0.45,
+          "pc1": 0.3002,
+          "pc2": -0.39441,
+          "pc3": 0.50045,
+          "pc4": -0.29631,
+          "pc5": 0.02522
+        },
+        {
+          "word": "overwhelmed",
+          "slot": 98,
+          "category": "拿不准",
+          "valence": -0.4,
+          "arousal": 0.7,
+          "pc1": 0.61656,
+          "pc2": 0.21298,
+          "pc3": 0.14011,
+          "pc4": -0.52547,
+          "pc5": -0.0694
+        },
+        {
+          "word": "hesitant",
+          "slot": 99,
+          "category": "拿不准",
+          "valence": -0.15,
+          "arousal": 0.4,
+          "pc1": 0.08417,
+          "pc2": 0.38885,
+          "pc3": -0.34617,
+          "pc4": -0.61925,
+          "pc5": 0.13947
+        },
+        {
+          "word": "doubtful",
+          "slot": 100,
+          "category": "拿不准",
+          "valence": -0.25,
+          "arousal": 0.45,
+          "pc1": 0.72555,
+          "pc2": 0.2967,
+          "pc3": 0.01898,
+          "pc4": -0.35585,
+          "pc5": 0.04181
+        },
+        {
+          "word": "wary",
+          "slot": 101,
+          "category": "拿不准",
+          "valence": -0.25,
+          "arousal": 0.6,
+          "pc1": 0.49742,
+          "pc2": 0.54071,
+          "pc3": 0.33823,
+          "pc4": -0.16096,
+          "pc5": -0.17521
+        },
+        {
+          "word": "sleepy",
+          "slot": 102,
+          "category": "累",
+          "valence": -0.15,
+          "arousal": 0.08,
+          "pc1": 0.41814,
+          "pc2": -0.02041,
+          "pc3": 0.55004,
+          "pc4": 0.37468,
+          "pc5": 0.08466
+        },
+        {
+          "word": "exhausted",
+          "slot": 103,
+          "category": "累",
+          "valence": -0.3,
+          "arousal": 0.1,
+          "pc1": 0.58702,
+          "pc2": -0.2003,
+          "pc3": 0.34943,
+          "pc4": 0.34599,
+          "pc5": 0.1626
+        },
+        {
+          "word": "bored",
+          "slot": 104,
+          "category": "累",
+          "valence": -0.25,
+          "arousal": 0.15,
+          "pc1": 0.08051,
+          "pc2": -0.45394,
+          "pc3": 0.66856,
+          "pc4": 0.23563,
+          "pc5": -0.04255
+        },
+        {
+          "word": "bubble_tea",
+          "slot": 105,
+          "category": "special",
+          "valence": 0.2,
+          "arousal": 0.2,
+          "pc1": -0.39703,
+          "pc2": -0.02607,
+          "pc3": 0.40808,
+          "pc4": -0.18809,
+          "pc5": -0.43664
+        }
+      ]
+    },
+    "category": {
+      "categories": [
+        "高兴",
+        "平静",
+        "爱",
+        "骄傲",
+        "期待",
+        "怀念",
+        "难过",
+        "自责",
+        "嫉妒",
+        "生气",
+        "讨厌",
+        "害怕",
+        "拿不准",
+        "累",
+        "special"
+      ],
+      "n_within_pairs": 420,
+      "n_between_pairs": 5145,
+      "within_mean_cos": 0.442821,
+      "within_median_cos": 0.490975,
+      "between_mean_cos": -0.040908,
+      "between_median_cos": -0.064021,
+      "within_minus_between": 0.483729,
+      "per_category": [
+        {
+          "category": "高兴",
+          "n_members": 12,
+          "within_mean_cos": 0.403882,
+          "between_mean_cos": -0.052631
+        },
+        {
+          "category": "平静",
+          "n_members": 9,
+          "within_mean_cos": 0.41485,
+          "between_mean_cos": -0.024699
+        },
+        {
+          "category": "爱",
+          "n_members": 8,
+          "within_mean_cos": 0.608294,
+          "between_mean_cos": -0.052815
+        },
+        {
+          "category": "骄傲",
+          "n_members": 6,
+          "within_mean_cos": 0.199048,
+          "between_mean_cos": -0.022165
+        },
+        {
+          "category": "期待",
+          "n_members": 10,
+          "within_mean_cos": 0.16063,
+          "between_mean_cos": -0.002483
+        },
+        {
+          "category": "怀念",
+          "n_members": 5,
+          "within_mean_cos": 0.692506,
+          "between_mean_cos": -0.024835
+        },
+        {
+          "category": "难过",
+          "n_members": 15,
+          "within_mean_cos": 0.476229,
+          "between_mean_cos": -0.069663
+        },
+        {
+          "category": "自责",
+          "n_members": 6,
+          "within_mean_cos": 0.311788,
+          "between_mean_cos": -0.041523
+        },
+        {
+          "category": "嫉妒",
+          "n_members": 4,
+          "within_mean_cos": 0.291828,
+          "between_mean_cos": -0.024954
+        },
+        {
+          "category": "生气",
+          "n_members": 6,
+          "within_mean_cos": 0.696448,
+          "between_mean_cos": -0.060799
+        },
+        {
+          "category": "讨厌",
+          "n_members": 4,
+          "within_mean_cos": 0.416223,
+          "between_mean_cos": -0.029944
+        },
+        {
+          "category": "害怕",
+          "n_members": 11,
+          "within_mean_cos": 0.609786,
+          "between_mean_cos": -0.080202
+        },
+        {
+          "category": "拿不准",
+          "n_members": 6,
+          "within_mean_cos": 0.370346,
+          "between_mean_cos": -0.010873
+        },
+        {
+          "category": "累",
+          "n_members": 3,
+          "within_mean_cos": 0.58448,
+          "between_mean_cos": -0.012223
+        },
+        {
+          "category": "special",
+          "n_members": 1,
+          "within_mean_cos": null,
+          "between_mean_cos": 0.024905
+        }
+      ],
+      "centroid_pairwise_cos_mean": -0.055351,
+      "centroid_pairwise_cos_min": -0.821125,
+      "centroid_pairwise_cos_max": 0.741006,
+      "centroid_cos_matrix": {
+        "order": [
+          "高兴",
+          "平静",
+          "爱",
+          "骄傲",
+          "期待",
+          "怀念",
+          "难过",
+          "自责",
+          "嫉妒",
+          "生气",
+          "讨厌",
+          "害怕",
+          "拿不准",
+          "累",
+          "special"
+        ],
+        "matrix": [
+          [
+            1.0,
+            0.6396,
+            0.5563,
+            0.5897,
+            0.5613,
+            0.1212,
+            -0.6657,
+            -0.5218,
+            -0.2588,
+            -0.5637,
+            -0.4398,
+            -0.4721,
+            -0.3606,
+            -0.3607,
+            0.434
+          ],
+          [
+            0.6396,
+            1.0,
+            0.1543,
+            0.2832,
+            0.5047,
+            0.1659,
+            -0.2132,
+            -0.8211,
+            -0.3171,
+            -0.606,
+            -0.6219,
+            -0.31,
+            -0.1698,
+            0.1849,
+            0.5261
+          ],
+          [
+            0.5563,
+            0.1543,
+            1.0,
+            0.5302,
+            0.1556,
+            0.4703,
+            -0.3106,
+            -0.0997,
+            0.2545,
+            -0.5694,
+            0.0687,
+            -0.7602,
+            -0.6276,
+            -0.6096,
+            0.1514
+          ],
+          [
+            0.5897,
+            0.2832,
+            0.5302,
+            1.0,
+            0.2789,
+            -0.0359,
+            -0.5486,
+            -0.2305,
+            -0.0839,
+            -0.2859,
+            0.0597,
+            -0.46,
+            -0.369,
+            -0.4232,
+            -0.0463
+          ],
+          [
+            0.5613,
+            0.5047,
+            0.1556,
+            0.2789,
+            1.0,
+            -0.0361,
+            -0.4326,
+            -0.5152,
+            -0.5515,
+            -0.3392,
+            -0.4632,
+            -0.0072,
+            0.3157,
+            -0.0894,
+            0.3206
+          ],
+          [
+            0.1212,
+            0.1659,
+            0.4703,
+            -0.0359,
+            -0.0361,
+            1.0,
+            0.3723,
+            -0.2621,
+            0.6302,
+            -0.6666,
+            -0.0273,
+            -0.739,
+            -0.4823,
+            -0.241,
+            0.3377
+          ],
+          [
+            -0.6657,
+            -0.2132,
+            -0.3106,
+            -0.5486,
+            -0.4326,
+            0.3723,
+            1.0,
+            0.058,
+            0.4503,
+            -0.0394,
+            0.2311,
+            -0.0797,
+            -0.0108,
+            0.443,
+            -0.0523
+          ],
+          [
+            -0.5218,
+            -0.8211,
+            -0.0997,
+            -0.2305,
+            -0.5152,
+            -0.2621,
+            0.058,
+            1.0,
+            0.2592,
+            0.552,
+            0.5101,
+            0.3214,
+            0.1802,
+            -0.2867,
+            -0.4707
+          ],
+          [
+            -0.2588,
+            -0.3171,
+            0.2545,
+            -0.0839,
+            -0.5515,
+            0.6302,
+            0.4503,
+            0.2592,
+            1.0,
+            -0.1719,
+            0.4562,
+            -0.532,
+            -0.4658,
+            -0.2848,
+            0.0148
+          ],
+          [
+            -0.5637,
+            -0.606,
+            -0.5694,
+            -0.2859,
+            -0.3392,
+            -0.6666,
+            -0.0394,
+            0.552,
+            -0.1719,
+            1.0,
+            0.389,
+            0.6998,
+            0.4689,
+            0.1469,
+            -0.3802
+          ],
+          [
+            -0.4398,
+            -0.6219,
+            0.0687,
+            0.0597,
+            -0.4632,
+            -0.0273,
+            0.2311,
+            0.5101,
+            0.4562,
+            0.389,
+            1.0,
+            -0.1024,
+            -0.177,
+            -0.2263,
+            -0.4145
+          ],
+          [
+            -0.4721,
+            -0.31,
+            -0.7602,
+            -0.46,
+            -0.0072,
+            -0.739,
+            -0.0797,
+            0.3214,
+            -0.532,
+            0.6998,
+            -0.1024,
+            1.0,
+            0.741,
+            0.3749,
+            -0.2624
+          ],
+          [
+            -0.3606,
+            -0.1698,
+            -0.6276,
+            -0.369,
+            0.3157,
+            -0.4823,
+            -0.0108,
+            0.1802,
+            -0.4658,
+            0.4689,
+            -0.177,
+            0.741,
+            1.0,
+            0.2216,
+            -0.0527
+          ],
+          [
+            -0.3607,
+            0.1849,
+            -0.6096,
+            -0.4232,
+            -0.0894,
+            -0.241,
+            0.443,
+            -0.2867,
+            -0.2848,
+            0.1469,
+            -0.2263,
+            0.3749,
+            0.2216,
+            1.0,
+            0.0281
+          ],
+          [
+            0.434,
+            0.5261,
+            0.1514,
+            -0.0463,
+            0.3206,
+            0.3377,
+            -0.0523,
+            -0.4707,
+            0.0148,
+            -0.3802,
+            -0.4145,
+            -0.2624,
+            -0.0527,
+            0.0281,
+            1.0
+          ]
+        ]
+      },
+      "centroid_top10_similar_pairs": [
+        {
+          "a": "害怕",
+          "b": "拿不准",
+          "cos": 0.741006
+        },
+        {
+          "a": "生气",
+          "b": "害怕",
+          "cos": 0.699765
+        },
+        {
+          "a": "高兴",
+          "b": "平静",
+          "cos": 0.639612
+        },
+        {
+          "a": "怀念",
+          "b": "嫉妒",
+          "cos": 0.630206
+        },
+        {
+          "a": "高兴",
+          "b": "骄傲",
+          "cos": 0.589726
+        },
+        {
+          "a": "高兴",
+          "b": "期待",
+          "cos": 0.561262
+        },
+        {
+          "a": "高兴",
+          "b": "爱",
+          "cos": 0.556318
+        },
+        {
+          "a": "自责",
+          "b": "生气",
+          "cos": 0.551976
+        },
+        {
+          "a": "爱",
+          "b": "骄傲",
+          "cos": 0.530188
+        },
+        {
+          "a": "平静",
+          "b": "special",
+          "cos": 0.526109
+        }
+      ],
+      "centroid_top10_opposite_pairs": [
+        {
+          "a": "平静",
+          "b": "自责",
+          "cos": -0.821125
+        },
+        {
+          "a": "爱",
+          "b": "害怕",
+          "cos": -0.760174
+        },
+        {
+          "a": "怀念",
+          "b": "害怕",
+          "cos": -0.738998
+        },
+        {
+          "a": "怀念",
+          "b": "生气",
+          "cos": -0.666644
+        },
+        {
+          "a": "高兴",
+          "b": "难过",
+          "cos": -0.665713
+        },
+        {
+          "a": "爱",
+          "b": "拿不准",
+          "cos": -0.627564
+        },
+        {
+          "a": "平静",
+          "b": "讨厌",
+          "cos": -0.621922
+        },
+        {
+          "a": "爱",
+          "b": "累",
+          "cos": -0.609621
+        },
+        {
+          "a": "平静",
+          "b": "生气",
+          "cos": -0.60599
+        },
+        {
+          "a": "爱",
+          "b": "生气",
+          "cos": -0.56943
+        }
+      ]
+    }
+  },
+  "classification": {
+    "protocol": {
+      "split_key": "topic_index（故事主题编号，0..99）",
+      "train_topics_inclusive": [
+        0,
+        79
+      ],
+      "test_topics_inclusive": [
+        80,
+        99
+      ],
+      "n_train_stories": 101760,
+      "n_test_stories": 25439,
+      "n_test_topics": 20,
+      "per_word_train_min": 960,
+      "per_word_train_max": 960,
+      "per_word_test_min": 239,
+      "per_word_test_max": 240,
+      "missing_test_story": "guilty_t080_s01（缺失于 T3 提取，47 tokens < token_start=50）→ guilty test n=239（其余 105 词各 240）",
+      "mu_word_formula": "mu_word_train(w) = mean over train(topic 0..79) stories of word w",
+      "mu_global_formula": "mu_global_train = unweighted mean of 106 mu_word_train",
+      "direction_formula": "dirs_train(w) = normalize(mu_word_train(w) - mu_global_train)",
+      "rules_formula": {
+        "raw_cos": "cos(x_test, dirs_train(w))",
+        "centered_cos": "cos(x_test - mu_global_train, dirs_train(w))",
+        "euclid_mu": "-||x_test - mu_word_train(w)||^2"
+      },
+      "baseline": 0.009434,
+      "per_word_counts": {
+        "happy": {
+          "n_train": 960,
+          "n_test": 240
+        },
+        "joyful": {
+          "n_train": 960,
+          "n_test": 240
+        },
+        "ecstatic": {
+          "n_train": 960,
+          "n_test": 240
+        },
+        "content": {
+          "n_train": 960,
+          "n_test": 240
+        },
+        "satisfied": {
+          "n_train": 960,
+          "n_test": 240
+        },
+        "excited": {
+          "n_train": 960,
+          "n_test": 240
+        },
+        "enthusiastic": {
+          "n_train": 960,
+          "n_test": 240
+        },
+        "surprised": {
+          "n_train": 960,
+          "n_test": 240
+        },
+        "amused": {
+          "n_train": 960,
+          "n_test": 240
+        },
+        "playful": {
+          "n_train": 960,
+          "n_test": 240
+        },
+        "mischievous": {
+          "n_train": 960,
+          "n_test": 240
+        },
+        "smug": {
+          "n_train": 960,
+          "n_test": 240
+        },
+        "calm": {
+          "n_train": 960,
+          "n_test": 240
+        },
+        "peaceful": {
+          "n_train": 960,
+          "n_test": 240
+        },
+        "relaxed": {
+          "n_train": 960,
+          "n_test": 240
+        },
+        "comfortable": {
+          "n_train": 960,
+          "n_test": 240
+        },
+        "languid": {
+          "n_train": 960,
+          "n_test": 240
+        },
+        "relieved": {
+          "n_train": 960,
+          "n_test": 240
+        },
+        "reassured": {
+          "n_train": 960,
+          "n_test": 240
+        },
+        "at_ease": {
+          "n_train": 960,
+          "n_test": 240
+        },
+        "safe_secure": {
+          "n_train": 960,
+          "n_test": 240
+        },
+        "love": {
+          "n_train": 960,
+          "n_test": 240
+        },
+        "affectionate": {
+          "n_train": 960,
+          "n_test": 240
+        },
+        "tender": {
+          "n_train": 960,
+          "n_test": 240
+        },
+        "grateful": {
+          "n_train": 960,
+          "n_test": 240
+        },
+        "moved": {
+          "n_train": 960,
+          "n_test": 240
+        },
+        "trusting": {
+          "n_train": 960,
+          "n_test": 240
+        },
+        "sympathetic": {
+          "n_train": 960,
+          "n_test": 240
+        },
+        "pity": {
+          "n_train": 960,
+          "n_test": 240
+        },
+        "proud": {
+          "n_train": 960,
+          "n_test": 240
+        },
+        "self_confident": {
+          "n_train": 960,
+          "n_test": 240
+        },
+        "confident": {
+          "n_train": 960,
+          "n_test": 240
+        },
+        "determined": {
+          "n_train": 960,
+          "n_test": 240
+        },
+        "arrogant": {
+          "n_train": 960,
+          "n_test": 240
+        },
+        "rebellious": {
+          "n_train": 960,
+          "n_test": 240
+        },
+        "hopeful": {
+          "n_train": 960,
+          "n_test": 240
+        },
+        "optimistic": {
+          "n_train": 960,
+          "n_test": 240
+        },
+        "expectant": {
+          "n_train": 960,
+          "n_test": 240
+        },
+        "yearning": {
+          "n_train": 960,
+          "n_test": 240
+        },
+        "eager": {
+          "n_train": 960,
+          "n_test": 240
+        },
+        "curious": {
+          "n_train": 960,
+          "n_test": 240
+        },
+        "fascinated": {
+          "n_train": 960,
+          "n_test": 240
+        },
+        "inspired": {
+          "n_train": 960,
+          "n_test": 240
+        },
+        "awed": {
+          "n_train": 960,
+          "n_test": 240
+        },
+        "astonished": {
+          "n_train": 960,
+          "n_test": 240
+        },
+        "nostalgic": {
+          "n_train": 960,
+          "n_test": 240
+        },
+        "longing": {
+          "n_train": 960,
+          "n_test": 240
+        },
+        "homesick": {
+          "n_train": 960,
+          "n_test": 240
+        },
+        "sentimental": {
+          "n_train": 960,
+          "n_test": 240
+        },
+        "bittersweet": {
+          "n_train": 960,
+          "n_test": 240
+        },
+        "sad": {
+          "n_train": 960,
+          "n_test": 240
+        },
+        "melancholy": {
+          "n_train": 960,
+          "n_test": 240
+        },
+        "grief": {
+          "n_train": 960,
+          "n_test": 240
+        },
+        "heartbroken": {
+          "n_train": 960,
+          "n_test": 240
+        },
+        "lonely": {
+          "n_train": 960,
+          "n_test": 240
+        },
+        "disappointed": {
+          "n_train": 960,
+          "n_test": 240
+        },
+        "dejected": {
+          "n_train": 960,
+          "n_test": 240
+        },
+        "aggrieved": {
+          "n_train": 960,
+          "n_test": 240
+        },
+        "betrayed": {
+          "n_train": 960,
+          "n_test": 240
+        },
+        "helpless": {
+          "n_train": 960,
+          "n_test": 240
+        },
+        "despair": {
+          "n_train": 960,
+          "n_test": 240
+        },
+        "hopeless": {
+          "n_train": 960,
+          "n_test": 240
+        },
+        "depressed": {
+          "n_train": 960,
+          "n_test": 240
+        },
+        "empty": {
+          "n_train": 960,
+          "n_test": 240
+        },
+        "numb": {
+          "n_train": 960,
+          "n_test": 240
+        },
+        "regret": {
+          "n_train": 960,
+          "n_test": 240
+        },
+        "guilty": {
+          "n_train": 960,
+          "n_test": 239
+        },
+        "ashamed": {
+          "n_train": 960,
+          "n_test": 240
+        },
+        "embarrassed": {
+          "n_train": 960,
+          "n_test": 240
+        },
+        "shy": {
+          "n_train": 960,
+          "n_test": 240
+        },
+        "humiliated": {
+          "n_train": 960,
+          "n_test": 240
+        },
+        "jealous": {
+          "n_train": 960,
+          "n_test": 240
+        },
+        "envious": {
+          "n_train": 960,
+          "n_test": 240
+        },
+        "resentful": {
+          "n_train": 960,
+          "n_test": 240
+        },
+        "bitter": {
+          "n_train": 960,
+          "n_test": 240
+        },
+        "angry": {
+          "n_train": 960,
+          "n_test": 240
+        },
+        "furious": {
+          "n_train": 960,
+          "n_test": 240
+        },
+        "irritated": {
+          "n_train": 960,
+          "n_test": 240
+        },
+        "annoyed": {
+          "n_train": 960,
+          "n_test": 240
+        },
+        "indignant": {
+          "n_train": 960,
+          "n_test": 240
+        },
+        "impatient": {
+          "n_train": 960,
+          "n_test": 240
+        },
+        "disgusted": {
+          "n_train": 960,
+          "n_test": 240
+        },
+        "contemptuous": {
+          "n_train": 960,
+          "n_test": 240
+        },
+        "hateful": {
+          "n_train": 960,
+          "n_test": 240
+        },
+        "vengeful": {
+          "n_train": 960,
+          "n_test": 240
+        },
+        "afraid": {
+          "n_train": 960,
+          "n_test": 240
+        },
+        "fearful": {
+          "n_train": 960,
+          "n_test": 240
+        },
+        "panicked": {
+          "n_train": 960,
+          "n_test": 240
+        },
+        "anxious": {
+          "n_train": 960,
+          "n_test": 240
+        },
+        "nervous": {
+          "n_train": 960,
+          "n_test": 240
+        },
+        "worried": {
+          "n_train": 960,
+          "n_test": 240
+        },
+        "stressed": {
+          "n_train": 960,
+          "n_test": 240
+        },
+        "tense": {
+          "n_train": 960,
+          "n_test": 240
+        },
+        "restless": {
+          "n_train": 960,
+          "n_test": 240
+        },
+        "insecure": {
+          "n_train": 960,
+          "n_test": 240
+        },
+        "vulnerable": {
+          "n_train": 960,
+          "n_test": 240
+        },
+        "confused": {
+          "n_train": 960,
+          "n_test": 240
+        },
+        "bewildered": {
+          "n_train": 960,
+          "n_test": 240
+        },
+        "overwhelmed": {
+          "n_train": 960,
+          "n_test": 240
+        },
+        "hesitant": {
+          "n_train": 960,
+          "n_test": 240
+        },
+        "doubtful": {
+          "n_train": 960,
+          "n_test": 240
+        },
+        "wary": {
+          "n_train": 960,
+          "n_test": 240
+        },
+        "sleepy": {
+          "n_train": 960,
+          "n_test": 240
+        },
+        "exhausted": {
+          "n_train": 960,
+          "n_test": 240
+        },
+        "bored": {
+          "n_train": 960,
+          "n_test": 240
+        },
+        "bubble_tea": {
+          "n_train": 960,
+          "n_test": 240
+        }
+      },
+      "dir_train_vs_full_cos": {
+        "mean": 0.990436,
+        "min": 0.94815,
+        "max": 0.998421,
+        "worst_word": "yearning",
+        "note": "train(topic 0..79) 重算方向 vs directions.npz 全量方向（含 test 主题）的逐词余弦"
+      },
+      "legacy_100perword_comparison": {
+        "included": true,
+        "npz": "C:\\CX-S\\data\\generated\\emotion171\\directions_100perword.npz",
+        "provenance": "directions_100perword.npz：106 词 × 100 主题各取 1 篇（每词每 topic 取排序首篇）构建",
+        "direction_cos_full_vs_100perword": {
+          "mean": 0.776851,
+          "min": 0.391834,
+          "max": 0.961631,
+          "worst_word": "yearning"
+        },
+        "test_classification_with_100perword_dirs": {
+          "raw_cos": {
+            "micro_accuracy": 0.014309,
+            "macro_accuracy": 0.014308,
+            "n_correct": 364,
+            "n_test": 25439
+          },
+          "centered_cos": {
+            "micro_accuracy": 0.040057,
+            "macro_accuracy": 0.040058,
+            "n_correct": 1019,
+            "n_test": 25439
+          },
+          "euclid_mu": {
+            "micro_accuracy": 0.037895,
+            "macro_accuracy": 0.037897,
+            "n_correct": 964,
+            "n_test": 25439
+          }
+        },
+        "leakage_caveat": "100 篇/词方向每词每 topic 取 1 篇，覆盖 topic 80..99（即 test 主题每词有 1/12 篇进入旧方向），对本次 test 存在轻度主题重叠，结果仅作稳定性/量级对照，不是无泄漏成绩"
+      }
+    },
+    "rules": {
+      "raw_cos": {
+        "tag": "raw_cos",
+        "micro_accuracy": 0.01423,
+        "macro_accuracy": 0.01423,
+        "n_correct": 362,
+        "n_test": 25439,
+        "random_baseline": 0.009434,
+        "micro_wilson_95ci": [
+          0.0128,
+          0.0158
+        ],
+        "above_baseline": true,
+        "per_word_top10_highest": [
+          {
+            "word": "melancholy",
+            "label_zh": "忧郁",
+            "accuracy": 0.475,
+            "n_test": 240
+          },
+          {
+            "word": "hopeful",
+            "label_zh": "希望",
+            "accuracy": 0.4,
+            "n_test": 240
+          },
+          {
+            "word": "peaceful",
+            "label_zh": "安宁",
+            "accuracy": 0.1417,
+            "n_test": 240
+          },
+          {
+            "word": "confused",
+            "label_zh": "困惑",
+            "accuracy": 0.1333,
+            "n_test": 240
+          },
+          {
+            "word": "awed",
+            "label_zh": "敬畏",
+            "accuracy": 0.1167,
+            "n_test": 240
+          },
+          {
+            "word": "joyful",
+            "label_zh": "快乐",
+            "accuracy": 0.1,
+            "n_test": 240
+          },
+          {
+            "word": "at_ease",
+            "label_zh": "安心",
+            "accuracy": 0.0667,
+            "n_test": 240
+          },
+          {
+            "word": "relaxed",
+            "label_zh": "放松",
+            "accuracy": 0.0208,
+            "n_test": 240
+          },
+          {
+            "word": "comfortable",
+            "label_zh": "舒适",
+            "accuracy": 0.0167,
+            "n_test": 240
+          },
+          {
+            "word": "determined",
+            "label_zh": "坚定",
+            "accuracy": 0.0125,
+            "n_test": 240
+          }
+        ],
+        "per_word_top10_lowest": [
+          {
+            "word": "affectionate",
+            "label_zh": "喜爱",
+            "accuracy": 0.0,
+            "n_test": 240
+          },
+          {
+            "word": "afraid",
+            "label_zh": "害怕",
+            "accuracy": 0.0,
+            "n_test": 240
+          },
+          {
+            "word": "aggrieved",
+            "label_zh": "委屈",
+            "accuracy": 0.0,
+            "n_test": 240
+          },
+          {
+            "word": "amused",
+            "label_zh": "好笑",
+            "accuracy": 0.0,
+            "n_test": 240
+          },
+          {
+            "word": "angry",
+            "label_zh": "愤怒",
+            "accuracy": 0.0,
+            "n_test": 240
+          },
+          {
+            "word": "annoyed",
+            "label_zh": "烦躁",
+            "accuracy": 0.0,
+            "n_test": 240
+          },
+          {
+            "word": "anxious",
+            "label_zh": "焦虑",
+            "accuracy": 0.0,
+            "n_test": 240
+          },
+          {
+            "word": "arrogant",
+            "label_zh": "傲慢",
+            "accuracy": 0.0,
+            "n_test": 240
+          },
+          {
+            "word": "ashamed",
+            "label_zh": "羞愧",
+            "accuracy": 0.0,
+            "n_test": 240
+          },
+          {
+            "word": "astonished",
+            "label_zh": "惊讶",
+            "accuracy": 0.0,
+            "n_test": 240
+          }
+        ],
+        "confusion_top10_pairs": [
+          {
+            "true": "disappointed",
+            "pred": "melancholy",
+            "label_true_zh": "失望",
+            "label_pred_zh": "忧郁",
+            "count": 121
+          },
+          {
+            "true": "depressed",
+            "pred": "melancholy",
+            "label_true_zh": "抑郁",
+            "label_pred_zh": "忧郁",
+            "count": 120
+          },
+          {
+            "true": "dejected",
+            "pred": "melancholy",
+            "label_true_zh": "沮丧",
+            "label_pred_zh": "忧郁",
+            "count": 117
+          },
+          {
+            "true": "empty",
+            "pred": "melancholy",
+            "label_true_zh": "空虚",
+            "label_pred_zh": "忧郁",
+            "count": 117
+          },
+          {
+            "true": "reassured",
+            "pred": "hopeful",
+            "label_true_zh": "释然",
+            "label_pred_zh": "希望",
+            "count": 116
+          },
+          {
+            "true": "nostalgic",
+            "pred": "hopeful",
+            "label_true_zh": "怀念",
+            "label_pred_zh": "希望",
+            "count": 114
+          },
+          {
+            "true": "jealous",
+            "pred": "melancholy",
+            "label_true_zh": "嫉妒",
+            "label_pred_zh": "忧郁",
+            "count": 114
+          },
+          {
+            "true": "love",
+            "pred": "hopeful",
+            "label_true_zh": "爱",
+            "label_pred_zh": "希望",
+            "count": 111
+          },
+          {
+            "true": "proud",
+            "pred": "hopeful",
+            "label_true_zh": "骄傲",
+            "label_pred_zh": "希望",
+            "count": 111
+          },
+          {
+            "true": "despair",
+            "pred": "melancholy",
+            "label_true_zh": "绝望",
+            "label_pred_zh": "忧郁",
+            "count": 111
+          }
+        ],
+        "most_predicted_labels_top10": [
+          {
+            "word": "hopeful",
+            "label_zh": "希望",
+            "n_predicted": 8646
+          },
+          {
+            "word": "melancholy",
+            "label_zh": "忧郁",
+            "n_predicted": 8306
+          },
+          {
+            "word": "confused",
+            "label_zh": "困惑",
+            "n_predicted": 2498
+          },
+          {
+            "word": "awed",
+            "label_zh": "敬畏",
+            "n_predicted": 2097
+          },
+          {
+            "word": "peaceful",
+            "label_zh": "安宁",
+            "n_predicted": 1843
+          },
+          {
+            "word": "joyful",
+            "label_zh": "快乐",
+            "n_predicted": 607
+          },
+          {
+            "word": "at_ease",
+            "label_zh": "安心",
+            "n_predicted": 564
+          },
+          {
+            "word": "comfortable",
+            "label_zh": "舒适",
+            "n_predicted": 282
+          },
+          {
+            "word": "determined",
+            "label_zh": "坚定",
+            "n_predicted": 243
+          },
+          {
+            "word": "doubtful",
+            "label_zh": "怀疑",
+            "n_predicted": 191
+          }
+        ],
+        "most_predicted_label_share": 0.3399,
+        "n_distinct_predicted_labels": 23,
+        "round": "Round 0",
+        "description": "原始向量与 train 方向余弦（与旧脚本同口径）"
+      },
+      "centered_cos": {
+        "tag": "centered_cos",
+        "micro_accuracy": 0.041904,
+        "macro_accuracy": 0.041906,
+        "n_correct": 1066,
+        "n_test": 25439,
+        "random_baseline": 0.009434,
+        "micro_wilson_95ci": [
+          0.0395,
+          0.0444
+        ],
+        "above_baseline": true,
+        "per_word_top10_highest": [
+          {
+            "word": "jealous",
+            "label_zh": "嫉妒",
+            "accuracy": 0.2667,
+            "n_test": 240
+          },
+          {
+            "word": "shy",
+            "label_zh": "害羞",
+            "accuracy": 0.225,
+            "n_test": 240
+          },
+          {
+            "word": "trusting",
+            "label_zh": "信任",
+            "accuracy": 0.1958,
+            "n_test": 240
+          },
+          {
+            "word": "envious",
+            "label_zh": "羡慕",
+            "accuracy": 0.15,
+            "n_test": 240
+          },
+          {
+            "word": "homesick",
+            "label_zh": "想家",
+            "accuracy": 0.1458,
+            "n_test": 240
+          },
+          {
+            "word": "embarrassed",
+            "label_zh": "尴尬",
+            "accuracy": 0.1375,
+            "n_test": 240
+          },
+          {
+            "word": "love",
+            "label_zh": "爱",
+            "accuracy": 0.125,
+            "n_test": 240
+          },
+          {
+            "word": "angry",
+            "label_zh": "愤怒",
+            "accuracy": 0.1042,
+            "n_test": 240
+          },
+          {
+            "word": "ashamed",
+            "label_zh": "羞愧",
+            "accuracy": 0.1042,
+            "n_test": 240
+          },
+          {
+            "word": "joyful",
+            "label_zh": "快乐",
+            "accuracy": 0.1042,
+            "n_test": 240
+          }
+        ],
+        "per_word_top10_lowest": [
+          {
+            "word": "bewildered",
+            "label_zh": "茫然",
+            "accuracy": 0.0,
+            "n_test": 240
+          },
+          {
+            "word": "content",
+            "label_zh": "满足",
+            "accuracy": 0.0,
+            "n_test": 240
+          },
+          {
+            "word": "eager",
+            "label_zh": "急切",
+            "accuracy": 0.0,
+            "n_test": 240
+          },
+          {
+            "word": "overwhelmed",
+            "label_zh": "不知所措",
+            "accuracy": 0.0,
+            "n_test": 240
+          },
+          {
+            "word": "rebellious",
+            "label_zh": "叛逆",
+            "accuracy": 0.0,
+            "n_test": 240
+          },
+          {
+            "word": "tense",
+            "label_zh": "紧绷",
+            "accuracy": 0.0,
+            "n_test": 240
+          },
+          {
+            "word": "vulnerable",
+            "label_zh": "脆弱",
+            "accuracy": 0.0,
+            "n_test": 240
+          },
+          {
+            "word": "yearning",
+            "label_zh": "渴望",
+            "accuracy": 0.0,
+            "n_test": 240
+          },
+          {
+            "word": "affectionate",
+            "label_zh": "喜爱",
+            "accuracy": 0.0042,
+            "n_test": 240
+          },
+          {
+            "word": "awed",
+            "label_zh": "敬畏",
+            "accuracy": 0.0042,
+            "n_test": 240
+          }
+        ],
+        "confusion_top10_pairs": [
+          {
+            "true": "proud",
+            "pred": "trusting",
+            "label_true_zh": "骄傲",
+            "label_pred_zh": "信任",
+            "count": 29
+          },
+          {
+            "true": "relieved",
+            "pred": "trusting",
+            "label_true_zh": "如释重负",
+            "label_pred_zh": "信任",
+            "count": 27
+          },
+          {
+            "true": "inspired",
+            "pred": "trusting",
+            "label_true_zh": "受启发",
+            "label_pred_zh": "信任",
+            "count": 27
+          },
+          {
+            "true": "vulnerable",
+            "pred": "trusting",
+            "label_true_zh": "脆弱",
+            "label_pred_zh": "信任",
+            "count": 25
+          },
+          {
+            "true": "tender",
+            "pred": "love",
+            "label_true_zh": "温柔",
+            "label_pred_zh": "爱",
+            "count": 24
+          },
+          {
+            "true": "tender",
+            "pred": "trusting",
+            "label_true_zh": "温柔",
+            "label_pred_zh": "信任",
+            "count": 24
+          },
+          {
+            "true": "grateful",
+            "pred": "trusting",
+            "label_true_zh": "感激",
+            "label_pred_zh": "信任",
+            "count": 24
+          },
+          {
+            "true": "moved",
+            "pred": "trusting",
+            "label_true_zh": "感动",
+            "label_pred_zh": "信任",
+            "count": 24
+          },
+          {
+            "true": "vengeful",
+            "pred": "shy",
+            "label_true_zh": "报复心",
+            "label_pred_zh": "害羞",
+            "count": 24
+          },
+          {
+            "true": "doubtful",
+            "pred": "trusting",
+            "label_true_zh": "怀疑",
+            "label_pred_zh": "信任",
+            "count": 24
+          }
+        ],
+        "most_predicted_labels_top10": [
+          {
+            "word": "trusting",
+            "label_zh": "信任",
+            "n_predicted": 1680
+          },
+          {
+            "word": "love",
+            "label_zh": "爱",
+            "n_predicted": 1179
+          },
+          {
+            "word": "shy",
+            "label_zh": "害羞",
+            "n_predicted": 1177
+          },
+          {
+            "word": "ashamed",
+            "label_zh": "羞愧",
+            "n_predicted": 1037
+          },
+          {
+            "word": "embarrassed",
+            "label_zh": "尴尬",
+            "n_predicted": 932
+          },
+          {
+            "word": "jealous",
+            "label_zh": "嫉妒",
+            "n_predicted": 770
+          },
+          {
+            "word": "regret",
+            "label_zh": "后悔",
+            "n_predicted": 762
+          },
+          {
+            "word": "disappointed",
+            "label_zh": "失望",
+            "n_predicted": 716
+          },
+          {
+            "word": "contemptuous",
+            "label_zh": "轻蔑",
+            "n_predicted": 647
+          },
+          {
+            "word": "reassured",
+            "label_zh": "释然",
+            "n_predicted": 594
+          }
+        ],
+        "most_predicted_label_share": 0.066,
+        "n_distinct_predicted_labels": 106,
+        "round": "Round 1",
+        "description": "减 train 全局均值后与 train 方向余弦（与旧脚本同口径）"
+      },
+      "euclid_mu": {
+        "tag": "euclid_mu",
+        "micro_accuracy": 0.040135,
+        "macro_accuracy": 0.040135,
+        "n_correct": 1021,
+        "n_test": 25439,
+        "random_baseline": 0.009434,
+        "micro_wilson_95ci": [
+          0.0378,
+          0.0426
+        ],
+        "above_baseline": true,
+        "per_word_top10_highest": [
+          {
+            "word": "jealous",
+            "label_zh": "嫉妒",
+            "accuracy": 0.4167,
+            "n_test": 240
+          },
+          {
+            "word": "shy",
+            "label_zh": "害羞",
+            "accuracy": 0.2667,
+            "n_test": 240
+          },
+          {
+            "word": "happy",
+            "label_zh": "开心",
+            "accuracy": 0.2458,
+            "n_test": 240
+          },
+          {
+            "word": "afraid",
+            "label_zh": "害怕",
+            "accuracy": 0.2292,
+            "n_test": 240
+          },
+          {
+            "word": "love",
+            "label_zh": "爱",
+            "accuracy": 0.1875,
+            "n_test": 240
+          },
+          {
+            "word": "homesick",
+            "label_zh": "想家",
+            "accuracy": 0.175,
+            "n_test": 240
+          },
+          {
+            "word": "lonely",
+            "label_zh": "孤独",
+            "accuracy": 0.1708,
+            "n_test": 240
+          },
+          {
+            "word": "angry",
+            "label_zh": "愤怒",
+            "accuracy": 0.1583,
+            "n_test": 240
+          },
+          {
+            "word": "joyful",
+            "label_zh": "快乐",
+            "accuracy": 0.1208,
+            "n_test": 240
+          },
+          {
+            "word": "furious",
+            "label_zh": "暴怒",
+            "accuracy": 0.1167,
+            "n_test": 240
+          }
+        ],
+        "per_word_top10_lowest": [
+          {
+            "word": "affectionate",
+            "label_zh": "喜爱",
+            "accuracy": 0.0,
+            "n_test": 240
+          },
+          {
+            "word": "bewildered",
+            "label_zh": "茫然",
+            "accuracy": 0.0,
+            "n_test": 240
+          },
+          {
+            "word": "bitter",
+            "label_zh": "苦涩",
+            "accuracy": 0.0,
+            "n_test": 240
+          },
+          {
+            "word": "bubble_tea",
+            "label_zh": "奶茶",
+            "accuracy": 0.0,
+            "n_test": 240
+          },
+          {
+            "word": "confused",
+            "label_zh": "困惑",
+            "accuracy": 0.0,
+            "n_test": 240
+          },
+          {
+            "word": "content",
+            "label_zh": "满足",
+            "accuracy": 0.0,
+            "n_test": 240
+          },
+          {
+            "word": "curious",
+            "label_zh": "好奇",
+            "accuracy": 0.0,
+            "n_test": 240
+          },
+          {
+            "word": "doubtful",
+            "label_zh": "怀疑",
+            "accuracy": 0.0,
+            "n_test": 240
+          },
+          {
+            "word": "eager",
+            "label_zh": "急切",
+            "accuracy": 0.0,
+            "n_test": 240
+          },
+          {
+            "word": "enthusiastic",
+            "label_zh": "热情",
+            "accuracy": 0.0,
+            "n_test": 240
+          }
+        ],
+        "confusion_top10_pairs": [
+          {
+            "true": "proud",
+            "pred": "happy",
+            "label_true_zh": "骄傲",
+            "label_pred_zh": "开心",
+            "count": 55
+          },
+          {
+            "true": "smug",
+            "pred": "happy",
+            "label_true_zh": "得意",
+            "label_pred_zh": "开心",
+            "count": 44
+          },
+          {
+            "true": "joyful",
+            "pred": "happy",
+            "label_true_zh": "快乐",
+            "label_pred_zh": "开心",
+            "count": 43
+          },
+          {
+            "true": "grateful",
+            "pred": "happy",
+            "label_true_zh": "感激",
+            "label_pred_zh": "开心",
+            "count": 43
+          },
+          {
+            "true": "affectionate",
+            "pred": "happy",
+            "label_true_zh": "喜爱",
+            "label_pred_zh": "开心",
+            "count": 42
+          },
+          {
+            "true": "fearful",
+            "pred": "afraid",
+            "label_true_zh": "恐惧",
+            "label_pred_zh": "害怕",
+            "count": 42
+          },
+          {
+            "true": "ecstatic",
+            "pred": "happy",
+            "label_true_zh": "狂喜",
+            "label_pred_zh": "开心",
+            "count": 41
+          },
+          {
+            "true": "at_ease",
+            "pred": "happy",
+            "label_true_zh": "安心",
+            "label_pred_zh": "开心",
+            "count": 41
+          },
+          {
+            "true": "self_confident",
+            "pred": "happy",
+            "label_true_zh": "自豪",
+            "label_pred_zh": "开心",
+            "count": 41
+          },
+          {
+            "true": "longing",
+            "pred": "love",
+            "label_true_zh": "思念",
+            "label_pred_zh": "爱",
+            "count": 41
+          }
+        ],
+        "most_predicted_labels_top10": [
+          {
+            "word": "shy",
+            "label_zh": "害羞",
+            "n_predicted": 2300
+          },
+          {
+            "word": "love",
+            "label_zh": "爱",
+            "n_predicted": 2286
+          },
+          {
+            "word": "happy",
+            "label_zh": "开心",
+            "n_predicted": 2065
+          },
+          {
+            "word": "jealous",
+            "label_zh": "嫉妒",
+            "n_predicted": 1634
+          },
+          {
+            "word": "reassured",
+            "label_zh": "释然",
+            "n_predicted": 1210
+          },
+          {
+            "word": "lonely",
+            "label_zh": "孤独",
+            "n_predicted": 1103
+          },
+          {
+            "word": "ashamed",
+            "label_zh": "羞愧",
+            "n_predicted": 961
+          },
+          {
+            "word": "trusting",
+            "label_zh": "信任",
+            "n_predicted": 767
+          },
+          {
+            "word": "angry",
+            "label_zh": "愤怒",
+            "n_predicted": 695
+          },
+          {
+            "word": "nostalgic",
+            "label_zh": "怀念",
+            "n_predicted": 644
+          }
+        ],
+        "most_predicted_label_share": 0.0904,
+        "n_distinct_predicted_labels": 102,
+        "round": "Round 2",
+        "description": "到 train 词均值的欧氏最近质心（与旧脚本同口径）"
+      }
+    },
+    "per_word": {
+      "happy": {
+        "label_zh": "开心",
+        "category": "高兴",
+        "n_test": 240,
+        "raw_cos": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        },
+        "centered_cos": {
+          "n_correct": 21,
+          "accuracy": 0.0875
+        },
+        "euclid_mu": {
+          "n_correct": 59,
+          "accuracy": 0.2458
+        }
+      },
+      "joyful": {
+        "label_zh": "快乐",
+        "category": "高兴",
+        "n_test": 240,
+        "raw_cos": {
+          "n_correct": 24,
+          "accuracy": 0.1
+        },
+        "centered_cos": {
+          "n_correct": 25,
+          "accuracy": 0.1042
+        },
+        "euclid_mu": {
+          "n_correct": 29,
+          "accuracy": 0.1208
+        }
+      },
+      "ecstatic": {
+        "label_zh": "狂喜",
+        "category": "高兴",
+        "n_test": 240,
+        "raw_cos": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        },
+        "centered_cos": {
+          "n_correct": 4,
+          "accuracy": 0.0167
+        },
+        "euclid_mu": {
+          "n_correct": 4,
+          "accuracy": 0.0167
+        }
+      },
+      "content": {
+        "label_zh": "满足",
+        "category": "高兴",
+        "n_test": 240,
+        "raw_cos": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        },
+        "centered_cos": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        },
+        "euclid_mu": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        }
+      },
+      "satisfied": {
+        "label_zh": "满足感",
+        "category": "高兴",
+        "n_test": 240,
+        "raw_cos": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        },
+        "centered_cos": {
+          "n_correct": 2,
+          "accuracy": 0.0083
+        },
+        "euclid_mu": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        }
+      },
+      "excited": {
+        "label_zh": "兴奋",
+        "category": "高兴",
+        "n_test": 240,
+        "raw_cos": {
+          "n_correct": 1,
+          "accuracy": 0.0042
+        },
+        "centered_cos": {
+          "n_correct": 9,
+          "accuracy": 0.0375
+        },
+        "euclid_mu": {
+          "n_correct": 6,
+          "accuracy": 0.025
+        }
+      },
+      "enthusiastic": {
+        "label_zh": "热情",
+        "category": "高兴",
+        "n_test": 240,
+        "raw_cos": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        },
+        "centered_cos": {
+          "n_correct": 1,
+          "accuracy": 0.0042
+        },
+        "euclid_mu": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        }
+      },
+      "surprised": {
+        "label_zh": "惊喜",
+        "category": "高兴",
+        "n_test": 240,
+        "raw_cos": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        },
+        "centered_cos": {
+          "n_correct": 2,
+          "accuracy": 0.0083
+        },
+        "euclid_mu": {
+          "n_correct": 2,
+          "accuracy": 0.0083
+        }
+      },
+      "amused": {
+        "label_zh": "好笑",
+        "category": "高兴",
+        "n_test": 240,
+        "raw_cos": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        },
+        "centered_cos": {
+          "n_correct": 6,
+          "accuracy": 0.025
+        },
+        "euclid_mu": {
+          "n_correct": 1,
+          "accuracy": 0.0042
+        }
+      },
+      "playful": {
+        "label_zh": "顽皮",
+        "category": "高兴",
+        "n_test": 240,
+        "raw_cos": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        },
+        "centered_cos": {
+          "n_correct": 7,
+          "accuracy": 0.0292
+        },
+        "euclid_mu": {
+          "n_correct": 2,
+          "accuracy": 0.0083
+        }
+      },
+      "mischievous": {
+        "label_zh": "淘气",
+        "category": "高兴",
+        "n_test": 240,
+        "raw_cos": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        },
+        "centered_cos": {
+          "n_correct": 4,
+          "accuracy": 0.0167
+        },
+        "euclid_mu": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        }
+      },
+      "smug": {
+        "label_zh": "得意",
+        "category": "高兴",
+        "n_test": 240,
+        "raw_cos": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        },
+        "centered_cos": {
+          "n_correct": 12,
+          "accuracy": 0.05
+        },
+        "euclid_mu": {
+          "n_correct": 2,
+          "accuracy": 0.0083
+        }
+      },
+      "calm": {
+        "label_zh": "平静",
+        "category": "平静",
+        "n_test": 240,
+        "raw_cos": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        },
+        "centered_cos": {
+          "n_correct": 7,
+          "accuracy": 0.0292
+        },
+        "euclid_mu": {
+          "n_correct": 5,
+          "accuracy": 0.0208
+        }
+      },
+      "peaceful": {
+        "label_zh": "安宁",
+        "category": "平静",
+        "n_test": 240,
+        "raw_cos": {
+          "n_correct": 34,
+          "accuracy": 0.1417
+        },
+        "centered_cos": {
+          "n_correct": 3,
+          "accuracy": 0.0125
+        },
+        "euclid_mu": {
+          "n_correct": 1,
+          "accuracy": 0.0042
+        }
+      },
+      "relaxed": {
+        "label_zh": "放松",
+        "category": "平静",
+        "n_test": 240,
+        "raw_cos": {
+          "n_correct": 5,
+          "accuracy": 0.0208
+        },
+        "centered_cos": {
+          "n_correct": 13,
+          "accuracy": 0.0542
+        },
+        "euclid_mu": {
+          "n_correct": 7,
+          "accuracy": 0.0292
+        }
+      },
+      "comfortable": {
+        "label_zh": "舒适",
+        "category": "平静",
+        "n_test": 240,
+        "raw_cos": {
+          "n_correct": 4,
+          "accuracy": 0.0167
+        },
+        "centered_cos": {
+          "n_correct": 5,
+          "accuracy": 0.0208
+        },
+        "euclid_mu": {
+          "n_correct": 5,
+          "accuracy": 0.0208
+        }
+      },
+      "languid": {
+        "label_zh": "慵懒",
+        "category": "平静",
+        "n_test": 240,
+        "raw_cos": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        },
+        "centered_cos": {
+          "n_correct": 2,
+          "accuracy": 0.0083
+        },
+        "euclid_mu": {
+          "n_correct": 2,
+          "accuracy": 0.0083
+        }
+      },
+      "relieved": {
+        "label_zh": "如释重负",
+        "category": "平静",
+        "n_test": 240,
+        "raw_cos": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        },
+        "centered_cos": {
+          "n_correct": 15,
+          "accuracy": 0.0625
+        },
+        "euclid_mu": {
+          "n_correct": 13,
+          "accuracy": 0.0542
+        }
+      },
+      "reassured": {
+        "label_zh": "释然",
+        "category": "平静",
+        "n_test": 240,
+        "raw_cos": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        },
+        "centered_cos": {
+          "n_correct": 17,
+          "accuracy": 0.0708
+        },
+        "euclid_mu": {
+          "n_correct": 27,
+          "accuracy": 0.1125
+        }
+      },
+      "at_ease": {
+        "label_zh": "安心",
+        "category": "平静",
+        "n_test": 240,
+        "raw_cos": {
+          "n_correct": 16,
+          "accuracy": 0.0667
+        },
+        "centered_cos": {
+          "n_correct": 11,
+          "accuracy": 0.0458
+        },
+        "euclid_mu": {
+          "n_correct": 19,
+          "accuracy": 0.0792
+        }
+      },
+      "safe_secure": {
+        "label_zh": "安全感",
+        "category": "平静",
+        "n_test": 240,
+        "raw_cos": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        },
+        "centered_cos": {
+          "n_correct": 12,
+          "accuracy": 0.05
+        },
+        "euclid_mu": {
+          "n_correct": 2,
+          "accuracy": 0.0083
+        }
+      },
+      "love": {
+        "label_zh": "爱",
+        "category": "爱",
+        "n_test": 240,
+        "raw_cos": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        },
+        "centered_cos": {
+          "n_correct": 30,
+          "accuracy": 0.125
+        },
+        "euclid_mu": {
+          "n_correct": 45,
+          "accuracy": 0.1875
+        }
+      },
+      "affectionate": {
+        "label_zh": "喜爱",
+        "category": "爱",
+        "n_test": 240,
+        "raw_cos": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        },
+        "centered_cos": {
+          "n_correct": 1,
+          "accuracy": 0.0042
+        },
+        "euclid_mu": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        }
+      },
+      "tender": {
+        "label_zh": "温柔",
+        "category": "爱",
+        "n_test": 240,
+        "raw_cos": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        },
+        "centered_cos": {
+          "n_correct": 8,
+          "accuracy": 0.0333
+        },
+        "euclid_mu": {
+          "n_correct": 5,
+          "accuracy": 0.0208
+        }
+      },
+      "grateful": {
+        "label_zh": "感激",
+        "category": "爱",
+        "n_test": 240,
+        "raw_cos": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        },
+        "centered_cos": {
+          "n_correct": 9,
+          "accuracy": 0.0375
+        },
+        "euclid_mu": {
+          "n_correct": 9,
+          "accuracy": 0.0375
+        }
+      },
+      "moved": {
+        "label_zh": "感动",
+        "category": "爱",
+        "n_test": 240,
+        "raw_cos": {
+          "n_correct": 2,
+          "accuracy": 0.0083
+        },
+        "centered_cos": {
+          "n_correct": 10,
+          "accuracy": 0.0417
+        },
+        "euclid_mu": {
+          "n_correct": 3,
+          "accuracy": 0.0125
+        }
+      },
+      "trusting": {
+        "label_zh": "信任",
+        "category": "爱",
+        "n_test": 240,
+        "raw_cos": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        },
+        "centered_cos": {
+          "n_correct": 47,
+          "accuracy": 0.1958
+        },
+        "euclid_mu": {
+          "n_correct": 21,
+          "accuracy": 0.0875
+        }
+      },
+      "sympathetic": {
+        "label_zh": "同情",
+        "category": "爱",
+        "n_test": 240,
+        "raw_cos": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        },
+        "centered_cos": {
+          "n_correct": 1,
+          "accuracy": 0.0042
+        },
+        "euclid_mu": {
+          "n_correct": 1,
+          "accuracy": 0.0042
+        }
+      },
+      "pity": {
+        "label_zh": "怜悯",
+        "category": "爱",
+        "n_test": 240,
+        "raw_cos": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        },
+        "centered_cos": {
+          "n_correct": 6,
+          "accuracy": 0.025
+        },
+        "euclid_mu": {
+          "n_correct": 1,
+          "accuracy": 0.0042
+        }
+      },
+      "proud": {
+        "label_zh": "骄傲",
+        "category": "骄傲",
+        "n_test": 240,
+        "raw_cos": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        },
+        "centered_cos": {
+          "n_correct": 13,
+          "accuracy": 0.0542
+        },
+        "euclid_mu": {
+          "n_correct": 25,
+          "accuracy": 0.1042
+        }
+      },
+      "self_confident": {
+        "label_zh": "自豪",
+        "category": "骄傲",
+        "n_test": 240,
+        "raw_cos": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        },
+        "centered_cos": {
+          "n_correct": 4,
+          "accuracy": 0.0167
+        },
+        "euclid_mu": {
+          "n_correct": 3,
+          "accuracy": 0.0125
+        }
+      },
+      "confident": {
+        "label_zh": "自信",
+        "category": "骄傲",
+        "n_test": 240,
+        "raw_cos": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        },
+        "centered_cos": {
+          "n_correct": 12,
+          "accuracy": 0.05
+        },
+        "euclid_mu": {
+          "n_correct": 3,
+          "accuracy": 0.0125
+        }
+      },
+      "determined": {
+        "label_zh": "坚定",
+        "category": "骄傲",
+        "n_test": 240,
+        "raw_cos": {
+          "n_correct": 3,
+          "accuracy": 0.0125
+        },
+        "centered_cos": {
+          "n_correct": 5,
+          "accuracy": 0.0208
+        },
+        "euclid_mu": {
+          "n_correct": 1,
+          "accuracy": 0.0042
+        }
+      },
+      "arrogant": {
+        "label_zh": "傲慢",
+        "category": "骄傲",
+        "n_test": 240,
+        "raw_cos": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        },
+        "centered_cos": {
+          "n_correct": 8,
+          "accuracy": 0.0333
+        },
+        "euclid_mu": {
+          "n_correct": 1,
+          "accuracy": 0.0042
+        }
+      },
+      "rebellious": {
+        "label_zh": "叛逆",
+        "category": "骄傲",
+        "n_test": 240,
+        "raw_cos": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        },
+        "centered_cos": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        },
+        "euclid_mu": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        }
+      },
+      "hopeful": {
+        "label_zh": "希望",
+        "category": "期待",
+        "n_test": 240,
+        "raw_cos": {
+          "n_correct": 96,
+          "accuracy": 0.4
+        },
+        "centered_cos": {
+          "n_correct": 7,
+          "accuracy": 0.0292
+        },
+        "euclid_mu": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        }
+      },
+      "optimistic": {
+        "label_zh": "乐观",
+        "category": "期待",
+        "n_test": 240,
+        "raw_cos": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        },
+        "centered_cos": {
+          "n_correct": 6,
+          "accuracy": 0.025
+        },
+        "euclid_mu": {
+          "n_correct": 4,
+          "accuracy": 0.0167
+        }
+      },
+      "expectant": {
+        "label_zh": "期待",
+        "category": "期待",
+        "n_test": 240,
+        "raw_cos": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        },
+        "centered_cos": {
+          "n_correct": 5,
+          "accuracy": 0.0208
+        },
+        "euclid_mu": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        }
+      },
+      "yearning": {
+        "label_zh": "渴望",
+        "category": "期待",
+        "n_test": 240,
+        "raw_cos": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        },
+        "centered_cos": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        },
+        "euclid_mu": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        }
+      },
+      "eager": {
+        "label_zh": "急切",
+        "category": "期待",
+        "n_test": 240,
+        "raw_cos": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        },
+        "centered_cos": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        },
+        "euclid_mu": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        }
+      },
+      "curious": {
+        "label_zh": "好奇",
+        "category": "期待",
+        "n_test": 240,
+        "raw_cos": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        },
+        "centered_cos": {
+          "n_correct": 3,
+          "accuracy": 0.0125
+        },
+        "euclid_mu": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        }
+      },
+      "fascinated": {
+        "label_zh": "着迷",
+        "category": "期待",
+        "n_test": 240,
+        "raw_cos": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        },
+        "centered_cos": {
+          "n_correct": 6,
+          "accuracy": 0.025
+        },
+        "euclid_mu": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        }
+      },
+      "inspired": {
+        "label_zh": "受启发",
+        "category": "期待",
+        "n_test": 240,
+        "raw_cos": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        },
+        "centered_cos": {
+          "n_correct": 1,
+          "accuracy": 0.0042
+        },
+        "euclid_mu": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        }
+      },
+      "awed": {
+        "label_zh": "敬畏",
+        "category": "期待",
+        "n_test": 240,
+        "raw_cos": {
+          "n_correct": 28,
+          "accuracy": 0.1167
+        },
+        "centered_cos": {
+          "n_correct": 1,
+          "accuracy": 0.0042
+        },
+        "euclid_mu": {
+          "n_correct": 1,
+          "accuracy": 0.0042
+        }
+      },
+      "astonished": {
+        "label_zh": "惊讶",
+        "category": "期待",
+        "n_test": 240,
+        "raw_cos": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        },
+        "centered_cos": {
+          "n_correct": 5,
+          "accuracy": 0.0208
+        },
+        "euclid_mu": {
+          "n_correct": 1,
+          "accuracy": 0.0042
+        }
+      },
+      "nostalgic": {
+        "label_zh": "怀念",
+        "category": "怀念",
+        "n_test": 240,
+        "raw_cos": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        },
+        "centered_cos": {
+          "n_correct": 16,
+          "accuracy": 0.0667
+        },
+        "euclid_mu": {
+          "n_correct": 23,
+          "accuracy": 0.0958
+        }
+      },
+      "longing": {
+        "label_zh": "思念",
+        "category": "怀念",
+        "n_test": 240,
+        "raw_cos": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        },
+        "centered_cos": {
+          "n_correct": 5,
+          "accuracy": 0.0208
+        },
+        "euclid_mu": {
+          "n_correct": 2,
+          "accuracy": 0.0083
+        }
+      },
+      "homesick": {
+        "label_zh": "想家",
+        "category": "怀念",
+        "n_test": 240,
+        "raw_cos": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        },
+        "centered_cos": {
+          "n_correct": 35,
+          "accuracy": 0.1458
+        },
+        "euclid_mu": {
+          "n_correct": 42,
+          "accuracy": 0.175
+        }
+      },
+      "sentimental": {
+        "label_zh": "感伤",
+        "category": "怀念",
+        "n_test": 240,
+        "raw_cos": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        },
+        "centered_cos": {
+          "n_correct": 8,
+          "accuracy": 0.0333
+        },
+        "euclid_mu": {
+          "n_correct": 6,
+          "accuracy": 0.025
+        }
+      },
+      "bittersweet": {
+        "label_zh": "苦乐参半",
+        "category": "怀念",
+        "n_test": 240,
+        "raw_cos": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        },
+        "centered_cos": {
+          "n_correct": 1,
+          "accuracy": 0.0042
+        },
+        "euclid_mu": {
+          "n_correct": 8,
+          "accuracy": 0.0333
+        }
+      },
+      "sad": {
+        "label_zh": "难过",
+        "category": "难过",
+        "n_test": 240,
+        "raw_cos": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        },
+        "centered_cos": {
+          "n_correct": 4,
+          "accuracy": 0.0167
+        },
+        "euclid_mu": {
+          "n_correct": 2,
+          "accuracy": 0.0083
+        }
+      },
+      "melancholy": {
+        "label_zh": "忧郁",
+        "category": "难过",
+        "n_test": 240,
+        "raw_cos": {
+          "n_correct": 114,
+          "accuracy": 0.475
+        },
+        "centered_cos": {
+          "n_correct": 6,
+          "accuracy": 0.025
+        },
+        "euclid_mu": {
+          "n_correct": 6,
+          "accuracy": 0.025
+        }
+      },
+      "grief": {
+        "label_zh": "悲痛",
+        "category": "难过",
+        "n_test": 240,
+        "raw_cos": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        },
+        "centered_cos": {
+          "n_correct": 5,
+          "accuracy": 0.0208
+        },
+        "euclid_mu": {
+          "n_correct": 5,
+          "accuracy": 0.0208
+        }
+      },
+      "heartbroken": {
+        "label_zh": "心碎",
+        "category": "难过",
+        "n_test": 240,
+        "raw_cos": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        },
+        "centered_cos": {
+          "n_correct": 1,
+          "accuracy": 0.0042
+        },
+        "euclid_mu": {
+          "n_correct": 3,
+          "accuracy": 0.0125
+        }
+      },
+      "lonely": {
+        "label_zh": "孤独",
+        "category": "难过",
+        "n_test": 240,
+        "raw_cos": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        },
+        "centered_cos": {
+          "n_correct": 23,
+          "accuracy": 0.0958
+        },
+        "euclid_mu": {
+          "n_correct": 41,
+          "accuracy": 0.1708
+        }
+      },
+      "disappointed": {
+        "label_zh": "失望",
+        "category": "难过",
+        "n_test": 240,
+        "raw_cos": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        },
+        "centered_cos": {
+          "n_correct": 21,
+          "accuracy": 0.0875
+        },
+        "euclid_mu": {
+          "n_correct": 20,
+          "accuracy": 0.0833
+        }
+      },
+      "dejected": {
+        "label_zh": "沮丧",
+        "category": "难过",
+        "n_test": 240,
+        "raw_cos": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        },
+        "centered_cos": {
+          "n_correct": 11,
+          "accuracy": 0.0458
+        },
+        "euclid_mu": {
+          "n_correct": 3,
+          "accuracy": 0.0125
+        }
+      },
+      "aggrieved": {
+        "label_zh": "委屈",
+        "category": "难过",
+        "n_test": 240,
+        "raw_cos": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        },
+        "centered_cos": {
+          "n_correct": 10,
+          "accuracy": 0.0417
+        },
+        "euclid_mu": {
+          "n_correct": 4,
+          "accuracy": 0.0167
+        }
+      },
+      "betrayed": {
+        "label_zh": "被背叛",
+        "category": "难过",
+        "n_test": 240,
+        "raw_cos": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        },
+        "centered_cos": {
+          "n_correct": 11,
+          "accuracy": 0.0458
+        },
+        "euclid_mu": {
+          "n_correct": 15,
+          "accuracy": 0.0625
+        }
+      },
+      "helpless": {
+        "label_zh": "无助",
+        "category": "难过",
+        "n_test": 240,
+        "raw_cos": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        },
+        "centered_cos": {
+          "n_correct": 2,
+          "accuracy": 0.0083
+        },
+        "euclid_mu": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        }
+      },
+      "despair": {
+        "label_zh": "绝望",
+        "category": "难过",
+        "n_test": 240,
+        "raw_cos": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        },
+        "centered_cos": {
+          "n_correct": 5,
+          "accuracy": 0.0208
+        },
+        "euclid_mu": {
+          "n_correct": 6,
+          "accuracy": 0.025
+        }
+      },
+      "hopeless": {
+        "label_zh": "无望",
+        "category": "难过",
+        "n_test": 240,
+        "raw_cos": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        },
+        "centered_cos": {
+          "n_correct": 2,
+          "accuracy": 0.0083
+        },
+        "euclid_mu": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        }
+      },
+      "depressed": {
+        "label_zh": "抑郁",
+        "category": "难过",
+        "n_test": 240,
+        "raw_cos": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        },
+        "centered_cos": {
+          "n_correct": 6,
+          "accuracy": 0.025
+        },
+        "euclid_mu": {
+          "n_correct": 10,
+          "accuracy": 0.0417
+        }
+      },
+      "empty": {
+        "label_zh": "空虚",
+        "category": "难过",
+        "n_test": 240,
+        "raw_cos": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        },
+        "centered_cos": {
+          "n_correct": 1,
+          "accuracy": 0.0042
+        },
+        "euclid_mu": {
+          "n_correct": 4,
+          "accuracy": 0.0167
+        }
+      },
+      "numb": {
+        "label_zh": "麻木",
+        "category": "难过",
+        "n_test": 240,
+        "raw_cos": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        },
+        "centered_cos": {
+          "n_correct": 16,
+          "accuracy": 0.0667
+        },
+        "euclid_mu": {
+          "n_correct": 16,
+          "accuracy": 0.0667
+        }
+      },
+      "regret": {
+        "label_zh": "后悔",
+        "category": "自责",
+        "n_test": 240,
+        "raw_cos": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        },
+        "centered_cos": {
+          "n_correct": 17,
+          "accuracy": 0.0708
+        },
+        "euclid_mu": {
+          "n_correct": 5,
+          "accuracy": 0.0208
+        }
+      },
+      "guilty": {
+        "label_zh": "内疚",
+        "category": "自责",
+        "n_test": 239,
+        "raw_cos": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        },
+        "centered_cos": {
+          "n_correct": 4,
+          "accuracy": 0.0167
+        },
+        "euclid_mu": {
+          "n_correct": 1,
+          "accuracy": 0.0042
+        }
+      },
+      "ashamed": {
+        "label_zh": "羞愧",
+        "category": "自责",
+        "n_test": 240,
+        "raw_cos": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        },
+        "centered_cos": {
+          "n_correct": 25,
+          "accuracy": 0.1042
+        },
+        "euclid_mu": {
+          "n_correct": 26,
+          "accuracy": 0.1083
+        }
+      },
+      "embarrassed": {
+        "label_zh": "尴尬",
+        "category": "自责",
+        "n_test": 240,
+        "raw_cos": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        },
+        "centered_cos": {
+          "n_correct": 33,
+          "accuracy": 0.1375
+        },
+        "euclid_mu": {
+          "n_correct": 11,
+          "accuracy": 0.0458
+        }
+      },
+      "shy": {
+        "label_zh": "害羞",
+        "category": "自责",
+        "n_test": 240,
+        "raw_cos": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        },
+        "centered_cos": {
+          "n_correct": 54,
+          "accuracy": 0.225
+        },
+        "euclid_mu": {
+          "n_correct": 64,
+          "accuracy": 0.2667
+        }
+      },
+      "humiliated": {
+        "label_zh": "屈辱",
+        "category": "自责",
+        "n_test": 240,
+        "raw_cos": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        },
+        "centered_cos": {
+          "n_correct": 7,
+          "accuracy": 0.0292
+        },
+        "euclid_mu": {
+          "n_correct": 3,
+          "accuracy": 0.0125
+        }
+      },
+      "jealous": {
+        "label_zh": "嫉妒",
+        "category": "嫉妒",
+        "n_test": 240,
+        "raw_cos": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        },
+        "centered_cos": {
+          "n_correct": 64,
+          "accuracy": 0.2667
+        },
+        "euclid_mu": {
+          "n_correct": 100,
+          "accuracy": 0.4167
+        }
+      },
+      "envious": {
+        "label_zh": "羡慕",
+        "category": "嫉妒",
+        "n_test": 240,
+        "raw_cos": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        },
+        "centered_cos": {
+          "n_correct": 36,
+          "accuracy": 0.15
+        },
+        "euclid_mu": {
+          "n_correct": 24,
+          "accuracy": 0.1
+        }
+      },
+      "resentful": {
+        "label_zh": "怨恨",
+        "category": "嫉妒",
+        "n_test": 240,
+        "raw_cos": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        },
+        "centered_cos": {
+          "n_correct": 1,
+          "accuracy": 0.0042
+        },
+        "euclid_mu": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        }
+      },
+      "bitter": {
+        "label_zh": "苦涩",
+        "category": "嫉妒",
+        "n_test": 240,
+        "raw_cos": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        },
+        "centered_cos": {
+          "n_correct": 6,
+          "accuracy": 0.025
+        },
+        "euclid_mu": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        }
+      },
+      "angry": {
+        "label_zh": "愤怒",
+        "category": "生气",
+        "n_test": 240,
+        "raw_cos": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        },
+        "centered_cos": {
+          "n_correct": 25,
+          "accuracy": 0.1042
+        },
+        "euclid_mu": {
+          "n_correct": 38,
+          "accuracy": 0.1583
+        }
+      },
+      "furious": {
+        "label_zh": "暴怒",
+        "category": "生气",
+        "n_test": 240,
+        "raw_cos": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        },
+        "centered_cos": {
+          "n_correct": 15,
+          "accuracy": 0.0625
+        },
+        "euclid_mu": {
+          "n_correct": 28,
+          "accuracy": 0.1167
+        }
+      },
+      "irritated": {
+        "label_zh": "恼火",
+        "category": "生气",
+        "n_test": 240,
+        "raw_cos": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        },
+        "centered_cos": {
+          "n_correct": 4,
+          "accuracy": 0.0167
+        },
+        "euclid_mu": {
+          "n_correct": 2,
+          "accuracy": 0.0083
+        }
+      },
+      "annoyed": {
+        "label_zh": "烦躁",
+        "category": "生气",
+        "n_test": 240,
+        "raw_cos": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        },
+        "centered_cos": {
+          "n_correct": 3,
+          "accuracy": 0.0125
+        },
+        "euclid_mu": {
+          "n_correct": 3,
+          "accuracy": 0.0125
+        }
+      },
+      "indignant": {
+        "label_zh": "义愤",
+        "category": "生气",
+        "n_test": 240,
+        "raw_cos": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        },
+        "centered_cos": {
+          "n_correct": 3,
+          "accuracy": 0.0125
+        },
+        "euclid_mu": {
+          "n_correct": 1,
+          "accuracy": 0.0042
+        }
+      },
+      "impatient": {
+        "label_zh": "不耐烦",
+        "category": "生气",
+        "n_test": 240,
+        "raw_cos": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        },
+        "centered_cos": {
+          "n_correct": 10,
+          "accuracy": 0.0417
+        },
+        "euclid_mu": {
+          "n_correct": 7,
+          "accuracy": 0.0292
+        }
+      },
+      "disgusted": {
+        "label_zh": "厌恶",
+        "category": "讨厌",
+        "n_test": 240,
+        "raw_cos": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        },
+        "centered_cos": {
+          "n_correct": 16,
+          "accuracy": 0.0667
+        },
+        "euclid_mu": {
+          "n_correct": 13,
+          "accuracy": 0.0542
+        }
+      },
+      "contemptuous": {
+        "label_zh": "轻蔑",
+        "category": "讨厌",
+        "n_test": 240,
+        "raw_cos": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        },
+        "centered_cos": {
+          "n_correct": 21,
+          "accuracy": 0.0875
+        },
+        "euclid_mu": {
+          "n_correct": 4,
+          "accuracy": 0.0167
+        }
+      },
+      "hateful": {
+        "label_zh": "憎恨",
+        "category": "讨厌",
+        "n_test": 240,
+        "raw_cos": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        },
+        "centered_cos": {
+          "n_correct": 2,
+          "accuracy": 0.0083
+        },
+        "euclid_mu": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        }
+      },
+      "vengeful": {
+        "label_zh": "报复心",
+        "category": "讨厌",
+        "n_test": 240,
+        "raw_cos": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        },
+        "centered_cos": {
+          "n_correct": 13,
+          "accuracy": 0.0542
+        },
+        "euclid_mu": {
+          "n_correct": 8,
+          "accuracy": 0.0333
+        }
+      },
+      "afraid": {
+        "label_zh": "害怕",
+        "category": "害怕",
+        "n_test": 240,
+        "raw_cos": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        },
+        "centered_cos": {
+          "n_correct": 15,
+          "accuracy": 0.0625
+        },
+        "euclid_mu": {
+          "n_correct": 55,
+          "accuracy": 0.2292
+        }
+      },
+      "fearful": {
+        "label_zh": "恐惧",
+        "category": "害怕",
+        "n_test": 240,
+        "raw_cos": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        },
+        "centered_cos": {
+          "n_correct": 12,
+          "accuracy": 0.05
+        },
+        "euclid_mu": {
+          "n_correct": 4,
+          "accuracy": 0.0167
+        }
+      },
+      "panicked": {
+        "label_zh": "惊慌",
+        "category": "害怕",
+        "n_test": 240,
+        "raw_cos": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        },
+        "centered_cos": {
+          "n_correct": 4,
+          "accuracy": 0.0167
+        },
+        "euclid_mu": {
+          "n_correct": 1,
+          "accuracy": 0.0042
+        }
+      },
+      "anxious": {
+        "label_zh": "焦虑",
+        "category": "害怕",
+        "n_test": 240,
+        "raw_cos": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        },
+        "centered_cos": {
+          "n_correct": 15,
+          "accuracy": 0.0625
+        },
+        "euclid_mu": {
+          "n_correct": 23,
+          "accuracy": 0.0958
+        }
+      },
+      "nervous": {
+        "label_zh": "紧张",
+        "category": "害怕",
+        "n_test": 240,
+        "raw_cos": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        },
+        "centered_cos": {
+          "n_correct": 10,
+          "accuracy": 0.0417
+        },
+        "euclid_mu": {
+          "n_correct": 11,
+          "accuracy": 0.0458
+        }
+      },
+      "worried": {
+        "label_zh": "担心",
+        "category": "害怕",
+        "n_test": 240,
+        "raw_cos": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        },
+        "centered_cos": {
+          "n_correct": 12,
+          "accuracy": 0.05
+        },
+        "euclid_mu": {
+          "n_correct": 1,
+          "accuracy": 0.0042
+        }
+      },
+      "stressed": {
+        "label_zh": "压力",
+        "category": "害怕",
+        "n_test": 240,
+        "raw_cos": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        },
+        "centered_cos": {
+          "n_correct": 5,
+          "accuracy": 0.0208
+        },
+        "euclid_mu": {
+          "n_correct": 1,
+          "accuracy": 0.0042
+        }
+      },
+      "tense": {
+        "label_zh": "紧绷",
+        "category": "害怕",
+        "n_test": 240,
+        "raw_cos": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        },
+        "centered_cos": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        },
+        "euclid_mu": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        }
+      },
+      "restless": {
+        "label_zh": "坐立不安",
+        "category": "害怕",
+        "n_test": 240,
+        "raw_cos": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        },
+        "centered_cos": {
+          "n_correct": 4,
+          "accuracy": 0.0167
+        },
+        "euclid_mu": {
+          "n_correct": 5,
+          "accuracy": 0.0208
+        }
+      },
+      "insecure": {
+        "label_zh": "不安全感",
+        "category": "害怕",
+        "n_test": 240,
+        "raw_cos": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        },
+        "centered_cos": {
+          "n_correct": 5,
+          "accuracy": 0.0208
+        },
+        "euclid_mu": {
+          "n_correct": 2,
+          "accuracy": 0.0083
+        }
+      },
+      "vulnerable": {
+        "label_zh": "脆弱",
+        "category": "害怕",
+        "n_test": 240,
+        "raw_cos": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        },
+        "centered_cos": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        },
+        "euclid_mu": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        }
+      },
+      "confused": {
+        "label_zh": "困惑",
+        "category": "拿不准",
+        "n_test": 240,
+        "raw_cos": {
+          "n_correct": 32,
+          "accuracy": 0.1333
+        },
+        "centered_cos": {
+          "n_correct": 1,
+          "accuracy": 0.0042
+        },
+        "euclid_mu": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        }
+      },
+      "bewildered": {
+        "label_zh": "茫然",
+        "category": "拿不准",
+        "n_test": 240,
+        "raw_cos": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        },
+        "centered_cos": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        },
+        "euclid_mu": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        }
+      },
+      "overwhelmed": {
+        "label_zh": "不知所措",
+        "category": "拿不准",
+        "n_test": 240,
+        "raw_cos": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        },
+        "centered_cos": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        },
+        "euclid_mu": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        }
+      },
+      "hesitant": {
+        "label_zh": "犹豫",
+        "category": "拿不准",
+        "n_test": 240,
+        "raw_cos": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        },
+        "centered_cos": {
+          "n_correct": 9,
+          "accuracy": 0.0375
+        },
+        "euclid_mu": {
+          "n_correct": 3,
+          "accuracy": 0.0125
+        }
+      },
+      "doubtful": {
+        "label_zh": "怀疑",
+        "category": "拿不准",
+        "n_test": 240,
+        "raw_cos": {
+          "n_correct": 2,
+          "accuracy": 0.0083
+        },
+        "centered_cos": {
+          "n_correct": 3,
+          "accuracy": 0.0125
+        },
+        "euclid_mu": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        }
+      },
+      "wary": {
+        "label_zh": "警惕",
+        "category": "拿不准",
+        "n_test": 240,
+        "raw_cos": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        },
+        "centered_cos": {
+          "n_correct": 7,
+          "accuracy": 0.0292
+        },
+        "euclid_mu": {
+          "n_correct": 1,
+          "accuracy": 0.0042
+        }
+      },
+      "sleepy": {
+        "label_zh": "困倦",
+        "category": "累",
+        "n_test": 240,
+        "raw_cos": {
+          "n_correct": 1,
+          "accuracy": 0.0042
+        },
+        "centered_cos": {
+          "n_correct": 15,
+          "accuracy": 0.0625
+        },
+        "euclid_mu": {
+          "n_correct": 24,
+          "accuracy": 0.1
+        }
+      },
+      "exhausted": {
+        "label_zh": "疲惫",
+        "category": "累",
+        "n_test": 240,
+        "raw_cos": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        },
+        "centered_cos": {
+          "n_correct": 23,
+          "accuracy": 0.0958
+        },
+        "euclid_mu": {
+          "n_correct": 21,
+          "accuracy": 0.0875
+        }
+      },
+      "bored": {
+        "label_zh": "无聊",
+        "category": "累",
+        "n_test": 240,
+        "raw_cos": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        },
+        "centered_cos": {
+          "n_correct": 9,
+          "accuracy": 0.0375
+        },
+        "euclid_mu": {
+          "n_correct": 5,
+          "accuracy": 0.0208
+        }
+      },
+      "bubble_tea": {
+        "label_zh": "奶茶",
+        "category": "special",
+        "n_test": 240,
+        "raw_cos": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        },
+        "centered_cos": {
+          "n_correct": 3,
+          "accuracy": 0.0125
+        },
+        "euclid_mu": {
+          "n_correct": 0,
+          "accuracy": 0.0
+        }
+      }
+    }
+  },
+  "reference_legacy_12": {
+    "note": "旧 12 词 BF16 结论（emotion171_validation_12.md / emotion171_pca_geometry.json），仅只读对照，不重算、不覆盖",
+    "n_words": 12,
+    "top1_best_raw_cos": 0.1417,
+    "top1_best_centered_cos": 0.4583,
+    "top1_euclid_mu": 0.4417,
+    "baseline": 0.0833,
+    "pca_pc1_explained": 0.189,
+    "pca_pc2_explained": 0.1737,
+    "pc1_pearson_valence": -0.4988,
+    "pc1_pearson_arousal": -0.3788,
+    "pc2_pearson_valence": -0.719,
+    "pc2_pearson_arousal": 0.7301
+  },
+  "limitations": [
+    "W4A16 路线（Qwen3.6-35B-A3B-W4A16 + nvfp4 KV，vLLM 0.34 TP2），与旧 12 词 BF16 方向不同源，数值不可直接逐项比较",
+    "layer=20 为源 HF hidden_states[20]（vLLM layers[19] 输出，第 20 个 decoder block 之后、final norm 之前）；token_start=50 之后的 token 均值",
+    "TR-3.2 已登记偏差：run1 vs run2 逐词方向 cosine min 0.998989（yearning）< 0.999，mean 0.999834，1/106 词未达阈值（2026-12-19 人类裁决 A 接受）",
+    "guilty_t080_s01 因 47 tokens < token_start=50 缺失，guilty test 样本 239（其余 105 词 240）",
+    "分类是故事级均值向量的 106 选 1 最近邻诊断，不是 token 级分类，也不代表注入后行为效果",
+    "catalog valence/arousal 为 draft 人工先验；PCA 相关性衡量与先验一致性，非人类评分对照",
+    "100 篇/词旧方向对照中旧方向覆盖 topic 80..99（每词每主题 1 篇），对 test 有轻度主题重叠，仅作量级/稳定性参考",
+    "分类未做泄漏上界计算（旧 12 词曾报告 0.9167），本报告以留出切分为唯一结论口径"
+  ]
+}

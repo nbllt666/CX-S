@@ -1,0 +1,61 @@
+{
+  "schema": "cx-skipped-tests-rerun-v1",
+  "generated_at": "2026-12-20T12:31:01+0800",
+  "baseline_full_run": {
+    "command": "CX_STEER_SKIP_BUILD=1 python -m pytest -q",
+    "result": "923 passed, 4 skipped, 0 failed",
+    "elapsed_s": 1426.36,
+    "log": "data/reports/pytest_full_seal4_final_20261220.log"
+  },
+  "individual_runs": [
+    {
+      "test": "tests/test_q36_steer_integration.py::test_build_engine_qwen36",
+      "env": "unset CX_STEER_SKIP_BUILD",
+      "interpreter": "python (Anaconda 3.13, pytest)",
+      "result": "1 passed",
+      "elapsed_s": 138.91,
+      "log": "data/reports/skipped_build_qwen36_20261220.log",
+      "note": "scripts/wsl_build.sh qwen36 成功；产物 sha 仍 bec8b9ed…"
+    },
+    {
+      "test": "tests/test_steer_slots_256.py::test_build_engine_qwen36_slot256",
+      "env": "unset CX_STEER_SKIP_BUILD",
+      "interpreter": "python (Anaconda 3.13, pytest)",
+      "result": "1 passed",
+      "elapsed_s": 134.52,
+      "log": "data/reports/skipped_build_slot256_20261220.log",
+      "note": "scripts/wsl_build.sh qwen36 成功；产物 sha 仍 bec8b9ed…"
+    },
+    {
+      "test": "tests/test_q4lite_steer_integration.py::test_build_engine_qwen4",
+      "env": "unset CX_STEER_SKIP_BUILD",
+      "interpreter": "python (Anaconda 3.13, pytest)",
+      "result": "1 passed",
+      "elapsed_s": 135.84,
+      "log": "data/reports/skipped_build_qwen4_20261220.log",
+      "note": "scripts/wsl_build.sh qwen4 成功；产物 sha 8e25d7e6…"
+    },
+    {
+      "test": "tests/test_cx_calib_jobs.py::test_real_engine_probe_smoke",
+      "env": "CX_CALIB_RUN_ENGINE=1",
+      "interpreter": "C:/Python314/python.exe (含 transformers 5.26.0)",
+      "result": "1 passed",
+      "elapsed_s": 77.38,
+      "log": "data/reports/skipped_calib_probe_run_20261220.log",
+      "note": "测试原先直接 exec WSL ELF 且 --native 缺 model；已在 tests/test_cx_calib_jobs.py 增加 Windows+ELF 时走 configs/models/qwen36_wsl.yaml（wsl.exe + --native <model>，去 --serve/--steer-vectors/--vision）；修改后定向 tests/test_cx_calib_jobs.py 重跑 14 passed, 1 skipped"
+    }
+  ],
+  "test_modified": {
+    "path": "tests/test_cx_calib_jobs.py",
+    "change": "test_real_engine_probe_smoke 在 os.name==nt 且 engine 为 ELF 时经 wsl.exe 启动并按 configs/models/qwen36_wsl.yaml 传参（去掉在线服务参数）",
+    "targeted_rerun": "tests/test_cx_calib_jobs.py -> 14 passed, 1 skipped (默认未设 CX_CALIB_RUN_ENGINE=1)"
+  },
+  "artifacts_after": {
+    "build/engine/strata-q36": "bec8b9ed7ec6660e5326c24af6d6d9efb56a112efabdae11caa68ee1a64f0119",
+    "build/engine/strata-q4-lite": "8e25d7e6ae2e52a85a09fcbce1ae54271ac9a4bda62da7a292e01ec2d0344a95"
+  },
+  "notes": [
+    "4 个 skip 项已全部单独复跑通过（3 个构建项用默认 pytest 解释器；真实引擎 probe 用 /c/Python314/python.exe 因 Anaconda 3.13 无 transformers）",
+    "修改 tests/test_cx_calib_jobs.py 后未再跑全量 pytest；定向文件重跑通过；全量 923 passed/4 skipped 的结果是修改前日志"
+  ]
+}

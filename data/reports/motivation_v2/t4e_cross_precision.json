@@ -1,0 +1,919 @@
+{
+  "task": "T4e 跨精度方向余弦（Qwen3.6 BF16 ↔ Q4 GGUF）",
+  "generated_at": "2026-12-18T22:58:00+0800",
+  "data": {
+    "n_stories": 120,
+    "n_words": 12,
+    "n_topics": 5,
+    "token_start": 50,
+    "bf16_source": "C:\\CX-S\\data\\generated\\emotion171\\directions_12.npz",
+    "bf16_hidden_states_index": 20,
+    "q4_source": "C:\\CX-S\\data\\generated\\emotion171\\q4_probe_vectors.npz",
+    "dump_dir": "C:\\CX-S\\data\\generated\\emotion171\\q4_probe_dump_120",
+    "engine_command": "cd /mnt/c/CX-S && CUDA_VISIBLE_DEVICES=1 /mnt/c/CX-S/build/engine/strata-q36 --native /opt/models/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf --max-context 2048 --prefill 256 --mtp 0 --kv fp16 --expert-vram 8 --fixed-experts --probe-file /mnt/c/CX-S/data/generated/emotion171/q4_probes_120.tsv --dump-residuals-dir /mnt/c/CX-S/data/generated/emotion171/q4_probe_dump_120"
+  },
+  "layers": [
+    {
+      "layer": 0,
+      "raw_story_cos_mean": 0.7327,
+      "direction_cos_mean": 0.3421,
+      "direction_cos_min": 0.2718,
+      "direction_cos_max": 0.4632
+    },
+    {
+      "layer": 1,
+      "raw_story_cos_mean": 0.7676,
+      "direction_cos_mean": 0.3649,
+      "direction_cos_min": 0.2691,
+      "direction_cos_max": 0.4716
+    },
+    {
+      "layer": 2,
+      "raw_story_cos_mean": 0.765,
+      "direction_cos_mean": 0.3886,
+      "direction_cos_min": 0.2636,
+      "direction_cos_max": 0.4862
+    },
+    {
+      "layer": 3,
+      "raw_story_cos_mean": 0.8202,
+      "direction_cos_mean": 0.4408,
+      "direction_cos_min": 0.3146,
+      "direction_cos_max": 0.5375
+    },
+    {
+      "layer": 4,
+      "raw_story_cos_mean": 0.8357,
+      "direction_cos_mean": 0.4753,
+      "direction_cos_min": 0.3383,
+      "direction_cos_max": 0.5846
+    },
+    {
+      "layer": 5,
+      "raw_story_cos_mean": 0.847,
+      "direction_cos_mean": 0.5211,
+      "direction_cos_min": 0.3828,
+      "direction_cos_max": 0.6403
+    },
+    {
+      "layer": 6,
+      "raw_story_cos_mean": 0.8341,
+      "direction_cos_mean": 0.563,
+      "direction_cos_min": 0.4269,
+      "direction_cos_max": 0.6826
+    },
+    {
+      "layer": 7,
+      "raw_story_cos_mean": 0.8713,
+      "direction_cos_mean": 0.621,
+      "direction_cos_min": 0.5099,
+      "direction_cos_max": 0.7215
+    },
+    {
+      "layer": 8,
+      "raw_story_cos_mean": 0.8908,
+      "direction_cos_mean": 0.6538,
+      "direction_cos_min": 0.5669,
+      "direction_cos_max": 0.7528
+    },
+    {
+      "layer": 9,
+      "raw_story_cos_mean": 0.9064,
+      "direction_cos_mean": 0.6873,
+      "direction_cos_min": 0.6124,
+      "direction_cos_max": 0.7764
+    },
+    {
+      "layer": 10,
+      "raw_story_cos_mean": 0.9025,
+      "direction_cos_mean": 0.7168,
+      "direction_cos_min": 0.6484,
+      "direction_cos_max": 0.7929
+    },
+    {
+      "layer": 11,
+      "raw_story_cos_mean": 0.9313,
+      "direction_cos_mean": 0.7544,
+      "direction_cos_min": 0.6949,
+      "direction_cos_max": 0.8223
+    },
+    {
+      "layer": 12,
+      "raw_story_cos_mean": 0.9351,
+      "direction_cos_mean": 0.7884,
+      "direction_cos_min": 0.7406,
+      "direction_cos_max": 0.8424
+    },
+    {
+      "layer": 13,
+      "raw_story_cos_mean": 0.9506,
+      "direction_cos_mean": 0.8194,
+      "direction_cos_min": 0.7817,
+      "direction_cos_max": 0.8641
+    },
+    {
+      "layer": 14,
+      "raw_story_cos_mean": 0.947,
+      "direction_cos_mean": 0.837,
+      "direction_cos_min": 0.7999,
+      "direction_cos_max": 0.8802
+    },
+    {
+      "layer": 15,
+      "raw_story_cos_mean": 0.9726,
+      "direction_cos_mean": 0.8764,
+      "direction_cos_min": 0.8553,
+      "direction_cos_max": 0.8959
+    },
+    {
+      "layer": 16,
+      "raw_story_cos_mean": 0.9798,
+      "direction_cos_mean": 0.903,
+      "direction_cos_min": 0.8855,
+      "direction_cos_max": 0.9181
+    },
+    {
+      "layer": 17,
+      "raw_story_cos_mean": 0.9841,
+      "direction_cos_mean": 0.9275,
+      "direction_cos_min": 0.9189,
+      "direction_cos_max": 0.9426
+    },
+    {
+      "layer": 18,
+      "raw_story_cos_mean": 0.9785,
+      "direction_cos_mean": 0.9501,
+      "direction_cos_min": 0.9376,
+      "direction_cos_max": 0.9595
+    },
+    {
+      "layer": 19,
+      "raw_story_cos_mean": 0.9998,
+      "direction_cos_mean": 0.9986,
+      "direction_cos_min": 0.9979,
+      "direction_cos_max": 0.9991
+    },
+    {
+      "layer": 20,
+      "raw_story_cos_mean": 0.9887,
+      "direction_cos_mean": 0.964,
+      "direction_cos_min": 0.9583,
+      "direction_cos_max": 0.972
+    },
+    {
+      "layer": 21,
+      "raw_story_cos_mean": 0.9824,
+      "direction_cos_mean": 0.9372,
+      "direction_cos_min": 0.9278,
+      "direction_cos_max": 0.9513
+    },
+    {
+      "layer": 22,
+      "raw_story_cos_mean": 0.967,
+      "direction_cos_mean": 0.9107,
+      "direction_cos_min": 0.8854,
+      "direction_cos_max": 0.9279
+    },
+    {
+      "layer": 23,
+      "raw_story_cos_mean": 0.9768,
+      "direction_cos_mean": 0.9074,
+      "direction_cos_min": 0.8887,
+      "direction_cos_max": 0.9245
+    },
+    {
+      "layer": 24,
+      "raw_story_cos_mean": 0.9746,
+      "direction_cos_mean": 0.8947,
+      "direction_cos_min": 0.8772,
+      "direction_cos_max": 0.9164
+    },
+    {
+      "layer": 25,
+      "raw_story_cos_mean": 0.9707,
+      "direction_cos_mean": 0.8814,
+      "direction_cos_min": 0.8582,
+      "direction_cos_max": 0.9034
+    },
+    {
+      "layer": 26,
+      "raw_story_cos_mean": 0.9547,
+      "direction_cos_mean": 0.8586,
+      "direction_cos_min": 0.812,
+      "direction_cos_max": 0.8909
+    },
+    {
+      "layer": 27,
+      "raw_story_cos_mean": 0.9639,
+      "direction_cos_mean": 0.8529,
+      "direction_cos_min": 0.8225,
+      "direction_cos_max": 0.8788
+    },
+    {
+      "layer": 28,
+      "raw_story_cos_mean": 0.9532,
+      "direction_cos_mean": 0.8282,
+      "direction_cos_min": 0.798,
+      "direction_cos_max": 0.8578
+    },
+    {
+      "layer": 29,
+      "raw_story_cos_mean": 0.9457,
+      "direction_cos_mean": 0.8082,
+      "direction_cos_min": 0.7735,
+      "direction_cos_max": 0.8368
+    },
+    {
+      "layer": 30,
+      "raw_story_cos_mean": 0.9367,
+      "direction_cos_mean": 0.775,
+      "direction_cos_min": 0.7306,
+      "direction_cos_max": 0.8114
+    },
+    {
+      "layer": 31,
+      "raw_story_cos_mean": 0.9114,
+      "direction_cos_mean": 0.7481,
+      "direction_cos_min": 0.7076,
+      "direction_cos_max": 0.7914
+    },
+    {
+      "layer": 32,
+      "raw_story_cos_mean": 0.8755,
+      "direction_cos_mean": 0.7213,
+      "direction_cos_min": 0.6768,
+      "direction_cos_max": 0.7666
+    },
+    {
+      "layer": 33,
+      "raw_story_cos_mean": 0.8644,
+      "direction_cos_mean": 0.6995,
+      "direction_cos_min": 0.6452,
+      "direction_cos_max": 0.7473
+    },
+    {
+      "layer": 34,
+      "raw_story_cos_mean": 0.8666,
+      "direction_cos_mean": 0.6768,
+      "direction_cos_min": 0.635,
+      "direction_cos_max": 0.7277
+    },
+    {
+      "layer": 35,
+      "raw_story_cos_mean": 0.8204,
+      "direction_cos_mean": 0.648,
+      "direction_cos_min": 0.5861,
+      "direction_cos_max": 0.7016
+    },
+    {
+      "layer": 36,
+      "raw_story_cos_mean": 0.7556,
+      "direction_cos_mean": 0.6025,
+      "direction_cos_min": 0.5439,
+      "direction_cos_max": 0.6621
+    },
+    {
+      "layer": 37,
+      "raw_story_cos_mean": 0.7431,
+      "direction_cos_mean": 0.5702,
+      "direction_cos_min": 0.5147,
+      "direction_cos_max": 0.6314
+    },
+    {
+      "layer": 38,
+      "raw_story_cos_mean": 0.7253,
+      "direction_cos_mean": 0.5318,
+      "direction_cos_min": 0.4645,
+      "direction_cos_max": 0.6029
+    },
+    {
+      "layer": 39,
+      "raw_story_cos_mean": 0.3026,
+      "direction_cos_mean": 0.4663,
+      "direction_cos_min": 0.3625,
+      "direction_cos_max": 0.5457
+    }
+  ],
+  "best_layer": {
+    "layer": 19,
+    "raw_story_cos_mean": 0.9998,
+    "direction_cos_mean": 0.9986,
+    "direction_cos_min": 0.9979,
+    "direction_cos_max": 0.9991,
+    "per_word_direction_cos": {
+      "happy": 0.999,
+      "calm": 0.9989,
+      "love": 0.9989,
+      "proud": 0.9984,
+      "hopeful": 0.9983,
+      "nostalgic": 0.9988,
+      "sad": 0.9979,
+      "regret": 0.9984,
+      "jealous": 0.9988,
+      "angry": 0.9991,
+      "afraid": 0.999,
+      "exhausted": 0.998
+    },
+    "accuracy_12way_centered": {
+      "accuracy": 0.4583,
+      "n_correct": 55,
+      "n": 120
+    },
+    "bf16_accuracy_12way_centered": {
+      "accuracy": 0.4583,
+      "n_correct": 55,
+      "n": 120
+    }
+  },
+  "engine_layer20": {
+    "layer": 20,
+    "raw_story_cos_mean": 0.9887,
+    "direction_cos_mean": 0.964,
+    "direction_cos_min": 0.9583,
+    "direction_cos_max": 0.972,
+    "per_word_direction_cos": {
+      "happy": 0.972,
+      "calm": 0.9657,
+      "love": 0.9605,
+      "proud": 0.9604,
+      "hopeful": 0.9645,
+      "nostalgic": 0.9675,
+      "sad": 0.9614,
+      "regret": 0.9594,
+      "jealous": 0.9607,
+      "angry": 0.9703,
+      "afraid": 0.9669,
+      "exhausted": 0.9583
+    },
+    "accuracy_12way_centered": {
+      "accuracy": 0.4667,
+      "n_correct": 56,
+      "n": 120
+    },
+    "bf16_direction_cos_mean_at_bf16_self": 1.0
+  },
+  "layer_alignment_warning": "实测最佳对齐层不是引擎 layer 20：HF hidden_states[20] 与引擎 dump layer 19 严格对齐（方向余弦 0.9986），而 T7 注入表用的引擎 layer 20 与 T3 方向的方向余弦只有 0.964。若后续要在引擎层 L 注入，需统一层约定：把注入改到引擎 layer 19，或按引擎 layer 20 重新提取 HF hidden_states[21] 方向并重做标定。",
+  "index_mapping_note": "引擎 dump 的 layer l 写的是第 l+1 个 block 之后的残差（l=0..39）；HF hidden_states[20] 对应第 20 个 block 之后，理论映射为引擎 l=19。若实测最匹配层不是 19，以数据为准并在报告中标注。",
+  "per_word_direction_cos_by_layer": {
+    "0": {
+      "happy": 0.3402,
+      "calm": 0.3605,
+      "love": 0.3198,
+      "proud": 0.3201,
+      "hopeful": 0.3242,
+      "nostalgic": 0.388,
+      "sad": 0.2718,
+      "regret": 0.3083,
+      "jealous": 0.3124,
+      "angry": 0.4632,
+      "afraid": 0.3927,
+      "exhausted": 0.3046
+    },
+    "1": {
+      "happy": 0.3683,
+      "calm": 0.3588,
+      "love": 0.368,
+      "proud": 0.3456,
+      "hopeful": 0.3517,
+      "nostalgic": 0.4338,
+      "sad": 0.2691,
+      "regret": 0.3317,
+      "jealous": 0.3311,
+      "angry": 0.4716,
+      "afraid": 0.4152,
+      "exhausted": 0.3336
+    },
+    "2": {
+      "happy": 0.3874,
+      "calm": 0.4007,
+      "love": 0.404,
+      "proud": 0.3822,
+      "hopeful": 0.3776,
+      "nostalgic": 0.4749,
+      "sad": 0.2636,
+      "regret": 0.362,
+      "jealous": 0.338,
+      "angry": 0.4862,
+      "afraid": 0.4303,
+      "exhausted": 0.3566
+    },
+    "3": {
+      "happy": 0.4477,
+      "calm": 0.4466,
+      "love": 0.4469,
+      "proud": 0.4197,
+      "hopeful": 0.4256,
+      "nostalgic": 0.5375,
+      "sad": 0.3146,
+      "regret": 0.4078,
+      "jealous": 0.4061,
+      "angry": 0.5374,
+      "afraid": 0.4787,
+      "exhausted": 0.421
+    },
+    "4": {
+      "happy": 0.4807,
+      "calm": 0.4897,
+      "love": 0.4913,
+      "proud": 0.4589,
+      "hopeful": 0.4498,
+      "nostalgic": 0.5761,
+      "sad": 0.3383,
+      "regret": 0.4456,
+      "jealous": 0.4267,
+      "angry": 0.5846,
+      "afraid": 0.5034,
+      "exhausted": 0.4583
+    },
+    "5": {
+      "happy": 0.5319,
+      "calm": 0.5356,
+      "love": 0.5121,
+      "proud": 0.5132,
+      "hopeful": 0.4936,
+      "nostalgic": 0.6216,
+      "sad": 0.3828,
+      "regret": 0.5002,
+      "jealous": 0.4613,
+      "angry": 0.6403,
+      "afraid": 0.5475,
+      "exhausted": 0.5134
+    },
+    "6": {
+      "happy": 0.606,
+      "calm": 0.58,
+      "love": 0.5503,
+      "proud": 0.5574,
+      "hopeful": 0.5274,
+      "nostalgic": 0.6368,
+      "sad": 0.4269,
+      "regret": 0.5425,
+      "jealous": 0.4851,
+      "angry": 0.6826,
+      "afraid": 0.6039,
+      "exhausted": 0.5566
+    },
+    "7": {
+      "happy": 0.6684,
+      "calm": 0.6508,
+      "love": 0.6058,
+      "proud": 0.6317,
+      "hopeful": 0.5805,
+      "nostalgic": 0.688,
+      "sad": 0.5099,
+      "regret": 0.6019,
+      "jealous": 0.5332,
+      "angry": 0.7215,
+      "afraid": 0.647,
+      "exhausted": 0.6136
+    },
+    "8": {
+      "happy": 0.6956,
+      "calm": 0.6833,
+      "love": 0.6583,
+      "proud": 0.6516,
+      "hopeful": 0.6104,
+      "nostalgic": 0.7065,
+      "sad": 0.5669,
+      "regret": 0.6251,
+      "jealous": 0.5765,
+      "angry": 0.7528,
+      "afraid": 0.6834,
+      "exhausted": 0.6347
+    },
+    "9": {
+      "happy": 0.7368,
+      "calm": 0.7131,
+      "love": 0.6897,
+      "proud": 0.694,
+      "hopeful": 0.6468,
+      "nostalgic": 0.734,
+      "sad": 0.618,
+      "regret": 0.6462,
+      "jealous": 0.6124,
+      "angry": 0.7764,
+      "afraid": 0.7195,
+      "exhausted": 0.6612
+    },
+    "10": {
+      "happy": 0.764,
+      "calm": 0.7474,
+      "love": 0.7187,
+      "proud": 0.7128,
+      "hopeful": 0.6792,
+      "nostalgic": 0.7404,
+      "sad": 0.6554,
+      "regret": 0.6972,
+      "jealous": 0.6484,
+      "angry": 0.7929,
+      "afraid": 0.7443,
+      "exhausted": 0.7014
+    },
+    "11": {
+      "happy": 0.7917,
+      "calm": 0.7854,
+      "love": 0.7525,
+      "proud": 0.747,
+      "hopeful": 0.717,
+      "nostalgic": 0.7887,
+      "sad": 0.7122,
+      "regret": 0.7376,
+      "jealous": 0.6949,
+      "angry": 0.8223,
+      "afraid": 0.7741,
+      "exhausted": 0.73
+    },
+    "12": {
+      "happy": 0.8199,
+      "calm": 0.8112,
+      "love": 0.7894,
+      "proud": 0.7876,
+      "hopeful": 0.7501,
+      "nostalgic": 0.815,
+      "sad": 0.755,
+      "regret": 0.7726,
+      "jealous": 0.7406,
+      "angry": 0.8424,
+      "afraid": 0.809,
+      "exhausted": 0.7673
+    },
+    "13": {
+      "happy": 0.846,
+      "calm": 0.8426,
+      "love": 0.8201,
+      "proud": 0.8224,
+      "hopeful": 0.7879,
+      "nostalgic": 0.8415,
+      "sad": 0.7934,
+      "regret": 0.8057,
+      "jealous": 0.7817,
+      "angry": 0.8641,
+      "afraid": 0.8353,
+      "exhausted": 0.7916
+    },
+    "14": {
+      "happy": 0.8686,
+      "calm": 0.8313,
+      "love": 0.843,
+      "proud": 0.8378,
+      "hopeful": 0.7999,
+      "nostalgic": 0.8349,
+      "sad": 0.8283,
+      "regret": 0.8288,
+      "jealous": 0.8102,
+      "angry": 0.8802,
+      "afraid": 0.859,
+      "exhausted": 0.8227
+    },
+    "15": {
+      "happy": 0.8934,
+      "calm": 0.887,
+      "love": 0.886,
+      "proud": 0.8727,
+      "hopeful": 0.8553,
+      "nostalgic": 0.8907,
+      "sad": 0.8622,
+      "regret": 0.859,
+      "jealous": 0.8578,
+      "angry": 0.8959,
+      "afraid": 0.8896,
+      "exhausted": 0.8669
+    },
+    "16": {
+      "happy": 0.9129,
+      "calm": 0.9139,
+      "love": 0.9081,
+      "proud": 0.9001,
+      "hopeful": 0.8907,
+      "nostalgic": 0.9153,
+      "sad": 0.8855,
+      "regret": 0.8928,
+      "jealous": 0.8919,
+      "angry": 0.9181,
+      "afraid": 0.9126,
+      "exhausted": 0.8939
+    },
+    "17": {
+      "happy": 0.9332,
+      "calm": 0.934,
+      "love": 0.9322,
+      "proud": 0.9222,
+      "hopeful": 0.9217,
+      "nostalgic": 0.9321,
+      "sad": 0.9189,
+      "regret": 0.9204,
+      "jealous": 0.9221,
+      "angry": 0.9426,
+      "afraid": 0.9307,
+      "exhausted": 0.9195
+    },
+    "18": {
+      "happy": 0.9595,
+      "calm": 0.9487,
+      "love": 0.9484,
+      "proud": 0.9544,
+      "hopeful": 0.9538,
+      "nostalgic": 0.9376,
+      "sad": 0.9473,
+      "regret": 0.9457,
+      "jealous": 0.9537,
+      "angry": 0.9501,
+      "afraid": 0.9529,
+      "exhausted": 0.9491
+    },
+    "19": {
+      "happy": 0.999,
+      "calm": 0.9989,
+      "love": 0.9989,
+      "proud": 0.9984,
+      "hopeful": 0.9983,
+      "nostalgic": 0.9988,
+      "sad": 0.9979,
+      "regret": 0.9984,
+      "jealous": 0.9988,
+      "angry": 0.9991,
+      "afraid": 0.999,
+      "exhausted": 0.998
+    },
+    "20": {
+      "happy": 0.972,
+      "calm": 0.9657,
+      "love": 0.9605,
+      "proud": 0.9604,
+      "hopeful": 0.9645,
+      "nostalgic": 0.9675,
+      "sad": 0.9614,
+      "regret": 0.9594,
+      "jealous": 0.9607,
+      "angry": 0.9703,
+      "afraid": 0.9669,
+      "exhausted": 0.9583
+    },
+    "21": {
+      "happy": 0.9513,
+      "calm": 0.9384,
+      "love": 0.9379,
+      "proud": 0.9355,
+      "hopeful": 0.9344,
+      "nostalgic": 0.9403,
+      "sad": 0.9278,
+      "regret": 0.9328,
+      "jealous": 0.9322,
+      "angry": 0.9459,
+      "afraid": 0.9422,
+      "exhausted": 0.9281
+    },
+    "22": {
+      "happy": 0.9262,
+      "calm": 0.916,
+      "love": 0.9167,
+      "proud": 0.9064,
+      "hopeful": 0.9042,
+      "nostalgic": 0.9053,
+      "sad": 0.8854,
+      "regret": 0.8969,
+      "jealous": 0.9107,
+      "angry": 0.9279,
+      "afraid": 0.9269,
+      "exhausted": 0.9054
+    },
+    "23": {
+      "happy": 0.9187,
+      "calm": 0.9133,
+      "love": 0.9145,
+      "proud": 0.9076,
+      "hopeful": 0.8966,
+      "nostalgic": 0.9105,
+      "sad": 0.8887,
+      "regret": 0.8948,
+      "jealous": 0.9037,
+      "angry": 0.9245,
+      "afraid": 0.9218,
+      "exhausted": 0.8945
+    },
+    "24": {
+      "happy": 0.9097,
+      "calm": 0.9027,
+      "love": 0.8986,
+      "proud": 0.8934,
+      "hopeful": 0.8825,
+      "nostalgic": 0.9014,
+      "sad": 0.8772,
+      "regret": 0.8822,
+      "jealous": 0.8879,
+      "angry": 0.9164,
+      "afraid": 0.906,
+      "exhausted": 0.8779
+    },
+    "25": {
+      "happy": 0.8982,
+      "calm": 0.8902,
+      "love": 0.8861,
+      "proud": 0.8754,
+      "hopeful": 0.8687,
+      "nostalgic": 0.8916,
+      "sad": 0.8582,
+      "regret": 0.8694,
+      "jealous": 0.8758,
+      "angry": 0.9034,
+      "afraid": 0.8931,
+      "exhausted": 0.8673
+    },
+    "26": {
+      "happy": 0.8803,
+      "calm": 0.8696,
+      "love": 0.8659,
+      "proud": 0.8509,
+      "hopeful": 0.8445,
+      "nostalgic": 0.8583,
+      "sad": 0.812,
+      "regret": 0.8438,
+      "jealous": 0.854,
+      "angry": 0.8909,
+      "afraid": 0.8827,
+      "exhausted": 0.8504
+    },
+    "27": {
+      "happy": 0.8733,
+      "calm": 0.864,
+      "love": 0.8575,
+      "proud": 0.8437,
+      "hopeful": 0.8333,
+      "nostalgic": 0.8642,
+      "sad": 0.8225,
+      "regret": 0.8416,
+      "jealous": 0.8525,
+      "angry": 0.8788,
+      "afraid": 0.8725,
+      "exhausted": 0.8311
+    },
+    "28": {
+      "happy": 0.8472,
+      "calm": 0.8401,
+      "love": 0.8362,
+      "proud": 0.82,
+      "hopeful": 0.8077,
+      "nostalgic": 0.8429,
+      "sad": 0.798,
+      "regret": 0.8135,
+      "jealous": 0.8268,
+      "angry": 0.8578,
+      "afraid": 0.8503,
+      "exhausted": 0.7985
+    },
+    "29": {
+      "happy": 0.8285,
+      "calm": 0.8202,
+      "love": 0.8144,
+      "proud": 0.7973,
+      "hopeful": 0.7887,
+      "nostalgic": 0.8278,
+      "sad": 0.7735,
+      "regret": 0.7922,
+      "jealous": 0.8042,
+      "angry": 0.8368,
+      "afraid": 0.8298,
+      "exhausted": 0.7844
+    },
+    "30": {
+      "happy": 0.799,
+      "calm": 0.7881,
+      "love": 0.7894,
+      "proud": 0.7617,
+      "hopeful": 0.7346,
+      "nostalgic": 0.797,
+      "sad": 0.7306,
+      "regret": 0.755,
+      "jealous": 0.7725,
+      "angry": 0.8104,
+      "afraid": 0.8114,
+      "exhausted": 0.7499
+    },
+    "31": {
+      "happy": 0.7767,
+      "calm": 0.7561,
+      "love": 0.7623,
+      "proud": 0.7418,
+      "hopeful": 0.7081,
+      "nostalgic": 0.7755,
+      "sad": 0.7076,
+      "regret": 0.718,
+      "jealous": 0.739,
+      "angry": 0.7867,
+      "afraid": 0.7914,
+      "exhausted": 0.7143
+    },
+    "32": {
+      "happy": 0.7458,
+      "calm": 0.7378,
+      "love": 0.7324,
+      "proud": 0.7206,
+      "hopeful": 0.6768,
+      "nostalgic": 0.7524,
+      "sad": 0.6776,
+      "regret": 0.6847,
+      "jealous": 0.7112,
+      "angry": 0.7666,
+      "afraid": 0.7593,
+      "exhausted": 0.6908
+    },
+    "33": {
+      "happy": 0.7283,
+      "calm": 0.7196,
+      "love": 0.7052,
+      "proud": 0.6992,
+      "hopeful": 0.6452,
+      "nostalgic": 0.7295,
+      "sad": 0.652,
+      "regret": 0.6692,
+      "jealous": 0.6925,
+      "angry": 0.739,
+      "afraid": 0.7473,
+      "exhausted": 0.6667
+    },
+    "34": {
+      "happy": 0.7076,
+      "calm": 0.6771,
+      "love": 0.6804,
+      "proud": 0.6735,
+      "hopeful": 0.635,
+      "nostalgic": 0.7085,
+      "sad": 0.6364,
+      "regret": 0.6528,
+      "jealous": 0.668,
+      "angry": 0.7137,
+      "afraid": 0.7277,
+      "exhausted": 0.6409
+    },
+    "35": {
+      "happy": 0.6772,
+      "calm": 0.667,
+      "love": 0.6489,
+      "proud": 0.6535,
+      "hopeful": 0.5945,
+      "nostalgic": 0.6802,
+      "sad": 0.5861,
+      "regret": 0.6268,
+      "jealous": 0.6393,
+      "angry": 0.6831,
+      "afraid": 0.7016,
+      "exhausted": 0.6184
+    },
+    "36": {
+      "happy": 0.6293,
+      "calm": 0.617,
+      "love": 0.5914,
+      "proud": 0.6106,
+      "hopeful": 0.5439,
+      "nostalgic": 0.6204,
+      "sad": 0.5487,
+      "regret": 0.5877,
+      "jealous": 0.6041,
+      "angry": 0.6425,
+      "afraid": 0.6621,
+      "exhausted": 0.5719
+    },
+    "37": {
+      "happy": 0.5916,
+      "calm": 0.5768,
+      "love": 0.5657,
+      "proud": 0.5828,
+      "hopeful": 0.5147,
+      "nostalgic": 0.5953,
+      "sad": 0.5216,
+      "regret": 0.5587,
+      "jealous": 0.5669,
+      "angry": 0.6048,
+      "afraid": 0.6314,
+      "exhausted": 0.5321
+    },
+    "38": {
+      "happy": 0.5567,
+      "calm": 0.5228,
+      "love": 0.5407,
+      "proud": 0.5481,
+      "hopeful": 0.4645,
+      "nostalgic": 0.5509,
+      "sad": 0.4899,
+      "regret": 0.5138,
+      "jealous": 0.5267,
+      "angry": 0.5634,
+      "afraid": 0.6029,
+      "exhausted": 0.5015
+    },
+    "39": {
+      "happy": 0.5043,
+      "calm": 0.4278,
+      "love": 0.4886,
+      "proud": 0.4941,
+      "hopeful": 0.4215,
+      "nostalgic": 0.4917,
+      "sad": 0.3625,
+      "regret": 0.4513,
+      "jealous": 0.4617,
+      "angry": 0.4868,
+      "afraid": 0.5457,
+      "exhausted": 0.4597
+    }
+  }
+}

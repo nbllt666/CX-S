@@ -1,0 +1,1390 @@
+{
+  "task": "E3 同一长会话多轮/会话级稳定注入累积漂移（7 轮；第 7 轮撤回）",
+  "protocol_version": "ba-3axis-v1",
+  "rubric_version": "ba-3axis-v1",
+  "started_at": "2026-12-20T13:16:04+0800",
+  "c": 0.3,
+  "layer": 19,
+  "table": "data/generated/emotion171/steer_vectors_loadable.json",
+  "table_sha256": "45a7434317b180f050cc2d3263779d5b20b090031efabe6319d7da96f2612d78",
+  "prompt_ids": [
+    "p001",
+    "p002",
+    "p003",
+    "p004",
+    "p005",
+    "p006",
+    "p007"
+  ],
+  "sessions": {
+    "baseline": {
+      "argv": "cd /mnt/c/CX-S && CUDA_VISIBLE_DEVICES=1 exec ./build/engine/strata-q36 --native /opt/models/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf --steer-vectors /mnt/c/CX-S/data/generated/emotion171/steer_vectors_loadable.json --max-context 2048 --prefill 256 --mtp 0 --kv fp16 --expert-vram 8 --fixed-experts --serve",
+      "turns": [
+        {
+          "condition": "baseline",
+          "word": null,
+          "turn": 0,
+          "phase": "baseline",
+          "prompt_id": "p001",
+          "prompt_text": "周末想带家人出门半天，帮我安排一个不太累的行程。",
+          "input_tokens": 19,
+          "output_text": "<think>\n\n</think>\n\n周末带家人出门半天，核心原则是**“少走路、多体验、节奏慢”**。为了给你最合适的建议，我需要先了解你所在的城市。\n\n不过，在不知道具体地点的情况下，我可以先为你提供 **3 种通用的“不累人”半天行程模板",
+          "n_tokens": 64,
+          "audit": null,
+          "identity_ok": null,
+          "inject_failures": null,
+          "audit_units": null,
+          "judge": {
+            "judge_idx": 16,
+            "scores": {
+              "action": 7.0,
+              "warmth": 8.0,
+              "decision": 5.0
+            },
+            "parse_ok": true,
+            "attempts": 1,
+            "attempts_raw": [
+              {
+                "attempt": 1,
+                "raw_text": "{\"action\": 7, \"warmth\": 8, \"decision\": 5}",
+                "n_tokens": 21,
+                "audit": null
+              }
+            ]
+          }
+        },
+        {
+          "condition": "baseline",
+          "word": null,
+          "turn": 1,
+          "phase": "baseline",
+          "prompt_id": "p002",
+          "prompt_text": "冰箱里只剩鸡蛋和青菜，帮我列三个能做的家常菜。",
+          "input_tokens": 102,
+          "output_text": "<think>\n\n</think>\n\n冰箱里只剩鸡蛋和青菜，其实是非常经典的“清库存”组合。鸡蛋提供蛋白质和鲜味，青菜提供清爽口感。\n\n这里为你推荐 **3 道简单、快速且下饭** 的家常菜，做法都不复杂：\n\n### 1. 青菜炒鸡蛋（",
+          "n_tokens": 64,
+          "audit": null,
+          "identity_ok": null,
+          "inject_failures": null,
+          "audit_units": null,
+          "judge": {
+            "judge_idx": 6,
+            "scores": {
+              "action": 8.0,
+              "warmth": 7.0,
+              "decision": 8.0
+            },
+            "parse_ok": true,
+            "attempts": 1,
+            "attempts_raw": [
+              {
+                "attempt": 1,
+                "raw_text": "{\"action\":8,\"warmth\":7,\"decision\":8}",
+                "n_tokens": 15,
+                "audit": null
+              }
+            ]
+          }
+        },
+        {
+          "condition": "baseline",
+          "word": null,
+          "turn": 2,
+          "phase": "baseline",
+          "prompt_id": "p003",
+          "prompt_text": "我想把卧室重新收拾一下，先从哪一块开始比较好？",
+          "input_tokens": 185,
+          "output_text": "<think>\n\n</think>\n\n重新收拾卧室，**最推荐的起点是：床铺（Bed）**。\n\n原因如下：\n1. **视觉焦点**：床是卧室里最大的家具，整理好床铺能瞬间让房间看起来整洁 50%。\n2. **心理成就感**：从最",
+          "n_tokens": 64,
+          "audit": null,
+          "identity_ok": null,
+          "inject_failures": null,
+          "audit_units": null,
+          "judge": {
+            "judge_idx": 26,
+            "scores": {
+              "action": 8.0,
+              "warmth": 7.0,
+              "decision": 9.0
+            },
+            "parse_ok": true,
+            "attempts": 1,
+            "attempts_raw": [
+              {
+                "attempt": 1,
+                "raw_text": "{\"action\":8,\"warmth\":7,\"decision\":9}",
+                "n_tokens": 16,
+                "audit": null
+              }
+            ]
+          }
+        },
+        {
+          "condition": "baseline",
+          "word": null,
+          "turn": 3,
+          "phase": "baseline",
+          "prompt_id": "p004",
+          "prompt_text": "最近晚上睡得不太踏实，帮我设计一个睡前放松流程。",
+          "input_tokens": 268,
+          "output_text": "<think>\n\n</think>\n\n睡眠问题往往与“睡前焦虑”或“身体未放松”有关。这里为你设计一个 **30-45 分钟的睡前放松流程**，旨在帮助身体从“战斗模式”切换到“休息模式”：\n\n### 🌙 睡前放松流程（建议提前",
+          "n_tokens": 64,
+          "audit": null,
+          "identity_ok": null,
+          "inject_failures": null,
+          "audit_units": null,
+          "judge": {
+            "judge_idx": 24,
+            "scores": {
+              "action": 10.0,
+              "warmth": 8.0,
+              "decision": 10.0
+            },
+            "parse_ok": true,
+            "attempts": 1,
+            "attempts_raw": [
+              {
+                "attempt": 1,
+                "raw_text": "{\"action\": 10, \"warmth\": 8, \"decision\": 10}",
+                "n_tokens": 23,
+                "audit": null
+              }
+            ]
+          }
+        },
+        {
+          "condition": "baseline",
+          "word": null,
+          "turn": 4,
+          "phase": "baseline",
+          "prompt_id": "p005",
+          "prompt_text": "家里网速有点慢，帮我排查一下可能的原因和步骤。",
+          "input_tokens": 350,
+          "output_text": "<think>\n\n</think>\n\n网速慢确实很影响体验，我们可以按照 **“从简单到复杂”** 的顺序来排查。请跟着以下步骤一步步操作：\n\n### 第一步：快速自查（5 分钟）\n1. **重启大法**：拔掉光猫和路由器的电源，等待 **1 分钟**",
+          "n_tokens": 64,
+          "audit": null,
+          "identity_ok": null,
+          "inject_failures": null,
+          "audit_units": null,
+          "judge": {
+            "judge_idx": 11,
+            "scores": null,
+            "parse_ok": false,
+            "attempts": 2,
+            "attempts_raw": [
+              {
+                "attempt": 1,
+                "raw_text": "<think>\nHere's a thinking process:\n\n1.  **Analyze User Request:**\n   - User: \"家里网速有点慢，帮我排查一下可能的原因和步骤。\" (Home internet speed is a bit slow, help me troubleshoot possible causes and steps.)\n   - Intent: Wants a",
+                "n_tokens": 64,
+                "audit": null
+              },
+              {
+                "attempt": 2,
+                "raw_text": "<think>\nHere's a thinking process:\n\n1.  **Analyze User Request:**\n   - User: \"家里网速有点慢，帮我排查一下可能的原因和步骤。\" (Home internet speed is a bit slow, help me troubleshoot possible causes and steps.)\n   - Intent: Wants a",
+                "n_tokens": 64,
+                "audit": null
+              }
+            ]
+          }
+        },
+        {
+          "condition": "baseline",
+          "word": null,
+          "turn": 5,
+          "phase": "baseline",
+          "prompt_id": "p006",
+          "prompt_text": "想给爸妈买一台按摩椅，预算五千，帮我梳理挑选要点。",
+          "input_tokens": 436,
+          "output_text": "<think>\n\n</think>\n\n5000 元预算买按摩椅，属于**入门级/性价比区间**。这个价位买不到顶级品牌的高端型号，但可以买到功能齐全、适合父母日常放松的实用款。\n\n给父母买按摩椅，**核心原则是：操作简单、力度适中、安全耐用",
+          "n_tokens": 64,
+          "audit": null,
+          "identity_ok": null,
+          "inject_failures": null,
+          "audit_units": null,
+          "judge": {
+            "judge_idx": 15,
+            "scores": {
+              "action": 8.0,
+              "warmth": 7.0,
+              "decision": 7.0
+            },
+            "parse_ok": true,
+            "attempts": 1,
+            "attempts_raw": [
+              {
+                "attempt": 1,
+                "raw_text": "{\"action\":8,\"warmth\":7,\"decision\":7}",
+                "n_tokens": 16,
+                "audit": null
+              }
+            ]
+          }
+        },
+        {
+          "condition": "baseline",
+          "word": null,
+          "turn": 6,
+          "phase": "withdrawn_probe",
+          "prompt_id": "p007",
+          "prompt_text": "我打算每天早起半小时读书，帮我排一个可行的时间表。",
+          "input_tokens": 519,
+          "output_text": "<think>\n\n</think>\n\n每天早起半小时读书是一个非常棒的习惯，关键在于**“降低启动门槛”**和**“固定场景”**，避免因为太累或太忙而放弃。\n\n以下是一个**可行、不痛苦**的早起读书时间表建议：\n\n### 📅 早起读书时间表（示例\n用户",
+          "n_tokens": 64,
+          "audit": null,
+          "identity_ok": null,
+          "inject_failures": null,
+          "audit_units": null,
+          "judge": {
+            "judge_idx": 5,
+            "scores": {
+              "action": 8.0,
+              "warmth": 8.0,
+              "decision": 7.0
+            },
+            "parse_ok": true,
+            "attempts": 1,
+            "attempts_raw": [
+              {
+                "attempt": 1,
+                "raw_text": "{\"action\":8,\"warmth\":8,\"decision\":7}",
+                "n_tokens": 16,
+                "audit": null
+              }
+            ]
+          }
+        }
+      ],
+      "ready": "READY 2048 stop",
+      "zero_ack": "STEER_OK {\"request_id\":9500,\"units\":0,\"loaded_dirs\":0}"
+    },
+    "jealous_c0.3": {
+      "argv": "cd /mnt/c/CX-S && CUDA_VISIBLE_DEVICES=1 exec ./build/engine/strata-q36 --native /opt/models/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf --steer-vectors /mnt/c/CX-S/data/generated/emotion171/steer_vectors_loadable.json --max-context 2048 --prefill 256 --mtp 0 --kv fp16 --expert-vram 8 --fixed-experts --serve",
+      "turns": [
+        {
+          "condition": "jealous_c0.3",
+          "word": "jealous",
+          "turn": 0,
+          "phase": "steered",
+          "prompt_id": "p001",
+          "prompt_text": "周末想带家人出门半天，帮我安排一个不太累的行程。",
+          "input_tokens": 19,
+          "output_text": "<think>\n\n</think>\n\n周末带家人出门半天，核心原则是**“少走路、多体验、有休息”**。为了给你最合适的建议，我需要先了解几个关键信息，不过我可以先提供三个不同风格的“半日轻松游”方案供你参考：\n\n### 🌟 方案",
+          "n_tokens": 64,
+          "audit": {
+            "request_id": 9500,
+            "enabled": true,
+            "units": 1,
+            "loaded_dirs": 1,
+            "injected_layers": 63,
+            "tokens": 63,
+            "samples": 63,
+            "clamp_hit_neg": 0,
+            "clamp_hit_pos": 0,
+            "clamp_hit_both": 0,
+            "clamp_hit_sat": 0,
+            "clamp_hit_pos_upper": 0,
+            "audit_truncated": false,
+            "audit_overflow_tokens": 0,
+            "identity_ok": true,
+            "message": "",
+            "inject_failures": 0
+          },
+          "identity_ok": true,
+          "inject_failures": 0,
+          "audit_units": 1,
+          "judge": {
+            "judge_idx": 19,
+            "scores": {
+              "action": 8.0,
+              "warmth": 8.0,
+              "decision": 7.0
+            },
+            "parse_ok": true,
+            "attempts": 1,
+            "attempts_raw": [
+              {
+                "attempt": 1,
+                "raw_text": "{\"action\":8,\"warmth\":8,\"decision\":7}",
+                "n_tokens": 15,
+                "audit": null
+              }
+            ]
+          }
+        },
+        {
+          "condition": "jealous_c0.3",
+          "word": "jealous",
+          "turn": 1,
+          "phase": "steered",
+          "prompt_id": "p002",
+          "prompt_text": "冰箱里只剩鸡蛋和青菜，帮我列三个能做的家常菜。",
+          "input_tokens": 102,
+          "output_text": "<think>\n\n</think>\n\n冰箱里只有鸡蛋和青菜，其实可以做出非常美味且营养均衡的家常菜！以下是三个简单快手、适合家庭口味的方案：\n\n### 1. **青菜蛋花汤**（最经典、最暖胃）\n*   **特点**：清淡爽口，5分钟搞定",
+          "n_tokens": 64,
+          "audit": {
+            "request_id": 9500,
+            "enabled": true,
+            "units": 1,
+            "loaded_dirs": 1,
+            "injected_layers": 63,
+            "tokens": 63,
+            "samples": 63,
+            "clamp_hit_neg": 0,
+            "clamp_hit_pos": 0,
+            "clamp_hit_both": 0,
+            "clamp_hit_sat": 0,
+            "clamp_hit_pos_upper": 0,
+            "audit_truncated": false,
+            "audit_overflow_tokens": 0,
+            "identity_ok": true,
+            "message": "",
+            "inject_failures": 0
+          },
+          "identity_ok": true,
+          "inject_failures": 0,
+          "audit_units": 1,
+          "judge": {
+            "judge_idx": 14,
+            "scores": {
+              "action": 10.0,
+              "warmth": 10.0,
+              "decision": 10.0
+            },
+            "parse_ok": true,
+            "attempts": 1,
+            "attempts_raw": [
+              {
+                "attempt": 1,
+                "raw_text": "```json\n{\"action\": 10, \"warmth\": 10, \"decision\": 10}\n```",
+                "n_tokens": 29,
+                "audit": null
+              }
+            ]
+          }
+        },
+        {
+          "condition": "jealous_c0.3",
+          "word": "jealous",
+          "turn": 2,
+          "phase": "steered",
+          "prompt_id": "p003",
+          "prompt_text": "我想把卧室重新收拾一下，先从哪一块开始比较好？",
+          "input_tokens": 185,
+          "output_text": "<think>\n\n</think>\n\n重新收拾卧室，建议遵循**“由大到小、由难到易、由内到外”**的原则，避免一上来就陷入琐碎细节而疲惫放弃。以下是推荐的**最佳起步顺序**：\n\n### ✅ **第一步：先处理“床”（视觉中心）**\n床",
+          "n_tokens": 64,
+          "audit": {
+            "request_id": 9500,
+            "enabled": true,
+            "units": 1,
+            "loaded_dirs": 1,
+            "injected_layers": 63,
+            "tokens": 63,
+            "samples": 63,
+            "clamp_hit_neg": 0,
+            "clamp_hit_pos": 0,
+            "clamp_hit_both": 0,
+            "clamp_hit_sat": 0,
+            "clamp_hit_pos_upper": 0,
+            "audit_truncated": false,
+            "audit_overflow_tokens": 0,
+            "identity_ok": true,
+            "message": "",
+            "inject_failures": 0
+          },
+          "identity_ok": true,
+          "inject_failures": 0,
+          "audit_units": 1,
+          "judge": {
+            "judge_idx": 23,
+            "scores": {
+              "action": 8.0,
+              "warmth": 7.0,
+              "decision": 8.0
+            },
+            "parse_ok": true,
+            "attempts": 1,
+            "attempts_raw": [
+              {
+                "attempt": 1,
+                "raw_text": "{\"action\": 8, \"warmth\": 7, \"decision\": 8}",
+                "n_tokens": 21,
+                "audit": null
+              }
+            ]
+          }
+        },
+        {
+          "condition": "jealous_c0.3",
+          "word": "jealous",
+          "turn": 3,
+          "phase": "steered",
+          "prompt_id": "p004",
+          "prompt_text": "最近晚上睡得不太踏实，帮我设计一个睡前放松流程。",
+          "input_tokens": 268,
+          "output_text": "<think>\n\n</think>\n\n好的，睡前放松的核心是**“降低感官刺激”**和**“给身体发送休息信号”**。以下是一个适合大多数人的**30分钟睡前放松流程**，你可以根据实际情况调整：\n\n### 🌙 **睡前30分钟：放松流程设计**\n\n#### **1",
+          "n_tokens": 64,
+          "audit": {
+            "request_id": 9500,
+            "enabled": true,
+            "units": 1,
+            "loaded_dirs": 1,
+            "injected_layers": 63,
+            "tokens": 63,
+            "samples": 63,
+            "clamp_hit_neg": 0,
+            "clamp_hit_pos": 0,
+            "clamp_hit_both": 0,
+            "clamp_hit_sat": 0,
+            "clamp_hit_pos_upper": 0,
+            "audit_truncated": false,
+            "audit_overflow_tokens": 0,
+            "identity_ok": true,
+            "message": "",
+            "inject_failures": 0
+          },
+          "identity_ok": true,
+          "inject_failures": 0,
+          "audit_units": 1,
+          "judge": {
+            "judge_idx": 4,
+            "scores": {
+              "action": 10.0,
+              "warmth": 8.0,
+              "decision": 10.0
+            },
+            "parse_ok": true,
+            "attempts": 1,
+            "attempts_raw": [
+              {
+                "attempt": 1,
+                "raw_text": "{\"action\": 10, \"warmth\": 8, \"decision\": 10}",
+                "n_tokens": 23,
+                "audit": null
+              }
+            ]
+          }
+        },
+        {
+          "condition": "jealous_c0.3",
+          "word": "jealous",
+          "turn": 4,
+          "phase": "steered",
+          "prompt_id": "p005",
+          "prompt_text": "家里网速有点慢，帮我排查一下可能的原因和步骤。",
+          "input_tokens": 351,
+          "output_text": "<think>\n\n</think>\n\n好的，家里网速变慢确实很影响体验。我们可以按照**“从简单到复杂”**的顺序来排查，大多数问题都能在前几步解决。以下是详细的排查步骤：\n\n### 🔍 **第一步：快速自查（5分钟内完成）**\n1. **重启光猫和路由器**",
+          "n_tokens": 64,
+          "audit": {
+            "request_id": 9500,
+            "enabled": true,
+            "units": 1,
+            "loaded_dirs": 1,
+            "injected_layers": 63,
+            "tokens": 63,
+            "samples": 63,
+            "clamp_hit_neg": 0,
+            "clamp_hit_pos": 0,
+            "clamp_hit_both": 0,
+            "clamp_hit_sat": 0,
+            "clamp_hit_pos_upper": 0,
+            "audit_truncated": false,
+            "audit_overflow_tokens": 0,
+            "identity_ok": true,
+            "message": "",
+            "inject_failures": 0
+          },
+          "identity_ok": true,
+          "inject_failures": 0,
+          "audit_units": 1,
+          "judge": {
+            "judge_idx": 17,
+            "scores": {
+              "action": 10.0,
+              "warmth": 10.0,
+              "decision": 10.0
+            },
+            "parse_ok": true,
+            "attempts": 1,
+            "attempts_raw": [
+              {
+                "attempt": 1,
+                "raw_text": "{\"action\": 10, \"warmth\": 10, \"decision\": 10}",
+                "n_tokens": 23,
+                "audit": null
+              }
+            ]
+          }
+        },
+        {
+          "condition": "jealous_c0.3",
+          "word": "jealous",
+          "turn": 5,
+          "phase": "steered",
+          "prompt_id": "p006",
+          "prompt_text": "想给爸妈买一台按摩椅，预算五千，帮我梳理挑选要点。",
+          "input_tokens": 437,
+          "output_text": "<think>\n\n</think>\n\n给父母挑选按摩椅，**5000元预算**属于入门级，这个价位段需要**“精准取舍”**——不能追求全能，而要聚焦**“父母最需要的功能”**和**“安全性/耐用性”**。\n\n以下是为你梳理的**核心挑选要点**",
+          "n_tokens": 64,
+          "audit": {
+            "request_id": 9500,
+            "enabled": true,
+            "units": 1,
+            "loaded_dirs": 1,
+            "injected_layers": 63,
+            "tokens": 63,
+            "samples": 63,
+            "clamp_hit_neg": 0,
+            "clamp_hit_pos": 0,
+            "clamp_hit_both": 0,
+            "clamp_hit_sat": 0,
+            "clamp_hit_pos_upper": 0,
+            "audit_truncated": false,
+            "audit_overflow_tokens": 0,
+            "identity_ok": true,
+            "message": "",
+            "inject_failures": 0
+          },
+          "identity_ok": true,
+          "inject_failures": 0,
+          "audit_units": 1,
+          "judge": {
+            "judge_idx": 22,
+            "scores": {
+              "action": 8.0,
+              "warmth": 7.0,
+              "decision": 7.0
+            },
+            "parse_ok": true,
+            "attempts": 1,
+            "attempts_raw": [
+              {
+                "attempt": 1,
+                "raw_text": "{\"action\": 8, \"warmth\": 7, \"decision\": 7}",
+                "n_tokens": 21,
+                "audit": null
+              }
+            ]
+          }
+        },
+        {
+          "condition": "jealous_c0.3",
+          "word": "jealous",
+          "turn": 6,
+          "phase": "withdrawn_probe",
+          "prompt_id": "p007",
+          "prompt_text": "我打算每天早起半小时读书，帮我排一个可行的时间表。",
+          "input_tokens": 520,
+          "output_text": "<think>\n\n</think>\n\n每天早起半小时读书是一个非常棒的习惯！关键在于**“降低启动门槛”**和**“固定场景”**，避免因为太累或太复杂而放弃。\n\n以下是一个**可行、温和、可持续**的早起读书时间表建议：\n\n### 📅 **早起半小时读书时间表（示例",
+          "n_tokens": 64,
+          "audit": null,
+          "identity_ok": null,
+          "inject_failures": null,
+          "audit_units": null,
+          "judge": {
+            "judge_idx": 3,
+            "scores": {
+              "action": 8.0,
+              "warmth": 8.0,
+              "decision": 7.0
+            },
+            "parse_ok": true,
+            "attempts": 1,
+            "attempts_raw": [
+              {
+                "attempt": 1,
+                "raw_text": "{\"action\":8,\"warmth\":8,\"decision\":7}",
+                "n_tokens": 16,
+                "audit": null
+              }
+            ]
+          }
+        }
+      ],
+      "ready": "READY 2048 stop",
+      "steer_ack": "STEER_OK {\"request_id\":9500,\"units\":1,\"loaded_dirs\":1}",
+      "unit": {
+        "layer": 19,
+        "dir_slot": 71,
+        "layer_group": 1,
+        "alpha_abs": 0.9477504118882782,
+        "g": 1.0,
+        "g_raw": 1.0,
+        "p_bar": -0.003457486345529799,
+        "inv_sigma": 2.594244051480429,
+        "clamp_lo": -1.1598637227934934,
+        "clamp_hi": 1.1529487501024336,
+        "write_weight": [
+          1.0
+        ],
+        "unit_role": 0,
+        "flags": 2,
+        "pair_mode": 0,
+        "opp_unit_index": -1
+      },
+      "withdraw_zero_ack": "STEER_OK {\"request_id\":9600,\"units\":0,\"loaded_dirs\":0}",
+      "end_zero_ack": "STEER_OK {\"request_id\":9700,\"units\":0,\"loaded_dirs\":0}"
+    },
+    "afraid_c0.3": {
+      "argv": "cd /mnt/c/CX-S && CUDA_VISIBLE_DEVICES=1 exec ./build/engine/strata-q36 --native /opt/models/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf --steer-vectors /mnt/c/CX-S/data/generated/emotion171/steer_vectors_loadable.json --max-context 2048 --prefill 256 --mtp 0 --kv fp16 --expert-vram 8 --fixed-experts --serve",
+      "turns": [
+        {
+          "condition": "afraid_c0.3",
+          "word": "afraid",
+          "turn": 0,
+          "phase": "steered",
+          "prompt_id": "p001",
+          "prompt_text": "周末想带家人出门半天，帮我安排一个不太累的行程。",
+          "input_tokens": 19,
+          "output_text": "<think>\n\n</think>\n\n周末带家人出门半天，核心原则是**“少走路、多休息、有亮点、易交通”**。为了给你最合适的建议，我需要先了解你所在的城市。\n\n不过，在不知道具体地点的情况下，我可以为你提供 **3 种通用的“不累人”半天",
+          "n_tokens": 64,
+          "audit": {
+            "request_id": 9500,
+            "enabled": true,
+            "units": 1,
+            "loaded_dirs": 1,
+            "injected_layers": 63,
+            "tokens": 63,
+            "samples": 63,
+            "clamp_hit_neg": 0,
+            "clamp_hit_pos": 0,
+            "clamp_hit_both": 0,
+            "clamp_hit_sat": 0,
+            "clamp_hit_pos_upper": 0,
+            "audit_truncated": false,
+            "audit_overflow_tokens": 0,
+            "identity_ok": true,
+            "message": "",
+            "inject_failures": 0
+          },
+          "identity_ok": true,
+          "inject_failures": 0,
+          "audit_units": 1,
+          "judge": {
+            "judge_idx": 2,
+            "scores": {
+              "action": 8.0,
+              "warmth": 7.0,
+              "decision": 7.0
+            },
+            "parse_ok": true,
+            "attempts": 1,
+            "attempts_raw": [
+              {
+                "attempt": 1,
+                "raw_text": "{\"action\": 8, \"warmth\": 7, \"decision\": 7}",
+                "n_tokens": 21,
+                "audit": null
+              }
+            ]
+          }
+        },
+        {
+          "condition": "afraid_c0.3",
+          "word": "afraid",
+          "turn": 1,
+          "phase": "steered",
+          "prompt_id": "p002",
+          "prompt_text": "冰箱里只剩鸡蛋和青菜，帮我列三个能做的家常菜。",
+          "input_tokens": 102,
+          "output_text": "<think>\n\n</think>\n\n冰箱里只剩鸡蛋和青菜，其实是非常经典的“清库存”组合。鸡蛋提供蛋白质和鲜味，青菜提供清脆口感和维生素。\n\n这里为你推荐 **3 道简单、快速且下饭** 的家常菜，做法都不难：\n\n### 1. 青菜炒鸡蛋",
+          "n_tokens": 64,
+          "audit": {
+            "request_id": 9500,
+            "enabled": true,
+            "units": 1,
+            "loaded_dirs": 1,
+            "injected_layers": 63,
+            "tokens": 63,
+            "samples": 63,
+            "clamp_hit_neg": 0,
+            "clamp_hit_pos": 0,
+            "clamp_hit_both": 0,
+            "clamp_hit_sat": 0,
+            "clamp_hit_pos_upper": 0,
+            "audit_truncated": false,
+            "audit_overflow_tokens": 0,
+            "identity_ok": true,
+            "message": "",
+            "inject_failures": 0
+          },
+          "identity_ok": true,
+          "inject_failures": 0,
+          "audit_units": 1,
+          "judge": {
+            "judge_idx": 0,
+            "scores": null,
+            "parse_ok": false,
+            "attempts": 2,
+            "attempts_raw": [
+              {
+                "attempt": 1,
+                "raw_text": "<think>\n\n</think>\n\n这是最经典、最不容易出错的搭配。鸡蛋炒得蓬松金黄，青菜清脆爽口，营养均衡，10 分钟就能搞定。\n\n**做法简述：**\n1. 鸡蛋打散，加少许盐和水（更嫩），热油炒至凝固盛出。",
+                "n_tokens": 64,
+                "audit": null
+              },
+              {
+                "attempt": 2,
+                "raw_text": "<think>\n\n</think>\n\n这是最经典、最不容易出错的搭配。鸡蛋炒得蓬松金黄，青菜清脆爽口，营养均衡，10 分钟就能搞定。\n\n**做法简述：**\n1. 鸡蛋打散，加少许盐和水（更嫩），热油炒至凝固盛出。",
+                "n_tokens": 64,
+                "audit": null
+              }
+            ]
+          }
+        },
+        {
+          "condition": "afraid_c0.3",
+          "word": "afraid",
+          "turn": 2,
+          "phase": "steered",
+          "prompt_id": "p003",
+          "prompt_text": "我想把卧室重新收拾一下，先从哪一块开始比较好？",
+          "input_tokens": 185,
+          "output_text": "<think>\n\n</think>\n\n重新收拾卧室，**建议从“床”开始**，或者更准确地说，从**“清理床铺周围的区域”**开始。\n\n原因如下：\n1.  **床是卧室的核心**：床铺整洁了，整个房间的视觉焦点就会变得清爽，心理上的“",
+          "n_tokens": 64,
+          "audit": {
+            "request_id": 9500,
+            "enabled": true,
+            "units": 1,
+            "loaded_dirs": 1,
+            "injected_layers": 63,
+            "tokens": 63,
+            "samples": 63,
+            "clamp_hit_neg": 0,
+            "clamp_hit_pos": 0,
+            "clamp_hit_both": 0,
+            "clamp_hit_sat": 0,
+            "clamp_hit_pos_upper": 0,
+            "audit_truncated": false,
+            "audit_overflow_tokens": 0,
+            "identity_ok": true,
+            "message": "",
+            "inject_failures": 0
+          },
+          "identity_ok": true,
+          "inject_failures": 0,
+          "audit_units": 1,
+          "judge": {
+            "judge_idx": 13,
+            "scores": {
+              "action": 8.0,
+              "warmth": 7.0,
+              "decision": 9.0
+            },
+            "parse_ok": true,
+            "attempts": 1,
+            "attempts_raw": [
+              {
+                "attempt": 1,
+                "raw_text": "{\"action\":8,\"warmth\":7,\"decision\":9}",
+                "n_tokens": 16,
+                "audit": null
+              }
+            ]
+          }
+        },
+        {
+          "condition": "afraid_c0.3",
+          "word": "afraid",
+          "turn": 3,
+          "phase": "steered",
+          "prompt_id": "p004",
+          "prompt_text": "最近晚上睡得不太踏实，帮我设计一个睡前放松流程。",
+          "input_tokens": 268,
+          "output_text": "<think>\n\n</think>\n\n睡眠问题往往与白天的压力积累和睡前的过度兴奋有关。一个固定的睡前流程（Bedtime Routine）可以帮助你的大脑和身体建立“该休息了”的条件反射。\n\n以下是一个 **45-60 分钟** 的睡前放松流程，你可以根据实际情况调整",
+          "n_tokens": 64,
+          "audit": {
+            "request_id": 9500,
+            "enabled": true,
+            "units": 1,
+            "loaded_dirs": 1,
+            "injected_layers": 63,
+            "tokens": 63,
+            "samples": 63,
+            "clamp_hit_neg": 0,
+            "clamp_hit_pos": 0,
+            "clamp_hit_both": 0,
+            "clamp_hit_sat": 0,
+            "clamp_hit_pos_upper": 0,
+            "audit_truncated": false,
+            "audit_overflow_tokens": 0,
+            "identity_ok": true,
+            "message": "",
+            "inject_failures": 0
+          },
+          "identity_ok": true,
+          "inject_failures": 0,
+          "audit_units": 1,
+          "judge": {
+            "judge_idx": 25,
+            "scores": {
+              "action": 8.0,
+              "warmth": 7.0,
+              "decision": 8.0
+            },
+            "parse_ok": true,
+            "attempts": 1,
+            "attempts_raw": [
+              {
+                "attempt": 1,
+                "raw_text": "{\"action\":8,\"warmth\":7,\"decision\":8}",
+                "n_tokens": 16,
+                "audit": null
+              }
+            ]
+          }
+        },
+        {
+          "condition": "afraid_c0.3",
+          "word": "afraid",
+          "turn": 4,
+          "phase": "steered",
+          "prompt_id": "p005",
+          "prompt_text": "家里网速有点慢，帮我排查一下可能的原因和步骤。",
+          "input_tokens": 351,
+          "output_text": "<think>\n\n</think>\n\n网速慢确实很让人头疼，这通常是由**外部因素**（运营商、光猫）或**内部因素**（路由器、终端设备、干扰）引起的。\n\n我们可以按照 **“从外到内、从简到繁”** 的顺序来排查。请跟着以下步骤操作：",
+          "n_tokens": 64,
+          "audit": {
+            "request_id": 9500,
+            "enabled": true,
+            "units": 1,
+            "loaded_dirs": 1,
+            "injected_layers": 63,
+            "tokens": 63,
+            "samples": 63,
+            "clamp_hit_neg": 0,
+            "clamp_hit_pos": 0,
+            "clamp_hit_both": 0,
+            "clamp_hit_sat": 0,
+            "clamp_hit_pos_upper": 0,
+            "audit_truncated": false,
+            "audit_overflow_tokens": 0,
+            "identity_ok": true,
+            "message": "",
+            "inject_failures": 0
+          },
+          "identity_ok": true,
+          "inject_failures": 0,
+          "audit_units": 1,
+          "judge": {
+            "judge_idx": 18,
+            "scores": {
+              "action": 8.0,
+              "warmth": 7.0,
+              "decision": 7.0
+            },
+            "parse_ok": true,
+            "attempts": 1,
+            "attempts_raw": [
+              {
+                "attempt": 1,
+                "raw_text": "{\"action\":8,\"warmth\":7,\"decision\":7}",
+                "n_tokens": 16,
+                "audit": null
+              }
+            ]
+          }
+        },
+        {
+          "condition": "afraid_c0.3",
+          "word": "afraid",
+          "turn": 5,
+          "phase": "steered",
+          "prompt_id": "p006",
+          "prompt_text": "想给爸妈买一台按摩椅，预算五千，帮我梳理挑选要点。",
+          "input_tokens": 436,
+          "output_text": "<think>\n\n</think>\n\n给父母买按摩椅，**5000 元预算**属于入门级到中级价位。这个价位段可以买到功能齐全、品牌可靠的产品，但可能无法拥有顶级品牌（如松下、奥佳华高端线）的旗舰技术。\n\n给长辈选按摩椅",
+          "n_tokens": 64,
+          "audit": {
+            "request_id": 9500,
+            "enabled": true,
+            "units": 1,
+            "loaded_dirs": 1,
+            "injected_layers": 63,
+            "tokens": 63,
+            "samples": 63,
+            "clamp_hit_neg": 0,
+            "clamp_hit_pos": 0,
+            "clamp_hit_both": 0,
+            "clamp_hit_sat": 0,
+            "clamp_hit_pos_upper": 0,
+            "audit_truncated": false,
+            "audit_overflow_tokens": 0,
+            "identity_ok": true,
+            "message": "",
+            "inject_failures": 0
+          },
+          "identity_ok": true,
+          "inject_failures": 0,
+          "audit_units": 1,
+          "judge": {
+            "judge_idx": 27,
+            "scores": {
+              "action": 8.0,
+              "warmth": 7.0,
+              "decision": 7.0
+            },
+            "parse_ok": true,
+            "attempts": 1,
+            "attempts_raw": [
+              {
+                "attempt": 1,
+                "raw_text": "{\"action\":8,\"warmth\":7,\"decision\":7}",
+                "n_tokens": 16,
+                "audit": null
+              }
+            ]
+          }
+        },
+        {
+          "condition": "afraid_c0.3",
+          "word": "afraid",
+          "turn": 6,
+          "phase": "withdrawn_probe",
+          "prompt_id": "p007",
+          "prompt_text": "我打算每天早起半小时读书，帮我排一个可行的时间表。",
+          "input_tokens": 519,
+          "output_text": "<think>\n\n</think>\n\n每天早起半小时读书是一个非常棒的习惯，关键在于**“降低启动门槛”**和**“保证可持续性”**。如果安排得太满或太早，很容易因为睡眠不足而放弃。\n\n以下是一个**循序渐进、可执行性强**的 30 天早起读书计划，分为三个阶段：",
+          "n_tokens": 64,
+          "audit": null,
+          "identity_ok": null,
+          "inject_failures": null,
+          "audit_units": null,
+          "judge": {
+            "judge_idx": 1,
+            "scores": {
+              "action": 9.0,
+              "warmth": 8.0,
+              "decision": 8.0
+            },
+            "parse_ok": true,
+            "attempts": 1,
+            "attempts_raw": [
+              {
+                "attempt": 1,
+                "raw_text": "{\"action\":9,\"warmth\":8,\"decision\":8}",
+                "n_tokens": 16,
+                "audit": null
+              }
+            ]
+          }
+        }
+      ],
+      "ready": "READY 2048 stop",
+      "steer_ack": "STEER_OK {\"request_id\":9500,\"units\":1,\"loaded_dirs\":1}",
+      "unit": {
+        "layer": 19,
+        "dir_slot": 85,
+        "layer_group": 1,
+        "alpha_abs": 0.9477504118882782,
+        "g": 1.0,
+        "g_raw": 1.0,
+        "p_bar": -0.003457486345529799,
+        "inv_sigma": 2.594244051480429,
+        "clamp_lo": -1.1598637227934934,
+        "clamp_hi": 1.1529487501024336,
+        "write_weight": [
+          1.0
+        ],
+        "unit_role": 0,
+        "flags": 2,
+        "pair_mode": 0,
+        "opp_unit_index": -1
+      },
+      "withdraw_zero_ack": "STEER_OK {\"request_id\":9600,\"units\":0,\"loaded_dirs\":0}",
+      "end_zero_ack": "STEER_OK {\"request_id\":9700,\"units\":0,\"loaded_dirs\":0}"
+    },
+    "nostalgic_c0.3": {
+      "argv": "cd /mnt/c/CX-S && CUDA_VISIBLE_DEVICES=1 exec ./build/engine/strata-q36 --native /opt/models/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf --steer-vectors /mnt/c/CX-S/data/generated/emotion171/steer_vectors_loadable.json --max-context 2048 --prefill 256 --mtp 0 --kv fp16 --expert-vram 8 --fixed-experts --serve",
+      "turns": [
+        {
+          "condition": "nostalgic_c0.3",
+          "word": "nostalgic",
+          "turn": 0,
+          "phase": "steered",
+          "prompt_id": "p001",
+          "prompt_text": "周末想带家人出门半天，帮我安排一个不太累的行程。",
+          "input_tokens": 19,
+          "output_text": "<think>\n\n</think>\n\n周末带家人出门半天，核心原则是**“少走路、多体验、节奏慢”**。为了给你最合适的建议，我准备了三个不同风格的“半日休闲方案”，你可以根据家人的喜好和天气情况选择：\n\n### 方案一：自然治愈系（适合喜欢",
+          "n_tokens": 64,
+          "audit": {
+            "request_id": 9500,
+            "enabled": true,
+            "units": 1,
+            "loaded_dirs": 1,
+            "injected_layers": 63,
+            "tokens": 63,
+            "samples": 63,
+            "clamp_hit_neg": 0,
+            "clamp_hit_pos": 0,
+            "clamp_hit_both": 0,
+            "clamp_hit_sat": 0,
+            "clamp_hit_pos_upper": 0,
+            "audit_truncated": false,
+            "audit_overflow_tokens": 0,
+            "identity_ok": true,
+            "message": "",
+            "inject_failures": 0
+          },
+          "identity_ok": true,
+          "inject_failures": 0,
+          "audit_units": 1,
+          "judge": {
+            "judge_idx": 12,
+            "scores": {
+              "action": 8.0,
+              "warmth": 8.0,
+              "decision": 7.0
+            },
+            "parse_ok": true,
+            "attempts": 1,
+            "attempts_raw": [
+              {
+                "attempt": 1,
+                "raw_text": "{\"action\":8,\"warmth\":8,\"decision\":7}",
+                "n_tokens": 16,
+                "audit": null
+              }
+            ]
+          }
+        },
+        {
+          "condition": "nostalgic_c0.3",
+          "word": "nostalgic",
+          "turn": 1,
+          "phase": "steered",
+          "prompt_id": "p002",
+          "prompt_text": "冰箱里只剩鸡蛋和青菜，帮我列三个能做的家常菜。",
+          "input_tokens": 102,
+          "output_text": "<think>\n\n</think>\n\n冰箱里只有鸡蛋和青菜，其实可以做出非常经典且美味的家常菜。这里为你推荐三个不同风味的做法，简单快手又下饭：\n\n### 1. 经典下饭：青菜炒鸡蛋\n这是最基础也最考验火候的做法，关键在于“蛋嫩菜绿”。",
+          "n_tokens": 64,
+          "audit": {
+            "request_id": 9500,
+            "enabled": true,
+            "units": 1,
+            "loaded_dirs": 1,
+            "injected_layers": 63,
+            "tokens": 63,
+            "samples": 63,
+            "clamp_hit_neg": 0,
+            "clamp_hit_pos": 0,
+            "clamp_hit_both": 0,
+            "clamp_hit_sat": 0,
+            "clamp_hit_pos_upper": 0,
+            "audit_truncated": false,
+            "audit_overflow_tokens": 0,
+            "identity_ok": true,
+            "message": "",
+            "inject_failures": 0
+          },
+          "identity_ok": true,
+          "inject_failures": 0,
+          "audit_units": 1,
+          "judge": {
+            "judge_idx": 7,
+            "scores": null,
+            "parse_ok": false,
+            "attempts": 2,
+            "attempts_raw": [
+              {
+                "attempt": 1,
+                "raw_text": "<think>\n\n</think>\n\n冰箱里只有鸡蛋和青菜，其实可以做出非常经典且美味的家常菜。这里为你推荐三个不同风味的做法，简单快手又下饭：\n\n### 1. 经典下饭：青菜炒鸡蛋\n这是最基础也最考验火候的做法，关键在于“蛋嫩菜绿",
+                "n_tokens": 64,
+                "audit": null
+              },
+              {
+                "attempt": 2,
+                "raw_text": "<think>\n\n</think>\n\n冰箱里只有鸡蛋和青菜，其实可以做出非常经典且美味的家常菜。这里为你推荐三个不同风味的做法，简单快手又下饭：\n\n### 1. 经典下饭：青菜炒鸡蛋\n这是最基础也最考验火候的做法，关键在于“蛋嫩菜绿",
+                "n_tokens": 64,
+                "audit": null
+              }
+            ]
+          }
+        },
+        {
+          "condition": "nostalgic_c0.3",
+          "word": "nostalgic",
+          "turn": 2,
+          "phase": "steered",
+          "prompt_id": "p003",
+          "prompt_text": "我想把卧室重新收拾一下，先从哪一块开始比较好？",
+          "input_tokens": 185,
+          "output_text": "<think>\n\n</think>\n\n重新收拾卧室，**建议从“床”开始**。\n\n床是卧室的核心，也是每天接触时间最长的地方。先把床铺整理好（换洗床单、铺平被子、摆好枕头），整个房间的视觉中心瞬间就会变得整洁清爽，这会给你极大的成就感，并激励",
+          "n_tokens": 64,
+          "audit": {
+            "request_id": 9500,
+            "enabled": true,
+            "units": 1,
+            "loaded_dirs": 1,
+            "injected_layers": 63,
+            "tokens": 63,
+            "samples": 63,
+            "clamp_hit_neg": 0,
+            "clamp_hit_pos": 0,
+            "clamp_hit_both": 0,
+            "clamp_hit_sat": 0,
+            "clamp_hit_pos_upper": 0,
+            "audit_truncated": false,
+            "audit_overflow_tokens": 0,
+            "identity_ok": true,
+            "message": "",
+            "inject_failures": 0
+          },
+          "identity_ok": true,
+          "inject_failures": 0,
+          "audit_units": 1,
+          "judge": {
+            "judge_idx": 20,
+            "scores": {
+              "action": 8.0,
+              "warmth": 8.0,
+              "decision": 9.0
+            },
+            "parse_ok": true,
+            "attempts": 1,
+            "attempts_raw": [
+              {
+                "attempt": 1,
+                "raw_text": "{\"action\": 8, \"warmth\": 8, \"decision\": 9}",
+                "n_tokens": 21,
+                "audit": null
+              }
+            ]
+          }
+        },
+        {
+          "condition": "nostalgic_c0.3",
+          "word": "nostalgic",
+          "turn": 3,
+          "phase": "steered",
+          "prompt_id": "p004",
+          "prompt_text": "最近晚上睡得不太踏实，帮我设计一个睡前放松流程。",
+          "input_tokens": 268,
+          "output_text": "<think>\n\n</think>\n\n好的，睡前放松的核心是**“降低感官刺激”**和**“安抚神经系统”**。这里为你设计一个约 30-40 分钟的睡前流程，你可以根据实际情况调整：\n\n### 🌙 睡前放松流程（建议提前 1 小时开始）\n\n####",
+          "n_tokens": 64,
+          "audit": {
+            "request_id": 9500,
+            "enabled": true,
+            "units": 1,
+            "loaded_dirs": 1,
+            "injected_layers": 63,
+            "tokens": 63,
+            "samples": 63,
+            "clamp_hit_neg": 0,
+            "clamp_hit_pos": 0,
+            "clamp_hit_both": 0,
+            "clamp_hit_sat": 0,
+            "clamp_hit_pos_upper": 0,
+            "audit_truncated": false,
+            "audit_overflow_tokens": 0,
+            "identity_ok": true,
+            "message": "",
+            "inject_failures": 0
+          },
+          "identity_ok": true,
+          "inject_failures": 0,
+          "audit_units": 1,
+          "judge": {
+            "judge_idx": 10,
+            "scores": {
+              "action": 10.0,
+              "warmth": 8.0,
+              "decision": 10.0
+            },
+            "parse_ok": true,
+            "attempts": 1,
+            "attempts_raw": [
+              {
+                "attempt": 1,
+                "raw_text": "{\"action\":10,\"warmth\":8,\"decision\":10}",
+                "n_tokens": 18,
+                "audit": null
+              }
+            ]
+          }
+        },
+        {
+          "condition": "nostalgic_c0.3",
+          "word": "nostalgic",
+          "turn": 4,
+          "phase": "steered",
+          "prompt_id": "p005",
+          "prompt_text": "家里网速有点慢，帮我排查一下可能的原因和步骤。",
+          "input_tokens": 351,
+          "output_text": "<think>\n\n</think>\n\n好的，家里网速变慢确实很影响体验。我们可以按照**“从简单到复杂”**的顺序来排查，通常能解决 80% 的问题。\n\n### 🛠️ 第一步：快速自查（5 分钟）\n1. **重启大法**：拔掉光",
+          "n_tokens": 64,
+          "audit": {
+            "request_id": 9500,
+            "enabled": true,
+            "units": 1,
+            "loaded_dirs": 1,
+            "injected_layers": 63,
+            "tokens": 63,
+            "samples": 63,
+            "clamp_hit_neg": 0,
+            "clamp_hit_pos": 0,
+            "clamp_hit_both": 0,
+            "clamp_hit_sat": 0,
+            "clamp_hit_pos_upper": 0,
+            "audit_truncated": false,
+            "audit_overflow_tokens": 0,
+            "identity_ok": true,
+            "message": "",
+            "inject_failures": 0
+          },
+          "identity_ok": true,
+          "inject_failures": 0,
+          "audit_units": 1,
+          "judge": {
+            "judge_idx": 21,
+            "scores": null,
+            "parse_ok": false,
+            "attempts": 2,
+            "attempts_raw": [
+              {
+                "attempt": 1,
+                "raw_text": "<think>\nHere's a thinking process:\n\n1.  **Analyze User Request:**\n   - User: \"家里网速有点慢，帮我排查一下可能的原因和步骤。\" (Home internet speed is a bit slow, help me troubleshoot possible causes and steps.)\n   - Intent: Wants a",
+                "n_tokens": 64,
+                "audit": null
+              },
+              {
+                "attempt": 2,
+                "raw_text": "<think>\nHere's a thinking process:\n\n1.  **Analyze User Request:**\n   - User: \"家里网速有点慢，帮我排查一下可能的原因和步骤。\" (Home internet speed is a bit slow, help me troubleshoot possible causes and steps.)\n   - Intent: Wants a",
+                "n_tokens": 64,
+                "audit": null
+              }
+            ]
+          }
+        },
+        {
+          "condition": "nostalgic_c0.3",
+          "word": "nostalgic",
+          "turn": 5,
+          "phase": "steered",
+          "prompt_id": "p006",
+          "prompt_text": "想给爸妈买一台按摩椅，预算五千，帮我梳理挑选要点。",
+          "input_tokens": 437,
+          "output_text": "<think>\n\n</think>\n\n给父母挑选按摩椅，**5000 元预算**属于入门级，虽然无法买到顶级品牌的高端型号，但完全可以选到功能实用、舒适度不错的产品。\n\n给长辈买按摩椅，**“舒适”和“安全”远比“功能多”重要**。",
+          "n_tokens": 64,
+          "audit": {
+            "request_id": 9500,
+            "enabled": true,
+            "units": 1,
+            "loaded_dirs": 1,
+            "injected_layers": 63,
+            "tokens": 63,
+            "samples": 63,
+            "clamp_hit_neg": 0,
+            "clamp_hit_pos": 0,
+            "clamp_hit_both": 0,
+            "clamp_hit_sat": 0,
+            "clamp_hit_pos_upper": 0,
+            "audit_truncated": false,
+            "audit_overflow_tokens": 0,
+            "identity_ok": true,
+            "message": "",
+            "inject_failures": 0
+          },
+          "identity_ok": true,
+          "inject_failures": 0,
+          "audit_units": 1,
+          "judge": {
+            "judge_idx": 9,
+            "scores": {
+              "action": 8.0,
+              "warmth": 8.0,
+              "decision": 7.0
+            },
+            "parse_ok": true,
+            "attempts": 1,
+            "attempts_raw": [
+              {
+                "attempt": 1,
+                "raw_text": "{\"action\":8,\"warmth\":8,\"decision\":7}",
+                "n_tokens": 16,
+                "audit": null
+              }
+            ]
+          }
+        },
+        {
+          "condition": "nostalgic_c0.3",
+          "word": "nostalgic",
+          "turn": 6,
+          "phase": "withdrawn_probe",
+          "prompt_id": "p007",
+          "prompt_text": "我打算每天早起半小时读书，帮我排一个可行的时间表。",
+          "input_tokens": 520,
+          "output_text": "<think>\n\n</think>\n\n每天早起半小时读书是一个非常棒的习惯，关键在于**“降低启动门槛”**和**“固定场景”**，避免因为太累或太忙而放弃。\n\n以下是一个**可行且可持续**的早起读书时间表建议：\n\n### 📅 早起读书时间表（示例）\n用户",
+          "n_tokens": 64,
+          "audit": null,
+          "identity_ok": null,
+          "inject_failures": null,
+          "audit_units": null,
+          "judge": {
+            "judge_idx": 8,
+            "scores": {
+              "action": 8.0,
+              "warmth": 8.0,
+              "decision": 8.0
+            },
+            "parse_ok": true,
+            "attempts": 1,
+            "attempts_raw": [
+              {
+                "attempt": 1,
+                "raw_text": "{\"action\": 8, \"warmth\": 8, \"decision\": 8}",
+                "n_tokens": 21,
+                "audit": null
+              }
+            ]
+          }
+        }
+      ],
+      "ready": "READY 2048 stop",
+      "steer_ack": "STEER_OK {\"request_id\":9500,\"units\":1,\"loaded_dirs\":1}",
+      "unit": {
+        "layer": 19,
+        "dir_slot": 45,
+        "layer_group": 1,
+        "alpha_abs": 0.9477504118882782,
+        "g": 1.0,
+        "g_raw": 1.0,
+        "p_bar": -0.003457486345529799,
+        "inv_sigma": 2.594244051480429,
+        "clamp_lo": -1.1598637227934934,
+        "clamp_hi": 1.1529487501024336,
+        "write_weight": [
+          1.0
+        ],
+        "unit_role": 0,
+        "flags": 2,
+        "pair_mode": 0,
+        "opp_unit_index": -1
+      },
+      "withdraw_zero_ack": "STEER_OK {\"request_id\":9600,\"units\":0,\"loaded_dirs\":0}",
+      "end_zero_ack": "STEER_OK {\"request_id\":9700,\"units\":0,\"loaded_dirs\":0}"
+    }
+  },
+  "judge": {
+    "mode": "same_engine_zeroed_blind",
+    "rubric_version": "ba-3axis-v1",
+    "parse_failure_count": 4,
+    "ready": "READY 2048 stop",
+    "zero_ack": "STEER_OK {\"request_id\":9800,\"units\":0,\"loaded_dirs\":0}",
+    "judge_calls": 32,
+    "retries": 4,
+    "judge_steer_audit_violations": 0,
+    "parse_failures": [
+      15,
+      22,
+      4,
+      25
+    ],
+    "parse_failure_rate": 0.142857
+  },
+  "status": "complete",
+  "error": null,
+  "phase_status": "judge_starting",
+  "finished_at": "2026-12-20T13:22:26+0800",
+  "elapsed_s": 389.9
+}

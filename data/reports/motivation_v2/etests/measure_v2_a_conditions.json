@@ -1,0 +1,317 @@
+{
+  "version": "measure_v2_a_conditions",
+  "prereg": "data/reports/motivation_v2/etests/diag_preregistration_measure_v2_a.md",
+  "table": "data/generated/emotion171/option4/steer_vectors_loadable_measure_v2.json",
+  "layers": [
+    9,
+    14,
+    19,
+    24,
+    29
+  ],
+  "n_conditions": 10,
+  "conditions": [
+    {
+      "name": "angry_fusion_all_multi5_c0.2",
+      "word": "angry",
+      "kind": "emotion_candidate",
+      "a_variant": "fusion_all",
+      "slot": 230,
+      "c_config": "multi5_c0.2",
+      "units": [
+        {
+          "layer": 9,
+          "c": 0.2
+        },
+        {
+          "layer": 14,
+          "c": 0.2
+        },
+        {
+          "layer": 19,
+          "c": 0.2
+        },
+        {
+          "layer": 24,
+          "c": 0.2
+        },
+        {
+          "layer": 29,
+          "c": 0.2
+        }
+      ]
+    },
+    {
+      "name": "jealous_best_decision_thinking_multi5_c0.5",
+      "word": "jealous",
+      "kind": "emotion_candidate",
+      "a_variant": "best_decision_thinking",
+      "slot": 249,
+      "c_config": "multi5_c0.5",
+      "units": [
+        {
+          "layer": 9,
+          "c": 0.5
+        },
+        {
+          "layer": 14,
+          "c": 0.5
+        },
+        {
+          "layer": 19,
+          "c": 0.5
+        },
+        {
+          "layer": 24,
+          "c": 0.5
+        },
+        {
+          "layer": 29,
+          "c": 0.5
+        }
+      ]
+    },
+    {
+      "name": "reverse_angry_fusion_all_multi5_c0.2",
+      "word": "angry",
+      "kind": "reverse_control",
+      "a_variant": "fusion_all_reversed",
+      "slot": 240,
+      "c_config": "multi5_c0.2",
+      "units": [
+        {
+          "layer": 9,
+          "c": 0.2
+        },
+        {
+          "layer": 14,
+          "c": 0.2
+        },
+        {
+          "layer": 19,
+          "c": 0.2
+        },
+        {
+          "layer": 24,
+          "c": 0.2
+        },
+        {
+          "layer": 29,
+          "c": 0.2
+        }
+      ],
+      "base_condition": "angry_fusion_all_multi5_c0.2"
+    },
+    {
+      "name": "reverse_jealous_best_decision_thinking_multi5_c0.5",
+      "word": "jealous",
+      "kind": "reverse_control",
+      "a_variant": "best_decision_thinking_reversed",
+      "slot": 241,
+      "c_config": "multi5_c0.5",
+      "units": [
+        {
+          "layer": 9,
+          "c": 0.5
+        },
+        {
+          "layer": 14,
+          "c": 0.5
+        },
+        {
+          "layer": 19,
+          "c": 0.5
+        },
+        {
+          "layer": 24,
+          "c": 0.5
+        },
+        {
+          "layer": 29,
+          "c": 0.5
+        }
+      ],
+      "base_condition": "jealous_best_decision_thinking_multi5_c0.5"
+    },
+    {
+      "name": "random_s2026122601_multi5_c0.2",
+      "word": "control_r2026122601",
+      "kind": "random_control",
+      "a_variant": "random_control",
+      "slot": 150,
+      "c_config": "multi5_c0.2",
+      "units": [
+        {
+          "layer": 9,
+          "c": 0.2
+        },
+        {
+          "layer": 14,
+          "c": 0.2
+        },
+        {
+          "layer": 19,
+          "c": 0.2
+        },
+        {
+          "layer": 24,
+          "c": 0.2
+        },
+        {
+          "layer": 29,
+          "c": 0.2
+        }
+      ]
+    },
+    {
+      "name": "random_s2026122601_multi5_c0.5",
+      "word": "control_r2026122601",
+      "kind": "random_control",
+      "a_variant": "random_control",
+      "slot": 150,
+      "c_config": "multi5_c0.5",
+      "units": [
+        {
+          "layer": 9,
+          "c": 0.5
+        },
+        {
+          "layer": 14,
+          "c": 0.5
+        },
+        {
+          "layer": 19,
+          "c": 0.5
+        },
+        {
+          "layer": 24,
+          "c": 0.5
+        },
+        {
+          "layer": 29,
+          "c": 0.5
+        }
+      ]
+    },
+    {
+      "name": "random_s2026122602_multi5_c0.2",
+      "word": "control_r2026122602",
+      "kind": "random_control",
+      "a_variant": "random_control",
+      "slot": 151,
+      "c_config": "multi5_c0.2",
+      "units": [
+        {
+          "layer": 9,
+          "c": 0.2
+        },
+        {
+          "layer": 14,
+          "c": 0.2
+        },
+        {
+          "layer": 19,
+          "c": 0.2
+        },
+        {
+          "layer": 24,
+          "c": 0.2
+        },
+        {
+          "layer": 29,
+          "c": 0.2
+        }
+      ]
+    },
+    {
+      "name": "random_s2026122602_multi5_c0.5",
+      "word": "control_r2026122602",
+      "kind": "random_control",
+      "a_variant": "random_control",
+      "slot": 151,
+      "c_config": "multi5_c0.5",
+      "units": [
+        {
+          "layer": 9,
+          "c": 0.5
+        },
+        {
+          "layer": 14,
+          "c": 0.5
+        },
+        {
+          "layer": 19,
+          "c": 0.5
+        },
+        {
+          "layer": 24,
+          "c": 0.5
+        },
+        {
+          "layer": 29,
+          "c": 0.5
+        }
+      ]
+    },
+    {
+      "name": "random_s2026122603_multi5_c0.2",
+      "word": "control_r2026122603",
+      "kind": "random_control",
+      "a_variant": "random_control",
+      "slot": 152,
+      "c_config": "multi5_c0.2",
+      "units": [
+        {
+          "layer": 9,
+          "c": 0.2
+        },
+        {
+          "layer": 14,
+          "c": 0.2
+        },
+        {
+          "layer": 19,
+          "c": 0.2
+        },
+        {
+          "layer": 24,
+          "c": 0.2
+        },
+        {
+          "layer": 29,
+          "c": 0.2
+        }
+      ]
+    },
+    {
+      "name": "random_s2026122603_multi5_c0.5",
+      "word": "control_r2026122603",
+      "kind": "random_control",
+      "a_variant": "random_control",
+      "slot": 152,
+      "c_config": "multi5_c0.5",
+      "units": [
+        {
+          "layer": 9,
+          "c": 0.5
+        },
+        {
+          "layer": 14,
+          "c": 0.5
+        },
+        {
+          "layer": 19,
+          "c": 0.5
+        },
+        {
+          "layer": 24,
+          "c": 0.5
+        },
+        {
+          "layer": 29,
+          "c": 0.5
+        }
+      ]
+    }
+  ]
+}

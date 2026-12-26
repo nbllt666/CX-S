@@ -1,0 +1,1557 @@
+{
+  "schema_version": 1,
+  "task": "T8 Humming 内核路径（W4A16 / W4A8 / W4A4）",
+  "generated_at_utc": "2026-12-20T02:02:27Z",
+  "status": "completed_with_w4a4_quality_fail",
+  "summary": {
+    "W4A16": {
+      "outcome": "pass",
+      "selected_format": "uint4 权重 (GSQ 4-bit, group 128, FP zero-point) + BF16 激活",
+      "logits_mse_vs_baseline": 1.4108786884717226,
+      "cosine_mean_vs_baseline": 0.9374947318663964,
+      "logits_mse_vs_dequant": 0.004262066033418021,
+      "cosine_mean_vs_dequant": 0.9998757068927472,
+      "ppl_wikitext2": 39.7326845263709,
+      "ppl_c4": 33.38643522134312
+    },
+    "W4A8": {
+      "outcome": "pass_kernel_path_quality_mild_degradation",
+      "selected_format": "uint4 权重 (--symmetric) + INT8 dynamic per-token 激活",
+      "logits_mse_vs_baseline": 1.7401627794641703,
+      "cosine_mean_vs_baseline": 0.9281803222802969,
+      "logits_mse_vs_dequant": 0.1759570914647539,
+      "cosine_mean_vs_dequant": 0.9927739478074588,
+      "ppl_wikitext2": 40.20227743157757,
+      "ppl_c4": 33.68399124195879
+    },
+    "W4A4": {
+      "outcome": "kernel_ran_quality_fail",
+      "selected_format": "uint4 权重 (--symmetric) + INT4 dynamic per-token 激活",
+      "logits_mse_vs_baseline": 24.04386401915976,
+      "cosine_mean_vs_baseline": 0.43904556390972665,
+      "logits_mse_vs_dequant": 21.894540398834874,
+      "cosine_mean_vs_dequant": 0.5230731447155659,
+      "ppl_wikitext2": 133593.98104676415,
+      "ppl_c4": 54646.54984707195
+    }
+  },
+  "environment": {
+    "wsl": "Linux DESKTOP-4MAJELL 6.18.58.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux",
+    "venv": "/root/quant/venv",
+    "opt_vv_modified": false,
+    "opt_vv_note": "未使用/未修改 /opt/vv；使用隔离 venv 的 humming-kernels 0.1.19；/opt/vv 与 venv 的 humming/layer.py sha256 相同（只读核对）",
+    "humming_kernels": "0.1.19",
+    "humming_file": "/root/quant/venv/lib/python3.12/site-packages/humming/__init__.py",
+    "torch": "2.11.0+cu130",
+    "transformers": "5.8.1",
+    "compressed_tensors": "0.15.0.1",
+    "cuda_device_name": "NVIDIA GeForce RTX 3080",
+    "cuda_capability": [
+      8,
+      6
+    ],
+    "cuda_visible_devices": "0",
+    "gsq_commit": "03fc16484c369e3127225615d5e03e8d3a6043e3",
+    "rco_commit": "9a1e09c07d468109cbe60a1b87d5036034a79d10（未使用）",
+    "jit": {
+      "cache_root": "/root/.humming/cache",
+      "kernel_cache_dirs": 119,
+      "with_cubin": 100,
+      "failed_dirs": 19,
+      "launcher_build_dir": "/root/.humming/cache/launcher/py312_torch211_stable/7f505c95d2150083",
+      "ld_library_path_required": "/root/quant/venv/lib/python3.12/site-packages/nvidia/cu13/lib",
+      "initial_failure_log": "data/reports/weight_quant/humming_jit_initial_failure.log",
+      "initial_failure_excerpt": "nvrtc: error: failed to open libnvrtc-builtins.so.13.0.",
+      "guards": "cuobjpatch/cubin 本地缓存目录 /root/.humming/cache；19 个 failed_dirs 对应首次 NVRTC builtins 缺失与 W4A8 FP-zero-point JIT 编译失败（保留作为证据）"
+    },
+    "env_check_log": "data/reports/weight_quant/humming_env_check.log"
+  },
+  "inputs": {
+    "base_model": "/root/quant/models/Qwen3-0.6B",
+    "ct_checkpoint": "/root/quant/checkpoints/qwen3_06b_gsq4",
+    "converted_checkpoints": {
+      "humming_default": {
+        "path": "/root/quant/checkpoints/qwen3_06b_gsq4_humming",
+        "total_bytes": 1131153778,
+        "file_count": 36,
+        "config_sha256": "cc663c99f6b15f9b2fd2d09479596e654b024c84825ea6e4217a7e7c1a59c288",
+        "index_sha256": "9bbb9170fc8d0c8e86c428280eb1748553a147e4785f56de3ef47cf9f3b4cbc0",
+        "quant_method": "humming",
+        "format": "pack-quantized",
+        "config_groups": {
+          "group_0": {
+            "input_activations": null,
+            "output_activations": null,
+            "targets": [
+              "Linear"
+            ],
+            "weights": {
+              "dtype": "uint4",
+              "group_size": 128,
+              "has_zero_point": true,
+              "is_fp_zero_point": true,
+              "num_bits": 4,
+              "strategy": "group",
+              "symmetric": false,
+              "type": "int"
+            }
+          }
+        },
+        "dynamic_entry_count": 84
+      },
+      "humming_symmetric": {
+        "path": "/root/quant/checkpoints/qwen3_06b_gsq4_humming_sym",
+        "total_bytes": 1127009025,
+        "file_count": 36,
+        "config_sha256": "3b86ffd998f866e660579c3eb07d661af02c5776af4ad1977de6ffbe70cac3ce",
+        "index_sha256": "78dc7245398b2ea8195e4d0b0d43471faf58a0e876263c63817163b289260b32",
+        "quant_method": "humming",
+        "format": "pack-quantized",
+        "config_groups": {
+          "group_0": {
+            "input_activations": null,
+            "output_activations": null,
+            "targets": [
+              "Linear"
+            ],
+            "weights": {
+              "dtype": "uint4",
+              "group_size": 128,
+              "has_zero_point": false,
+              "is_fp_zero_point": false,
+              "num_bits": 4,
+              "strategy": "group",
+              "symmetric": true,
+              "type": "int"
+            }
+          }
+        },
+        "dynamic_entry_count": 84
+      },
+      "gsq_source": {
+        "path": "/root/quant/checkpoints/qwen3_06b_gsq4",
+        "total_bytes": 1127008437,
+        "file_count": 36,
+        "config_sha256": "ee089eccf8d3cd278fe57b9297b9e48aba403c87fc2a6c95113d22b1f7622e67",
+        "index_sha256": "c59ae6c880046265b64566cdafd9c716413862fa14844742393ef5f5be536999",
+        "quant_method": "compressed-tensors",
+        "format": "pack-quantized",
+        "config_groups": {
+          "group_0": {
+            "input_activations": null,
+            "output_activations": null,
+            "targets": [
+              "Linear"
+            ],
+            "weights": {
+              "num_bits": 4,
+              "strategy": "group",
+              "group_size": 128,
+              "symmetric": true,
+              "type": "int"
+            }
+          }
+        },
+        "dynamic_entry_count": 0
+      }
+    },
+    "prompt_set": {
+      "prompts_file": "/mnt/c/CX-S/build/weight_quant/eval_prompts_v1.json",
+      "prompt_count": 8,
+      "total_positions": 130,
+      "vocab_size": 151936
+    },
+    "ppl_protocol": {
+      "wikitext2": "T6 wikitext2_test_ids_8192.json, ppl_tokens=8192, stride=512",
+      "c4": "T6 c4_val_8x512.json (/root/quant/data/processed/c4_val_8x512.json)"
+    }
+  },
+  "conversion": {
+    "tool": "/root/quant/GSQ/convert_to_humming.py（GSQ commit 03fc1648）",
+    "commands": [
+      "CUDA_VISIBLE_DEVICES=0 LD_LIBRARY_PATH=/root/quant/venv/lib/python3.12/site-packages/nvidia/cu13/lib:$LD_LIBRARY_PATH /root/quant/venv/bin/python convert_to_humming.py --in-dir /root/quant/checkpoints/qwen3_06b_gsq4 --out-dir /root/quant/checkpoints/qwen3_06b_gsq4_humming --verify-one '.*\\.layers\\.0\\.mlp\\.gate_proj'",
+      "CUDA_VISIBLE_DEVICES=0 LD_LIBRARY_PATH=... /root/quant/venv/bin/python convert_to_humming.py --in-dir /root/quant/checkpoints/qwen3_06b_gsq4 --out-dir /root/quant/checkpoints/qwen3_06b_gsq4_humming_sym --verify-one '.*\\.layers\\.0\\.mlp\\.gate_proj' --symmetric"
+    ],
+    "script": "build/weight_quant/convert_humming_checkpoint.sh",
+    "verify_one_default": {
+      "path": "data/reports/weight_quant/humming_verify_one_default.log",
+      "ok": true,
+      "layer": "model.layers.0.mlp.gate_proj",
+      "symmetric_out": false,
+      "info": {
+        "N": 3072,
+        "K": 1024,
+        "storage_bits": 4,
+        "effective_bits": 4,
+        "symmetric_out": false,
+        "code_min": 0,
+        "code_max": 15,
+        "ct_offset": 8,
+        "zero_fp_value": 8.0,
+        "group_size": 128
+      },
+      "schema": {
+        "quant_method": "humming",
+        "dtype": "uint4",
+        "group_size": 128,
+        "has_zero_point": true,
+        "is_fp_zero_point": true
+      },
+      "forward": {
+        "max_abs": 0.0004883,
+        "mean_abs": 3.545e-08,
+        "rel_max": 0.001111
+      },
+      "threshold_rel_max": 0.05,
+      "passed_threshold": true
+    },
+    "verify_one_symmetric": {
+      "path": "data/reports/weight_quant/humming_verify_one_symmetric.log",
+      "ok": true,
+      "layer": "model.layers.0.mlp.gate_proj",
+      "symmetric_out": true,
+      "info": {
+        "N": 3072,
+        "K": 1024,
+        "storage_bits": 4,
+        "effective_bits": 4,
+        "symmetric_out": true,
+        "code_min": 0,
+        "code_max": 15,
+        "ct_offset": 8,
+        "zero_fp_value": 8.0,
+        "group_size": 128
+      },
+      "schema": {
+        "quant_method": "humming",
+        "dtype": "uint4",
+        "group_size": 128,
+        "has_zero_point": false,
+        "is_fp_zero_point": false
+      },
+      "forward": {
+        "max_abs": 0.0004883,
+        "mean_abs": 3.545e-08,
+        "rel_max": 0.001111
+      },
+      "threshold_rel_max": 0.05,
+      "passed_threshold": true
+    },
+    "convert_default": {
+      "path": "data/reports/weight_quant/humming_convert_default.log",
+      "quantized_linear_count": 84,
+      "effective_bit_histogram": {
+        "4": 84
+      },
+      "shards": 29,
+      "layers_written": 84,
+      "approx_total_gb": 1.04,
+      "output": "/root/quant/checkpoints/qwen3_06b_gsq4_humming",
+      "success": true
+    },
+    "convert_symmetric": {
+      "path": "data/reports/weight_quant/humming_convert_symmetric.log",
+      "quantized_linear_count": 84,
+      "effective_bit_histogram": {
+        "4": 84
+      },
+      "shards": 29,
+      "layers_written": 84,
+      "approx_total_gb": 1.03,
+      "output": "/root/quant/checkpoints/qwen3_06b_gsq4_humming_sym",
+      "success": true
+    },
+    "notes": [
+      "存储 4-bit (uint4 容器) 推算 effective bits=4（code_min=0, code_max=15, ct_offset=8, zero_fp_value=8.0），84/84 层 effective-bit histogram {4:84}。",
+      "默认转换保留 FP zero-point（has_zero_point=true, is_fp_zero_point=true）；--symmetric 转换去掉 zero_point 并依赖 offset-binary（has_zero_point=false）。",
+      "转换日志与 config sha256 见 artifacts / converted_checkpoints；未修改 GSQ 仓库（git status 干净）。"
+    ]
+  },
+  "combos": {
+    "W4A16": {
+      "status": "completed",
+      "humming_checkpoint": "/root/quant/checkpoints/qwen3_06b_gsq4_humming",
+      "humming_info": {
+        "humming_dir": "/root/quant/checkpoints/qwen3_06b_gsq4_humming",
+        "act_mode": "bf16",
+        "quantized_linear_count": 84,
+        "shard_count": 29,
+        "weight_config_group_0": {
+          "input_activations": null,
+          "output_activations": null,
+          "targets": [
+            "Linear"
+          ],
+          "weights": {
+            "dtype": "uint4",
+            "group_size": 128,
+            "has_zero_point": true,
+            "is_fp_zero_point": true,
+            "num_bits": 4,
+            "strategy": "group",
+            "symmetric": false,
+            "type": "int"
+          }
+        },
+        "dynamic_entry_count": 84,
+        "layer_config_sample": {
+          "sm_version": "86",
+          "a_dtype": "bfloat16",
+          "b_dtype": "uint4",
+          "c_dtype": "bfloat16",
+          "bs_dtype": "bfloat16",
+          "as_dtype": "None",
+          "input_quant_mode": "InputQuantizationMode.Disabled",
+          "input_scale_group_size": "0",
+          "weight_scale_group_size": "128",
+          "weight_scale_type": "WeightScaleType.GROUP",
+          "weight_scale_2_type": "WeightScale2Type.NONE",
+          "use_int_weight_scale": "False",
+          "use_fused_e8m0_scale": "False",
+          "has_zero_point": "True",
+          "is_fp_zero_point": "True",
+          "use_packed_k_layout": "False",
+          "use_ldmatrix_dequant": "False",
+          "use_native_dequant": "False",
+          "use_raw_weight": "False",
+          "use_flat_weight": "False",
+          "use_block_scaled_mma": "False"
+        },
+        "activation_schema": {
+          "act_mode": "bf16",
+          "a_dtype": "bfloat16",
+          "input_quant_mode": "InputQuantizationMode.Disabled",
+          "input_scale_group_size": 0
+        }
+      },
+      "load_time_s": 8.203,
+      "eval_time_s": 9.58,
+      "memory": {
+        "max_memory_allocated_mib": 2047.4,
+        "max_memory_reserved_mib": 2600.0
+      },
+      "logits_finite": {
+        "finite": true,
+        "nan_or_inf_count": 0,
+        "numel": 19751680
+      },
+      "vs_baseline": {
+        "query": "humming_bf16",
+        "reference": "baseline",
+        "prompt_count": 8,
+        "total_positions": 130,
+        "vocab_size": 151936,
+        "logits_mse": 1.4108786884717226,
+        "logits_rmse": 1.187804145670372,
+        "logits_mean_abs": 0.9094013354737808,
+        "logits_max_abs": 12.6953125,
+        "logits_cosine_per_position": {
+          "mean": 0.9374947318663964,
+          "min": 0.513938844203949,
+          "median": 0.9660093784332275,
+          "max": 0.9889932870864868,
+          "positions": 130
+        },
+        "top1_agreement": 0.7923076923076923,
+        "top1_same_positions": 103
+      },
+      "vs_dequant": {
+        "query": "humming_bf16",
+        "reference": "dequant",
+        "prompt_count": 8,
+        "total_positions": 130,
+        "vocab_size": 151936,
+        "logits_mse": 0.004262066033418021,
+        "logits_rmse": 0.0652845007135539,
+        "logits_mean_abs": 0.04758994720255695,
+        "logits_max_abs": 0.875,
+        "logits_cosine_per_position": {
+          "mean": 0.9998757068927472,
+          "min": 0.9994980096817017,
+          "median": 0.9999032616615295,
+          "max": 0.9999875426292419,
+          "positions": 130
+        },
+        "top1_agreement": 0.9846153846153847,
+        "top1_same_positions": 128
+      },
+      "ppl": {
+        "c4_validation_8x512": {
+          "baseline": {
+            "ppl": 29.65662983296402,
+            "mean_nll": 3.3896857035836594,
+            "tokens": 4088,
+            "windows_or_chunks": 8,
+            "nonfinite_logits": 0
+          },
+          "dequant": {
+            "ppl": 33.41846332900295,
+            "mean_nll": 3.509108541529706,
+            "tokens": 4088,
+            "windows_or_chunks": 8,
+            "nonfinite_logits": 0,
+            "abs_delta_vs_baseline": 3.7618334960389284,
+            "rel_delta_vs_baseline": 0.1268462909382092
+          },
+          "humming_bf16": {
+            "ppl": 33.38643522134312,
+            "mean_nll": 3.508149686391573,
+            "tokens": 4088,
+            "windows_or_chunks": 8,
+            "nonfinite_logits": 0,
+            "abs_delta_vs_baseline": 3.729805388379102,
+            "rel_delta_vs_baseline": 0.12576632642975968,
+            "abs_delta_vs_dequant": 0.03202810765982633,
+            "rel_delta_vs_dequant": 0.0009583955834387524
+          },
+          "humming_int8": {
+            "ppl": 33.68399124195879,
+            "mean_nll": 3.5170226871617385,
+            "tokens": 4088,
+            "windows_or_chunks": 8,
+            "nonfinite_logits": 0,
+            "abs_delta_vs_baseline": 4.027361408994775,
+            "rel_delta_vs_baseline": 0.13579969914579676,
+            "abs_delta_vs_dequant": 0.26552791295584655,
+            "rel_delta_vs_dequant": 0.007945545261663852
+          },
+          "humming_int4": {
+            "ppl": 54646.54984707195,
+            "mean_nll": 10.908641359810726,
+            "tokens": 4088,
+            "windows_or_chunks": 8,
+            "nonfinite_logits": 0,
+            "abs_delta_vs_baseline": 54616.89321723898,
+            "rel_delta_vs_baseline": 1841.641937228183,
+            "abs_delta_vs_dequant": 54613.13138374294,
+            "rel_delta_vs_dequant": 1634.2203064838632
+          }
+        },
+        "wikitext2": {
+          "baseline": {
+            "ppl": 34.239455113313575,
+            "mean_nll": 3.5333786374002334,
+            "tokens": 8191,
+            "windows_or_chunks": 16,
+            "nonfinite_logits": 0
+          },
+          "dequant": {
+            "ppl": 39.690184843574755,
+            "mean_nll": 3.681103923966663,
+            "tokens": 8191,
+            "windows_or_chunks": 16,
+            "nonfinite_logits": 0,
+            "abs_delta_vs_baseline": 5.45072973026118,
+            "rel_delta_vs_baseline": 0.1591944063426913
+          },
+          "humming_bf16": {
+            "ppl": 39.7326845263709,
+            "mean_nll": 3.6821741367955303,
+            "tokens": 8191,
+            "windows_or_chunks": 16,
+            "nonfinite_logits": 0,
+            "abs_delta_vs_baseline": 5.493229413057328,
+            "rel_delta_vs_baseline": 0.1604356551492362,
+            "abs_delta_vs_dequant": 0.04249968279614791,
+            "rel_delta_vs_dequant": 0.0010707857109672283
+          },
+          "humming_int8": {
+            "ppl": 40.20227743157757,
+            "mean_nll": 3.693923646547087,
+            "tokens": 8191,
+            "windows_or_chunks": 16,
+            "nonfinite_logits": 0,
+            "abs_delta_vs_baseline": 5.962822318263996,
+            "rel_delta_vs_baseline": 0.17415061946898297,
+            "abs_delta_vs_dequant": 0.5120925880028153,
+            "rel_delta_vs_dequant": 0.012902247495723503
+          },
+          "humming_int4": {
+            "ppl": 133593.98104676415,
+            "mean_nll": 11.80256048702463,
+            "tokens": 8191,
+            "windows_or_chunks": 16,
+            "nonfinite_logits": 0,
+            "abs_delta_vs_baseline": 133559.74159165085,
+            "rel_delta_vs_baseline": 3900.7554632409397,
+            "abs_delta_vs_dequant": 133554.29086192057,
+            "rel_delta_vs_dequant": 3364.919850796336
+          }
+        }
+      },
+      "label": "4-bit GSQ 权重 + BF16 激活",
+      "conclusion": "pass",
+      "weight_format": "GSQ 4-bit (uint4 effective_bits=4, group_size=128, symmetric codes) 转为 Humming 布局（FP zero-point，has_zero_point=true, is_fp_zero_point=true）",
+      "activation_format": "BF16 (bfloat16)；FP16 为同矩阵备选（未做端到端评测）",
+      "sm86_schema_compatible": true,
+      "verify_one": {
+        "path": "data/reports/weight_quant/humming_verify_one_default.log",
+        "ok": true,
+        "layer": "model.layers.0.mlp.gate_proj",
+        "symmetric_out": false,
+        "info": {
+          "N": 3072,
+          "K": 1024,
+          "storage_bits": 4,
+          "effective_bits": 4,
+          "symmetric_out": false,
+          "code_min": 0,
+          "code_max": 15,
+          "ct_offset": 8,
+          "zero_fp_value": 8.0,
+          "group_size": 128
+        },
+        "schema": {
+          "quant_method": "humming",
+          "dtype": "uint4",
+          "group_size": 128,
+          "has_zero_point": true,
+          "is_fp_zero_point": true
+        },
+        "forward": {
+          "max_abs": 0.0004883,
+          "mean_abs": 3.545e-08,
+          "rel_max": 0.001111
+        },
+        "threshold_rel_max": 0.05,
+        "passed_threshold": true
+      },
+      "layer_probe": {
+        "n_layers": 8,
+        "n_ok": 8,
+        "n_failed": 0,
+        "rel_max_vs_weight_ref": {
+          "min": 0.002103992768544608,
+          "max": 0.0057910103611853985,
+          "max_layer": "model.layers.27.mlp.down_proj"
+        },
+        "cosine_mean_vs_weight_ref": {
+          "min": 0.9999948143959045,
+          "max": 0.9999986886978149
+        },
+        "all_finite": true,
+        "layers": [
+          "model.layers.0.mlp.gate_proj",
+          "model.layers.0.mlp.up_proj",
+          "model.layers.0.mlp.down_proj",
+          "model.layers.7.mlp.gate_proj",
+          "model.layers.14.mlp.up_proj",
+          "model.layers.21.mlp.down_proj",
+          "model.layers.27.mlp.gate_proj",
+          "model.layers.27.mlp.down_proj"
+        ],
+        "layer_config_sample": {
+          "sm_version": "86",
+          "a_dtype": "bfloat16",
+          "b_dtype": "uint4",
+          "c_dtype": "bfloat16",
+          "bs_dtype": "bfloat16",
+          "as_dtype": "None",
+          "input_quant_mode": "InputQuantizationMode.Disabled",
+          "input_scale_group_size": "0",
+          "weight_scale_group_size": "128",
+          "weight_scale_type": "WeightScaleType.GROUP",
+          "weight_scale_2_type": "WeightScale2Type.NONE",
+          "use_int_weight_scale": "False",
+          "has_zero_point": "True",
+          "is_fp_zero_point": "True",
+          "use_ldmatrix_dequant": "False",
+          "use_native_dequant": "False",
+          "use_raw_weight": "False",
+          "use_flat_weight": "False"
+        }
+      },
+      "notes": [
+        "端到端 logits 与 T7 CT 反量化路径高度一致（vs dequant MSE 0.004262、cosine mean 0.999876、top-1 一致 0.9846）。",
+        "与 BF16 基线的差异主要来自 GSQ 4-bit 量化本身（MSE 1.4109 vs T7 反量化 1.4106；PPL +16.04% vs +15.92%），Humming 内核路径未引入额外可见精度损失。",
+        "Humming 路径 PPL 相对反量化路径：wikitext2 -0.107%、c4 -0.096%（同一量级，属内核累加顺序/舍入差异，不宣称无损）。"
+      ]
+    },
+    "W4A8": {
+      "status": "completed",
+      "humming_checkpoint": "/root/quant/checkpoints/qwen3_06b_gsq4_humming_sym",
+      "humming_info": {
+        "humming_dir": "/root/quant/checkpoints/qwen3_06b_gsq4_humming_sym",
+        "act_mode": "int8",
+        "quantized_linear_count": 84,
+        "shard_count": 29,
+        "weight_config_group_0": {
+          "input_activations": null,
+          "output_activations": null,
+          "targets": [
+            "Linear"
+          ],
+          "weights": {
+            "dtype": "uint4",
+            "group_size": 128,
+            "has_zero_point": false,
+            "is_fp_zero_point": false,
+            "num_bits": 4,
+            "strategy": "group",
+            "symmetric": true,
+            "type": "int"
+          }
+        },
+        "dynamic_entry_count": 84,
+        "layer_config_sample": {
+          "sm_version": "86",
+          "a_dtype": "int8",
+          "b_dtype": "uint4",
+          "c_dtype": "bfloat16",
+          "bs_dtype": "bfloat16",
+          "as_dtype": "float32",
+          "input_quant_mode": "InputQuantizationMode.DynamicToken",
+          "input_scale_group_size": "0",
+          "weight_scale_group_size": "128",
+          "weight_scale_type": "WeightScaleType.GROUP",
+          "weight_scale_2_type": "WeightScale2Type.NONE",
+          "use_int_weight_scale": "False",
+          "use_fused_e8m0_scale": "False",
+          "has_zero_point": "False",
+          "is_fp_zero_point": "False",
+          "use_packed_k_layout": "False",
+          "use_ldmatrix_dequant": "True",
+          "use_native_dequant": "False",
+          "use_raw_weight": "False",
+          "use_flat_weight": "True",
+          "use_block_scaled_mma": "False"
+        },
+        "activation_schema": {
+          "act_mode": "int8",
+          "a_dtype": "int8",
+          "input_quant_mode": "InputQuantizationMode.DynamicToken",
+          "input_scale_group_size": 0
+        }
+      },
+      "load_time_s": 7.516,
+      "eval_time_s": 10.493,
+      "memory": {
+        "max_memory_allocated_mib": 2045.08,
+        "max_memory_reserved_mib": 2616.0
+      },
+      "logits_finite": {
+        "finite": true,
+        "nan_or_inf_count": 0,
+        "numel": 19751680
+      },
+      "vs_baseline": {
+        "query": "humming_int8",
+        "reference": "baseline",
+        "prompt_count": 8,
+        "total_positions": 130,
+        "vocab_size": 151936,
+        "logits_mse": 1.7401627794641703,
+        "logits_rmse": 1.3191522957809574,
+        "logits_mean_abs": 1.0227991583509477,
+        "logits_max_abs": 13.94921875,
+        "logits_cosine_per_position": {
+          "mean": 0.9281803222802969,
+          "min": 0.48933833837509155,
+          "median": 0.9584307074546814,
+          "max": 0.98797208070755,
+          "positions": 130
+        },
+        "top1_agreement": 0.7692307692307693,
+        "top1_same_positions": 100
+      },
+      "vs_dequant": {
+        "query": "humming_int8",
+        "reference": "dequant",
+        "prompt_count": 8,
+        "total_positions": 130,
+        "vocab_size": 151936,
+        "logits_mse": 0.1759570914647539,
+        "logits_rmse": 0.41947239654684537,
+        "logits_mean_abs": 0.31010264757462613,
+        "logits_max_abs": 5.78125,
+        "logits_cosine_per_position": {
+          "mean": 0.9927739478074588,
+          "min": 0.9362085461616516,
+          "median": 0.9965027570724487,
+          "max": 0.9993225336074829,
+          "positions": 130
+        },
+        "top1_agreement": 0.8923076923076924,
+        "top1_same_positions": 116
+      },
+      "ppl": {
+        "c4_validation_8x512": {
+          "baseline": {
+            "ppl": 29.65662983296402,
+            "mean_nll": 3.3896857035836594,
+            "tokens": 4088,
+            "windows_or_chunks": 8,
+            "nonfinite_logits": 0
+          },
+          "dequant": {
+            "ppl": 33.41846332900295,
+            "mean_nll": 3.509108541529706,
+            "tokens": 4088,
+            "windows_or_chunks": 8,
+            "nonfinite_logits": 0,
+            "abs_delta_vs_baseline": 3.7618334960389284,
+            "rel_delta_vs_baseline": 0.1268462909382092
+          },
+          "humming_bf16": {
+            "ppl": 33.38643522134312,
+            "mean_nll": 3.508149686391573,
+            "tokens": 4088,
+            "windows_or_chunks": 8,
+            "nonfinite_logits": 0,
+            "abs_delta_vs_baseline": 3.729805388379102,
+            "rel_delta_vs_baseline": 0.12576632642975968,
+            "abs_delta_vs_dequant": 0.03202810765982633,
+            "rel_delta_vs_dequant": 0.0009583955834387524
+          },
+          "humming_int8": {
+            "ppl": 33.68399124195879,
+            "mean_nll": 3.5170226871617385,
+            "tokens": 4088,
+            "windows_or_chunks": 8,
+            "nonfinite_logits": 0,
+            "abs_delta_vs_baseline": 4.027361408994775,
+            "rel_delta_vs_baseline": 0.13579969914579676,
+            "abs_delta_vs_dequant": 0.26552791295584655,
+            "rel_delta_vs_dequant": 0.007945545261663852
+          },
+          "humming_int4": {
+            "ppl": 54646.54984707195,
+            "mean_nll": 10.908641359810726,
+            "tokens": 4088,
+            "windows_or_chunks": 8,
+            "nonfinite_logits": 0,
+            "abs_delta_vs_baseline": 54616.89321723898,
+            "rel_delta_vs_baseline": 1841.641937228183,
+            "abs_delta_vs_dequant": 54613.13138374294,
+            "rel_delta_vs_dequant": 1634.2203064838632
+          }
+        },
+        "wikitext2": {
+          "baseline": {
+            "ppl": 34.239455113313575,
+            "mean_nll": 3.5333786374002334,
+            "tokens": 8191,
+            "windows_or_chunks": 16,
+            "nonfinite_logits": 0
+          },
+          "dequant": {
+            "ppl": 39.690184843574755,
+            "mean_nll": 3.681103923966663,
+            "tokens": 8191,
+            "windows_or_chunks": 16,
+            "nonfinite_logits": 0,
+            "abs_delta_vs_baseline": 5.45072973026118,
+            "rel_delta_vs_baseline": 0.1591944063426913
+          },
+          "humming_bf16": {
+            "ppl": 39.7326845263709,
+            "mean_nll": 3.6821741367955303,
+            "tokens": 8191,
+            "windows_or_chunks": 16,
+            "nonfinite_logits": 0,
+            "abs_delta_vs_baseline": 5.493229413057328,
+            "rel_delta_vs_baseline": 0.1604356551492362,
+            "abs_delta_vs_dequant": 0.04249968279614791,
+            "rel_delta_vs_dequant": 0.0010707857109672283
+          },
+          "humming_int8": {
+            "ppl": 40.20227743157757,
+            "mean_nll": 3.693923646547087,
+            "tokens": 8191,
+            "windows_or_chunks": 16,
+            "nonfinite_logits": 0,
+            "abs_delta_vs_baseline": 5.962822318263996,
+            "rel_delta_vs_baseline": 0.17415061946898297,
+            "abs_delta_vs_dequant": 0.5120925880028153,
+            "rel_delta_vs_dequant": 0.012902247495723503
+          },
+          "humming_int4": {
+            "ppl": 133593.98104676415,
+            "mean_nll": 11.80256048702463,
+            "tokens": 8191,
+            "windows_or_chunks": 16,
+            "nonfinite_logits": 0,
+            "abs_delta_vs_baseline": 133559.74159165085,
+            "rel_delta_vs_baseline": 3900.7554632409397,
+            "abs_delta_vs_dequant": 133554.29086192057,
+            "rel_delta_vs_dequant": 3364.919850796336
+          }
+        }
+      },
+      "label": "4-bit GSQ 权重 + INT8 动态 per-token 激活",
+      "conclusion": "pass_kernel_path_quality_mild_degradation",
+      "weight_format": "GSQ 4-bit uint4，--symmetric 转换（offset-binary，无 zero_point）",
+      "activation_format": "INT8，InputQuantizationMode.dynamic_token（per-token absmax scale，as_dtype=float32）",
+      "sm86_schema_compatible": true,
+      "layer_probe": {
+        "n_layers": 8,
+        "n_ok": 8,
+        "n_failed": 0,
+        "rel_max_vs_weight_ref": {
+          "min": 0.007030241846307367,
+          "max": 0.013972155996634884,
+          "max_layer": "model.layers.27.mlp.gate_proj"
+        },
+        "cosine_mean_vs_weight_ref": {
+          "min": 0.9999573230743408,
+          "max": 0.9999672174453735
+        },
+        "all_finite": true,
+        "rel_max_vs_sim_aq_ref": {
+          "min": 0.0026249398824974247,
+          "max": 0.005834313665955107
+        },
+        "activation_quant_only_rel": {
+          "min": 0.006552301533967626,
+          "max": 0.010375723480956188
+        },
+        "layers": [
+          "model.layers.0.mlp.gate_proj",
+          "model.layers.0.mlp.up_proj",
+          "model.layers.0.mlp.down_proj",
+          "model.layers.7.mlp.gate_proj",
+          "model.layers.14.mlp.up_proj",
+          "model.layers.21.mlp.down_proj",
+          "model.layers.27.mlp.gate_proj",
+          "model.layers.27.mlp.down_proj"
+        ],
+        "layer_config_sample": {
+          "sm_version": "86",
+          "a_dtype": "int8",
+          "b_dtype": "uint4",
+          "c_dtype": "bfloat16",
+          "bs_dtype": "bfloat16",
+          "as_dtype": "float32",
+          "input_quant_mode": "InputQuantizationMode.DynamicToken",
+          "input_scale_group_size": "0",
+          "weight_scale_group_size": "128",
+          "weight_scale_type": "WeightScaleType.GROUP",
+          "weight_scale_2_type": "WeightScale2Type.NONE",
+          "use_int_weight_scale": "False",
+          "has_zero_point": "False",
+          "is_fp_zero_point": "False",
+          "use_ldmatrix_dequant": "True",
+          "use_native_dequant": "False",
+          "use_raw_weight": "False",
+          "use_flat_weight": "True"
+        }
+      },
+      "notes": [
+        "内核路径在 sm86 上端到端跑通（84/84 MLP Linear），输出有限无 NaN/Inf；LayerConfig 走 use_ldmatrix_dequant=True, use_flat_weight=True。",
+        "质量相对 BF16 基线：logits MSE 1.7402、cosine mean 0.9282、PPL wikitext 40.202（+17.42%）、c4 33.684（+13.58%）；相对反量化路径：MSE 0.1760、cosine 0.9928、PPL +1.29%/+0.80%。",
+        "INT8 激活需使用 --symmetric 检查点；默认 FP-zero-point 检查点 + INT8 激活在本机 JIT 失败（loader_bzp.cuh:64 static_assert(ElementA::kBits == 16)），已作为 blocked 证据记录。",
+        "逐层：8 个代表性 Linear rel_max vs 权重参考 7.03e-3 ~ 1.40e-2，cosine >= 0.999957；vs 模拟动态量化参考 rel_max 2.6e-3 ~ 5.8e-3。"
+      ]
+    },
+    "W4A4": {
+      "status": "completed",
+      "humming_checkpoint": "/root/quant/checkpoints/qwen3_06b_gsq4_humming_sym",
+      "humming_info": {
+        "humming_dir": "/root/quant/checkpoints/qwen3_06b_gsq4_humming_sym",
+        "act_mode": "int4",
+        "quantized_linear_count": 84,
+        "shard_count": 29,
+        "weight_config_group_0": {
+          "input_activations": null,
+          "output_activations": null,
+          "targets": [
+            "Linear"
+          ],
+          "weights": {
+            "dtype": "uint4",
+            "group_size": 128,
+            "has_zero_point": false,
+            "is_fp_zero_point": false,
+            "num_bits": 4,
+            "strategy": "group",
+            "symmetric": true,
+            "type": "int"
+          }
+        },
+        "dynamic_entry_count": 84,
+        "layer_config_sample": {
+          "sm_version": "86",
+          "a_dtype": "int4",
+          "b_dtype": "int4",
+          "c_dtype": "bfloat16",
+          "bs_dtype": "bfloat16",
+          "as_dtype": "float32",
+          "input_quant_mode": "InputQuantizationMode.DynamicToken",
+          "input_scale_group_size": "0",
+          "weight_scale_group_size": "128",
+          "weight_scale_type": "WeightScaleType.GROUP",
+          "weight_scale_2_type": "WeightScale2Type.NONE",
+          "use_int_weight_scale": "False",
+          "use_fused_e8m0_scale": "False",
+          "has_zero_point": "False",
+          "is_fp_zero_point": "False",
+          "use_packed_k_layout": "False",
+          "use_ldmatrix_dequant": "False",
+          "use_native_dequant": "False",
+          "use_raw_weight": "False",
+          "use_flat_weight": "True",
+          "use_block_scaled_mma": "False"
+        },
+        "activation_schema": {
+          "act_mode": "int4",
+          "a_dtype": "int4",
+          "input_quant_mode": "InputQuantizationMode.DynamicToken",
+          "input_scale_group_size": 0
+        }
+      },
+      "load_time_s": 9.895,
+      "eval_time_s": 9.973,
+      "memory": {
+        "max_memory_allocated_mib": 2046.08,
+        "max_memory_reserved_mib": 2616.0
+      },
+      "logits_finite": {
+        "finite": true,
+        "nan_or_inf_count": 0,
+        "numel": 19751680
+      },
+      "vs_baseline": {
+        "query": "humming_int4",
+        "reference": "baseline",
+        "prompt_count": 8,
+        "total_positions": 130,
+        "vocab_size": 151936,
+        "logits_mse": 24.04386401915976,
+        "logits_rmse": 4.903454294592717,
+        "logits_mean_abs": 3.8968987550212306,
+        "logits_max_abs": 30.25,
+        "logits_cosine_per_position": {
+          "mean": 0.43904556390972665,
+          "min": -0.1495957374572754,
+          "median": 0.45494845509529114,
+          "max": 0.8557488918304443,
+          "positions": 130
+        },
+        "top1_agreement": 0.0,
+        "top1_same_positions": 0
+      },
+      "vs_dequant": {
+        "query": "humming_int4",
+        "reference": "dequant",
+        "prompt_count": 8,
+        "total_positions": 130,
+        "vocab_size": 151936,
+        "logits_mse": 21.894540398834874,
+        "logits_rmse": 4.679160223676346,
+        "logits_mean_abs": 3.704321172721127,
+        "logits_max_abs": 29.625,
+        "logits_cosine_per_position": {
+          "mean": 0.5230731447155659,
+          "min": -0.13583624362945557,
+          "median": 0.5274870991706848,
+          "max": 0.882112979888916,
+          "positions": 130
+        },
+        "top1_agreement": 0.0,
+        "top1_same_positions": 0
+      },
+      "ppl": {
+        "c4_validation_8x512": {
+          "baseline": {
+            "ppl": 29.65662983296402,
+            "mean_nll": 3.3896857035836594,
+            "tokens": 4088,
+            "windows_or_chunks": 8,
+            "nonfinite_logits": 0
+          },
+          "dequant": {
+            "ppl": 33.41846332900295,
+            "mean_nll": 3.509108541529706,
+            "tokens": 4088,
+            "windows_or_chunks": 8,
+            "nonfinite_logits": 0,
+            "abs_delta_vs_baseline": 3.7618334960389284,
+            "rel_delta_vs_baseline": 0.1268462909382092
+          },
+          "humming_bf16": {
+            "ppl": 33.38643522134312,
+            "mean_nll": 3.508149686391573,
+            "tokens": 4088,
+            "windows_or_chunks": 8,
+            "nonfinite_logits": 0,
+            "abs_delta_vs_baseline": 3.729805388379102,
+            "rel_delta_vs_baseline": 0.12576632642975968,
+            "abs_delta_vs_dequant": 0.03202810765982633,
+            "rel_delta_vs_dequant": 0.0009583955834387524
+          },
+          "humming_int8": {
+            "ppl": 33.68399124195879,
+            "mean_nll": 3.5170226871617385,
+            "tokens": 4088,
+            "windows_or_chunks": 8,
+            "nonfinite_logits": 0,
+            "abs_delta_vs_baseline": 4.027361408994775,
+            "rel_delta_vs_baseline": 0.13579969914579676,
+            "abs_delta_vs_dequant": 0.26552791295584655,
+            "rel_delta_vs_dequant": 0.007945545261663852
+          },
+          "humming_int4": {
+            "ppl": 54646.54984707195,
+            "mean_nll": 10.908641359810726,
+            "tokens": 4088,
+            "windows_or_chunks": 8,
+            "nonfinite_logits": 0,
+            "abs_delta_vs_baseline": 54616.89321723898,
+            "rel_delta_vs_baseline": 1841.641937228183,
+            "abs_delta_vs_dequant": 54613.13138374294,
+            "rel_delta_vs_dequant": 1634.2203064838632
+          }
+        },
+        "wikitext2": {
+          "baseline": {
+            "ppl": 34.239455113313575,
+            "mean_nll": 3.5333786374002334,
+            "tokens": 8191,
+            "windows_or_chunks": 16,
+            "nonfinite_logits": 0
+          },
+          "dequant": {
+            "ppl": 39.690184843574755,
+            "mean_nll": 3.681103923966663,
+            "tokens": 8191,
+            "windows_or_chunks": 16,
+            "nonfinite_logits": 0,
+            "abs_delta_vs_baseline": 5.45072973026118,
+            "rel_delta_vs_baseline": 0.1591944063426913
+          },
+          "humming_bf16": {
+            "ppl": 39.7326845263709,
+            "mean_nll": 3.6821741367955303,
+            "tokens": 8191,
+            "windows_or_chunks": 16,
+            "nonfinite_logits": 0,
+            "abs_delta_vs_baseline": 5.493229413057328,
+            "rel_delta_vs_baseline": 0.1604356551492362,
+            "abs_delta_vs_dequant": 0.04249968279614791,
+            "rel_delta_vs_dequant": 0.0010707857109672283
+          },
+          "humming_int8": {
+            "ppl": 40.20227743157757,
+            "mean_nll": 3.693923646547087,
+            "tokens": 8191,
+            "windows_or_chunks": 16,
+            "nonfinite_logits": 0,
+            "abs_delta_vs_baseline": 5.962822318263996,
+            "rel_delta_vs_baseline": 0.17415061946898297,
+            "abs_delta_vs_dequant": 0.5120925880028153,
+            "rel_delta_vs_dequant": 0.012902247495723503
+          },
+          "humming_int4": {
+            "ppl": 133593.98104676415,
+            "mean_nll": 11.80256048702463,
+            "tokens": 8191,
+            "windows_or_chunks": 16,
+            "nonfinite_logits": 0,
+            "abs_delta_vs_baseline": 133559.74159165085,
+            "rel_delta_vs_baseline": 3900.7554632409397,
+            "abs_delta_vs_dequant": 133554.29086192057,
+            "rel_delta_vs_dequant": 3364.919850796336
+          }
+        }
+      },
+      "label": "4-bit GSQ 权重 + INT4 动态 per-token 激活",
+      "conclusion": "kernel_ran_quality_fail",
+      "weight_format": "GSQ 4-bit uint4，--symmetric 转换（offset-binary，无 zero_point）",
+      "activation_format": "INT4，InputQuantizationMode.dynamic_token（per-token absmax scale，as_dtype=float32）",
+      "sm86_schema_compatible": true,
+      "layer_probe": {
+        "n_layers": 8,
+        "n_ok": 8,
+        "n_failed": 0,
+        "rel_max_vs_weight_ref": {
+          "min": 0.12042714058499031,
+          "max": 0.1792474432436043,
+          "max_layer": "model.layers.27.mlp.down_proj"
+        },
+        "cosine_mean_vs_weight_ref": {
+          "min": 0.988385796546936,
+          "max": 0.9902076125144958
+        },
+        "all_finite": true,
+        "rel_max_vs_sim_aq_ref": {
+          "min": 0.02302803090399166,
+          "max": 0.048838337483744915
+        },
+        "activation_quant_only_rel": {
+          "min": 0.11235757594600473,
+          "max": 0.18182488894522164
+        },
+        "layers": [
+          "model.layers.0.mlp.gate_proj",
+          "model.layers.0.mlp.up_proj",
+          "model.layers.0.mlp.down_proj",
+          "model.layers.7.mlp.gate_proj",
+          "model.layers.14.mlp.up_proj",
+          "model.layers.21.mlp.down_proj",
+          "model.layers.27.mlp.gate_proj",
+          "model.layers.27.mlp.down_proj"
+        ],
+        "layer_config_sample": {
+          "sm_version": "86",
+          "a_dtype": "int4",
+          "b_dtype": "int4",
+          "c_dtype": "bfloat16",
+          "bs_dtype": "bfloat16",
+          "as_dtype": "float32",
+          "input_quant_mode": "InputQuantizationMode.DynamicToken",
+          "input_scale_group_size": "0",
+          "weight_scale_group_size": "128",
+          "weight_scale_type": "WeightScaleType.GROUP",
+          "weight_scale_2_type": "WeightScale2Type.NONE",
+          "use_int_weight_scale": "False",
+          "has_zero_point": "False",
+          "is_fp_zero_point": "False",
+          "use_ldmatrix_dequant": "False",
+          "use_native_dequant": "False",
+          "use_raw_weight": "False",
+          "use_flat_weight": "True"
+        }
+      },
+      "notes": [
+        "内核路径在 sm86 上可执行：84/84 MLP Linear 端到端前向完成，输出有限无 NaN/Inf（finite_all=true）。",
+        "但质量严重崩溃（不可用）：logits MSE 24.0439、cosine mean 0.4390、top-1 一致率 0.0；PPL wikitext 133593.98、c4 54646.55。",
+        "逐层原因：8 个代表性 Linear 的激活量化本身（模拟对称 per-token absmax/7）相对权重参考 rel_max 约 11.2%~18.2%，内核输出与模拟量化参考的一致性 rel_max 2.30e-2~4.88e-2，说明不是内核算错而是 naive per-token INT4 激活量化过粗，经 84 个 MLP Linear 累积放大。",
+        "结论：W4A4（INT4 dynamic per-token）在 sm86 上内核可运行但质量 fail；不得视为通过。未用 b_eff/离线量化冒充端到端。"
+      ]
+    }
+  },
+  "layer_probe_summary": {
+    "W4A16": {
+      "n_layers": 8,
+      "n_ok": 8,
+      "n_failed": 0,
+      "rel_max_vs_weight_ref": {
+        "min": 0.002103992768544608,
+        "max": 0.0057910103611853985,
+        "max_layer": "model.layers.27.mlp.down_proj"
+      },
+      "cosine_mean_vs_weight_ref": {
+        "min": 0.9999948143959045,
+        "max": 0.9999986886978149
+      },
+      "all_finite": true,
+      "layers": [
+        "model.layers.0.mlp.gate_proj",
+        "model.layers.0.mlp.up_proj",
+        "model.layers.0.mlp.down_proj",
+        "model.layers.7.mlp.gate_proj",
+        "model.layers.14.mlp.up_proj",
+        "model.layers.21.mlp.down_proj",
+        "model.layers.27.mlp.gate_proj",
+        "model.layers.27.mlp.down_proj"
+      ],
+      "layer_config_sample": {
+        "sm_version": "86",
+        "a_dtype": "bfloat16",
+        "b_dtype": "uint4",
+        "c_dtype": "bfloat16",
+        "bs_dtype": "bfloat16",
+        "as_dtype": "None",
+        "input_quant_mode": "InputQuantizationMode.Disabled",
+        "input_scale_group_size": "0",
+        "weight_scale_group_size": "128",
+        "weight_scale_type": "WeightScaleType.GROUP",
+        "weight_scale_2_type": "WeightScale2Type.NONE",
+        "use_int_weight_scale": "False",
+        "has_zero_point": "True",
+        "is_fp_zero_point": "True",
+        "use_ldmatrix_dequant": "False",
+        "use_native_dequant": "False",
+        "use_raw_weight": "False",
+        "use_flat_weight": "False"
+      }
+    },
+    "W4A8_int8": {
+      "n_layers": 8,
+      "n_ok": 8,
+      "n_failed": 0,
+      "rel_max_vs_weight_ref": {
+        "min": 0.007030241846307367,
+        "max": 0.013972155996634884,
+        "max_layer": "model.layers.27.mlp.gate_proj"
+      },
+      "cosine_mean_vs_weight_ref": {
+        "min": 0.9999573230743408,
+        "max": 0.9999672174453735
+      },
+      "all_finite": true,
+      "rel_max_vs_sim_aq_ref": {
+        "min": 0.0026249398824974247,
+        "max": 0.005834313665955107
+      },
+      "activation_quant_only_rel": {
+        "min": 0.006552301533967626,
+        "max": 0.010375723480956188
+      },
+      "layers": [
+        "model.layers.0.mlp.gate_proj",
+        "model.layers.0.mlp.up_proj",
+        "model.layers.0.mlp.down_proj",
+        "model.layers.7.mlp.gate_proj",
+        "model.layers.14.mlp.up_proj",
+        "model.layers.21.mlp.down_proj",
+        "model.layers.27.mlp.gate_proj",
+        "model.layers.27.mlp.down_proj"
+      ],
+      "layer_config_sample": {
+        "sm_version": "86",
+        "a_dtype": "int8",
+        "b_dtype": "uint4",
+        "c_dtype": "bfloat16",
+        "bs_dtype": "bfloat16",
+        "as_dtype": "float32",
+        "input_quant_mode": "InputQuantizationMode.DynamicToken",
+        "input_scale_group_size": "0",
+        "weight_scale_group_size": "128",
+        "weight_scale_type": "WeightScaleType.GROUP",
+        "weight_scale_2_type": "WeightScale2Type.NONE",
+        "use_int_weight_scale": "False",
+        "has_zero_point": "False",
+        "is_fp_zero_point": "False",
+        "use_ldmatrix_dequant": "True",
+        "use_native_dequant": "False",
+        "use_raw_weight": "False",
+        "use_flat_weight": "True"
+      }
+    },
+    "W4A4_int4": {
+      "n_layers": 8,
+      "n_ok": 8,
+      "n_failed": 0,
+      "rel_max_vs_weight_ref": {
+        "min": 0.12042714058499031,
+        "max": 0.1792474432436043,
+        "max_layer": "model.layers.27.mlp.down_proj"
+      },
+      "cosine_mean_vs_weight_ref": {
+        "min": 0.988385796546936,
+        "max": 0.9902076125144958
+      },
+      "all_finite": true,
+      "rel_max_vs_sim_aq_ref": {
+        "min": 0.02302803090399166,
+        "max": 0.048838337483744915
+      },
+      "activation_quant_only_rel": {
+        "min": 0.11235757594600473,
+        "max": 0.18182488894522164
+      },
+      "layers": [
+        "model.layers.0.mlp.gate_proj",
+        "model.layers.0.mlp.up_proj",
+        "model.layers.0.mlp.down_proj",
+        "model.layers.7.mlp.gate_proj",
+        "model.layers.14.mlp.up_proj",
+        "model.layers.21.mlp.down_proj",
+        "model.layers.27.mlp.gate_proj",
+        "model.layers.27.mlp.down_proj"
+      ],
+      "layer_config_sample": {
+        "sm_version": "86",
+        "a_dtype": "int4",
+        "b_dtype": "int4",
+        "c_dtype": "bfloat16",
+        "bs_dtype": "bfloat16",
+        "as_dtype": "float32",
+        "input_quant_mode": "InputQuantizationMode.DynamicToken",
+        "input_scale_group_size": "0",
+        "weight_scale_group_size": "128",
+        "weight_scale_type": "WeightScaleType.GROUP",
+        "weight_scale_2_type": "WeightScale2Type.NONE",
+        "use_int_weight_scale": "False",
+        "has_zero_point": "False",
+        "is_fp_zero_point": "False",
+        "use_ldmatrix_dequant": "False",
+        "use_native_dequant": "False",
+        "use_raw_weight": "False",
+        "use_flat_weight": "True"
+      }
+    },
+    "W4A8_int8_fp_zeropoint": {
+      "n_layers": 1,
+      "n_ok": 0,
+      "n_failed": 1,
+      "failures": [
+        {
+          "layer": "model.layers.0.mlp.gate_proj",
+          "status": "blocked_error",
+          "error_type": "RuntimeError",
+          "error": "NVRTCCompiler failed with exit code 1; source and compiler logs: /root/.humming/cache/a8d8131f435ca052d42edb92fd64e8fa",
+          "traceback_tail": "env/lib/python3.12/site-packages/humming/ops/gemm.py\", line 80, in humming_gemm\n    configs = _prepare_kernels_op(inputs, layer_config, compute_config, tuning_config)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/quant/venv/lib/python3.12/site-packages/humming/ops/utils.py\", line 135, in device_guarded_impl\n    return impl_func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/quant/venv/lib/python3.12/site-packages/humming/ops/gemm.py\", line 42, in _prepare_kernels_op\n    return HummingKernel.prepare_kernels(layer_config, compute_config, tuning_config, device)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/quant/venv/lib/python3.12/site-packages/humming/kernel/humming.py\", line 750, in prepare_kernels\n    kernels = cls.compile_many(kernel_specs, device_index)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/quant/venv/lib/python3.12/site-packages/humming/jit/runtime.py\", line 121, in compile_many\n    kernels = list(executor.map(compile_kernel, kernel_specs))\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/concurrent/futures/_base.py\", line 619, in result_iterator\n    yield _result_or_cancel(fs.pop())\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/concurrent/futures/_base.py\", line 317, in _result_or_cancel\n    return fut.result(timeout)\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/concurrent/futures/_base.py\", line 456, in result\n    return self.__get_result()\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/concurrent/futures/_base.py\", line 401, in __get_result\n    raise self._exception\n  File \"/usr/lib/python3.12/concurrent/futures/thread.py\", line 58, in run\n    result = self.fn(*self.args, **self.kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/quant/venv/lib/python3.12/site-packages/humming/jit/runtime.py\", line 112, in compile_kernel\n    return kernel_type(**kernel_args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<string>\", line 61, in __init__\n  File \"/root/quant/venv/lib/python3.12/site-packages/humming/kernel/humming.py\", line 153, in __post_init__\n    KernelRuntime.__post_init__(self)\n  File \"/root/quant/venv/lib/python3.12/site-packages/humming/jit/runtime.py\", line 46, in __post_init__\n    self.init_kernel()\n  File \"/root/quant/venv/lib/python3.12/site-packages/humming/kernel/humming.py\", line 201, in init_kernel\n    self.prepare()\n  File \"/root/quant/venv/lib/python3.12/site-packages/humming/jit/runtime.py\", line 96, in prepare\n    kernel_filename = compiler_cls.compile(\n                      ^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/quant/venv/lib/python3.12/site-packages/humming/jit/compiler.py\", line 104, in compile\n    raise RuntimeError(\nRuntimeError: NVRTCCompiler failed with exit code 1; source and compiler logs: /root/.humming/cache/a8d8131f435ca052d42edb92fd64e8fa\n"
+        }
+      ]
+    }
+  },
+  "blocked_alternatives": {
+    "note": "Humming 0.1.19 支持矩阵对照本机 RTX 3080 sm86：FP8 激活需 SM89+，FP4 激活需 SM100+（UMMA）或 SM120（MMA）。以上格式在 sm86 上 schema 兼容性检查返回 False（未启动 kernel）。",
+    "source_refs": {
+      "schema_dtype_min_sm": "/root/quant/venv/lib/python3.12/site-packages/humming/schema/humming.py:473-513（is_humming_schema_compatible；dtype_min_sm_version_map float8e4m3/e5m2:89, float4e2m1/e0m3:100）",
+      "kernel_check_dtype": "/root/quant/venv/lib/python3.12/site-packages/humming/kernel/humming.py:427-445（float4e2m1: 100 if UMMA else 120; float8e4m3: 89）",
+      "ldmatrix_dequant_path": "/root/quant/venv/lib/python3.12/site-packages/humming/config/config.py:137-147（use_ldmatrix_dequant 需无 zero_point 且 sm>=75；int4 weight 条件）",
+      "bz_static_assert": "/root/quant/venv/lib/python3.12/site-packages/humming/include/humming/memory/s2r_loader/loader_bzp.cuh:64（static_assert(ElementA::kBits == 16)）",
+      "from_safetensors_dynamic": "/root/quant/venv/lib/python3.12/site-packages/humming/layer.py:478-485（'-:' 为排除、'+:' 为覆盖；GSQ 转换器写出 '-:'）"
+    },
+    "items": {
+      "W4A8_FP8_e4m3": {
+        "a_dtype": "float8e4m3",
+        "input_quant_mode": "dynamic_token",
+        "weight_cfg": {
+          "dtype": "uint4",
+          "group_size": 128,
+          "has_zero_point": false,
+          "is_fp_zero_point": false,
+          "num_bits": 4,
+          "strategy": "group",
+          "symmetric": true,
+          "type": "int"
+        },
+        "compatible_on_sm86": false,
+        "status": "blocked_unsupported_on_sm86",
+        "required_hardware": "SM89+（Ada / Hopper）"
+      },
+      "W4A8_FP8_e5m2": {
+        "a_dtype": "float8e5m2",
+        "input_quant_mode": "dynamic_token",
+        "weight_cfg": {
+          "dtype": "uint4",
+          "group_size": 128,
+          "has_zero_point": false,
+          "is_fp_zero_point": false,
+          "num_bits": 4,
+          "strategy": "group",
+          "symmetric": true,
+          "type": "int"
+        },
+        "compatible_on_sm86": false,
+        "status": "blocked_unsupported_on_sm86",
+        "required_hardware": "SM89+（Ada / Hopper）"
+      },
+      "W4A4_FP4_e2m1": {
+        "a_dtype": "float4e2m1",
+        "input_quant_mode": "dynamic_token",
+        "weight_cfg": {
+          "dtype": "uint4",
+          "group_size": 128,
+          "has_zero_point": false,
+          "is_fp_zero_point": false,
+          "num_bits": 4,
+          "strategy": "group",
+          "symmetric": true,
+          "type": "int"
+        },
+        "compatible_on_sm86": false,
+        "status": "blocked_unsupported_on_sm86",
+        "required_hardware": "SM100+（UMMA，Blackwell 数据中心）或 SM120（Blackwell 消费/工作站）"
+      },
+      "W4A4_FP4_e0m3": {
+        "a_dtype": "float4e0m3",
+        "input_quant_mode": "dynamic_token",
+        "weight_cfg": {
+          "dtype": "uint4",
+          "group_size": 128,
+          "has_zero_point": false,
+          "is_fp_zero_point": false,
+          "num_bits": 4,
+          "strategy": "group",
+          "symmetric": true,
+          "type": "int"
+        },
+        "compatible_on_sm86": false,
+        "status": "blocked_unsupported_on_sm86",
+        "required_hardware": "SM100+（UMMA）或 SM120"
+      },
+      "W4A8_INT8_with_FP_zero_point_layout": {
+        "status": "blocked_jit_compile_error",
+        "evidence": "humming_layer_metrics.json -> results[combo=W4A8_int8_fp_zeropoint]；编译错误原文见 humming_layer_metrics.log（loader_bzp.cuh(64): error: static assertion failed / static_assert(ElementA::kBits == 16)）",
+        "workaround": "使用 --symmetric 转换检查点（无 FP zero-point），已在 W4A8/W4A4 中使用",
+        "layer_probe_failure": {
+          "layer": "model.layers.0.mlp.gate_proj",
+          "status": "blocked_error",
+          "error_type": "RuntimeError",
+          "error": "NVRTCCompiler failed with exit code 1; source and compiler logs: /root/.humming/cache/a8d8131f435ca052d42edb92fd64e8fa",
+          "traceback_tail": "env/lib/python3.12/site-packages/humming/ops/gemm.py\", line 80, in humming_gemm\n    configs = _prepare_kernels_op(inputs, layer_config, compute_config, tuning_config)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/quant/venv/lib/python3.12/site-packages/humming/ops/utils.py\", line 135, in device_guarded_impl\n    return impl_func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/quant/venv/lib/python3.12/site-packages/humming/ops/gemm.py\", line 42, in _prepare_kernels_op\n    return HummingKernel.prepare_kernels(layer_config, compute_config, tuning_config, device)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/quant/venv/lib/python3.12/site-packages/humming/kernel/humming.py\", line 750, in prepare_kernels\n    kernels = cls.compile_many(kernel_specs, device_index)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/quant/venv/lib/python3.12/site-packages/humming/jit/runtime.py\", line 121, in compile_many\n    kernels = list(executor.map(compile_kernel, kernel_specs))\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/concurrent/futures/_base.py\", line 619, in result_iterator\n    yield _result_or_cancel(fs.pop())\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/concurrent/futures/_base.py\", line 317, in _result_or_cancel\n    return fut.result(timeout)\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/concurrent/futures/_base.py\", line 456, in result\n    return self.__get_result()\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/concurrent/futures/_base.py\", line 401, in __get_result\n    raise self._exception\n  File \"/usr/lib/python3.12/concurrent/futures/thread.py\", line 58, in run\n    result = self.fn(*self.args, **self.kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/quant/venv/lib/python3.12/site-packages/humming/jit/runtime.py\", line 112, in compile_kernel\n    return kernel_type(**kernel_args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<string>\", line 61, in __init__\n  File \"/root/quant/venv/lib/python3.12/site-packages/humming/kernel/humming.py\", line 153, in __post_init__\n    KernelRuntime.__post_init__(self)\n  File \"/root/quant/venv/lib/python3.12/site-packages/humming/jit/runtime.py\", line 46, in __post_init__\n    self.init_kernel()\n  File \"/root/quant/venv/lib/python3.12/site-packages/humming/kernel/humming.py\", line 201, in init_kernel\n    self.prepare()\n  File \"/root/quant/venv/lib/python3.12/site-packages/humming/jit/runtime.py\", line 96, in prepare\n    kernel_filename = compiler_cls.compile(\n                      ^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/quant/venv/lib/python3.12/site-packages/humming/jit/compiler.py\", line 104, in compile\n    raise RuntimeError(\nRuntimeError: NVRTCCompiler failed with exit code 1; source and compiler logs: /root/.humming/cache/a8d8131f435ca052d42edb92fd64e8fa\n"
+        }
+      }
+    }
+  },
+  "issues_and_workarounds": [
+    {
+      "id": "T8-I1",
+      "issue": "首次 JIT 编译失败：nvrtc 找不到 libnvrtc-builtins.so.13.0（NVRTC_ERROR_BUILTIN_OPERATION_FAILURE）",
+      "evidence": "data/reports/weight_quant/humming_jit_initial_failure.log",
+      "cause": "venv 内 nvidia cu13 wheel 提供 libnvrtc-builtins.so.13.0 于 /root/quant/venv/lib/python3.12/site-packages/nvidia/cu13/lib，默认动态库搜索路径未包含该目录",
+      "resolution": "设置 LD_LIBRARY_PATH=/root/quant/venv/lib/python3.12/site-packages/nvidia/cu13/lib（已封装进 convert_humming_checkpoint.sh 与运行命令）；未修改 /opt/vv 或系统 CUDA",
+      "status": "resolved"
+    },
+    {
+      "id": "T8-I2",
+      "issue": "GSQ convert_to_humming.py（commit 03fc1648）写出的 quantization_config.dynamic 使用 '-:<regex>' 前缀，但 humming-kernels 0.1.19 layer.py:478-485 将 '-:' 视为排除断言、'+:' 才作为覆盖",
+      "evidence": "/root/quant/venv/lib/python3.12/site-packages/humming/layer.py:478-485；/root/quant/checkpoints/qwen3_06b_gsq4_humming/config.json（dynamic 共 84 项，均 '-:' 前缀）",
+      "resolution": "评测脚本 eval_humming_model.py / eval_humming_layers.py 手动构建 HummingLayer（从转换后 tensor + config_groups 构造 HummingWeightSchema，显式指定输入 schema），未调用 from_safetensors；转换检查点保持原样未手工改配置",
+      "status": "workaround_used（若需 from_safetensors 直接加载，需把 dynamic key 的 '-:' 改为 '+:' 或升级/固定兼容版本）"
+    },
+    {
+      "id": "T8-I3",
+      "issue": "INT8 激活 + 默认 FP-zero-point 权重布局在 sm86 上 JIT 编译失败：loader_bzp.cuh:64 static_assert(ElementA::kBits == 16)",
+      "evidence": "data/reports/weight_quant/humming_layer_metrics.json（combo=W4A8_int8_fp_zeropoint, layer=0.mlp.gate_proj, status=blocked_error）；编译错误原文见 data/reports/weight_quant/humming_layer_metrics.log（loader_bzp.cuh(64): static_assert(ElementA::kBits == 16)）",
+      "resolution": "INT8/INT4 激活改用 --symmetric 转换检查点（无 zero_point，offset-binary；且 GSQ codebook 0..15 满足对称约束）；W4A16 仍用默认 FP-zero-point 检查点",
+      "status": "resolved_by_symmetric_checkpoint"
+    },
+    {
+      "id": "T8-I4",
+      "issue": "W4A4（INT4 dynamic per-token）质量严重崩溃",
+      "evidence": "data/reports/weight_quant/humming_e2e_eval.json（humming_int4）；humming_layer_metrics.json（W4A4_int4 逐层）",
+      "detail": "内核正确性通过近似复核（vs 模拟动态量化 rel_max 2.3e-2~4.9e-2），但 naive per-token INT4 激活量化在真实模型上逐层 ~11-18% 相对误差，经 84 个 MLP Linear 累积导致 PPL 1.3e5",
+      "status": "measured_quality_fail（不是内核 blocked，但不可作为可用 W4A4 交付）"
+    }
+  ],
+  "unblock_conditions": [
+    {
+      "item": "W4A4（FP4 激活，e2m1/e0m3）",
+      "condition": "需要 Blackwell 级 GPU：SM100+（UMMA 路径，如 B200/GB200 数据中心 Blackwell）或 SM120（消费/工作站 Blackwell），并确认 humming-kernels 0.1.19 FP4 内核可编译/通过精度验证；本机 sm86 不可用。"
+    },
+    {
+      "item": "W4A8（FP8 激活，e4m3/e5m2）",
+      "condition": "需要 SM89+ GPU（Ada / Hopper，如 L40S/H100）；本机 sm86 不支持。"
+    },
+    {
+      "item": "W4A4（INT4 激活）可用质量",
+      "condition": "需改进激活量化方案（如 group-wise 动态量化 / Hadamard 旋转 / 校准静态 scale，参考权重侧 group 128 或 GSQ 的平滑思路），并在本机/目标卡验证；当前 naive per-token INT4 不可用。"
+    },
+    {
+      "item": "W4A8 + 默认 FP-zero-point 布局",
+      "condition": "使用 --symmetric 检查点即可在本机通过（已实现 W4A8）；或等待 Humming 支持 8-bit 激活的 zero-point BZP loader（解除 loader_bzp.cuh:64 kBits==16 限制）。"
+    },
+    {
+      "item": "from_safetensors 直接加载转换产物",
+      "condition": "GSQ 转换器改为写出 '+:' dynamic 前缀，或使用与 converter 匹配的 humming 版本；当前用显式 schema 手动构造替代。"
+    },
+    {
+      "item": "NVRTC builtins 缺失",
+      "condition": "运行环境设置 LD_LIBRARY_PATH 包含 venv 的 nvidia/cu13/lib（或安装系统级 CUDA NVRTC builtins）；已解决。"
+    },
+    {
+      "item": "35B（Qwen3.6-35B-A3B）GSQ + Humming",
+      "condition": "GSQ 4-bit 自动量化需 4×H200 级（见 T7 35B 脚本）；之后可按本 T8 流程转换与评测（W4A16 首选，W4A8 INT8 次选；W4A4 视激活方案/FP4 硬件）。本机未执行。"
+    }
+  ],
+  "vendor_strata_adaptation": {
+    "scope_note": "本轮不实现 vendor/strata（GGUF C++ 引擎）的 GSQ/Humming 适配；GGUF 引擎不依赖 Humming。以下为后续适配条件登记（T10/后续任务引用）。",
+    "conditions": [
+      {
+        "id": "V-1",
+        "item": "权重格式接入路径",
+        "detail": "GSQ 产物是 compressed-tensors pack-quantized（uint4 group 128 symmetric + per-group scale），Humming 布局为 int32 packed weight + weight_scale + (零或 FP) zero_point。vendor/strata 当前仅读 GGUF 量化格式；需新增 weight provider/adapter（转换器或加载期转换），最小可行方案是加载期反量化到 BF16/FP16（对应 W4A16 语义），但会失去 4-bit 显存/带宽收益。"
+      },
+      {
+        "id": "V-2",
+        "item": "内核调用 vs 反量化路径决策",
+        "detail": "两条路线需人类/架构决策：(a) dequant-on-load（不引入 Humming 依赖，vendor 内部按 BF16 权重运行）；(b) 引入 humming-kernels 0.1.19 内核（需处理 C++/CUDA 调用封装、JIT/NVRTC 缓存与 LD_LIBRARY_PATH、Apache-2.0 许可随包声明）。"
+      },
+      {
+        "id": "V-3",
+        "item": "W4A8/W4A4 激活量化",
+        "detail": "若 vendor 支持 W4A8（INT8 dynamic per-token），需在引擎 MLP 前向接线激活量化与反量化/组合内核；当前 T8 仅在 PyTorch/Python 层验证（INT8 可用、质量 +1.3% PPL vs dequant）；W4A4 因 naive INT4 质量 fail 不建议在 vendor 适配前投入。"
+      },
+      {
+        "id": "V-4",
+        "item": "构建/分发与默认路径不变",
+        "detail": "新特性必须 opt-in（如 --weight-quant gsq4_humming），默认 GGUF 路径逐字节不变；JIT 缓存/NVRTC 依赖需在安装说明中交代（或预编译 cubin）；不得修改 public/ 契约。"
+      },
+      {
+        "id": "V-5",
+        "item": "模型/层映射与验证口径",
+        "detail": "Qwen3-0.6B GSQ 只量化 MLP 84 个 Linear（gate/up/down），attention/embed/norm/lm_head 保持 BF16；Qwen3.6-35B-A3B 为 MoE 混合架构，GSQ 需 4×H200 级，vendor 适配需另行设计 MoE 路由层权重加载与验证口径（复用 T8 的 logits MSE/cosine/PPL 口径），并保留回退路径（反量化或原 GGUF）。"
+      }
+    ]
+  },
+  "limits": [
+    "本机 2×RTX 3080（sm86，20GB），仅使用 GPU0；未验证 Hopper/Blackwell（SM89+/SM100+/SM120 格式）与 FP8/FP4 内核。",
+    "GSQ 4-bit 模型为 smoke/verify 规模（T7：num_epochs=1、32 样本、仅 MLP 84 Linear），指标只用于路径验证，不代表生产质量。",
+    "端到端评测固定 prompt 8 条/130 positions；PPL 使用 wikitext-2 8192 tokens 与 c4 val 8×512；不是基准复现。",
+    "W4A16 激活选 BF16；FP16 未做端到端评测（同支持矩阵可用）。",
+    "W4A8/W4A4 激活量化按 Humming 0.1.19 的 dynamic per-token 语义；未测 group-wise/静态校准/Hadamard 变体。",
+    "逐层探针使用确定性随机激活（x~N(0,0.05²)，同 GSQ --verify-one），非真实隐藏状态；真实端到端指标以 humming_e2e_eval.json 为准。",
+    "显存/耗时仅单次诊断（例如 humming bf16 load 8.20s / eval 9.58s / max alloc 2047.4 MiB），不作效果结论。",
+    "反量化路径与 Humming 路径均属有损量化路径，不宣称无损；W4A4 不得视为通过。",
+    "subagent 上下文无法拉起 GN-004 独立审查；请主线程在合适时机对 T8 产出执行 GN-004 审查或人工替代审查。"
+  ],
+  "artifacts": {
+    "build/weight_quant/convert_humming_checkpoint.sh": {
+      "path": "/mnt/c/CX-S/build/weight_quant/convert_humming_checkpoint.sh",
+      "bytes": 2603,
+      "sha256": "095168cfec061a0fff230ee66c7b528e1b3f7d1b670a4ebe329e6ab8c978a61e"
+    },
+    "build/weight_quant/eval_humming_model.py": {
+      "path": "/mnt/c/CX-S/build/weight_quant/eval_humming_model.py",
+      "bytes": 38419,
+      "sha256": "35702848d2bf40177a29a13fbe6386c246fc354b130320dedefb6d4e7a6e1c5d"
+    },
+    "build/weight_quant/eval_humming_layers.py": {
+      "path": "/mnt/c/CX-S/build/weight_quant/eval_humming_layers.py",
+      "bytes": 17224,
+      "sha256": "71898460f6d3d62c841f4d447059c0ae73a9292fe42c8a5b7b79b5633dc78330"
+    },
+    "build/weight_quant/finalize_t8.py": {
+      "path": "/mnt/c/CX-S/build/weight_quant/finalize_t8.py",
+      "bytes": 58298,
+      "sha256": "05cafdff807ecd25243eb8824e84ee6e8c671cb3000e4449754b2c8340a97221"
+    },
+    "data/reports/weight_quant/humming_verify_one_default.log": {
+      "path": "/mnt/c/CX-S/data/reports/weight_quant/humming_verify_one_default.log",
+      "bytes": 581,
+      "sha256": "5840a672d6106c651603fda1df3913a532afafcedf15504fd0c5acdf1181b23e"
+    },
+    "data/reports/weight_quant/humming_verify_one_symmetric.log": {
+      "path": "/mnt/c/CX-S/data/reports/weight_quant/humming_verify_one_symmetric.log",
+      "bytes": 581,
+      "sha256": "a5408fdaf58d1ad20ddfa4c1f699c7a8435634459c3dc5d5ddfeec35a02c41b7"
+    },
+    "data/reports/weight_quant/humming_convert_default.log": {
+      "path": "/mnt/c/CX-S/data/reports/weight_quant/humming_convert_default.log",
+      "bytes": 3339,
+      "sha256": "174a35e1ccf5a2defb19002550d4a7307a2b82385b170195e52949fcaced29f8"
+    },
+    "data/reports/weight_quant/humming_convert_symmetric.log": {
+      "path": "/mnt/c/CX-S/data/reports/weight_quant/humming_convert_symmetric.log",
+      "bytes": 3347,
+      "sha256": "0761ea5397279cdc80a522de94b199a05b0babf9229a7636214cb161c7cf5271"
+    },
+    "data/reports/weight_quant/humming_jit_initial_failure.log": {
+      "path": "/mnt/c/CX-S/data/reports/weight_quant/humming_jit_initial_failure.log",
+      "bytes": 8232,
+      "sha256": "6d2a98aa4b1a057b506a7699007b3ddd34324e4b56c47d364a82d15bffd72780"
+    },
+    "data/reports/weight_quant/humming_env_check.log": {
+      "path": "/mnt/c/CX-S/data/reports/weight_quant/humming_env_check.log",
+      "bytes": 1844,
+      "sha256": "28a6bd54b45a8cb6218c9a64ca37ed89e190a7ddb51aef24c35144c42c3cc152"
+    },
+    "data/reports/weight_quant/humming_e2e_eval.log": {
+      "path": "/mnt/c/CX-S/data/reports/weight_quant/humming_e2e_eval.log",
+      "bytes": 2507,
+      "sha256": "2a2ec08ea32ee5fa29c7e5946f1662ed26daf12c43b504a2e3b304cbd5090ab0"
+    },
+    "data/reports/weight_quant/humming_e2e_eval.json": {
+      "path": "/mnt/c/CX-S/data/reports/weight_quant/humming_e2e_eval.json",
+      "bytes": 36082,
+      "sha256": "b58a92bb5b45332e0b3598c458190ddc41eab8da8a08fc3ff92d5a42bf8ea28f"
+    },
+    "data/reports/weight_quant/humming_layer_metrics.log": {
+      "path": "/mnt/c/CX-S/data/reports/weight_quant/humming_layer_metrics.log",
+      "bytes": 76302,
+      "sha256": "931ba03aee1f4bd41278f24b66c49fc4d7083bef7691db1e775ead2c095d7601"
+    },
+    "data/reports/weight_quant/humming_layer_metrics.json": {
+      "path": "/mnt/c/CX-S/data/reports/weight_quant/humming_layer_metrics.json",
+      "bytes": 54032,
+      "sha256": "9a8e023c76747da4253986ae5d04b75094d01b22c2a4faada103b8ee28759d7d"
+    }
+  },
+  "next_entry": "主线程：T8 结果回填 tasks.md/checklist I 段；T9（代码发布）可引用本报告 W4A16/W4A8 结论；T10 总交付整合时可引用 vendor_strata_adaptation 与 unblock_conditions。"
+}

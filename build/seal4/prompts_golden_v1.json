@@ -1,0 +1,57 @@
+{
+  "schema": "seal4.prompts_golden/1",
+  "version": 1,
+  "created": "2026-12-20",
+  "tokenizer": "C:/CX-S/data/models/tokenizer_qwen36",
+  "rules": "原始文本，经 AutoTokenizer.encode(text, add_special_tokens=False) 得到 token ids；不使用 chat template；6 条中英混合（3 中 3 英），每条 >=128 token；其中 zh_river_long(337) 与 en_network_long(361) >=336 token，使默认 seal4_q4 帧（P=16,B=128,Δ=192）在真实上下文上出现 >=1 个 sealed block，并覆盖 --prefill 256 的多 chunk 累积。",
+  "prompts": [
+    {
+      "run": "p01_zh_moon",
+      "id": "zh_moon",
+      "lang": "zh",
+      "min_tokens": 128,
+      "note": "短 prompt，单 chunk（<=256）",
+      "text": "月球是地球唯一的天然卫星，围绕地球公转的周期约为二十七点三天。它的表面布满环形山、月海和高地，昼夜温差极大。科学家认为，月球很可能源于早期太阳系中一次巨大的撞击事件：一个火星大小的天体与原始地球相撞，抛射出的物质逐渐吸积形成了月球。由于潮汐锁定，我们在地球上始终只能看到月球的同一面。月球引力还会引起地球上的潮汐现象，并缓慢影响地球自转的速度。人类多次发射探测器环绕、着陆并采样返回，逐步揭开了它的地质历史。它的直径约为地球的四分之一，质量约为地球的八十一分之一。"
+    },
+    {
+      "run": "p02_zh_city",
+      "id": "zh_city",
+      "lang": "zh",
+      "min_tokens": 128,
+      "note": "短 prompt，单 chunk（<=256）",
+      "text": "清晨的城市在薄雾中慢慢苏醒，街道两旁的早餐摊升起白色的蒸汽。公交车沿着固定的线路缓缓驶过，路口的信号灯有节奏地变换颜色。上班的人流从地铁站涌出，又散入一栋栋写字楼。图书管理员推开阅览室的门，把昨夜归还的书一本本放回原位，阳光透过高窗落在木桌上。远处传来学校上课的铃声，邮递员骑着自行车穿过安静的巷口。公园里有人打太极，有人在长椅上看报纸，清洁工把落叶扫成整齐的小堆。菜市场里摊主们大声招呼顾客，新鲜蔬菜还带着清晨的露水。"
+    },
+    {
+      "run": "p03_en_network",
+      "id": "en_network",
+      "lang": "en",
+      "min_tokens": 128,
+      "note": "短 prompt，单 chunk（<=256）",
+      "text": "A computer network is a collection of interconnected devices that exchange data according to shared rules. Routers forward packets between subnetworks, switches connect devices within a local area, and servers respond to client requests. Protocols such as TCP and UDP define how data is segmented, addressed, delivered, and reassembled. Reliability, latency, and bandwidth are the main qualities engineers measure when designing one. Modern data centers also rely on load balancers, redundant links, and careful monitoring to keep services available. A single misconfigured route can isolate an entire region, so teams test changes carefully before deployment. Documentation and clear ownership of each service make recovery faster when a link fails late at night."
+    },
+    {
+      "run": "p04_en_planet",
+      "id": "en_planet",
+      "lang": "en",
+      "min_tokens": 128,
+      "note": "短 prompt，单 chunk（<=256）",
+      "text": "Earth is the third planet from the Sun and the only astronomical object known to harbor life. About seventy-one percent of its surface is covered with water, while the remaining land forms continents and islands. The planet rotates on its axis once every day and orbits the Sun once every year. Its atmosphere protects living things from harmful radiation and regulates temperature. Oceans drive weather patterns and absorb a large share of the heat trapped near the surface. The Moon stabilizes the tilt of the axis, which helps keep the climate relatively steady over long periods of time. Volcanic activity and plate motion continually reshape the crust and recycle material between the interior and the surface."
+    },
+    {
+      "run": "p05_zh_river_long",
+      "id": "zh_river_long",
+      "lang": "zh",
+      "min_tokens": 336,
+      "note": "长中文 prompt（337 token），2 chunks（256+81），覆盖默认 seal4_q4 首个 sealed block（T>=336）",
+      "text": "一条河流从雪山脚下发源，穿过森林、田野和村庄，最终注入大海。沿岸的人们在河边洗衣、灌溉、捕鱼，也在节庆时把纸船放进水里。雨季来临时河水上涨，浑浊的浪花拍打着堤岸；旱季则露出大片卵石滩。孩子们喜欢在浅水处追逐，听水流撞击石头的声音。到了傍晚，夕阳把水面染成橘红色，归航的渔船缓缓停靠在渡口。河水滋养着两岸的农田，也见证了村庄一代又一代的生活变迁。冬天河面结起薄冰，清晨的水汽在芦苇上凝成白霜。上游建起水库以后，洪水得到了调节，下游的农田更加安稳。渔民们开始学习养殖技术，在河湾围出成片的鱼塘。每年春天，候鸟会沿着河谷北上，在湿地停留觅食。志愿者定期清理河岸的垃圾，记录水质和鱼类种类，希望这条河能够长久地保持清澈。当地学校把河流当作自然课堂，带着学生测量流速、观察水草和昆虫。老人们说，河流记得每一个在这里长大的人，也把远方城市的故事带回村庄。夏天的午后，河滩上晒着渔网和衣服，孩子们在树荫下听老人讲过去发大水的故事。有人划着小船到河心撒网，船桨拨开浮萍，惊起一群白鹭。河对岸的磨坊早已停用，石墙上爬满青苔，却仍能看出当年的轮廓。新修的石桥连接了两岸，赶集的人挑着担子从桥上走过。夜晚，村口的灯映在水面上，像一条安静的缎带。"
+    },
+    {
+      "run": "p06_en_recipe_long",
+      "id": "en_recipe_long",
+      "lang": "en",
+      "min_tokens": 336,
+      "note": "长英文 prompt（>=336 token），2 chunks，覆盖默认 seal4_q4 首个 sealed block（T>=336）",
+      "text": "To bake a simple loaf of bread, mix flour, water, salt, and yeast in a large bowl. Knead the dough until it becomes smooth and elastic, then cover it and let it rise for about an hour. Shape the dough into a round or a log, place it on a tray, and score the top with a sharp knife. Bake in a hot oven until the crust is golden brown and the loaf sounds hollow when tapped. Allow the bread to cool completely on a wire rack before slicing it. A covered container keeps the crust soft, while a paper bag helps it stay crisp for a day or two. If the kitchen is cold, place the bowl near a warm spot and give the dough extra time to double in size. Whole grain flours absorb more water than white flour, so add the liquid gradually and stop when the dough clears the sides of the bowl. A long, slow fermentation in the refrigerator develops a deeper flavor and makes the dough easier to handle. Before baking, brush the surface with a little water and dust it with flour for a rustic look. Steam during the first minutes in the oven helps the crust expand without tearing. When the loaf comes out, listen for the crackling sound of the crust as it cools. Store sliced bread in the freezer if you cannot finish it within a few days, and toast the slices directly from frozen. Clean your work surface and tools while the bread bakes, and write down the timing and flour blend you used so the next loaf is easier to repeat. Different ovens run hotter or cooler than their dials suggest, so an inexpensive thermometer inside the oven is worth its price. If the top browns too early, cover it loosely with foil and continue baking until the center is done."
+    }
+  ]
+}

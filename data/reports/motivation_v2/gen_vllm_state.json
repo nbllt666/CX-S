@@ -1,0 +1,23 @@
+{
+  "task": "T2 vLLM 全量故事生成（W4A16）",
+  "started_at": "2026-12-19T03:47:36+00:00",
+  "model_revision": "Qwen3.6-35B-A3B-W4A16-88plug",
+  "generator": "vllm-0.34.0",
+  "kv_cache_dtype": "nvfp4",
+  "base_url": "http://127.0.0.1:8001/v1",
+  "base_urls": [
+    "http://127.0.0.1:8001/v1"
+  ],
+  "model": "qwen36-w4a16",
+  "concurrency": 192,
+  "pending_total": 114461,
+  "produced": 114461,
+  "failed": 0,
+  "status": "done",
+  "outliers": 9,
+  "elapsed_s": 16695.7,
+  "rate_story_per_s": 6.856,
+  "eta_hours": 0.0,
+  "progress_pct": 100.0,
+  "finished_at": "2026-12-19T08:25:51+00:00"
+}

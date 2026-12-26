@@ -1,0 +1,63 @@
+# T7 GSQ 4-bit 自动量化配置 — Qwen3-0.6B（小模型端到端验证）
+# 派生自 GSQ 仓库自带 configs/local/verify_qwen3_06b_humming.yaml（commit 03fc1648），改动：
+#   - quantization.gsq_bits: 2 -> 4
+#   - gptq.wbits: 2 -> 4
+#   - model.name 指向 T6 本地模型 /root/quant/models/Qwen3-0.6B
+#   - data.dataset_name: c4 -> c4_slices（由 run_gsq_small.py 注入，读取 T6 准备的
+#     /root/quant/data/processed/c4_calib_32x512.json / c4_val_8x512.json / c4_gptq_16x512.json）
+#   - checkpoint_dir / log_dir / act_cache_dir 指向 /root/quant 下的独立目录
+# 其余超参沿用 GSQ 仓库 verify 配置（num_epochs=1 / 32 train / 8 val / 16 GPTQ / 512 len /
+# group_size=128 / temperature [2,0.5] / scale [10,50]）；属 smoke/verify 规模，非生产训练规模。
+
+model:
+  name: "/root/quant/models/Qwen3-0.6B"
+  device: "cuda"
+  dtype: "bfloat16"
+  dummy: false
+
+data:
+  dataset_name: "c4_slices"
+  batch_size: 8
+  num_samples: 32
+  val_samples: 8
+  max_length: 512
+  num_workers: 0
+
+quantization:
+  gsq_bits: 4
+  init_method: "gptq"
+  gsq_enabled: true
+  start_layer: 0
+  self_attn: false
+  std: 0.01
+  temperature: [2, 0.5]
+  scale: [10, 50]
+  groupsize: 128
+  strength: 6
+  logits_dtype: "bfloat16"
+
+training:
+  num_epochs: 1
+  device_microbatch_size: 4
+  lr1: 0.0002
+  lr2: 0.0001
+  weight_decay: 1.0
+  checkpoint_dir: "/root/quant/gsq_ckpt/qwen3-06b-gsq4"
+  log_dir: "/root/quant/gsq_logs/qwen3-06b-gsq4"
+  act_cache_dir: "/root/quant/gsq_ckpt/act_cache_gsq4"
+  eval_baseline: false
+  ppl_eval_every_n_layers: 0
+
+gptq:
+  nsamples: 16
+  wbits: 4
+  sym: true
+  trits: false
+  percdamp: 0.1
+  blocksize: 128
+  groupsize: 128
+  static_groups: false
+  prunen: 0
+  prunem: 0
+
+wandb: false

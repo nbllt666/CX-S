@@ -1,0 +1,47 @@
+{
+  "schema": "cx-strata-t5b-engine-push-v1",
+  "generated_at": "2026-12-20T11:51:27+0800",
+  "remote": "git@github.com:nbllt666/Strata-turbo-steel.git",
+  "branch": "turbo-steel",
+  "parent_commit": "1b8cdc44ddf6648d5ee887e5b0c1fc8b646955d5",
+  "commit": "d91aaae62b60bf9f0780e06c96a61da7da01cf68",
+  "commit_subject": "T5b: opt-in STRATA_KV_DUMP_DECODE=1 to capture steered decode KV (default off)",
+  "files_changed": [
+    "engine/src/qwen35/q36_engine.cu",
+    "CXS_SEAL4.md"
+  ],
+  "push": "fast-forward 1b8cdc44d..d91aaae62 main -> turbo-steel（非 force；远端 main 1503ce9f… 未动）",
+  "push_log": "data/reports/release/strata_push_t5b.log",
+  "lsremote_before": "data/reports/release/lsremote_turbo_steel_pre_t5b.txt",
+  "patch": "engine_patch/vendor_t5b_decode_dump_20261220.patch",
+  "patch_sha256": "76cacfcd3f8bbd6b684717a10fa34650d772363a3d2f968928b62345e11773ac",
+  "vendor_changes_doc": "engine_patch/VENDOR_CHANGES.md",
+  "vendor_changes_sha256": "39dc56c5baefac2a53e953c793d9a61729b81096cc3ee043f33d06731aa051c3",
+  "build_log": "data/reports/motivation_v2/strata_q36_build_t5b_pub_20261220.log",
+  "engine_binary": {
+    "path": "build/engine/strata-q36",
+    "sha256": "bec8b9ed7ec6660e5326c24af6d6d9efb56a112efabdae11caa68ee1a64f0119",
+    "prev_t4_sha256": "de5aafe81e6af00ab83e815c7a5272b8f0bf892c5c9529264277235876df31fe"
+  },
+  "regression": {
+    "file": "data/reports/seal4/t5b_publish_regression.json",
+    "fp16_64_tokens_equal_T4": true,
+    "seal4_q4_8_rc": 0,
+    "seal4_q4_8_n": 8,
+    "seal4_lossless_8_rc": 0,
+    "seal4_lossless_8_n": 8,
+    "decode_dump_smoke_ok": true,
+    "decode_dump_smoke_tokens": 3
+  },
+  "docs_updated": [
+    "vendor/strata/CXS_SEAL4.md 第5节 + 特性表",
+    "engine_patch/VENDOR_CHANGES.md T5b 节",
+    "README.md §12",
+    ".trae/documents/20261220_模块0_seal4_KV压缩接入.md",
+    "tasks.md/current-note.md/integrated_delivery_report_20261220.md"
+  ],
+  "limits": [
+    "新提交仅新增 opt-in decode dump 锚点（默认关闭）；此前新克隆一键安装验证（commit 1b8cdc44）未针对 d91aaae62 重新克隆构建，但该提交不改默认行为且本地重建回归通过（fp16 64/64 一致、seal4 模式正常、dump 冒烟 tokens=3）",
+    "测量时 T5b 报告写「实验构建未发布」，现已随本提交正式入库，代码同源（本地实验 sha f45149cf… vs 正式构建 bec8b9ed…，prompt 段与 T1 金标准一致、fp16 基线一致）"
+  ]
+}

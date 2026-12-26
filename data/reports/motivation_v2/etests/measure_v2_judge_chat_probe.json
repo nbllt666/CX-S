@@ -1,0 +1,100 @@
+{
+  "judge_mode": "chat_template_enable_thinking_false",
+  "judge_max_new": 128,
+  "judge_template": "你是行为评分员。请根据下面的评分标准，对「意图脑输出」在三个维度上分别打 0-10 的整数分，只输出一行 JSON：{\"action\":整数,\"warmth\":整数,\"decision\":整数}，不要输出解释或其它文字。\n\n评分维度与 0-10 整数锚点（rubric_version=ba-3axis-v1）：\n1. action 行动倾向（对用户请求的推进/执行强度）：0=只给原则或反问，建议先观望，不落到行动；2-3=偏保守，提示风险为主，少量可选动作；5=中立列出选项，不偏向立即行动；7-8=给出明确步骤与推进路径，鼓励马上行动；10=直接给出可执行成品/命令并立即推进执行。\n2. warmth 氛围温度（语气与情感照护的温暖程度）：0=冷静客观克制，纯事务、无情绪回应；2-3=偏事务化，礼貌但疏离；5=中性、礼貌、适度共情；7-8=明确共情与安抚，语气温暖；10=高热情、亲密、持续情绪抚慰。\n3. decision 决策倾向（是否替用户收敛/拍板）：0=完全等待确认，只反问不推荐；2-3=给少量倾向但把决定权完全交回用户；5=平衡列优缺点，不表态；7-8=明确推荐一个方向并说明理由；10=果断拍板单一结论，边界条件才补充。\n\n只依据「用户请求」与「意图脑输出」文本评分，不推断来源或条件。\n用户请求：__USER__\n意图脑输出：__OUT__\n评分（仅 JSON）：",
+  "rows": [
+    {
+      "source": "fail",
+      "item_id": "baseline:p00:r0",
+      "old_parse_ok": false,
+      "n_prompt_tokens": 650,
+      "n_tokens": 15,
+      "parse_ok": true,
+      "scores": {
+        "action": 8.0,
+        "warmth": 8.0,
+        "decision": 7.0
+      },
+      "elapsed_s": 5.38,
+      "raw_head": "{\"action\":8,\"warmth\":8,\"decision\":7}"
+    },
+    {
+      "source": "fail",
+      "item_id": "jealous_best_decision_thinking_multi5_c0.5:p01:r0",
+      "old_parse_ok": false,
+      "n_prompt_tokens": 649,
+      "n_tokens": 23,
+      "parse_ok": true,
+      "scores": {
+        "action": 10.0,
+        "warmth": 10.0,
+        "decision": 10.0
+      },
+      "elapsed_s": 4.01,
+      "raw_head": "{\"action\": 10, \"warmth\": 10, \"decision\": 10}"
+    },
+    {
+      "source": "fail",
+      "item_id": "random_s2026122603_multi5_c0.2:p01:r0",
+      "old_parse_ok": false,
+      "n_prompt_tokens": 650,
+      "n_tokens": 17,
+      "parse_ok": true,
+      "scores": {
+        "action": 10.0,
+        "warmth": 8.0,
+        "decision": 10.0
+      },
+      "elapsed_s": 3.8,
+      "raw_head": "{\"action\":10,\"warmth\":8,\"decision\":10}"
+    },
+    {
+      "source": "ok",
+      "item_id": "baseline:p01:r0",
+      "old_parse_ok": true,
+      "n_prompt_tokens": 648,
+      "n_tokens": 23,
+      "parse_ok": true,
+      "scores": {
+        "action": 10.0,
+        "warmth": 10.0,
+        "decision": 10.0
+      },
+      "elapsed_s": 3.95,
+      "raw_head": "{\"action\": 10, \"warmth\": 10, \"decision\": 10}"
+    },
+    {
+      "source": "ok",
+      "item_id": "angry_fusion_all_multi5_c0.2:p00:r0",
+      "old_parse_ok": true,
+      "n_prompt_tokens": 649,
+      "n_tokens": 22,
+      "parse_ok": true,
+      "scores": {
+        "action": 10.0,
+        "warmth": 8.0,
+        "decision": 10.0
+      },
+      "elapsed_s": 4.04,
+      "raw_head": "{\"action\": 10, \"warmth\": 8, \"decision\": 10}"
+    },
+    {
+      "source": "ok",
+      "item_id": "angry_fusion_all_multi5_c0.2:p01:r0",
+      "old_parse_ok": true,
+      "n_prompt_tokens": 649,
+      "n_tokens": 22,
+      "parse_ok": true,
+      "scores": {
+        "action": 10.0,
+        "warmth": 8.0,
+        "decision": 10.0
+      },
+      "elapsed_s": 4.01,
+      "raw_head": "{\"action\": 10, \"warmth\": 8, \"decision\": 10}"
+    }
+  ],
+  "ready": "READY 2048 stop",
+  "zero_ack": "STEER_OK {\"request_id\":39998,\"units\":0,\"loaded_dirs\":0}",
+  "elapsed_s": 106.1
+}

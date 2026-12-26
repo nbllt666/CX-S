@@ -1,0 +1,99 @@
+# vendor/strata B3 prefill patch (2026-12-26): strata-q36 (qwen35 engine) prefill 相位 steer 注入
+# base: engine_patch/backup_vendor_prefill_q36_20261226/q36_engine.cu (改前工作树，sha256 5ef96ff5cf2178a8a08742b2a5d760abbbde8a15612a1eb9e7c8de32790c724e)
+# apply:  cd vendor/strata && git apply ../../engine_patch/vendor_prefill_q36_20261226.patch
+# revert: cd vendor/strata && git apply --reverse ../../engine_patch/vendor_prefill_q36_20261226.patch
+--- a/engine/src/qwen35/q36_engine.cu
++++ b/engine/src/qwen35/q36_engine.cu
+@@ -1867,8 +1867,8 @@
+ 
+     // ---- `STEER` v1：残差流注入（engine/src/steer；文档 §7 协议 / §8 改造清单 / §9 数值契约）----
+     // COLD 期一次：方向表（host 全表 + 一份 device 副本）、缺省 ω̃ / τ、固定审计账本、路径 B 的 host 暂存。
+-    // 每请求：一套 flat unit（≤ 64，按 layer 切片）+ 可选的三表行 + 审计行数。注入只在 generation 相位
+-    // （`forward(..., steer_phase=true)`）；prefill 与 verify 窗口的 forward 不传该标志，因此不注入。
++    // 每请求：一套 flat unit（≤ 64，按 layer 切片）+ 可选的三表行 + 审计行数。注入在 decode 与 prefill 相位
++    // （`forward(..., steer_phase=true)`，B3 prefill 补丁 2026-12-26）；verify 窗口的 forward 不传该标志，因此不注入。
+     /// 绑定来源（T9a）：`ProvRequest` 只由检查点里成功的 `GBIND` 写出；`DONE` 之后必须回到 `ProvNone`（INV-B1）。
+     enum Provenance { ProvNone = 0, ProvSticky = 1, ProvRequest = 2 };
+     struct SteerRun {
+@@ -1879,7 +1879,7 @@
+         int hidden = 0, n_streams = 1;
+         strata::steer::SteerAuditSlot* audit_dev = nullptr;    // [kAuditRows][kMaxUnits]，COLD 期 cudaMalloc
+         strata::steer::SteerAuditSlot* audit_host = nullptr;   // pinned 镜像（路径 B 的 launcher 只写 host）
+-        float* res_host = nullptr;                // 路径 B launcher 的 host 残差堆叠 [kVerify][hidden]
++        float* res_host = nullptr;                // 路径 B launcher 的 host 残差堆叠 [tmax][hidden]（B3 prefill 补丁 2026-12-26）
+         bool warned_verify = false;
+         /// 请求级热态（T9a）：双缓冲。`stage()` 写满、校验全通过后才 `swap_bind()` 换指针；
+         /// 只复制热态（≈ 4.7 KiB），方向表与审计账本留在冷态、不参与换指针（设计 §4）。
+@@ -2253,7 +2253,7 @@
+             return;
+         }
+         std::memset(s.audit_host, 0, audit_bytes);
+-        const size_t res_bytes = (size_t) kVerify * (size_t) N * sizeof(float);
++        const size_t res_bytes = (size_t) tmax * (size_t) N * sizeof(float);   // B3 prefill 补丁 2026-12-26：prefill 一次 forward 可达 tmax 行
+         if (cudaMallocHost(reinterpret_cast<void**>(&s.res_host), res_bytes) != cudaSuccess) {
+             s.tables_err = "steer_tables: host residual staging";
+             std::fprintf(stderr, "ERR steer_tables: host residual staging: %s\n",
+@@ -2394,7 +2394,7 @@
+         }
+     }
+ 
+-    /// 一层注入（generation 相位）：`layer()` 写出残差 `x` 之后、下一层读取之前调用。
++    /// 一层注入（decode / prefill 相位，B3 prefill 补丁 2026-12-26）：`layer()` 写出残差 `x` 之后、下一层读取之前调用。
+     /// 路径 B 的 launcher 以 **host** 残差堆叠为输入（`STEER_PROTOCOL.md` §14.2），因此这里把 `x` 的 T 行
+     /// 落到 pinned 暂存、调用 launcher、再写回；随后按 `wn` 重算本层给出的下一层输入 `hout`，让注入当层生效
+     /// （否则下一层的输入是注入前的 rms，注入会晚一层才起作用）。
+@@ -2405,7 +2405,7 @@
+         const int n = b.unit_count[layer];
+         if (n <= 0) return;
+         const int N = (int) m->g.n_embd;
+-        if (steer.hidden != N || steer.n_streams != 1 || T > kVerify) {
++        if (steer.hidden != N || steer.n_streams != 1 || T > tmax) {
+             ++b.failures;
+             return;
+         }
+@@ -2442,10 +2442,12 @@
+             return;
+         }
+         k_rms<<<T, kThreads, 0, st>>>(x, wn, hout, N, m->eps);   // h' = rms(x')·w_norm：下一层读到的就是注入后的残差
+-        if (audit != nullptr) {   // 审计：pinned 镜像 → COLD 期 cudaMalloc 的账本（每 unit 每 token 8B）
+-            cudaMemcpyAsync(steer.audit_dev + (size_t) row * (size_t) strata::steer::kMaxUnits +
+-                                (size_t) b.unit_base[layer],
+-                            audit, (size_t) n * sizeof(strata::steer::SteerAuditSlot), cudaMemcpyHostToDevice, st);
++        if (audit != nullptr) {   // 审计：pinned 镜像 → COLD 期 cudaMalloc 的账本（每 unit 每 token 8B；T 行逐行，行距 kMaxUnits）
++            const size_t row_bytes = (size_t) strata::steer::kMaxUnits * sizeof(strata::steer::SteerAuditSlot);
++            cudaMemcpy2DAsync(steer.audit_dev + (size_t) row * (size_t) strata::steer::kMaxUnits +
++                                  (size_t) b.unit_base[layer],
++                              row_bytes, audit, row_bytes, (size_t) n * sizeof(strata::steer::SteerAuditSlot),
++                              (size_t) T, cudaMemcpyHostToDevice, st);
+         }
+         ++b.injected_layers;
+     }
+@@ -4268,8 +4270,8 @@
+     /// The main model over T rows (device `tok`, positions p0 .. p0 + T - 1, also at *pos0): hmain gets every row's
+     /// final normed hidden; `heads` rows from the end get logits (rows [T - heads, T): logits row r - (T - heads)) and
+     /// their greedy picks (`pick`).  `verify`: a verify window (the GDN state left for commit()).
+-    /// `steer_phase`: generation 相位（decode 的调用点传 true）—— 只有它为 true 时才在每层残差写回后注入
+-    /// （§10 #8/#10）；prompt 读取（prefill）与 verify 窗口的调用点保持缺省 false，注入核一次都不启动。
++    /// `steer_phase`: decode 与 prefill 相位（B3 prefill 补丁 2026-12-26：prefill 的调用点也传 true）——
++    /// 只有它为 true 时才在每层残差写回后注入（§10 #8/#10）；verify 窗口的调用点保持缺省 false。
+     void forward(int T, int64_t p0, int heads, bool graph_mode, bool verify, bool steer_phase = false) {
+         const auto& g = m->g;
+         const int N = (int) g.n_embd;
+@@ -5003,7 +5005,7 @@
+             chunk_pictures(pos, T);
+             const bool dump_this = kv_dump_on && !warming;
+             kv_dump_prompt = dump_this;
+-            forward(T, pos, i + T == n ? 1 : 0, false, false);
++            forward(T, pos, i + T == n ? 1 : 0, false, false, true);   // B3 prefill 补丁 2026-12-26：prefill 相位 → steer_phase = true
+             kv_dump_prompt = false;
+             if (dump_this) ++kv_dump_chunks;
+             if (m->has_mtp && mtp_d > 0) {
+@@ -6544,7 +6546,7 @@
+             if (!ve.empty()) { std::printf("ERR %s\n", ve.c_str()); std::fflush(stdout); return; }
+         }
+         stop.store(false);
+-        // §10 #9：请求开始时按 request_id 绑定（单槽位）的 steer 状态重置审计账本；prefill 相位不注入
++        // §10 #9：请求开始时按 request_id 绑定（单槽位）的 steer 状态重置审计账本；prefill 与 decode 相位均注入（B3 prefill 补丁 2026-12-26）
+         if (E.steer.cur().enabled) E.steer_begin();
+         // ---- the session: the held state continues when the request extends it (or resumes from a GDN checkpoint)
+         const int s = adm ? slot : pick_session(ids, ir.imgs);

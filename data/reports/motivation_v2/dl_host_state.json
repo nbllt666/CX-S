@@ -1,0 +1,11 @@
+{
+  "task": "宿主机 range 分块下载 W4A16",
+  "ok": 4898,
+  "fail": 0,
+  "total": 4898,
+  "ok_gb": 20.544,
+  "elapsed_s": 1236.5,
+  "speed_mb_s": 16.61,
+  "eta_min": 0.0,
+  "chunk_mb": 4.194304
+}

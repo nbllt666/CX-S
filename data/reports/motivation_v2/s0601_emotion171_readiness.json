@@ -1,0 +1,213 @@
+{
+  "task": "T9 验收：冻结契约按 s0601 更新并重新收敛 — 就绪与待授权清单",
+  "spec": ".trae/specs/expand-emotion-directions-171/spec.md",
+  "generated_at": "2026-12-19",
+  "public_untouched": true,
+  "public_git_status_clean": true,
+  "readings": {
+    "check_public_contracts": {
+      "command": "python tools/check_public_contracts.py",
+      "exit_code": 0,
+      "conclusion": "PASS（schema / 真实产物 / stub / 配置默认值 / 基线）",
+      "controlled_files": 24,
+      "baseline_updated_at": "2026-12-13T21:34:24.014465+08:00"
+    },
+    "emotion171_schema_draft_tests": {
+      "command": "python -m pytest tests/test_emotion171_schemas.py -q",
+      "result": "20 passed in 0.90s"
+    },
+    "drafts_present": true,
+    "drafts_dir": ".trae/specs/expand-emotion-directions-171/drafts/"
+  },
+  "drafts": [
+    {
+      "path": ".trae/specs/expand-emotion-directions-171/drafts/emotion_direction_catalog.schema.json",
+      "bytes": 7011,
+      "sha256": "14423c06655a8160ea53b2563bdbe6b93322daac8b793de350627016d6c9c801",
+      "in_public": false
+    },
+    {
+      "path": ".trae/specs/expand-emotion-directions-171/drafts/motivation_dynamics.schema.json",
+      "bytes": 19784,
+      "sha256": "9f912229191ffbaa9136a77b4a1c363440ef6232b41335cf8f9c655a0a088081",
+      "in_public": false
+    },
+    {
+      "path": ".trae/specs/expand-emotion-directions-171/drafts/public_schema_slot_change_s0601.md",
+      "bytes": 8762,
+      "sha256": "1675732225595cde2313f44a73b8b741c200a00d5aa242dab598d6fa633299a1",
+      "in_public": false,
+      "note": "历史草案（槽位 15→255）；该变更已于 2026-12-13 经人类授权落地 public/ 并写入 BASELINE.note，当前文本已滞后，不再是待办。"
+    }
+  ],
+  "items": [
+    {
+      "id": "C1",
+      "path": "public/schema/emotion_direction_catalog.schema.json",
+      "kind": "new_schema",
+      "current": "public/ 不存在；草稿位于 .trae/specs/expand-emotion-directions-171/drafts/emotion_direction_catalog.schema.json（7011 B，sha256 14423c06…c801）；$id 指向 drafts 路径；描述注明「T0 草案，未写入 public/」。",
+      "proposed_change": "将草稿提升为 public/schema/emotion_direction_catalog.schema.json：$id 改为 https://cx-s.local/public/schema/emotion_direction_catalog.schema.json；移除「未写入 public/」表述；保留 draft-07 结构与语义层说明（slot 唯一/连续由 validate_catalog() 补充）。",
+      "spec_ref": ["What Changes/ADDED 情绪方向目录", "Impact/Affected contracts", "约束与依赖（新增目录/动力学 schema）", "AC-1"],
+      "affected": [
+        "data/generated/emotion171/catalog.json（106 项 / max_dirs=256 / layer=20 / 全 draft）",
+        "cx_serve/affect_decision.py::load_catalog / catalog_from_mapping",
+        "tests/test_emotion171_schemas.py（CATALOG_SCHEMA_PATH 指向 drafts，需改指 public）",
+        "tests/test_affect_decision.py、test_affect_free.py、test_affect_knob.py（消费 catalog.json）",
+        "public/BASELINE.json（需授权的 --update-baseline）"
+      ],
+      "status": "待授权（阻塞）",
+      "needs_human_authorization": true
+    },
+    {
+      "id": "C2",
+      "path": "public/schema/motivation_dynamics.schema.json",
+      "kind": "new_schema",
+      "current": "public/ 不存在；草稿位于 drafts/motivation_dynamics.schema.json（19784 B，sha256 9f912229…8081）；$id 指向 drafts 路径；描述含「T0 草案，未写入 public/」且称「cx_o 侧 dynamics.py 尚未落地」（T6a/T6b 已完成，描述滞后）。",
+      "proposed_change": "提升为 public/schema/motivation_dynamics.schema.json：$id 改为 https://cx-s.local/public/schema/motivation_dynamics.schema.json；清理「草案/未落 public」「dynamics.py 尚未落地」等滞后描述；字段集合（needs/coupling/impulse/nonlinear/episode/emotion_mapping/plugins）保持不变。",
+      "spec_ref": ["What Changes/ADDED 可自定义动机动力学模型", "What Changes/ADDED 非线性", "What Changes/ADDED 注入强度旋钮", "AC-7", "AC-8", "AC-13", "AC-14"],
+      "affected": [
+        "CX-O server/autonomy/core/affect/{dynamics.py,dynamics_config.py,config_loader.py}（配置文档形态对齐）",
+        "cx_serve/affect_decision.py::DEFAULT_CONFIG 与 DEFAULT_GAMMA/DEFAULT_C_MAX 常量口径",
+        "public/schema/motivation_v2_ext.schema.json#/definitions/needsCatalog（草稿为其超集，旧冻结 needsCatalog.default.json 仍须通过）",
+        "tests/test_emotion171_schemas.py（DYNAMICS_SCHEMA_PATH 指向 drafts，需改指 public）",
+        "public/BASELINE.json（需授权的 --update-baseline）"
+      ],
+      "status": "待授权（阻塞）",
+      "needs_human_authorization": true
+    },
+    {
+      "id": "C3",
+      "path": "public/schema/CHANGELOG.md（或新文件头部 @version 注释）",
+      "kind": "new_or_header_version_record",
+      "current": "public/ 下无 CHANGELOG.md，现有 schema 无 @version 头；rules-3 §六要求契约变更带「版本号/变更内容/变更原因/影响范围」。",
+      "proposed_change": "随 C1/C2 同批新增版本记录：版本 1.0.0（或按人类口径 1.MINOR.0），写明新增两份 schema、变更原因、影响范围（含语义层 slot 唯一/连续校验在 tests 侧）。采用新增文件还是写入各 schema 描述头，需人类裁决。",
+      "spec_ref": ["约束与依赖（冻结契约按 s0601 扩）", "rules-3 §六"],
+      "affected": ["public/BASELINE.json", "tools/check_public_contracts.py（自动纳入受控文件）"],
+      "status": "待裁决 + 待授权（阻塞）",
+      "needs_human_authorization": true
+    },
+    {
+      "id": "C4",
+      "path": "public/schema/direction_registry.schema.json / direction_job.schema.json / motivation_v2_ext.schema.json",
+      "kind": "already_done_verified",
+      "current": "槽位上界已为 255：direction_registry slot/slot_neg maximum=255（sha256 057d652f…）；direction_job request.slot/properties.slot/slot_neg maximum=255（sha256 d993e2dd…）；motivation_v2_ext directionChoice.dir_slot maximum=255（sha256 8b65f1d1…）；BASELINE.note 记录 2026-12-13 人类已批准（MINOR，取值域放宽）。引擎 steer_protocol.h kMaxDirs=256、cx_steer/ids.py MAX_DIRS=256。",
+      "proposed_change": "无（本批不改）。",
+      "spec_ref": ["What Changes/MODIFIED kMaxDirs 16→256", "What Changes/BREAKING dir_slot [0,16)→[0,256)", "AC-2"],
+      "affected": ["无新增适配；检查项：继续把 slot 255 视为放宽而非收紧"],
+      "status": "已落地（无需动作）",
+      "needs_human_authorization": false
+    },
+    {
+      "id": "C5",
+      "path": "public/schema/（steer_vectors 相关契约载体）",
+      "kind": "contract_gap_decision",
+      "current": "public 内无 steer_vectors.schema.json，也无任何 schema 声明 max_dirs 字段；max_dirs 常量只存在于 cx_steer/ids.py::MAX_DIRS=256（含 resolve_max_dirs 解析口）、public/interface_stub/cx_serve/affect_decision.pyi::EmotionCatalog.max_dirs，以及 C1 草稿的顶层 max_dirs（1..256）。",
+      "proposed_change": "spec「Impact」列出「steer_vectors.max_dirs 常量」：当前由代码常量 + C1 目录 schema max_dirs 承载，未发现需改既有 public schema。是否要新增 steer_vectors schema 或在既有 schema 声明 max_dirs，属契约空白，需人类裁决（本清单不臆造）。",
+      "spec_ref": ["Impact/Affected contracts", "What Changes/MODIFIED kMaxDirs 16→256"],
+      "affected": ["cx_steer/ids.py::resolve_max_dirs", "cx_calib/jobs.py::resolve_slot_limit", "tests/test_steer_slots_256.py"],
+      "status": "待裁决（不阻塞 C1/C2，阻塞「max_dirs 常量」条目闭合口径）",
+      "needs_human_authorization": true
+    },
+    {
+      "id": "C6",
+      "path": "public/interface_stub/cx_serve/affect_decision.pyi / affect.pyi",
+      "kind": "already_aligned_verified",
+      "current": "affect_decision.pyi 已在 BASELINE（sha256 544ff088…），声明 catalog_from_mapping/load_catalog/coefficient/resolve_knob/decide、EmotionCatalog.max_dirs；affect.pyi（sha256 ad859d1c…）已含 DEFAULT_KNOB_POLICY 与 prepare(knob)；check_public_contracts 的 stub 映射与签名检查全部 [OK]。",
+      "proposed_change": "无（本批不改）。附注：cx_serve/affect_free.py 无 public stub，且 spec 未列该模块，属既有自由判定分支事项，单列观察项。",
+      "spec_ref": ["What Changes/ADDED 注入强度旋钮", "AC-13"],
+      "affected": ["tests/test_cx_serve_affect_stub_knob.py"],
+      "status": "已核对（无需动作）",
+      "needs_human_authorization": false
+    },
+    {
+      "id": "C7",
+      "path": "public/config_template/motivation_v2_config.schema.json",
+      "kind": "no_change_decision",
+      "current": "配置模板 30 个属性，无 knob/emotion_intensity/gamma/c_max 字段；claim 校验默认值 PASS。旋钮参数当前仅在 motivation_dynamics 草稿 nonlinearParams 与 cx_serve/affect.py::DEFAULT_KNOB_POLICY 承载。",
+      "proposed_change": "本 spec 未要求把旋钮写入 CX-O motivation_v2 配置模板；建议本批不动。若人类要求旋钮进入配置契约，需另立草案（涉及 c_max/gamma/global_c_max/max_delta_per_min、每层 c_max、变化率）后再走授权。",
+      "spec_ref": ["What Changes/ADDED 注入强度旋钮", "rules-3 §三"],
+      "affected": ["cx_serve/config.py::ServiceConfig（默认值比对）", "cx_serve/affect.py::_knob_config"],
+      "status": "建议不动（可选裁决）",
+      "needs_human_authorization": false
+    },
+    {
+      "id": "C8",
+      "path": "public/schema/motivation_v2_error_codes.schema.json",
+      "kind": "no_change_decision",
+      "current": "冻结 38 码枚举，不含 direction_uncalibrated / direction_degenerate / knob_zero / delta_clamped / injection_excluded；cx_serve/affect.py 注释明确这些只进 details/unavailable，不作 error_code。",
+      "proposed_change": "按既有冻结口径本批不改；spec AC-10/AC-18 要求「记录」这些标识，由代码 details/unavailable 与 CX-O 审计承载，若要求契约层枚举化需人类裁决另立变更。",
+      "spec_ref": ["AC-10", "AC-18"],
+      "affected": ["cx_serve/affect.py", "cx_steer/affect.py", "CX-O 审计字段"],
+      "status": "建议不动（可选裁决）",
+      "needs_human_authorization": false
+    },
+    {
+      "id": "C9",
+      "path": ".trae/specs/implement-motivation-affect-engine/contracts/core/motivation_v2.schema.json ↔ public/schema/motivation_v2.schema.json",
+      "kind": "observed_divergence_out_of_scope",
+      "current": "工作区中 core 副本已被既往分支修改（jevResult 新增 emotion_word/valence/arousal/confidence_source/catalog_id/rationale/injectable 等自由判定字段），public 副本仍为 13 属性旧版；.trae/documents/20261219_模块0_动机v2_自由判定修正.md 已记录该同步被 public/ 保护阻塞。",
+      "proposed_change": "非本 spec T0 草案范围，本次未触碰、不并入本批；若与本批同批授权须单独列出影响面（jevResult 消费方 jev_client/decision_runtime）。",
+      "spec_ref": ["（非本 spec 条目，基线一致性观察项）"],
+      "affected": ["CX-O jev_client", "cx_serve/decision_runtime.py", "public/schema/motivation_v2.schema.json"],
+      "status": "观察项（不纳入本批）",
+      "needs_human_authorization": true
+    }
+  ],
+  "summary": {
+    "pending_change_items": 3,
+    "pending_change_ids": ["C1", "C2", "C3"],
+    "already_done_or_aligned": ["C4", "C6"],
+    "decision_only": ["C5", "C7", "C8", "C9"],
+    "files_to_add_in_public": [
+      "public/schema/emotion_direction_catalog.schema.json",
+      "public/schema/motivation_dynamics.schema.json",
+      "public/schema/CHANGELOG.md（或等价 @version 头）"
+    ],
+    "existing_public_files_to_modify": [],
+    "config_template_changes_required": false,
+    "interface_stub_changes_required": false,
+    "version_level_suggested": "MINOR（新增两个 schema 文件，不改既有冻结文件字段；语义标识 ex. 1.1.0）"
+  },
+  "blocked_by": [
+    "修改 public/ 下任何文件（含新增 schema/CHANGELOG）与 public/BASELINE.json 必须先经人类显式授权：AGENTS.md §一（public/ 目录保护禁止删除/修改/覆盖/移动）、rules-0 §四-10、rules-4 §4.3、public/BASELINE.json note（仅人类显式授权后 --update-baseline）。",
+    "当前为 subagent 上下文：不能拉起 AskUserQuestion / GN-004，无法完成授权闭环与独立审查。",
+    "C1/C2 升级前需先完成 s0601 提案定稿与 GN-004 审查（Spec/Plan 交付前闸门），并由主线程发起人类授权。",
+    "C3/C5（版本记录形态、max_dirs 契约载体）为价值判断/契约口径事项，需人类裁决。",
+    "tests/test_emotion171_schemas.py 当前硬编码 DRAFTS 路径；public 落盘后必须同步改指 public/schema（下游适配，未完成前该测试会继续只验草稿）。"
+  ],
+  "unblock_condition": "主线程在非 subagent 上下文：①对本清单执行 GN-004 独立审查（或记录 GN-004 不可用后人工 checklist 替代）；②向人类发起显式授权（列明将新增的 public 文件、是否含 CHANGELOG、是否纳入 C5/C7/C8/C9 裁决项）；③人类批准后按 s0601 步骤更新 public/ → 运行 python tools/check_public_contracts.py --update-baseline → 复核 PASS → 下游适配（测试路径/可选 REAL_SAMPLES/文档同步）→ 重新 GN-004 与 T9 验收。",
+  "gn004_reminder": "当前 subagent 上下文无法拉起 GN-004：请主线程对本产出执行 GN-004 审查或人工替代审查。",
+  "s0601_steps": [
+    "1. 提案：以本清单 + drafts 为输入冻结影响面（C1/C2 新增文件、C3 版本记录形态、C5/C7/C8/C9 裁决项），确认 MINOR 版本口径；运行 python tools/check_public_contracts.py 建立改前基线（已 PASS，24 文件）。",
+    "2. 人类显式授权：主线程以 AskUserQuestion/NotifyUser 请求批准，授权文本必须列明待新增/修改的 public 文件绝对路径、版本级别、是否更新 BASELINE、是否包含裁决项；留痕写入 .trae/documents/ 与 current-note.md。",
+    "3. 更新 public/：按授权将两份草稿整理后写入 public/schema/（改 $id 与滞后描述）；补齐版本记录；不触碰 24 个既有受控文件（C4 已落地）。",
+    "4. 基线更新：仅在授权后执行 python tools/check_public_contracts.py --update-baseline；随后立即运行 python tools/check_public_contracts.py 确认 PASS 且受控文件数=24+新增数。",
+    "5. 复核：pytest tests/test_emotion171_schemas.py tests/test_emotion171_registry.py tests/test_steer_slots_256.py 通过；如新增 catalog 真实样本校验需另改 tools/check_public_contracts.py（需单独授权）。",
+    "6. 下游适配：tests/test_emotion171_schemas.py 路径改指 public/schema；drafts 标记已归档/保留副本并避免双真相；同步 README/AGENTS.md/current-note.md/.trae/documents/、checklist G 段第 84 行与 T9 证据；按 rules-7 补录台账 agent id。"
+  ],
+  "rollback_plan": [
+    "文件级：授权前 public/ 由 git 跟踪且无改动；若更新后需回退，删除新增文件并 git checkout -- public/（或恢复既有 24 文件原字节）。",
+    "基线级：文件回退后须在授权下再次 --update-baseline，或直接恢复 public/BASELINE.json 原文件；不得只回退文件不回退基线（会触发「契约文件被修改但基线未更新」FAIL）。",
+    "测试级：tests/test_emotion171_schemas.py 路径改回 DRAFTS（如已改）；无运行数据、方向表、引擎源码变更，无需重跑标定或生成。",
+    "触发回退条件：授权范围与变更不一致、check_public_contracts 无法 PASS、下游测试失败且不可在当批修复、GN-004 阻断且复审未过。"
+  ],
+  "risks": [
+    "授权前任何 public/ 写入都会直接触发基线 FAIL 且违反 rules-0 §四-10；本分支未执行。",
+    "草稿 $id 与描述滞后（drafts 路径、「未写入 public」、cx_o dynamics 未落地）若原样复制会写入错误溯源，须在写前修订。",
+    "两份草稿的语义层约束（slot 唯一/连续、beyond max_dirs 拒绝）在 draft-07 无法表达，仅由 tests/test_emotion171_schemas.py::validate_catalog 承担；若测试路径不同步，契约会出现「形式合法、语义无校验」。",
+    "既有冻结文件 motivation_v2.schema.json 的 core/public 分叉（C9）与本批共存于同一基线，分批授权时不能误将其计入本 spec 变更或覆盖。",
+    "C5 若被解释为必须新增 steer_vectors schema，本批范围会扩大，需重新评估版本级别。"
+  ],
+  "handoff": {
+    "engineering_process": [
+      "读取 AGENTS.md、spec.md、tasks.md、checklist.md（第 84 行）、public/BASELINE.json",
+      "盘点 public/ 实际文件与 schema/stub/config_template 关键字段（slot 上界、directions.maxItems、max_dirs 出现位置）",
+      "核查 drafts/ 三份文件（两份 schema 草稿 sha256 与 slot 变更历史草案）",
+      "运行 python tools/check_public_contracts.py（exit 0，PASS，24 文件）与 python -m pytest tests/test_emotion171_schemas.py（20 passed）",
+      "对照 .trae/specs/implement-motivation-affect-engine/contracts/core 与 public 差异（发现 C9 既有分叉）",
+      "产出本 JSON 与同名 md 报告（仅新建两个报告文件，public/ 零改动）"
+    ],
+    "handoff_state": "已闭合（就绪清单已产出）；public 变更未闭合（阻塞于人类显式授权）；T9 总验收仍 pending。",
+    "final_result": "待变更项 3（C1 新目录 schema / C2 新动力学 schema / C3 版本记录形态）；已落地无需动作 2（C4 槽位 255、C6 stub 对齐）；待裁决 4（C5 max_dirs 载体、C7 config 模板、C8 审计枚举、C9 既有动机 schema 分叉）；drafts 存在（2 schema + 1 历史 md）；public 当前 PASS（24 文件）且 public_untouched=true。"
+  }
+}

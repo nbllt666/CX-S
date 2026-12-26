@@ -1,0 +1,19 @@
+# name	n_cells	layer	kv	token_start	force_raw	input_file	page_file
+real_p01_l3_k_page0	16	3	0	0	0	input_real_p01_l3_k_page0.bin	page_real_p01_l3_k_page0.bin
+real_p01_l3_v_page3	16	3	1	48	0	input_real_p01_l3_v_page3.bin	page_real_p01_l3_v_page3.bin
+real_p05_l39_k_page10	16	39	0	160	0	input_real_p05_l39_k_page10.bin	page_real_p05_l39_k_page10.bin
+real_p05_l39_v_page20	16	39	1	320	0	input_real_p05_l39_v_page20.bin	page_real_p05_l39_v_page20.bin
+real_p06_l15_k_page5	16	15	0	80	0	input_real_p06_l15_k_page5.bin	page_real_p06_l15_k_page5.bin
+real_p03_l27_v_page1	16	27	1	16	0	input_real_p03_l27_v_page1.bin	page_real_p03_l27_v_page1.bin
+real_p01_l3_k_tail2	2	3	0	128	0	input_real_p01_l3_k_tail2.bin	page_real_p01_l3_k_tail2.bin
+gauss_l0_k_page0	16	0	0	0	0	input_gauss_l0_k_page0.bin	page_gauss_l0_k_page0.bin
+gauss_l3_v_page7	16	3	1	112	0	input_gauss_l3_v_page7.bin	page_gauss_l3_v_page7.bin
+rand_uniform_k_page0	16	40	0	0	0	input_rand_uniform_k_page0.bin	page_rand_uniform_k_page0.bin
+rand_uniform_v_page1	16	40	1	16	0	input_rand_uniform_v_page1.bin	page_rand_uniform_v_page1.bin
+boundary_esc512_compressed	16	3	0	0	0	input_boundary_esc512_compressed.bin	page_boundary_esc512_compressed.bin
+boundary_esc513_raw	16	3	0	0	0	input_boundary_esc513_raw.bin	page_boundary_esc513_raw.bin
+boundary_special_values_compressed	16	39	1	160	0	input_boundary_special_values_compressed.bin	page_boundary_special_values_compressed.bin
+boundary_partial_7cells_raw	7	1	0	16	0	input_boundary_partial_7cells_raw.bin	page_boundary_partial_7cells_raw.bin
+boundary_all_zero_raw	16	2	1	0	0	input_boundary_all_zero_raw.bin	page_boundary_all_zero_raw.bin
+boundary_all_table_no_escape	16	0	0	32	0	input_boundary_all_table_no_escape.bin	page_boundary_all_table_no_escape.bin
+boundary_forced_raw_full	16	15	0	0	1	input_boundary_forced_raw_full.bin	page_boundary_forced_raw_full.bin

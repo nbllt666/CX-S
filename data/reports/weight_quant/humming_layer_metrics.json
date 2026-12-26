@@ -1,0 +1,1621 @@
+{
+  "schema_version": 1,
+  "task": "T8 Humming representative-linear probe (W4A16/W4A8/W4A4) and sm86 support matrix",
+  "generated_at_utc": "2026-12-20T01:58:34Z",
+  "args": {
+    "ct_dir": "/root/quant/checkpoints/qwen3_06b_gsq4",
+    "humming_dir_bf16": "/root/quant/checkpoints/qwen3_06b_gsq4_humming",
+    "humming_dir_sym": "/root/quant/checkpoints/qwen3_06b_gsq4_humming_sym",
+    "layers": [
+      "model.layers.0.mlp.gate_proj",
+      "model.layers.0.mlp.up_proj",
+      "model.layers.0.mlp.down_proj",
+      "model.layers.7.mlp.gate_proj",
+      "model.layers.14.mlp.up_proj",
+      "model.layers.21.mlp.down_proj",
+      "model.layers.27.mlp.gate_proj",
+      "model.layers.27.mlp.down_proj"
+    ],
+    "out": "/mnt/c/CX-S/data/reports/weight_quant/humming_layer_metrics.json",
+    "skip_default_zp_failure": false
+  },
+  "environment": {
+    "torch": "2.11.0+cu130",
+    "cuda_device_name": "NVIDIA GeForce RTX 3080",
+    "cuda_capability": [
+      8,
+      6
+    ],
+    "cuda_visible_devices": "0",
+    "humming_file": "/root/quant/venv/lib/python3.12/site-packages/humming/__init__.py"
+  },
+  "protocol": {
+    "input": "x ~ N(0, 0.05^2), shape [16, K], bf16 (same as GSQ convert_to_humming --verify-one)",
+    "weight_ref": "CT dequantize reference (signed code * group scale -> bf16)",
+    "activation_quant_sim": "symmetric per-token absmax/qmax (qmax=127 int8, 7 int4), round-to-nearest, dequant to bf16",
+    "metrics": "rel_max = max|y-y_ref| / max|y_ref|; cosine per output row; MSE over all elements"
+  },
+  "private_note": "layer probe uses deterministic random activations (not real hidden states); end-to-end metrics are in humming_e2e_eval.json",
+  "support_matrix_sm86": {
+    "W4A16_bf16_fp_zeropoint": {
+      "a_dtype": "bfloat16",
+      "input_quant_mode": "none",
+      "weight_cfg": {
+        "dtype": "uint4",
+        "group_size": 128,
+        "has_zero_point": true,
+        "is_fp_zero_point": true,
+        "num_bits": 4,
+        "strategy": "group",
+        "symmetric": false,
+        "type": "int"
+      },
+      "compatible_on_sm86": true
+    },
+    "W4A16_bf16_symmetric": {
+      "a_dtype": "bfloat16",
+      "input_quant_mode": "none",
+      "weight_cfg": {
+        "dtype": "uint4",
+        "group_size": 128,
+        "has_zero_point": false,
+        "is_fp_zero_point": false,
+        "num_bits": 4,
+        "strategy": "group",
+        "symmetric": true,
+        "type": "int"
+      },
+      "compatible_on_sm86": true
+    },
+    "W4A8_int8_symmetric": {
+      "a_dtype": "int8",
+      "input_quant_mode": "dynamic_token",
+      "weight_cfg": {
+        "dtype": "uint4",
+        "group_size": 128,
+        "has_zero_point": false,
+        "is_fp_zero_point": false,
+        "num_bits": 4,
+        "strategy": "group",
+        "symmetric": true,
+        "type": "int"
+      },
+      "compatible_on_sm86": true
+    },
+    "W4A4_int4_symmetric": {
+      "a_dtype": "int4",
+      "input_quant_mode": "dynamic_token",
+      "weight_cfg": {
+        "dtype": "uint4",
+        "group_size": 128,
+        "has_zero_point": false,
+        "is_fp_zero_point": false,
+        "num_bits": 4,
+        "strategy": "group",
+        "symmetric": true,
+        "type": "int"
+      },
+      "compatible_on_sm86": true
+    },
+    "W4A8_int8_fp_zeropoint": {
+      "a_dtype": "int8",
+      "input_quant_mode": "dynamic_token",
+      "weight_cfg": {
+        "dtype": "uint4",
+        "group_size": 128,
+        "has_zero_point": true,
+        "is_fp_zero_point": true,
+        "num_bits": 4,
+        "strategy": "group",
+        "symmetric": false,
+        "type": "int"
+      },
+      "compatible_on_sm86": true
+    },
+    "W4A8_fp8e4m3_symmetric": {
+      "a_dtype": "float8e4m3",
+      "input_quant_mode": "dynamic_token",
+      "weight_cfg": {
+        "dtype": "uint4",
+        "group_size": 128,
+        "has_zero_point": false,
+        "is_fp_zero_point": false,
+        "num_bits": 4,
+        "strategy": "group",
+        "symmetric": true,
+        "type": "int"
+      },
+      "compatible_on_sm86": false
+    },
+    "W4A8_fp8e5m2_symmetric": {
+      "a_dtype": "float8e5m2",
+      "input_quant_mode": "dynamic_token",
+      "weight_cfg": {
+        "dtype": "uint4",
+        "group_size": 128,
+        "has_zero_point": false,
+        "is_fp_zero_point": false,
+        "num_bits": 4,
+        "strategy": "group",
+        "symmetric": true,
+        "type": "int"
+      },
+      "compatible_on_sm86": false
+    },
+    "W4A4_fp4e2m1_symmetric": {
+      "a_dtype": "float4e2m1",
+      "input_quant_mode": "dynamic_token",
+      "weight_cfg": {
+        "dtype": "uint4",
+        "group_size": 128,
+        "has_zero_point": false,
+        "is_fp_zero_point": false,
+        "num_bits": 4,
+        "strategy": "group",
+        "symmetric": true,
+        "type": "int"
+      },
+      "compatible_on_sm86": false
+    },
+    "W4A4_fp4e0m3_symmetric": {
+      "a_dtype": "float4e0m3",
+      "input_quant_mode": "dynamic_token",
+      "weight_cfg": {
+        "dtype": "uint4",
+        "group_size": 128,
+        "has_zero_point": false,
+        "is_fp_zero_point": false,
+        "num_bits": 4,
+        "strategy": "group",
+        "symmetric": true,
+        "type": "int"
+      },
+      "compatible_on_sm86": false
+    }
+  },
+  "results": [
+    {
+      "combo": "W4A16",
+      "layer": "model.layers.0.mlp.gate_proj",
+      "humming_dir": "/root/quant/checkpoints/qwen3_06b_gsq4_humming",
+      "act_mode": "bf16",
+      "status": "ok",
+      "shape": [
+        3072,
+        1024
+      ],
+      "transform_s": 0.285,
+      "forward_s": 0.505,
+      "vs_weight_only_ref": {
+        "max_abs": 0.0009473562240600586,
+        "mean_abs": 6.463901809183881e-05,
+        "rel_max": 0.002153188948832907,
+        "mse": 9.563222012077094e-09,
+        "cosine_mean": 0.9999986290931702,
+        "cosine_min": 0.9999985694885254,
+        "finite": true
+      },
+      "layer_config": {
+        "sm_version": "86",
+        "a_dtype": "bfloat16",
+        "b_dtype": "uint4",
+        "c_dtype": "bfloat16",
+        "bs_dtype": "bfloat16",
+        "as_dtype": "None",
+        "input_quant_mode": "InputQuantizationMode.Disabled",
+        "input_scale_group_size": "0",
+        "weight_scale_group_size": "128",
+        "weight_scale_type": "WeightScaleType.GROUP",
+        "weight_scale_2_type": "WeightScale2Type.NONE",
+        "use_int_weight_scale": "False",
+        "has_zero_point": "True",
+        "is_fp_zero_point": "True",
+        "use_ldmatrix_dequant": "False",
+        "use_native_dequant": "False",
+        "use_raw_weight": "False",
+        "use_flat_weight": "False"
+      },
+      "weight_cfg": {
+        "dtype": "uint4",
+        "group_size": 128,
+        "has_zero_point": true,
+        "is_fp_zero_point": true,
+        "num_bits": 4,
+        "strategy": "group",
+        "symmetric": false,
+        "type": "int",
+        "quant_method": "humming"
+      }
+    },
+    {
+      "combo": "W4A16",
+      "layer": "model.layers.0.mlp.up_proj",
+      "humming_dir": "/root/quant/checkpoints/qwen3_06b_gsq4_humming",
+      "act_mode": "bf16",
+      "status": "ok",
+      "shape": [
+        3072,
+        1024
+      ],
+      "transform_s": 0.004,
+      "forward_s": 0.0,
+      "vs_weight_only_ref": {
+        "max_abs": 0.0004855692386627197,
+        "mean_abs": 4.650890696211718e-05,
+        "rel_max": 0.002253067787636918,
+        "mse": 4.748510585594033e-09,
+        "cosine_mean": 0.9999985694885254,
+        "cosine_min": 0.9999985694885254,
+        "finite": true
+      },
+      "layer_config": {
+        "sm_version": "86",
+        "a_dtype": "bfloat16",
+        "b_dtype": "uint4",
+        "c_dtype": "bfloat16",
+        "bs_dtype": "bfloat16",
+        "as_dtype": "None",
+        "input_quant_mode": "InputQuantizationMode.Disabled",
+        "input_scale_group_size": "0",
+        "weight_scale_group_size": "128",
+        "weight_scale_type": "WeightScaleType.GROUP",
+        "weight_scale_2_type": "WeightScale2Type.NONE",
+        "use_int_weight_scale": "False",
+        "has_zero_point": "True",
+        "is_fp_zero_point": "True",
+        "use_ldmatrix_dequant": "False",
+        "use_native_dequant": "False",
+        "use_raw_weight": "False",
+        "use_flat_weight": "False"
+      },
+      "weight_cfg": {
+        "dtype": "uint4",
+        "group_size": 128,
+        "has_zero_point": true,
+        "is_fp_zero_point": true,
+        "num_bits": 4,
+        "strategy": "group",
+        "symmetric": false,
+        "type": "int",
+        "quant_method": "humming"
+      }
+    },
+    {
+      "combo": "W4A16",
+      "layer": "model.layers.0.mlp.down_proj",
+      "humming_dir": "/root/quant/checkpoints/qwen3_06b_gsq4_humming",
+      "act_mode": "bf16",
+      "status": "ok",
+      "shape": [
+        1024,
+        3072
+      ],
+      "transform_s": 0.004,
+      "forward_s": 0.611,
+      "vs_weight_only_ref": {
+        "max_abs": 0.0014687329530715942,
+        "mean_abs": 0.00016245903680101037,
+        "rel_max": 0.003180333166881969,
+        "mse": 5.09200849858282e-08,
+        "cosine_mean": 0.9999951720237732,
+        "cosine_min": 0.9999947547912598,
+        "finite": true
+      },
+      "layer_config": {
+        "sm_version": "86",
+        "a_dtype": "bfloat16",
+        "b_dtype": "uint4",
+        "c_dtype": "bfloat16",
+        "bs_dtype": "bfloat16",
+        "as_dtype": "None",
+        "input_quant_mode": "InputQuantizationMode.Disabled",
+        "input_scale_group_size": "0",
+        "weight_scale_group_size": "128",
+        "weight_scale_type": "WeightScaleType.GROUP",
+        "weight_scale_2_type": "WeightScale2Type.NONE",
+        "use_int_weight_scale": "False",
+        "has_zero_point": "True",
+        "is_fp_zero_point": "True",
+        "use_ldmatrix_dequant": "False",
+        "use_native_dequant": "False",
+        "use_raw_weight": "False",
+        "use_flat_weight": "False"
+      },
+      "weight_cfg": {
+        "dtype": "uint4",
+        "group_size": 128,
+        "has_zero_point": true,
+        "is_fp_zero_point": true,
+        "num_bits": 4,
+        "strategy": "group",
+        "symmetric": false,
+        "type": "int",
+        "quant_method": "humming"
+      }
+    },
+    {
+      "combo": "W4A16",
+      "layer": "model.layers.7.mlp.gate_proj",
+      "humming_dir": "/root/quant/checkpoints/qwen3_06b_gsq4_humming",
+      "act_mode": "bf16",
+      "status": "ok",
+      "shape": [
+        3072,
+        1024
+      ],
+      "transform_s": 0.005,
+      "forward_s": 0.0,
+      "vs_weight_only_ref": {
+        "max_abs": 0.0007457137107849121,
+        "mean_abs": 5.9486785175977275e-05,
+        "rel_max": 0.00262085666463467,
+        "mse": 8.168582816710252e-09,
+        "cosine_mean": 0.9999985694885254,
+        "cosine_min": 0.9999985098838806,
+        "finite": true
+      },
+      "layer_config": {
+        "sm_version": "86",
+        "a_dtype": "bfloat16",
+        "b_dtype": "uint4",
+        "c_dtype": "bfloat16",
+        "bs_dtype": "bfloat16",
+        "as_dtype": "None",
+        "input_quant_mode": "InputQuantizationMode.Disabled",
+        "input_scale_group_size": "0",
+        "weight_scale_group_size": "128",
+        "weight_scale_type": "WeightScaleType.GROUP",
+        "weight_scale_2_type": "WeightScale2Type.NONE",
+        "use_int_weight_scale": "False",
+        "has_zero_point": "True",
+        "is_fp_zero_point": "True",
+        "use_ldmatrix_dequant": "False",
+        "use_native_dequant": "False",
+        "use_raw_weight": "False",
+        "use_flat_weight": "False"
+      },
+      "weight_cfg": {
+        "dtype": "uint4",
+        "group_size": 128,
+        "has_zero_point": true,
+        "is_fp_zero_point": true,
+        "num_bits": 4,
+        "strategy": "group",
+        "symmetric": false,
+        "type": "int",
+        "quant_method": "humming"
+      }
+    },
+    {
+      "combo": "W4A16",
+      "layer": "model.layers.14.mlp.up_proj",
+      "humming_dir": "/root/quant/checkpoints/qwen3_06b_gsq4_humming",
+      "act_mode": "bf16",
+      "status": "ok",
+      "shape": [
+        3072,
+        1024
+      ],
+      "transform_s": 0.005,
+      "forward_s": 0.0,
+      "vs_weight_only_ref": {
+        "max_abs": 0.00048807263374328613,
+        "mean_abs": 4.380753671284765e-05,
+        "rel_max": 0.002103992768544608,
+        "mse": 4.301046814687361e-09,
+        "cosine_mean": 0.9999986886978149,
+        "cosine_min": 0.9999984502792358,
+        "finite": true
+      },
+      "layer_config": {
+        "sm_version": "86",
+        "a_dtype": "bfloat16",
+        "b_dtype": "uint4",
+        "c_dtype": "bfloat16",
+        "bs_dtype": "bfloat16",
+        "as_dtype": "None",
+        "input_quant_mode": "InputQuantizationMode.Disabled",
+        "input_scale_group_size": "0",
+        "weight_scale_group_size": "128",
+        "weight_scale_type": "WeightScaleType.GROUP",
+        "weight_scale_2_type": "WeightScale2Type.NONE",
+        "use_int_weight_scale": "False",
+        "has_zero_point": "True",
+        "is_fp_zero_point": "True",
+        "use_ldmatrix_dequant": "False",
+        "use_native_dequant": "False",
+        "use_raw_weight": "False",
+        "use_flat_weight": "False"
+      },
+      "weight_cfg": {
+        "dtype": "uint4",
+        "group_size": 128,
+        "has_zero_point": true,
+        "is_fp_zero_point": true,
+        "num_bits": 4,
+        "strategy": "group",
+        "symmetric": false,
+        "type": "int",
+        "quant_method": "humming"
+      }
+    },
+    {
+      "combo": "W4A16",
+      "layer": "model.layers.21.mlp.down_proj",
+      "humming_dir": "/root/quant/checkpoints/qwen3_06b_gsq4_humming",
+      "act_mode": "bf16",
+      "status": "ok",
+      "shape": [
+        1024,
+        3072
+      ],
+      "transform_s": 0.004,
+      "forward_s": 0.0,
+      "vs_weight_only_ref": {
+        "max_abs": 0.0018962621688842773,
+        "mean_abs": 0.00019330086070112884,
+        "rel_max": 0.004577249684984969,
+        "mse": 7.404353575496853e-08,
+        "cosine_mean": 0.9999948740005493,
+        "cosine_min": 0.9999940395355225,
+        "finite": true
+      },
+      "layer_config": {
+        "sm_version": "86",
+        "a_dtype": "bfloat16",
+        "b_dtype": "uint4",
+        "c_dtype": "bfloat16",
+        "bs_dtype": "bfloat16",
+        "as_dtype": "None",
+        "input_quant_mode": "InputQuantizationMode.Disabled",
+        "input_scale_group_size": "0",
+        "weight_scale_group_size": "128",
+        "weight_scale_type": "WeightScaleType.GROUP",
+        "weight_scale_2_type": "WeightScale2Type.NONE",
+        "use_int_weight_scale": "False",
+        "has_zero_point": "True",
+        "is_fp_zero_point": "True",
+        "use_ldmatrix_dequant": "False",
+        "use_native_dequant": "False",
+        "use_raw_weight": "False",
+        "use_flat_weight": "False"
+      },
+      "weight_cfg": {
+        "dtype": "uint4",
+        "group_size": 128,
+        "has_zero_point": true,
+        "is_fp_zero_point": true,
+        "num_bits": 4,
+        "strategy": "group",
+        "symmetric": false,
+        "type": "int",
+        "quant_method": "humming"
+      }
+    },
+    {
+      "combo": "W4A16",
+      "layer": "model.layers.27.mlp.gate_proj",
+      "humming_dir": "/root/quant/checkpoints/qwen3_06b_gsq4_humming",
+      "act_mode": "bf16",
+      "status": "ok",
+      "shape": [
+        3072,
+        1024
+      ],
+      "transform_s": 0.005,
+      "forward_s": 0.0,
+      "vs_weight_only_ref": {
+        "max_abs": 0.0013099908828735352,
+        "mean_abs": 5.1579554565250874e-05,
+        "rel_max": 0.0021870863388604583,
+        "mse": 6.294921981959665e-09,
+        "cosine_mean": 0.9999986886978149,
+        "cosine_min": 0.9999985098838806,
+        "finite": true
+      },
+      "layer_config": {
+        "sm_version": "86",
+        "a_dtype": "bfloat16",
+        "b_dtype": "uint4",
+        "c_dtype": "bfloat16",
+        "bs_dtype": "bfloat16",
+        "as_dtype": "None",
+        "input_quant_mode": "InputQuantizationMode.Disabled",
+        "input_scale_group_size": "0",
+        "weight_scale_group_size": "128",
+        "weight_scale_type": "WeightScaleType.GROUP",
+        "weight_scale_2_type": "WeightScale2Type.NONE",
+        "use_int_weight_scale": "False",
+        "has_zero_point": "True",
+        "is_fp_zero_point": "True",
+        "use_ldmatrix_dequant": "False",
+        "use_native_dequant": "False",
+        "use_raw_weight": "False",
+        "use_flat_weight": "False"
+      },
+      "weight_cfg": {
+        "dtype": "uint4",
+        "group_size": 128,
+        "has_zero_point": true,
+        "is_fp_zero_point": true,
+        "num_bits": 4,
+        "strategy": "group",
+        "symmetric": false,
+        "type": "int",
+        "quant_method": "humming"
+      }
+    },
+    {
+      "combo": "W4A16",
+      "layer": "model.layers.27.mlp.down_proj",
+      "humming_dir": "/root/quant/checkpoints/qwen3_06b_gsq4_humming",
+      "act_mode": "bf16",
+      "status": "ok",
+      "shape": [
+        1024,
+        3072
+      ],
+      "transform_s": 0.005,
+      "forward_s": 0.0,
+      "vs_weight_only_ref": {
+        "max_abs": 0.0018164217472076416,
+        "mean_abs": 0.0001710193755570799,
+        "rel_max": 0.0057910103611853985,
+        "mse": 5.5956601434291075e-08,
+        "cosine_mean": 0.9999948143959045,
+        "cosine_min": 0.999994158744812,
+        "finite": true
+      },
+      "layer_config": {
+        "sm_version": "86",
+        "a_dtype": "bfloat16",
+        "b_dtype": "uint4",
+        "c_dtype": "bfloat16",
+        "bs_dtype": "bfloat16",
+        "as_dtype": "None",
+        "input_quant_mode": "InputQuantizationMode.Disabled",
+        "input_scale_group_size": "0",
+        "weight_scale_group_size": "128",
+        "weight_scale_type": "WeightScaleType.GROUP",
+        "weight_scale_2_type": "WeightScale2Type.NONE",
+        "use_int_weight_scale": "False",
+        "has_zero_point": "True",
+        "is_fp_zero_point": "True",
+        "use_ldmatrix_dequant": "False",
+        "use_native_dequant": "False",
+        "use_raw_weight": "False",
+        "use_flat_weight": "False"
+      },
+      "weight_cfg": {
+        "dtype": "uint4",
+        "group_size": 128,
+        "has_zero_point": true,
+        "is_fp_zero_point": true,
+        "num_bits": 4,
+        "strategy": "group",
+        "symmetric": false,
+        "type": "int",
+        "quant_method": "humming"
+      }
+    },
+    {
+      "combo": "W4A8_int8",
+      "layer": "model.layers.0.mlp.gate_proj",
+      "humming_dir": "/root/quant/checkpoints/qwen3_06b_gsq4_humming_sym",
+      "act_mode": "int8",
+      "status": "ok",
+      "shape": [
+        3072,
+        1024
+      ],
+      "transform_s": 0.017,
+      "forward_s": 0.715,
+      "vs_weight_only_ref": {
+        "max_abs": 0.003093153238296509,
+        "mean_abs": 0.00037011978565715253,
+        "rel_max": 0.007030241846307367,
+        "mse": 2.297979475830433e-07,
+        "cosine_mean": 0.9999669790267944,
+        "cosine_min": 0.9999480843544006,
+        "finite": true
+      },
+      "layer_config": {
+        "sm_version": "86",
+        "a_dtype": "int8",
+        "b_dtype": "uint4",
+        "c_dtype": "bfloat16",
+        "bs_dtype": "bfloat16",
+        "as_dtype": "float32",
+        "input_quant_mode": "InputQuantizationMode.DynamicToken",
+        "input_scale_group_size": "0",
+        "weight_scale_group_size": "128",
+        "weight_scale_type": "WeightScaleType.GROUP",
+        "weight_scale_2_type": "WeightScale2Type.NONE",
+        "use_int_weight_scale": "False",
+        "has_zero_point": "False",
+        "is_fp_zero_point": "False",
+        "use_ldmatrix_dequant": "True",
+        "use_native_dequant": "False",
+        "use_raw_weight": "False",
+        "use_flat_weight": "True"
+      },
+      "weight_cfg": {
+        "dtype": "uint4",
+        "group_size": 128,
+        "has_zero_point": false,
+        "is_fp_zero_point": false,
+        "num_bits": 4,
+        "strategy": "group",
+        "symmetric": true,
+        "type": "int",
+        "quant_method": "humming"
+      },
+      "vs_sim_aq_ref": {
+        "max_abs": 0.0011600852012634277,
+        "mean_abs": 0.00012497177522163838,
+        "rel_max": 0.0026249398824974247,
+        "mse": 2.6730374645536424e-08,
+        "cosine_mean": 0.9999961853027344,
+        "cosine_min": 0.9999954700469971,
+        "finite": true
+      },
+      "activation_quant_only_rel_vs_ref": 0.006552301533967626
+    },
+    {
+      "combo": "W4A8_int8",
+      "layer": "model.layers.0.mlp.up_proj",
+      "humming_dir": "/root/quant/checkpoints/qwen3_06b_gsq4_humming_sym",
+      "act_mode": "int8",
+      "status": "ok",
+      "shape": [
+        3072,
+        1024
+      ],
+      "transform_s": 0.003,
+      "forward_s": 0.001,
+      "vs_weight_only_ref": {
+        "max_abs": 0.0016022324562072754,
+        "mean_abs": 0.00026706725475378335,
+        "rel_max": 0.007434446105624255,
+        "mse": 1.1370085408084529e-07,
+        "cosine_mean": 0.9999669790267944,
+        "cosine_min": 0.9999513626098633,
+        "finite": true
+      },
+      "layer_config": {
+        "sm_version": "86",
+        "a_dtype": "int8",
+        "b_dtype": "uint4",
+        "c_dtype": "bfloat16",
+        "bs_dtype": "bfloat16",
+        "as_dtype": "float32",
+        "input_quant_mode": "InputQuantizationMode.DynamicToken",
+        "input_scale_group_size": "0",
+        "weight_scale_group_size": "128",
+        "weight_scale_type": "WeightScaleType.GROUP",
+        "weight_scale_2_type": "WeightScale2Type.NONE",
+        "use_int_weight_scale": "False",
+        "has_zero_point": "False",
+        "is_fp_zero_point": "False",
+        "use_ldmatrix_dequant": "True",
+        "use_native_dequant": "False",
+        "use_raw_weight": "False",
+        "use_flat_weight": "True"
+      },
+      "weight_cfg": {
+        "dtype": "uint4",
+        "group_size": 128,
+        "has_zero_point": false,
+        "is_fp_zero_point": false,
+        "num_bits": 4,
+        "strategy": "group",
+        "symmetric": true,
+        "type": "int",
+        "quant_method": "humming"
+      },
+      "vs_sim_aq_ref": {
+        "max_abs": 0.0006537139415740967,
+        "mean_abs": 8.902163244783878e-05,
+        "rel_max": 0.0030355571897729056,
+        "mse": 1.2973969618558162e-08,
+        "cosine_mean": 0.9999963045120239,
+        "cosine_min": 0.9999954700469971,
+        "finite": true
+      },
+      "activation_quant_only_rel_vs_ref": 0.007085105131063538
+    },
+    {
+      "combo": "W4A8_int8",
+      "layer": "model.layers.0.mlp.down_proj",
+      "humming_dir": "/root/quant/checkpoints/qwen3_06b_gsq4_humming_sym",
+      "act_mode": "int8",
+      "status": "ok",
+      "shape": [
+        1024,
+        3072
+      ],
+      "transform_s": 0.003,
+      "forward_s": 0.61,
+      "vs_weight_only_ref": {
+        "max_abs": 0.0033127963542938232,
+        "mean_abs": 0.0005266999360173941,
+        "rel_max": 0.007173391254450014,
+        "mse": 4.4678562011489646e-07,
+        "cosine_mean": 0.9999575018882751,
+        "cosine_min": 0.9999425411224365,
+        "finite": true
+      },
+      "layer_config": {
+        "sm_version": "86",
+        "a_dtype": "int8",
+        "b_dtype": "uint4",
+        "c_dtype": "bfloat16",
+        "bs_dtype": "bfloat16",
+        "as_dtype": "float32",
+        "input_quant_mode": "InputQuantizationMode.DynamicToken",
+        "input_scale_group_size": "0",
+        "weight_scale_group_size": "128",
+        "weight_scale_type": "WeightScaleType.GROUP",
+        "weight_scale_2_type": "WeightScale2Type.NONE",
+        "use_int_weight_scale": "False",
+        "has_zero_point": "False",
+        "is_fp_zero_point": "False",
+        "use_ldmatrix_dequant": "True",
+        "use_native_dequant": "False",
+        "use_raw_weight": "False",
+        "use_flat_weight": "True"
+      },
+      "weight_cfg": {
+        "dtype": "uint4",
+        "group_size": 128,
+        "has_zero_point": false,
+        "is_fp_zero_point": false,
+        "num_bits": 4,
+        "strategy": "group",
+        "symmetric": true,
+        "type": "int",
+        "quant_method": "humming"
+      },
+      "vs_sim_aq_ref": {
+        "max_abs": 0.0026845335960388184,
+        "mean_abs": 0.0002128228807123378,
+        "rel_max": 0.005792673751274249,
+        "mse": 7.872708442711688e-08,
+        "cosine_mean": 0.9999924898147583,
+        "cosine_min": 0.9999915957450867,
+        "finite": true
+      },
+      "activation_quant_only_rel_vs_ref": 0.00913037788159513
+    },
+    {
+      "combo": "W4A8_int8",
+      "layer": "model.layers.7.mlp.gate_proj",
+      "humming_dir": "/root/quant/checkpoints/qwen3_06b_gsq4_humming_sym",
+      "act_mode": "int8",
+      "status": "ok",
+      "shape": [
+        3072,
+        1024
+      ],
+      "transform_s": 0.003,
+      "forward_s": 0.001,
+      "vs_weight_only_ref": {
+        "max_abs": 0.0026379451155662537,
+        "mean_abs": 0.0003415403771214187,
+        "rel_max": 0.009271220224441358,
+        "mse": 1.9554127732985098e-07,
+        "cosine_mean": 0.9999666213989258,
+        "cosine_min": 0.9999508857727051,
+        "finite": true
+      },
+      "layer_config": {
+        "sm_version": "86",
+        "a_dtype": "int8",
+        "b_dtype": "uint4",
+        "c_dtype": "bfloat16",
+        "bs_dtype": "bfloat16",
+        "as_dtype": "float32",
+        "input_quant_mode": "InputQuantizationMode.DynamicToken",
+        "input_scale_group_size": "0",
+        "weight_scale_group_size": "128",
+        "weight_scale_type": "WeightScaleType.GROUP",
+        "weight_scale_2_type": "WeightScale2Type.NONE",
+        "use_int_weight_scale": "False",
+        "has_zero_point": "False",
+        "is_fp_zero_point": "False",
+        "use_ldmatrix_dequant": "True",
+        "use_native_dequant": "False",
+        "use_raw_weight": "False",
+        "use_flat_weight": "True"
+      },
+      "weight_cfg": {
+        "dtype": "uint4",
+        "group_size": 128,
+        "has_zero_point": false,
+        "is_fp_zero_point": false,
+        "num_bits": 4,
+        "strategy": "group",
+        "symmetric": true,
+        "type": "int",
+        "quant_method": "humming"
+      },
+      "vs_sim_aq_ref": {
+        "max_abs": 0.0010100752115249634,
+        "mean_abs": 0.00011461532994871959,
+        "rel_max": 0.003543628901834187,
+        "mse": 2.2565555326638952e-08,
+        "cosine_mean": 0.9999961853027344,
+        "cosine_min": 0.9999954104423523,
+        "finite": true
+      },
+      "activation_quant_only_rel_vs_ref": 0.008694876854720621
+    },
+    {
+      "combo": "W4A8_int8",
+      "layer": "model.layers.14.mlp.up_proj",
+      "humming_dir": "/root/quant/checkpoints/qwen3_06b_gsq4_humming_sym",
+      "act_mode": "int8",
+      "status": "ok",
+      "shape": [
+        3072,
+        1024
+      ],
+      "transform_s": 0.003,
+      "forward_s": 0.001,
+      "vs_weight_only_ref": {
+        "max_abs": 0.001940310001373291,
+        "mean_abs": 0.0002507898607291281,
+        "rel_max": 0.008364325162658927,
+        "mse": 1.0204373991876763e-07,
+        "cosine_mean": 0.9999672174453735,
+        "cosine_min": 0.999951958656311,
+        "finite": true
+      },
+      "layer_config": {
+        "sm_version": "86",
+        "a_dtype": "int8",
+        "b_dtype": "uint4",
+        "c_dtype": "bfloat16",
+        "bs_dtype": "bfloat16",
+        "as_dtype": "float32",
+        "input_quant_mode": "InputQuantizationMode.DynamicToken",
+        "input_scale_group_size": "0",
+        "weight_scale_group_size": "128",
+        "weight_scale_type": "WeightScaleType.GROUP",
+        "weight_scale_2_type": "WeightScale2Type.NONE",
+        "use_int_weight_scale": "False",
+        "has_zero_point": "False",
+        "is_fp_zero_point": "False",
+        "use_ldmatrix_dequant": "True",
+        "use_native_dequant": "False",
+        "use_raw_weight": "False",
+        "use_flat_weight": "True"
+      },
+      "weight_cfg": {
+        "dtype": "uint4",
+        "group_size": 128,
+        "has_zero_point": false,
+        "is_fp_zero_point": false,
+        "num_bits": 4,
+        "strategy": "group",
+        "symmetric": true,
+        "type": "int",
+        "quant_method": "humming"
+      },
+      "vs_sim_aq_ref": {
+        "max_abs": 0.0006320774555206299,
+        "mean_abs": 8.382516534766182e-05,
+        "rel_max": 0.0027313451182502187,
+        "mse": 1.1734114276403476e-08,
+        "cosine_mean": 0.9999961853027344,
+        "cosine_min": 0.999995231628418,
+        "finite": true
+      },
+      "activation_quant_only_rel_vs_ref": 0.007856152518342006
+    },
+    {
+      "combo": "W4A8_int8",
+      "layer": "model.layers.21.mlp.down_proj",
+      "humming_dir": "/root/quant/checkpoints/qwen3_06b_gsq4_humming_sym",
+      "act_mode": "int8",
+      "status": "ok",
+      "shape": [
+        1024,
+        3072
+      ],
+      "transform_s": 0.003,
+      "forward_s": 0.001,
+      "vs_weight_only_ref": {
+        "max_abs": 0.0037699639797210693,
+        "mean_abs": 0.0005990449571982026,
+        "rel_max": 0.009100042558322023,
+        "mse": 5.898652914761413e-07,
+        "cosine_mean": 0.9999593496322632,
+        "cosine_min": 0.9999462366104126,
+        "finite": true
+      },
+      "layer_config": {
+        "sm_version": "86",
+        "a_dtype": "int8",
+        "b_dtype": "uint4",
+        "c_dtype": "bfloat16",
+        "bs_dtype": "bfloat16",
+        "as_dtype": "float32",
+        "input_quant_mode": "InputQuantizationMode.DynamicToken",
+        "input_scale_group_size": "0",
+        "weight_scale_group_size": "128",
+        "weight_scale_type": "WeightScaleType.GROUP",
+        "weight_scale_2_type": "WeightScale2Type.NONE",
+        "use_int_weight_scale": "False",
+        "has_zero_point": "False",
+        "is_fp_zero_point": "False",
+        "use_ldmatrix_dequant": "True",
+        "use_native_dequant": "False",
+        "use_raw_weight": "False",
+        "use_flat_weight": "True"
+      },
+      "weight_cfg": {
+        "dtype": "uint4",
+        "group_size": 128,
+        "has_zero_point": false,
+        "is_fp_zero_point": false,
+        "num_bits": 4,
+        "strategy": "group",
+        "symmetric": true,
+        "type": "int",
+        "quant_method": "humming"
+      },
+      "vs_sim_aq_ref": {
+        "max_abs": 0.002399444580078125,
+        "mean_abs": 0.00024497334379702806,
+        "rel_max": 0.005834313665955107,
+        "mse": 1.0749226470879087e-07,
+        "cosine_mean": 0.9999926090240479,
+        "cosine_min": 0.9999920129776001,
+        "finite": true
+      },
+      "activation_quant_only_rel_vs_ref": 0.009253809315121786
+    },
+    {
+      "combo": "W4A8_int8",
+      "layer": "model.layers.27.mlp.gate_proj",
+      "humming_dir": "/root/quant/checkpoints/qwen3_06b_gsq4_humming_sym",
+      "act_mode": "int8",
+      "status": "ok",
+      "shape": [
+        3072,
+        1024
+      ],
+      "transform_s": 0.003,
+      "forward_s": 0.001,
+      "vs_weight_only_ref": {
+        "max_abs": 0.008368849754333496,
+        "mean_abs": 0.000299500155961141,
+        "rel_max": 0.013972155996634884,
+        "mse": 1.637140754129762e-07,
+        "cosine_mean": 0.9999648332595825,
+        "cosine_min": 0.9999538660049438,
+        "finite": true
+      },
+      "layer_config": {
+        "sm_version": "86",
+        "a_dtype": "int8",
+        "b_dtype": "uint4",
+        "c_dtype": "bfloat16",
+        "bs_dtype": "bfloat16",
+        "as_dtype": "float32",
+        "input_quant_mode": "InputQuantizationMode.DynamicToken",
+        "input_scale_group_size": "0",
+        "weight_scale_group_size": "128",
+        "weight_scale_type": "WeightScaleType.GROUP",
+        "weight_scale_2_type": "WeightScale2Type.NONE",
+        "use_int_weight_scale": "False",
+        "has_zero_point": "False",
+        "is_fp_zero_point": "False",
+        "use_ldmatrix_dequant": "True",
+        "use_native_dequant": "False",
+        "use_raw_weight": "False",
+        "use_flat_weight": "True"
+      },
+      "weight_cfg": {
+        "dtype": "uint4",
+        "group_size": 128,
+        "has_zero_point": false,
+        "is_fp_zero_point": false,
+        "num_bits": 4,
+        "strategy": "group",
+        "symmetric": true,
+        "type": "int",
+        "quant_method": "humming"
+      },
+      "vs_sim_aq_ref": {
+        "max_abs": 0.0027669668197631836,
+        "mean_abs": 9.999013127526268e-05,
+        "rel_max": 0.004633902996684437,
+        "mse": 1.8182370345242565e-08,
+        "cosine_mean": 0.9999961256980896,
+        "cosine_min": 0.999995231628418,
+        "finite": true
+      },
+      "activation_quant_only_rel_vs_ref": 0.010375723480956188
+    },
+    {
+      "combo": "W4A8_int8",
+      "layer": "model.layers.27.mlp.down_proj",
+      "humming_dir": "/root/quant/checkpoints/qwen3_06b_gsq4_humming_sym",
+      "act_mode": "int8",
+      "status": "ok",
+      "shape": [
+        1024,
+        3072
+      ],
+      "transform_s": 0.003,
+      "forward_s": 0.001,
+      "vs_weight_only_ref": {
+        "max_abs": 0.0028791874647140503,
+        "mean_abs": 0.000538529537152499,
+        "rel_max": 0.009179258322350503,
+        "mse": 4.630823295566603e-07,
+        "cosine_mean": 0.9999573230743408,
+        "cosine_min": 0.999945878982544,
+        "finite": true
+      },
+      "layer_config": {
+        "sm_version": "86",
+        "a_dtype": "int8",
+        "b_dtype": "uint4",
+        "c_dtype": "bfloat16",
+        "bs_dtype": "bfloat16",
+        "as_dtype": "float32",
+        "input_quant_mode": "InputQuantizationMode.DynamicToken",
+        "input_scale_group_size": "0",
+        "weight_scale_group_size": "128",
+        "weight_scale_type": "WeightScaleType.GROUP",
+        "weight_scale_2_type": "WeightScale2Type.NONE",
+        "use_int_weight_scale": "False",
+        "has_zero_point": "False",
+        "is_fp_zero_point": "False",
+        "use_ldmatrix_dequant": "True",
+        "use_native_dequant": "False",
+        "use_raw_weight": "False",
+        "use_flat_weight": "True"
+      },
+      "weight_cfg": {
+        "dtype": "uint4",
+        "group_size": 128,
+        "has_zero_point": false,
+        "is_fp_zero_point": false,
+        "num_bits": 4,
+        "strategy": "group",
+        "symmetric": true,
+        "type": "int",
+        "quant_method": "humming"
+      },
+      "vs_sim_aq_ref": {
+        "max_abs": 0.001659676432609558,
+        "mean_abs": 0.00021795154316350818,
+        "rel_max": 0.005297961393887226,
+        "mse": 8.178735225660951e-08,
+        "cosine_mean": 0.9999924302101135,
+        "cosine_min": 0.9999919533729553,
+        "finite": true
+      },
+      "activation_quant_only_rel_vs_ref": 0.00854893522047674
+    },
+    {
+      "combo": "W4A4_int4",
+      "layer": "model.layers.0.mlp.gate_proj",
+      "humming_dir": "/root/quant/checkpoints/qwen3_06b_gsq4_humming_sym",
+      "act_mode": "int4",
+      "status": "ok",
+      "shape": [
+        3072,
+        1024
+      ],
+      "transform_s": 0.003,
+      "forward_s": 0.759,
+      "vs_weight_only_ref": {
+        "max_abs": 0.05298531800508499,
+        "mean_abs": 0.006468277424573898,
+        "rel_max": 0.12042714058499031,
+        "mse": 6.964714723922498e-05,
+        "cosine_mean": 0.9901413917541504,
+        "cosine_min": 0.9854620695114136,
+        "finite": true
+      },
+      "layer_config": {
+        "sm_version": "86",
+        "a_dtype": "int4",
+        "b_dtype": "int4",
+        "c_dtype": "bfloat16",
+        "bs_dtype": "bfloat16",
+        "as_dtype": "float32",
+        "input_quant_mode": "InputQuantizationMode.DynamicToken",
+        "input_scale_group_size": "0",
+        "weight_scale_group_size": "128",
+        "weight_scale_type": "WeightScaleType.GROUP",
+        "weight_scale_2_type": "WeightScale2Type.NONE",
+        "use_int_weight_scale": "False",
+        "has_zero_point": "False",
+        "is_fp_zero_point": "False",
+        "use_ldmatrix_dequant": "False",
+        "use_native_dequant": "False",
+        "use_raw_weight": "False",
+        "use_flat_weight": "True"
+      },
+      "weight_cfg": {
+        "dtype": "uint4",
+        "group_size": 128,
+        "has_zero_point": false,
+        "is_fp_zero_point": false,
+        "num_bits": 4,
+        "strategy": "group",
+        "symmetric": true,
+        "type": "int",
+        "quant_method": "humming"
+      },
+      "vs_sim_aq_ref": {
+        "max_abs": 0.01096045970916748,
+        "mean_abs": 0.0007125615957193077,
+        "rel_max": 0.02302803090399166,
+        "mse": 1.446398131165427e-06,
+        "cosine_mean": 0.9997947216033936,
+        "cosine_min": 0.9990600943565369,
+        "finite": true
+      },
+      "activation_quant_only_rel_vs_ref": 0.11235757594600473
+    },
+    {
+      "combo": "W4A4_int4",
+      "layer": "model.layers.0.mlp.up_proj",
+      "humming_dir": "/root/quant/checkpoints/qwen3_06b_gsq4_humming_sym",
+      "act_mode": "int4",
+      "status": "ok",
+      "shape": [
+        3072,
+        1024
+      ],
+      "transform_s": 0.003,
+      "forward_s": 0.001,
+      "vs_weight_only_ref": {
+        "max_abs": 0.030491935089230537,
+        "mean_abs": 0.004636937752366066,
+        "rel_max": 0.14148424418619523,
+        "mse": 3.4346445125431346e-05,
+        "cosine_mean": 0.9902076125144958,
+        "cosine_min": 0.9854132533073425,
+        "finite": true
+      },
+      "layer_config": {
+        "sm_version": "86",
+        "a_dtype": "int4",
+        "b_dtype": "int4",
+        "c_dtype": "bfloat16",
+        "bs_dtype": "bfloat16",
+        "as_dtype": "float32",
+        "input_quant_mode": "InputQuantizationMode.DynamicToken",
+        "input_scale_group_size": "0",
+        "weight_scale_group_size": "128",
+        "weight_scale_type": "WeightScaleType.GROUP",
+        "weight_scale_2_type": "WeightScale2Type.NONE",
+        "use_int_weight_scale": "False",
+        "has_zero_point": "False",
+        "is_fp_zero_point": "False",
+        "use_ldmatrix_dequant": "False",
+        "use_native_dequant": "False",
+        "use_raw_weight": "False",
+        "use_flat_weight": "True"
+      },
+      "weight_cfg": {
+        "dtype": "uint4",
+        "group_size": 128,
+        "has_zero_point": false,
+        "is_fp_zero_point": false,
+        "num_bits": 4,
+        "strategy": "group",
+        "symmetric": true,
+        "type": "int",
+        "quant_method": "humming"
+      },
+      "vs_sim_aq_ref": {
+        "max_abs": 0.0066841840744018555,
+        "mean_abs": 0.0005214383127167821,
+        "rel_max": 0.03238340061225309,
+        "mse": 7.515845561045758e-07,
+        "cosine_mean": 0.9997883439064026,
+        "cosine_min": 0.9990109205245972,
+        "finite": true
+      },
+      "activation_quant_only_rel_vs_ref": 0.14081356482880011
+    },
+    {
+      "combo": "W4A4_int4",
+      "layer": "model.layers.0.mlp.down_proj",
+      "humming_dir": "/root/quant/checkpoints/qwen3_06b_gsq4_humming_sym",
+      "act_mode": "int4",
+      "status": "ok",
+      "shape": [
+        1024,
+        3072
+      ],
+      "transform_s": 0.004,
+      "forward_s": 0.62,
+      "vs_weight_only_ref": {
+        "max_abs": 0.05819833278656006,
+        "mean_abs": 0.00881950929760933,
+        "rel_max": 0.12602024597544995,
+        "mse": 0.00012372631874859935,
+        "cosine_mean": 0.9884012937545776,
+        "cosine_min": 0.9833217263221741,
+        "finite": true
+      },
+      "layer_config": {
+        "sm_version": "86",
+        "a_dtype": "int4",
+        "b_dtype": "int4",
+        "c_dtype": "bfloat16",
+        "bs_dtype": "bfloat16",
+        "as_dtype": "float32",
+        "input_quant_mode": "InputQuantizationMode.DynamicToken",
+        "input_scale_group_size": "0",
+        "weight_scale_group_size": "128",
+        "weight_scale_type": "WeightScaleType.GROUP",
+        "weight_scale_2_type": "WeightScale2Type.NONE",
+        "use_int_weight_scale": "False",
+        "has_zero_point": "False",
+        "is_fp_zero_point": "False",
+        "use_ldmatrix_dequant": "False",
+        "use_native_dequant": "False",
+        "use_raw_weight": "False",
+        "use_flat_weight": "True"
+      },
+      "weight_cfg": {
+        "dtype": "uint4",
+        "group_size": 128,
+        "has_zero_point": false,
+        "is_fp_zero_point": false,
+        "num_bits": 4,
+        "strategy": "group",
+        "symmetric": true,
+        "type": "int",
+        "quant_method": "humming"
+      },
+      "vs_sim_aq_ref": {
+        "max_abs": 0.01201745867729187,
+        "mean_abs": 0.0013442198978736997,
+        "rel_max": 0.026481898857467805,
+        "mse": 3.511769826900017e-06,
+        "cosine_mean": 0.9996727705001831,
+        "cosine_min": 0.9989364743232727,
+        "finite": true
+      },
+      "activation_quant_only_rel_vs_ref": 0.11345856722675464
+    },
+    {
+      "combo": "W4A4_int4",
+      "layer": "model.layers.7.mlp.gate_proj",
+      "humming_dir": "/root/quant/checkpoints/qwen3_06b_gsq4_humming_sym",
+      "act_mode": "int4",
+      "status": "ok",
+      "shape": [
+        3072,
+        1024
+      ],
+      "transform_s": 0.003,
+      "forward_s": 0.0,
+      "vs_weight_only_ref": {
+        "max_abs": 0.04567694291472435,
+        "mean_abs": 0.005934883840382099,
+        "rel_max": 0.16053442296533246,
+        "mse": 5.844284646232081e-05,
+        "cosine_mean": 0.990173876285553,
+        "cosine_min": 0.9852207899093628,
+        "finite": true
+      },
+      "layer_config": {
+        "sm_version": "86",
+        "a_dtype": "int4",
+        "b_dtype": "int4",
+        "c_dtype": "bfloat16",
+        "bs_dtype": "bfloat16",
+        "as_dtype": "float32",
+        "input_quant_mode": "InputQuantizationMode.DynamicToken",
+        "input_scale_group_size": "0",
+        "weight_scale_group_size": "128",
+        "weight_scale_type": "WeightScaleType.GROUP",
+        "weight_scale_2_type": "WeightScale2Type.NONE",
+        "use_int_weight_scale": "False",
+        "has_zero_point": "False",
+        "is_fp_zero_point": "False",
+        "use_ldmatrix_dequant": "False",
+        "use_native_dequant": "False",
+        "use_raw_weight": "False",
+        "use_flat_weight": "True"
+      },
+      "weight_cfg": {
+        "dtype": "uint4",
+        "group_size": 128,
+        "has_zero_point": false,
+        "is_fp_zero_point": false,
+        "num_bits": 4,
+        "strategy": "group",
+        "symmetric": true,
+        "type": "int",
+        "quant_method": "humming"
+      },
+      "vs_sim_aq_ref": {
+        "max_abs": 0.011560916900634766,
+        "mean_abs": 0.0006535581778734922,
+        "rel_max": 0.042020593470472926,
+        "mse": 1.2396405521991545e-06,
+        "cosine_mean": 0.9997931122779846,
+        "cosine_min": 0.9990413188934326,
+        "finite": true
+      },
+      "activation_quant_only_rel_vs_ref": 0.16073827726489065
+    },
+    {
+      "combo": "W4A4_int4",
+      "layer": "model.layers.14.mlp.up_proj",
+      "humming_dir": "/root/quant/checkpoints/qwen3_06b_gsq4_humming_sym",
+      "act_mode": "int4",
+      "status": "ok",
+      "shape": [
+        3072,
+        1024
+      ],
+      "transform_s": 0.003,
+      "forward_s": 0.001,
+      "vs_weight_only_ref": {
+        "max_abs": 0.03186533600091934,
+        "mean_abs": 0.004391957074403763,
+        "rel_max": 0.13736569493556594,
+        "mse": 3.1495707650987764e-05,
+        "cosine_mean": 0.9900190234184265,
+        "cosine_min": 0.9855654835700989,
+        "finite": true
+      },
+      "layer_config": {
+        "sm_version": "86",
+        "a_dtype": "int4",
+        "b_dtype": "int4",
+        "c_dtype": "bfloat16",
+        "bs_dtype": "bfloat16",
+        "as_dtype": "float32",
+        "input_quant_mode": "InputQuantizationMode.DynamicToken",
+        "input_scale_group_size": "0",
+        "weight_scale_group_size": "128",
+        "weight_scale_type": "WeightScaleType.GROUP",
+        "weight_scale_2_type": "WeightScale2Type.NONE",
+        "use_int_weight_scale": "False",
+        "has_zero_point": "False",
+        "is_fp_zero_point": "False",
+        "use_ldmatrix_dequant": "False",
+        "use_native_dequant": "False",
+        "use_raw_weight": "False",
+        "use_flat_weight": "True"
+      },
+      "weight_cfg": {
+        "dtype": "uint4",
+        "group_size": 128,
+        "has_zero_point": false,
+        "is_fp_zero_point": false,
+        "num_bits": 4,
+        "strategy": "group",
+        "symmetric": true,
+        "type": "int",
+        "quant_method": "humming"
+      },
+      "vs_sim_aq_ref": {
+        "max_abs": 0.0074634552001953125,
+        "mean_abs": 0.0004809651873074472,
+        "rel_max": 0.03343198558283001,
+        "mse": 6.604525371530094e-07,
+        "cosine_mean": 0.9997900724411011,
+        "cosine_min": 0.999026358127594,
+        "finite": true
+      },
+      "activation_quant_only_rel_vs_ref": 0.13703757638327535
+    },
+    {
+      "combo": "W4A4_int4",
+      "layer": "model.layers.21.mlp.down_proj",
+      "humming_dir": "/root/quant/checkpoints/qwen3_06b_gsq4_humming_sym",
+      "act_mode": "int4",
+      "status": "ok",
+      "shape": [
+        1024,
+        3072
+      ],
+      "transform_s": 0.003,
+      "forward_s": 0.001,
+      "vs_weight_only_ref": {
+        "max_abs": 0.06450551748275757,
+        "mean_abs": 0.010040128603577614,
+        "rel_max": 0.15570518909390485,
+        "mse": 0.0001647370837448079,
+        "cosine_mean": 0.9888227581977844,
+        "cosine_min": 0.9831891059875488,
+        "finite": true
+      },
+      "layer_config": {
+        "sm_version": "86",
+        "a_dtype": "int4",
+        "b_dtype": "int4",
+        "c_dtype": "bfloat16",
+        "bs_dtype": "bfloat16",
+        "as_dtype": "float32",
+        "input_quant_mode": "InputQuantizationMode.DynamicToken",
+        "input_scale_group_size": "0",
+        "weight_scale_group_size": "128",
+        "weight_scale_type": "WeightScaleType.GROUP",
+        "weight_scale_2_type": "WeightScale2Type.NONE",
+        "use_int_weight_scale": "False",
+        "has_zero_point": "False",
+        "is_fp_zero_point": "False",
+        "use_ldmatrix_dequant": "False",
+        "use_native_dequant": "False",
+        "use_raw_weight": "False",
+        "use_flat_weight": "True"
+      },
+      "weight_cfg": {
+        "dtype": "uint4",
+        "group_size": 128,
+        "has_zero_point": false,
+        "is_fp_zero_point": false,
+        "num_bits": 4,
+        "strategy": "group",
+        "symmetric": true,
+        "type": "int",
+        "quant_method": "humming"
+      },
+      "vs_sim_aq_ref": {
+        "max_abs": 0.015836775302886963,
+        "mean_abs": 0.0015226812101900578,
+        "rel_max": 0.036380341112337726,
+        "mse": 4.720458941193456e-06,
+        "cosine_mean": 0.9996856451034546,
+        "cosine_min": 0.9989840984344482,
+        "finite": true
+      },
+      "activation_quant_only_rel_vs_ref": 0.1541083348128513
+    },
+    {
+      "combo": "W4A4_int4",
+      "layer": "model.layers.27.mlp.gate_proj",
+      "humming_dir": "/root/quant/checkpoints/qwen3_06b_gsq4_humming_sym",
+      "act_mode": "int4",
+      "status": "ok",
+      "shape": [
+        3072,
+        1024
+      ],
+      "transform_s": 0.003,
+      "forward_s": 0.001,
+      "vs_weight_only_ref": {
+        "max_abs": 0.10215169191360474,
+        "mean_abs": 0.005146246403455734,
+        "rel_max": 0.17054666013068384,
+        "mse": 4.677061695325107e-05,
+        "cosine_mean": 0.9900996685028076,
+        "cosine_min": 0.986496090888977,
+        "finite": true
+      },
+      "layer_config": {
+        "sm_version": "86",
+        "a_dtype": "int4",
+        "b_dtype": "int4",
+        "c_dtype": "bfloat16",
+        "bs_dtype": "bfloat16",
+        "as_dtype": "float32",
+        "input_quant_mode": "InputQuantizationMode.DynamicToken",
+        "input_scale_group_size": "0",
+        "weight_scale_group_size": "128",
+        "weight_scale_type": "WeightScaleType.GROUP",
+        "weight_scale_2_type": "WeightScale2Type.NONE",
+        "use_int_weight_scale": "False",
+        "has_zero_point": "False",
+        "is_fp_zero_point": "False",
+        "use_ldmatrix_dequant": "False",
+        "use_native_dequant": "False",
+        "use_raw_weight": "False",
+        "use_flat_weight": "True"
+      },
+      "weight_cfg": {
+        "dtype": "uint4",
+        "group_size": 128,
+        "has_zero_point": false,
+        "is_fp_zero_point": false,
+        "num_bits": 4,
+        "strategy": "group",
+        "symmetric": true,
+        "type": "int",
+        "quant_method": "humming"
+      },
+      "vs_sim_aq_ref": {
+        "max_abs": 0.03043496608734131,
+        "mean_abs": 0.0005918168462812901,
+        "rel_max": 0.048838337483744915,
+        "mse": 1.066890168268591e-06,
+        "cosine_mean": 0.9997749328613281,
+        "cosine_min": 0.9989587068557739,
+        "finite": true
+      },
+      "activation_quant_only_rel_vs_ref": 0.1683985827027722
+    },
+    {
+      "combo": "W4A4_int4",
+      "layer": "model.layers.27.mlp.down_proj",
+      "humming_dir": "/root/quant/checkpoints/qwen3_06b_gsq4_humming_sym",
+      "act_mode": "int4",
+      "status": "ok",
+      "shape": [
+        1024,
+        3072
+      ],
+      "transform_s": 0.003,
+      "forward_s": 0.001,
+      "vs_weight_only_ref": {
+        "max_abs": 0.05622316896915436,
+        "mean_abs": 0.008999282494187355,
+        "rel_max": 0.1792474432436043,
+        "mse": 0.00012834967101900543,
+        "cosine_mean": 0.988385796546936,
+        "cosine_min": 0.9848827123641968,
+        "finite": true
+      },
+      "layer_config": {
+        "sm_version": "86",
+        "a_dtype": "int4",
+        "b_dtype": "int4",
+        "c_dtype": "bfloat16",
+        "bs_dtype": "bfloat16",
+        "as_dtype": "float32",
+        "input_quant_mode": "InputQuantizationMode.DynamicToken",
+        "input_scale_group_size": "0",
+        "weight_scale_group_size": "128",
+        "weight_scale_type": "WeightScaleType.GROUP",
+        "weight_scale_2_type": "WeightScale2Type.NONE",
+        "use_int_weight_scale": "False",
+        "has_zero_point": "False",
+        "is_fp_zero_point": "False",
+        "use_ldmatrix_dequant": "False",
+        "use_native_dequant": "False",
+        "use_raw_weight": "False",
+        "use_flat_weight": "True"
+      },
+      "weight_cfg": {
+        "dtype": "uint4",
+        "group_size": 128,
+        "has_zero_point": false,
+        "is_fp_zero_point": false,
+        "num_bits": 4,
+        "strategy": "group",
+        "symmetric": true,
+        "type": "int",
+        "quant_method": "humming"
+      },
+      "vs_sim_aq_ref": {
+        "max_abs": 0.00980241596698761,
+        "mean_abs": 0.0013738321140408516,
+        "rel_max": 0.03229840287559968,
+        "mse": 3.6471687050133457e-06,
+        "cosine_mean": 0.9996659755706787,
+        "cosine_min": 0.9989751577377319,
+        "finite": true
+      },
+      "activation_quant_only_rel_vs_ref": 0.18182488894522164
+    },
+    {
+      "combo": "W4A8_int8_fp_zeropoint",
+      "layer": "model.layers.0.mlp.gate_proj",
+      "humming_dir": "/root/quant/checkpoints/qwen3_06b_gsq4_humming",
+      "act_mode": "int8",
+      "status": "blocked_error",
+      "error_type": "RuntimeError",
+      "error": "NVRTCCompiler failed with exit code 1; source and compiler logs: /root/.humming/cache/a8d8131f435ca052d42edb92fd64e8fa",
+      "traceback_tail": "env/lib/python3.12/site-packages/humming/ops/gemm.py\", line 80, in humming_gemm\n    configs = _prepare_kernels_op(inputs, layer_config, compute_config, tuning_config)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/quant/venv/lib/python3.12/site-packages/humming/ops/utils.py\", line 135, in device_guarded_impl\n    return impl_func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/quant/venv/lib/python3.12/site-packages/humming/ops/gemm.py\", line 42, in _prepare_kernels_op\n    return HummingKernel.prepare_kernels(layer_config, compute_config, tuning_config, device)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/quant/venv/lib/python3.12/site-packages/humming/kernel/humming.py\", line 750, in prepare_kernels\n    kernels = cls.compile_many(kernel_specs, device_index)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/quant/venv/lib/python3.12/site-packages/humming/jit/runtime.py\", line 121, in compile_many\n    kernels = list(executor.map(compile_kernel, kernel_specs))\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/concurrent/futures/_base.py\", line 619, in result_iterator\n    yield _result_or_cancel(fs.pop())\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/concurrent/futures/_base.py\", line 317, in _result_or_cancel\n    return fut.result(timeout)\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/concurrent/futures/_base.py\", line 456, in result\n    return self.__get_result()\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/concurrent/futures/_base.py\", line 401, in __get_result\n    raise self._exception\n  File \"/usr/lib/python3.12/concurrent/futures/thread.py\", line 58, in run\n    result = self.fn(*self.args, **self.kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/quant/venv/lib/python3.12/site-packages/humming/jit/runtime.py\", line 112, in compile_kernel\n    return kernel_type(**kernel_args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<string>\", line 61, in __init__\n  File \"/root/quant/venv/lib/python3.12/site-packages/humming/kernel/humming.py\", line 153, in __post_init__\n    KernelRuntime.__post_init__(self)\n  File \"/root/quant/venv/lib/python3.12/site-packages/humming/jit/runtime.py\", line 46, in __post_init__\n    self.init_kernel()\n  File \"/root/quant/venv/lib/python3.12/site-packages/humming/kernel/humming.py\", line 201, in init_kernel\n    self.prepare()\n  File \"/root/quant/venv/lib/python3.12/site-packages/humming/jit/runtime.py\", line 96, in prepare\n    kernel_filename = compiler_cls.compile(\n                      ^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/quant/venv/lib/python3.12/site-packages/humming/jit/compiler.py\", line 104, in compile\n    raise RuntimeError(\nRuntimeError: NVRTCCompiler failed with exit code 1; source and compiler logs: /root/.humming/cache/a8d8131f435ca052d42edb92fd64e8fa\n"
+    }
+  ],
+  "total_script_time_s": 15.894
+}

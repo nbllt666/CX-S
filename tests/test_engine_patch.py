@@ -236,11 +236,13 @@ def test_steer_tables_api_and_formats():
         r"void\s+free\s*\(\s*\)",
     ):
         assert re.search(signature, header, re.S), f"SteerTables 缺少接口: {signature}"
-    # 方向表布局：每卡一份完整全表 [max_dirs][num_layers][hidden] + axis [num_layers][hidden]
+    # 方向表布局（T0.3 NFR-1）：仅活跃层常驻，dirs=[max_dirs][n_active][hidden] + axis [num_layers][hidden]
     assert "kAxisNormTol" in header and re.search(r"kAxisNormTol\s*=\s*1e-4", header), "axis 单位化容差必须是 1e-4"
-    assert re.search(r"int\s+device_dir_stride\s*\(\s*\)\s*const\s*\{[^}]*num_layers\s*\*\s*hidden", header, re.S), (
-        "device_dir_stride() 必须是 num_layers*hidden（逐层切片靠它，不做额外拷贝）"
-    )
+    assert re.search(r"int\s+device_dir_stride\s*\(\s*\)\s*const\s*\{[^}]*active_layer_count\s*\(\s*\)\s*\*\s*hidden",
+                     header, re.S), "device_dir_stride() 必须是 active_layer_count()*hidden（活跃层紧凑表行距）"
+    assert re.search(r"std::vector<int>\s+active_layers\s*;", header), "缺少活跃层列表 active_layers"
+    assert re.search(r"const\s+float\*\s+layer_dirs_host\s*\(\s*int\s+layer\s*,\s*int&\s+dir_stride\s*\)\s*const",
+                     header, re.S), "缺少 layer_dirs_host(layer, dir_stride)（非活跃层返回共享零表）"
 
     cpp = _strip_cpp_comments(_read(TABLES_CPP))
     assert '#include "strata/artifact/gguf_reader.hpp"' in cpp, (

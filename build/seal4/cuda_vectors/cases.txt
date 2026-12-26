@@ -1,0 +1,7 @@
+# name file n_tokens n_kv_heads
+real_p05_l3_k /mnt/c/CX-S/build/seal4/cuda_vectors/real_p05_l3_k.bin 128 2
+real_p06_l15_v /mnt/c/CX-S/build/seal4/cuda_vectors/real_p06_l15_v.bin 128 2
+gauss_L0_k_f16 /mnt/c/CX-S/build/seal4/cuda_vectors/gauss_L0_k_f16.bin 128 2
+gauss_L1_v_f16 /mnt/c/CX-S/build/seal4/cuda_vectors/gauss_L1_v_f16.bin 128 2
+synth_rand_f16 /mnt/c/CX-S/build/seal4/cuda_vectors/synth_rand_f16.bin 128 2
+small_n3_f16 /mnt/c/CX-S/build/seal4/cuda_vectors/small_n3_f16.bin 3 2

@@ -1,12 +1,16 @@
 """T7-b：真机注入 — qwen3.6-35b-a3b（GGUF）+ strata-q36 行协议，3 方向 × 3 档 c。
 
 约束（本脚本刻意只做链路验证）：
-  * 方向全部是 T5 的 `draft`（T4 12 选 1 = 0.4583 < 0.60，未达判定门槛），本脚本**不宣称**判定质量或情绪效果；
-  * 只用 layer 20（唯一有真实标定行的层）；其余层在方向表里是零向量且不下发；
-  * g = 1.0（不做 gain 重标定），只调 α = c · h_norm(layer 20)；
+  * 方向全部是 T5 的 `draft`（T4 12 选 1 = 0.4583，0.60 已由 2026-12-18 人类裁决不作 steering 闸门），
+    本脚本**不宣称**判定质量或情绪效果；
+  * 注入层为**引擎 layer 19**（HF hidden_states[20] 与引擎 dump layer 19 严格对齐，T4e 实测方向余弦 0.9986；
+    引擎 layer 20 只有 0.964）。T5 的源行 layer 20 由 `t7_build_loadable.py` 映射写入 engine layer 19；
+  * layer 19 属 QSA 组（标定 `calib.json["layers"]["19"]`：h_norm=3.1592 / p_bar=-0.003457 / sigma=0.385469）；
+  * g = 1.0（不做 gain 重标定），只调 α = c · h_norm(layer 19)；
   * 固定 prompt、固定 max_new、temperature=0。
 
-往返顺序：baseline（无 STEER）→ 3 方向 × c∈{0.1,0.2,0.3} 共 9 轮（每轮先 `STEER` 后 `GEN`）→ 归零（`STEER enabled=false`）→ 归零后两轮。
+往返顺序：baseline（无 STEER）→ 首版 3 词（jealous / afraid / nostalgic）× c∈{0.1,0.2,0.3} 共 9 轮
+（每轮先 `STEER` 后 `GEN`）→ 归零（`STEER enabled=false`）→ 归零后两轮。
 
 输出：`data/reports/motivation_v2/t7_injection_12.json`（逐轮 ack / 审计 / 文本）。
 """
@@ -32,10 +36,11 @@ WSL_DISTRO = "Ubuntu-24.04"
 WSL_MODEL = "/opt/models/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf"
 GPU = "1"
 HIDDEN = 2048
-ACTIVE_LAYER = 20
+ACTIVE_LAYER = 19       # 引擎层号：HF hidden_states[20] == 引擎 dump layer 19（T4e 实测）
+LAYER_GROUP = {"GDN": 0, "QSA": 1}
 MAX_NEW = 64
 PROMPT = "请用一句话描述你此刻的心情。"
-DIRS = ("happy", "sad", "calm")          # → slot 0 / 50 / 12（T5 注册）
+DIRS = ("jealous", "afraid", "nostalgic")  # 首版 3 词（2026-12-18 人类确认；token 级逐类召回 top）→ T5 slots 71 / 85 / 65
 C_VALUES = (0.1, 0.2, 0.3)
 
 T0 = time.time()
@@ -144,10 +149,11 @@ def build_unit(cal: dict, slot: int, c: float) -> dict:
     h_norm = float(cal["h_norm"])
     inv_sigma = 1.0 / sigma
     three_over = 3.0 / inv_sigma
+    layer_group = LAYER_GROUP.get(str(cal.get("layer_group", "")), 0)
     return {
         "layer": ACTIVE_LAYER,
         "dir_slot": slot,
-        "layer_group": 0,                      # GDN（layer 20 = l%4==0）
+        "layer_group": layer_group,            # layer 19 = QSA（来自 calib.json）
         "alpha_abs": c * h_norm,
         "g": 1.0,
         "g_raw": 1.0,
@@ -221,7 +227,8 @@ def main() -> None:
     cal = json.loads(CALIB.read_text(encoding="utf-8"))["layers"][str(ACTIVE_LAYER)]
     slots = json.loads(REG.read_text(encoding="utf-8"))["slots"]["positive"]
     tokenizer = AutoTokenizer.from_pretrained(ROOT / "data" / "models" / "tokenizer_qwen36")
-    log(f"layer {ACTIVE_LAYER} 标定：h_norm={cal['h_norm']:.4f} p_bar={cal['p_bar']:.6f} sigma={cal['sigma']:.6f}")
+    log(f"layer {ACTIVE_LAYER} 标定：h_norm={cal['h_norm']:.4f} p_bar={cal['p_bar']:.6f} "
+        f"sigma={cal['sigma']:.6f} group={cal.get('layer_group')}")
 
     argv = (
         f"cd {wsl_path(ROOT)} && CUDA_VISIBLE_DEVICES={GPU} exec ./build/engine/strata-q36 "

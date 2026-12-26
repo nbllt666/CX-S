@@ -1,0 +1,280 @@
+--- a/engine/src/qwen35/q36_engine.cu
++++ b/engine/src/qwen35/q36_engine.cu
+@@ -1788,6 +1788,230 @@
+         return true;
+     }
+ 
++    // ---- seal4 T1：opt-in KV dump（env STRATA_KV_DUMP_DIR；默认关闭，未设置时不做任何事、不写文件、行为逐字节不变）----
++    //   捕获所选 QSA attention 层的真实缓存值：Q（fp32 [token][H][HD]，RMS-norm+RoPE 后原值）与 K/V 连续池原值
++    //   （--kv fp16 为 fp16 原始位型，--kv fp32 为 fp32）；只在 prompt chunk（process 的 chunk 路径）累积，
++    //   process() 结束时写到 <dir>/q_layer<L>.bin、k_layer<L>.bin、v_layer<L>.bin 与 engine_meta.json。
++    //   该路径不参与任何计算，仅作 T1 金标准采集；默认（env 未设置）完全不进入（连 host 缓冲都不分配）。
++    std::string kv_dump_dir;
++    std::vector<int> kv_dump_layers;      // 选中的主模型 QSA 层下标（升序）
++    bool kv_dump_on = false;
++    bool kv_dump_prompt = false;          // 仅 process() 的 prompt chunk forward 期间为 true
++    struct KvDumpLayer {
++        int layer = -1;
++        std::vector<float> q;              // [token][H][HD]
++        std::vector<uint16_t> k16, v16;    // [token][HKV][HD] (fp16 原始位型)
++        std::vector<float> k32, v32;       // [token][HKV][HD] (fp32)
++    };
++    std::vector<KvDumpLayer> kv_dump_buf;
++    int kv_dump_chunks = 0;
++
++    /// T1：解析 STRATA_KV_DUMP_DIR / STRATA_KV_DUMP_LAYERS 并校验（仅 opt-in；非法组合 fail-fast）。
++    void kv_dump_init_from_env() {
++        const char* dir = std::getenv("STRATA_KV_DUMP_DIR");
++        if (dir == nullptr || *dir == '\0') return;
++        if (kv_mode != KV_FP16 && kv_mode != KV_FP32) {
++            std::fprintf(stderr, "strata-q36: STRATA_KV_DUMP_DIR supports --kv fp16 or fp32 only (got %s)\n",
++                         kv_name(kv_mode));
++            std::exit(2);
++        }
++        kv_dump_dir = dir;
++        kv_dump_layers.clear();
++        const char* ls = std::getenv("STRATA_KV_DUMP_LAYERS");
++        const std::string spec = (ls != nullptr && *ls != '\0') ? std::string(ls) : std::string("3,15,27,39");
++        size_t i = 0;
++        while (i < spec.size()) {
++            while (i < spec.size() && (spec[i] == ' ' || spec[i] == ',')) ++i;
++            if (i >= spec.size()) break;
++            size_t j = i;
++            while (j < spec.size() && spec[j] != ',') ++j;
++            std::string tokstr = spec.substr(i, j - i);
++            while (!tokstr.empty() && tokstr.back() == ' ') tokstr.pop_back();
++            char* endp = nullptr;
++            const long v = std::strtol(tokstr.c_str(), &endp, 10);
++            if (tokstr.empty() || endp == tokstr.c_str() || *endp != '\0') {
++                std::fprintf(stderr, "strata-q36: STRATA_KV_DUMP_LAYERS: bad layer list (\"%s\")\n", spec.c_str());
++                std::exit(2);
++            }
++            if (std::find(kv_dump_layers.begin(), kv_dump_layers.end(), (int) v) == kv_dump_layers.end())
++                kv_dump_layers.push_back((int) v);
++            i = j + 1;
++        }
++        if (kv_dump_layers.empty()) {
++            std::fprintf(stderr, "strata-q36: STRATA_KV_DUMP_LAYERS: empty layer list\n");
++            std::exit(2);
++        }
++        std::sort(kv_dump_layers.begin(), kv_dump_layers.end());
++        for (int l : kv_dump_layers) {
++            if (l < 0 || l >= (int) m->layers.size() || !m->layers[(size_t) l].attn) {
++                std::fprintf(stderr, "strata-q36: STRATA_KV_DUMP_LAYERS: layer %d is not a full-attention layer of this "
++                                     "model\n", l);
++                std::exit(2);
++            }
++        }
++        kv_dump_buf.clear();
++        kv_dump_buf.resize(kv_dump_layers.size());
++        for (size_t s = 0; s < kv_dump_layers.size(); ++s) kv_dump_buf[s].layer = kv_dump_layers[s];
++        kv_dump_on = true;
++        kv_dump_prompt = false;
++        kv_dump_chunks = 0;
++        std::fprintf(stderr, "strata-q36: KV dump enabled -> %s (layers:", kv_dump_dir.c_str());
++        for (int l : kv_dump_layers) std::fprintf(stderr, " %d", l);
++        std::fprintf(stderr, ")\n");
++    }
++
++    /// T1：清空累积缓冲（新序列 reset 时调用；保留层配置）。
++    void kv_dump_clear() {
++        for (KvDumpLayer& d : kv_dump_buf) {
++            d.q.clear();
++            d.k16.clear();
++            d.v16.clear();
++            d.k32.clear();
++            d.v32.clear();
++        }
++        kv_dump_chunks = 0;
++        kv_dump_prompt = false;
++    }
++
++    /// T1：把 layer() 当次 prompt chunk 的 Q 与 K/V 缓存原值 D2H 到 host 累积缓冲（仅 dump 启用时调用）。
++    void kv_dump_capture(int li, int T, int64_t p0, const float* q_dev, const float* kc_ptr, const float* vc_ptr) {
++        auto it = std::lower_bound(kv_dump_layers.begin(), kv_dump_layers.end(), li);
++        if (it == kv_dump_layers.end() || *it != li) return;
++        const size_t s = (size_t) (it - kv_dump_layers.begin());
++        KvDumpLayer& d = kv_dump_buf[s];
++        const auto& g = m->g;
++        const int H = (int) g.n_head, HKV = (int) g.n_head_kv, HD = (int) g.head_dim;
++        const size_t qn = (size_t) T * (size_t) H * (size_t) HD;
++        const size_t qold = d.q.size();
++        d.q.resize(qold + qn);
++        CK(cudaMemcpyAsync(d.q.data() + qold, q_dev, qn * sizeof(float), cudaMemcpyDeviceToHost, st));
++        const size_t kvn = (size_t) T * (size_t) HKV * (size_t) HD;
++        if (kv_mode == KV_FP16) {
++            const size_t old = d.k16.size();
++            d.k16.resize(old + kvn);
++            d.v16.resize(old + kvn);
++            std::vector<uint16_t> tmp((size_t) T * (size_t) HD);
++            for (int kh = 0; kh < HKV; ++kh) {
++                const __half* kp = (const __half*) kc_ptr + ((size_t) kh * (size_t) ctx + (size_t) p0) * (size_t) HD;
++                const __half* vp = (const __half*) vc_ptr + ((size_t) kh * (size_t) ctx + (size_t) p0) * (size_t) HD;
++                CK(cudaMemcpyAsync(tmp.data(), kp, (size_t) T * (size_t) HD * sizeof(uint16_t), cudaMemcpyDeviceToHost, st));
++                CK(cudaStreamSynchronize(st));
++                for (int t = 0; t < T; ++t)
++                    std::memcpy(d.k16.data() + old + ((size_t) t * (size_t) HKV + (size_t) kh) * (size_t) HD,
++                                tmp.data() + (size_t) t * (size_t) HD, (size_t) HD * sizeof(uint16_t));
++                CK(cudaMemcpyAsync(tmp.data(), vp, (size_t) T * (size_t) HD * sizeof(uint16_t), cudaMemcpyDeviceToHost, st));
++                CK(cudaStreamSynchronize(st));
++                for (int t = 0; t < T; ++t)
++                    std::memcpy(d.v16.data() + old + ((size_t) t * (size_t) HKV + (size_t) kh) * (size_t) HD,
++                                tmp.data() + (size_t) t * (size_t) HD, (size_t) HD * sizeof(uint16_t));
++            }
++        } else {
++            const size_t old = d.k32.size();
++            d.k32.resize(old + kvn);
++            d.v32.resize(old + kvn);
++            std::vector<float> tmp((size_t) T * (size_t) HD);
++            for (int kh = 0; kh < HKV; ++kh) {
++                const float* kp = kc_ptr + ((size_t) kh * (size_t) ctx + (size_t) p0) * (size_t) HD;
++                const float* vp = vc_ptr + ((size_t) kh * (size_t) ctx + (size_t) p0) * (size_t) HD;
++                CK(cudaMemcpyAsync(tmp.data(), kp, (size_t) T * (size_t) HD * sizeof(float), cudaMemcpyDeviceToHost, st));
++                CK(cudaStreamSynchronize(st));
++                for (int t = 0; t < T; ++t)
++                    std::memcpy(d.k32.data() + old + ((size_t) t * (size_t) HKV + (size_t) kh) * (size_t) HD,
++                                tmp.data() + (size_t) t * (size_t) HD, (size_t) HD * sizeof(float));
++                CK(cudaMemcpyAsync(tmp.data(), vp, (size_t) T * (size_t) HD * sizeof(float), cudaMemcpyDeviceToHost, st));
++                CK(cudaStreamSynchronize(st));
++                for (int t = 0; t < T; ++t)
++                    std::memcpy(d.v32.data() + old + ((size_t) t * (size_t) HKV + (size_t) kh) * (size_t) HD,
++                                tmp.data() + (size_t) t * (size_t) HD, (size_t) HD * sizeof(float));
++            }
++        }
++    }
++
++    /// T1：prompt 读完（process 结束时）把累积的 Q/K/V 写盘 + engine_meta.json；返回是否成功。
++    bool kv_dump_flush() {
++        if (!kv_dump_on || kv_dump_dir.empty() || kv_dump_buf.empty()) return true;
++        if (kv_dump_buf[0].q.empty()) return true;
++        CK(cudaStreamSynchronize(st));
++        const auto& g = m->g;
++        const int H = (int) g.n_head, HKV = (int) g.n_head_kv, HD = (int) g.head_dim;
++        const size_t tokens = kv_dump_buf[0].q.size() / ((size_t) H * (size_t) HD);
++        for (const KvDumpLayer& d : kv_dump_buf) {
++            const size_t kvsz = kv_mode == KV_FP16 ? d.k16.size() : d.k32.size();
++            if (d.q.size() != tokens * (size_t) H * (size_t) HD || kvsz != tokens * (size_t) HKV * (size_t) HD) {
++                std::fprintf(stderr, "strata-q36: KV dump: layer %d extent mismatch (tokens %zu)\n", d.layer, tokens);
++                return false;
++            }
++        }
++        auto write_bin = [&](const std::string& path, const void* p, size_t bytes) -> bool {
++            FILE* f = std::fopen(path.c_str(), "wb");
++            if (f == nullptr) {
++                std::fprintf(stderr, "strata-q36: KV dump: cannot open %s\n", path.c_str());
++                return false;
++            }
++            const size_t w = std::fwrite(p, 1, bytes, f);
++            std::fclose(f);
++            if (w != bytes) {
++                std::fprintf(stderr, "strata-q36: KV dump: short write %s\n", path.c_str());
++                return false;
++            }
++            return true;
++        };
++        for (const KvDumpLayer& d : kv_dump_buf) {
++            char nm[64];
++            std::snprintf(nm, sizeof nm, "q_layer%d.bin", d.layer);
++            if (!write_bin(kv_dump_dir + "/" + nm, d.q.data(), d.q.size() * sizeof(float))) return false;
++            std::snprintf(nm, sizeof nm, "k_layer%d.bin", d.layer);
++            if (kv_mode == KV_FP16) {
++                if (!write_bin(kv_dump_dir + "/" + nm, d.k16.data(), d.k16.size() * sizeof(uint16_t))) return false;
++                std::snprintf(nm, sizeof nm, "v_layer%d.bin", d.layer);
++                if (!write_bin(kv_dump_dir + "/" + nm, d.v16.data(), d.v16.size() * sizeof(uint16_t))) return false;
++            } else {
++                if (!write_bin(kv_dump_dir + "/" + nm, d.k32.data(), d.k32.size() * sizeof(float))) return false;
++                std::snprintf(nm, sizeof nm, "v_layer%d.bin", d.layer);
++                if (!write_bin(kv_dump_dir + "/" + nm, d.v32.data(), d.v32.size() * sizeof(float))) return false;
++            }
++        }
++        std::string model_esc;
++        for (char c : native_path) {
++            if (c == '\\' || c == '"') model_esc.push_back('\\');
++            model_esc.push_back(c);
++        }
++        const std::string mp = kv_dump_dir + "/engine_meta.json";
++        FILE* f = std::fopen(mp.c_str(), "w");
++        if (f == nullptr) {
++            std::fprintf(stderr, "strata-q36: KV dump: cannot open %s\n", mp.c_str());
++            return false;
++        }
++        std::fprintf(f, "{\n  \"magic\": \"cx-kv-dump\",\n  \"version\": 1,\n  \"model\": \"%s\",\n", model_esc.c_str());
++        std::fprintf(f, "  \"kv_mode\": \"%s\",\n  \"kv_dtype\": \"%s\",\n  \"q_dtype\": \"float32\",\n",
++                     kv_mode == KV_FP16 ? "fp16" : "fp32", kv_mode == KV_FP16 ? "float16" : "float32");
++        std::fprintf(f,
++                     "  \"geometry\": {\"n_head\": %d, \"n_head_kv\": %d, \"head_dim\": %d, \"n_rot\": %d, \"n_layers\": "
++                     "%zu},\n", H, HKV, HD, (int) m->n_rot, m->layers.size());
++        std::fprintf(f,
++                     "  \"tokens\": %zu,\n  \"chunks\": %d,\n  \"q_shape\": [%zu, %d, %d],\n  \"kv_shape\": [%zu, %d, %d],\n",
++                     tokens, kv_dump_chunks, tokens, H, HD, tokens, HKV, HD);
++        std::fprintf(f, "  \"layouts\": {\"q\": \"[token][head][dim]\", \"k\": \"[token][kv_head][dim]\", \"v\": "
++                        "\"[token][kv_head][dim]\"},\n");
++        std::fprintf(f, "  \"layers\": [");
++        for (size_t i2 = 0; i2 < kv_dump_layers.size(); ++i2) std::fprintf(f, "%s%d", i2 ? ", " : "", kv_dump_layers[i2]);
++        std::fprintf(f, "],\n  \"files\": {\n");
++        for (size_t i2 = 0; i2 < kv_dump_buf.size(); ++i2) {
++            const KvDumpLayer& d = kv_dump_buf[i2];
++            const size_t qb = d.q.size() * sizeof(float);
++            const size_t kb = kv_mode == KV_FP16 ? d.k16.size() * sizeof(uint16_t) : d.k32.size() * sizeof(float);
++            std::fprintf(f,
++                         "    \"%d\": {\"q\": \"q_layer%d.bin\", \"q_bytes\": %zu, \"k\": \"k_layer%d.bin\", \"k_bytes\": "
++                         "%zu, \"v\": \"v_layer%d.bin\", \"v_bytes\": %zu}%s\n",
++                         d.layer, d.layer, qb, d.layer, kb, d.layer, kb, i2 + 1 < kv_dump_buf.size() ? "," : "");
++        }
++        std::fprintf(f, "  }\n}\n");
++        std::fclose(f);
++        std::fprintf(stderr, "strata-q36: KV dump: wrote %zu tokens x %zu layer(s) x %d chunks -> %s\n", tokens,
++                     kv_dump_buf.size(), kv_dump_chunks, kv_dump_dir.c_str());
++        return true;
++    }
++
+     /// COLD 期一次：读方向表 → 上卡 → 缺省 ω̃ / τ → 固定审计账本与 host 暂存。失败只打印
+     /// `ERR steer_tables: ...` 并让注入恒等（服务照常 READY）。
+     void steer_load(const std::string& path) {
+@@ -2355,6 +2579,7 @@
+         n_sess = std::max(1, std::min(n_sessions, kVerify));
+         vision = vision_;
+         tmax = std::max(tmax_, kVerify);
++        kv_dump_init_from_env();   // T1 opt-in KV dump（env 未设置时立即返回，零行为变化）
+         const auto& g = m->g;
+         const size_t T = (size_t) tmax, N = (size_t) g.n_embd, Kp = (size_t) m->top_k, FF = (size_t) g.n_ff;
+         const size_t C = (size_t) g.ssm_conv_channels;
+@@ -2665,6 +2890,7 @@
+         s0.ckpts.clear();
+         s0.ckpt_next = 0;
+         s0.ckpt_last_k = -1;
++        kv_dump_clear();   // T1 dump：新序列清空累积缓冲（保留层配置）
+     }
+ 
+     /// The newest GDN checkpoint of session ss at or below `l` (its position), or -1.
+@@ -3188,6 +3414,9 @@
+                                                                       rows_mode ? nullptr : (__half*) vsc[li], H, HKV, HD,
+                                                                       m->n_rot, dpos, ctx, m->rope_base, m->eps, d_delta,
+                                                                       mtab_now, rs);
++            // T1 opt-in KV dump：只读拷贝当前 prompt chunk 的 Q 与 K/V 缓存原值（默认关闭，不进入本分支）
++            if (kv_dump_prompt && !verify && !rows_mode && !graph_mode && li < m->layers.size())
++                kv_dump_capture((int) li, T, p0, q, kc[li], vc[li]);
+             if (T > kGemmT) {
+                 // a prompt chunk: scores = Q K^T and out = P V as FP16 GEMMs (FP32 accumulation, FP32 scores) per KV
+                 // head (its query heads one strided batch over the shared K / V), the causal softmax in between writing
+@@ -4142,7 +4371,11 @@
+             CK(cudaMemcpyAsync(tok, toks + i, (size_t) T * 4, cudaMemcpyHostToDevice, st));
+             CK(cudaMemcpyAsync(pos0, hpin + 1, 4, cudaMemcpyHostToDevice, st));
+             chunk_pictures(pos, T);
++            const bool dump_this = kv_dump_on && !warming;
++            kv_dump_prompt = dump_this;
+             forward(T, pos, i + T == n ? 1 : 0, false, false);
++            kv_dump_prompt = false;
++            if (dump_this) ++kv_dump_chunks;
+             if (m->has_mtp && mtp_d > 0) {
+                 // seeds: h_{q-1} for each row q: hlast, then this chunk's rows 0 .. T - 2 (in `y`, free here)
+                 CK(cudaMemcpyAsync(mtp_seed(), hlast, (size_t) N * 4, cudaMemcpyDeviceToDevice, st));
+@@ -4163,6 +4396,8 @@
+                 return i + T;
+             }
+         }
++        if (kv_dump_on && !warming && kv_dump_chunks > 0)
++            if (!kv_dump_flush()) std::exit(1);   // T1 opt-in KV dump：prompt 读完落盘
+         if (m->hybrid) rebalance(hybrid_swaps_after_prompt);
+         return n;
+     }

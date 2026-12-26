@@ -50,6 +50,7 @@ PCA_JSON = REPORT_DIR / "emotion171_pca_geometry.json"
 T3B_JSON = REPORT_DIR / "t3b_token_level.json"
 T7_JSON = REPORT_DIR / "t7_injection_12.json"
 T7_MD = REPORT_DIR / "t7_injection_12.md"
+T7_A10_JSON = REPORT_DIR / "t7_a10_layer19.json"
 CATALOG_SCHEMA = SPEC_DIR / "drafts" / "emotion_direction_catalog.schema.json"
 QWEN4_DOC = SPEC_DIR / "qwen4_injection_protocol.md"
 STORIES_DIR = BUILD_DIR / "stories"
@@ -601,16 +602,22 @@ def check_ac6() -> AcCheck:
         f"zero units={zero_units}，随后 {len(after)} 轮无 steer_ack/audit={after_clean}",
     )
 
-    a10_done = False
+    a10 = {}
     try:
-        a10_done = "未跑 A10" not in read_text(T7_MD)
+        a10 = load_json(T7_A10_JSON)
     except Exception:  # noqa: BLE001
-        a10_done = False
+        a10 = {}
+    a10_verdict = a10.get("verdict")
+    a10_pass = a10_verdict == "PASS"
+    a10_note = (
+        f"verdict={a10_verdict}，max_ratio_final={a10.get('max_ratio_final_overall')}，"
+        f"runs={len(a10.get('runs') or [])}，layer={a10.get('layer')}"
+    ) if a10 else "A10 报告缺失（t7_a10_layer19.json）"
     chk.add(
         "A10 通过",
-        "pass" if a10_done else "unknown",
-        f"`{rel(T7_MD)}`",
-        "A10 未执行（文档明示『未跑 A10』），AC-6 完整判据未满足",
+        "pass" if a10_pass else ("fail" if a10 else "unknown"),
+        f"`{rel(T7_A10_JSON)}`",
+        a10_note,
     )
     return chk
 

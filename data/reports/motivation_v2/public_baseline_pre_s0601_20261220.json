@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-13T21:34:24.014465+08:00",
+  "note": "仅可在人类显式授权契约变更后通过 --update-baseline 更新；普通开发禁止修改。2026-12-13 人类已批准槽位扩槽 256：direction_job / direction_registry / motivation_v2_ext 的 slot / slot_neg / dir_slot 上界 15→255（MINOR，运行时取值域放宽，旧产物仍合法）；依据 .trae/specs/expand-emotion-directions-171/drafts/public_schema_slot_change_s0601.md。另：2026-12-13 补全 interface_stub/cx_serve/affect.pyi 的 prepare(knob) 与 DEFAULT_KNOB_POLICY（契约文本追赶 T6d 实现，MINOR，仅新增可选参数）。",
+  "files": [
+    {
+      "path": "schema/direction_job.schema.json",
+      "sha256": "d993e2dd17e66bcd3ce0da9562e6a349a8ffc09e6092137c71b0e1d82f89d4b4",
+      "bytes": 2725
+    },
+    {
+      "path": "schema/direction_registry.schema.json",
+      "sha256": "057d652feb4809c864a50f368ed81df41f7acda7d904fe20e09f46134f3c23a0",
+      "bytes": 1481
+    },
+    {
+      "path": "schema/gain_audit_entry.schema.json",
+      "sha256": "2c63c85469146a6c0ef3c350165d13faa1d3710309dd4f4b97d4f63b32cd2293",
+      "bytes": 1756
+    },
+    {
+      "path": "schema/motivation_v2.schema.json",
+      "sha256": "ce21b3592ee9816827f793e90026267be9ac46559bf3fc5906bd34295182fe45",
+      "bytes": 18688
+    },
+    {
+      "path": "schema/motivation_v2_error_codes.schema.json",
+      "sha256": "2b7044ba7a5df60d637a38b62cc6ac0e36a14c39a60ee5cdae1540cf13bbca22",
+      "bytes": 10167
+    },
+    {
+      "path": "schema/motivation_v2_ext.schema.json",
+      "sha256": "8b65f1d1b2ea189e160f240d60e2859839eeb9dcb306365967f043c20e2091f8",
+      "bytes": 44909
+    },
+    {
+      "path": "schema/probe_manifest.schema.json",
+      "sha256": "610ecc853e5ca9b29c2618251a5f1899600003c4b8db87dd78046e601c8412be",
+      "bytes": 2458
+    },
+    {
+      "path": "interface_stub/cx_calib/app.pyi",
+      "sha256": "bdb340a6cfc85a453992f0627f62fafc4a65bf80ace1252e10b1d071601b3354",
+      "bytes": 215
+    },
+    {
+      "path": "interface_stub/cx_calib/config.pyi",
+      "sha256": "863e6bb8ec383a578205130c77320667bdec31abcfc4f064192bc3bb863b50f7",
+      "bytes": 732
+    },
+    {
+      "path": "interface_stub/cx_calib/jobs.pyi",
+      "sha256": "34f517f960a142b3e037cce8b397be7023d7ef1ff257cae500cb650deb849cfe",
+      "bytes": 1484
+    },
+    {
+      "path": "interface_stub/cx_calib/registry.pyi",
+      "sha256": "e80a6d1ee424f7d65c484f0c2ac582c57d732736cd976071cb8955fbbc0c0320",
+      "bytes": 642
+    },
+    {
+      "path": "interface_stub/cx_serve/__main__.pyi",
+      "sha256": "d7bc4803cf324db0950985309c3a776304ffec6b11feab76244c587dcd5e128c",
+      "bytes": 315
+    },
+    {
+      "path": "interface_stub/cx_serve/affect.pyi",
+      "sha256": "ad859d1ccdc3c96db2f9418318f29f6844c44a7896da1626ac14bac0ff7a3ae3",
+      "bytes": 16755
+    },
+    {
+      "path": "interface_stub/cx_serve/affect_decision.pyi",
+      "sha256": "544ff088852a196ed0b177d05f7ed2b4b84724bff4cb5cccea5d04518f17ef64",
+      "bytes": 2174
+    },
+    {
+      "path": "interface_stub/cx_serve/app.pyi",
+      "sha256": "9b338508b6a7cacd472ccb690a80f7828c61270fa9fc691491588241596a10fd",
+      "bytes": 493
+    },
+    {
+      "path": "interface_stub/cx_serve/config.pyi",
+      "sha256": "c1f36cae200e1953ea092bed67d560f708cd2402fb5db6465f45e39d5bd96fd2",
+      "bytes": 982
+    },
+    {
+      "path": "interface_stub/cx_serve/decision_runtime.pyi",
+      "sha256": "e217b32f23f5a8a4936d099f64c0aa5309167fcc0d5fcb604670fb4113fd1019",
+      "bytes": 6675
+    },
+    {
+      "path": "interface_stub/cx_steer/_atomic.pyi",
+      "sha256": "12ac0eb844bb952007f2c120e9ae5b5586543aeeb6e2ab5d6cdb1261c72c9577",
+      "bytes": 226
+    },
+    {
+      "path": "interface_stub/cx_steer/a10.pyi",
+      "sha256": "b8e634fdc17e3fa7f25e649804c3f1a22b9433e04c9bbd4a88d30d915bc72bfa",
+      "bytes": 676
+    },
+    {
+      "path": "interface_stub/cx_steer/profiles.pyi",
+      "sha256": "4c12c7be97eec8ee5d5ff0a9d03958dbc3c42366070d1ad0240df6f269492de5",
+      "bytes": 415
+    },
+    {
+      "path": "interface_stub/cx_steer/types.pyi",
+      "sha256": "021cf22220b37e654d7a86fc5d9d7e2114b6398b9ffddaf17693ca6e2167f46f",
+      "bytes": 793
+    },
+    {
+      "path": "config_template/calibration_service.schema.json",
+      "sha256": "88f47af404a0408c68073da62b6b8f7dff654be1e885de0c3ff3c20d620072ef",
+      "bytes": 1469
+    },
+    {
+      "path": "config_template/motivation_v2_config.schema.json",
+      "sha256": "b028d940a400fb6a1f4e87029b82910f27c94e46cb212d038840350868c84d17",
+      "bytes": 8105
+    },
+    {
+      "path": "config_template/service.schema.json",
+      "sha256": "f72731c34214a4dd14fedf80a9de896f87622f5a68946bab852e1dac63763a7d",
+      "bytes": 1349
+    }
+  ]
+}

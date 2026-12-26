@@ -1,0 +1,1314 @@
+{
+  "task": "T9 总验收：验收矩阵 + AC-12 rubric + 交付说明（emotion171）",
+  "spec": ".trae/specs/expand-emotion-directions-171/spec.md",
+  "generated_at": "2026-12-19",
+  "executor": "T9 总验收「验收矩阵 + AC-12 rubric + 交付说明」subagent（只读既有材料，仅新建本 JSON 与同名 md）",
+  "scope_note": "未修改任何既有文件（tasks/checklist/current-note/spec/documents/public/vendor/cx_*/configs/tests）；锚点回填由主线程执行。",
+  "readings": {
+    "catalog": {
+      "path": "data/generated/emotion171/catalog.json",
+      "directions": 106,
+      "emotion_categories": 14,
+      "special_categories": [
+        "special"
+      ],
+      "total_category_values": 15,
+      "slots_0_to_105_contiguous": true,
+      "valence_arousal_all_present": true,
+      "bubble_tea_slot": 105,
+      "bubble_tea_category": "special",
+      "max_dirs": 256,
+      "status_all": "draft"
+    },
+    "registration": {
+      "path": "data/generated/emotion171/registration.json",
+      "status": "draft",
+      "injectable_directions": 0,
+      "dir_registry_sha256": "d7ea727801d30ca0dd33ccbf4a73bfae70098ba74b3ee435127027ccc7ba274a",
+      "words": 106,
+      "slots": 212
+    },
+    "calibration_106": {
+      "path": "data/generated/emotion171/directions_106_calibration.json",
+      "directions": 106,
+      "status_all": "draft",
+      "injectable_all": false,
+      "reasons": {
+        "behavior_acceptance_failed": 105,
+        "verify_cosine_below_0.999": 1
+      },
+      "gate": {
+        "verify_cosine_min": 0.998989,
+        "verify_worst_word": "yearning",
+        "n_words_below_0.999": 1,
+        "verify_report_pass_ge_0.999": false,
+        "verify_pass": false,
+        "human_decision": "A",
+        "deviation_accepted_by_human": true,
+        "behavior_pass": false,
+        "promotion_applied": false,
+        "t4_gate_active": false
+      }
+    },
+    "directions_repeat_verify": {
+      "path": "data/generated/emotion171/directions_repeat_verify.json",
+      "n_stories_common": 127199,
+      "threshold": 0.999,
+      "direction_cosine": {
+        "min": 0.99898911,
+        "mean": 0.99983396,
+        "max": 0.9999827,
+        "worst_word": "yearning",
+        "n_words_below_threshold": 1
+      },
+      "story_vector_cosine": {
+        "min": 0.99903626,
+        "mean": 0.99987059,
+        "max": 0.99999076
+      },
+      "pass_ge_0.999": false
+    },
+    "leak_check_full": {
+      "path": "data/reports/motivation_v2/leak_check_full.json",
+      "totals": {
+        "stories": 127200,
+        "leaks": 255,
+        "leak_rate": 0.002,
+        "leaks_without_allowlist": 266,
+        "allowlist_exempt": 433,
+        "format_issues": 0,
+        "length_outliers": 9
+      },
+      "per_word_count": 106
+    },
+    "targeted_pytest_readonly": {
+      "cx_s": {
+        "command": "python -m pytest -q tests/test_emotion171_registry.py tests/test_emotion171_schemas.py tests/test_affect_decision.py tests/test_affect_knob.py tests/test_affect_free.py -p no:cacheprovider",
+        "result": "102 passed in 5.81s"
+      },
+      "cx_o": {
+        "command": "C:/CX-O/py311/Scripts/python.exe -m pytest -q tests/test_affect_dynamics.py tests/test_affect_config_loader.py tests/test_affect_dream_chapters.py tests/test_affect_exclusions.py tests/test_dream_chapter_wiring.py -p no:cacheprovider",
+        "cwd": "C:/CX-O/CX-O-SERVER",
+        "result": "195 passed in 12.17s"
+      },
+      "cx_o_nonlinear_subset": {
+        "command": "C:/CX-O/py311/Scripts/python.exe -m pytest -q tests/test_affect_dynamics.py tests/test_affect_config_loader.py tests/test_affect_dream_chapters.py -p no:cacheprovider -k \"preset or logistic or tanh or nonlinear or linear\"",
+        "result": "20 passed, 131 deselected in 2.05s"
+      }
+    }
+  },
+  "ac": [
+    {
+      "id": "AC-1",
+      "name": "方向目录完整性",
+      "type": "rule",
+      "verdict": "pass",
+      "evidence": [
+        "data/generated/emotion171/catalog.json",
+        "data/generated/emotion171/registration.json",
+        "tests/test_emotion171_schemas.py",
+        "data/reports/motivation_v2/s0601_emotion171_readiness.md"
+      ],
+      "notes": "106 项；14 情绪类 + special（共 15 值）；slot 0..105 唯一连续；106/106 有 valence+arousal；bubble_tea slot 105 special；max_dirs=256；status 全 draft；dir_registry_sha256=d7ea7278…274a 可复算。schema 校验通过但仍在 drafts/ 未入 public（C1 待授权，B3）。"
+    },
+    {
+      "id": "AC-2",
+      "name": "槽位 256 且旧兼容",
+      "type": "rule",
+      "verdict": "partial",
+      "evidence": [
+        "cx_steer/ids.py (MAX_DIRS=256, LEGACY_MAX_DIRS=16)",
+        "vendor/strata/engine/src/steer/steer_protocol.h (kMaxDirs=256)",
+        "tests/test_steer_slots_256.py",
+        "data/reports/motivation_v2/t1_slot256_e2e_105.log",
+        "data/reports/motivation_v2/t1_slot256_e2e_legacy16.log",
+        "data/reports/motivation_v2/t1_build_slot256.log",
+        "data/reports/motivation_v2/t1_regression_slot256.log"
+      ],
+      "notes": "slot 105 可编译、slot 256 被拒、旧 16 回退/行为兼容有测试与日志；缺口：旧 16 产物逐字节 sha 对拍未落盘；AC-2 通过条件「真机 106 方向注入一次成功」未达成（仅 slot105 单槽 e2e + T7 3 词/24 槽 test_only 表）。"
+    },
+    {
+      "id": "AC-3",
+      "name": "故事生成与泄漏检查",
+      "type": "rule",
+      "verdict": "partial",
+      "evidence": [
+        "data/reports/motivation_v2/leak_check_full.json",
+        "data/reports/motivation_v2/gen_vllm_state.json",
+        "build/motivation_v2/emotion171/stories/*.jsonl",
+        ".trae/documents/20261219_模块0_动机v2_W4A16全量残差提取.md",
+        ".trae/documents/20261219_模块0_动机v2_剩余项收尾.md"
+      ],
+      "notes": "127,200 篇 = 106 词 × 100 主题 × 12 篇；0 失败/0 坏行；泄漏 255=0.20%（leaks_without_allowlist=266、allowlist_exempt=433）；format_issues=0；length_outliers=9；per_word=106；元数据齐全。缺口：同 seed/同 prompt 重跑故事集合一致无独立重跑对拍产物。"
+    },
+    {
+      "id": "AC-4",
+      "name": "残差提取正确",
+      "type": "rule",
+      "verdict": "partial",
+      "evidence": [
+        "data/generated/emotion171/directions.npz",
+        "data/generated/emotion171/directions_stats.json",
+        "data/generated/emotion171/directions_repeat_verify.json",
+        "data/generated/emotion171/w4a16_story_vectors_127200.npz",
+        "data/generated/emotion171/w4a16_story_vectors_127200_repeat.npz",
+        ".trae/documents/20261219_模块0_动机v2_W4A16全量残差提取.md"
+      ],
+      "notes": "几何 106/106 通过（[2048] float32、行范数 1.0、0 NaN/Inf、layer=20、token_start=50、residual_norm_typical=3.2917、127,199 篇，缺 guilty_t080_s01 47 tokens<50）；TR-3.2 未全达：direction cos min 0.998989（yearning）/ mean 0.999834 / max 0.9999827，105/106 ≥0.999，pass_ge_0.999=false。属已登记偏差（人类裁决 A，2026-12-19 接受边缘偏差并如实记为未达阈值，T3 据此闭合）；判 partial，不写成全员 ≥0.999 的 pass。"
+    },
+    {
+      "id": "AC-5",
+      "name": "12 选 1 与几何",
+      "type": "rule",
+      "verdict": "pass",
+      "evidence": [
+        "data/reports/motivation_v2/emotion171_validation_12.md",
+        "data/reports/motivation_v2/emotion171_validation_12.json",
+        "data/reports/motivation_v2/emotion171_pca_geometry.json",
+        "data/reports/motivation_v2/emotion171_pca_geometry.png",
+        "data/reports/motivation_v2/emotion171_validation_106.md",
+        "data/reports/motivation_v2/emotion171_pca_106.json"
+      ],
+      "notes": "12 词：Round 0 raw_cos 0.1417（主结论）、Round 1 centered_cos 0.4583、Round 2 0.4417、基线 0.0833、完整混淆矩阵与逐类召回；PCA PC1 18.90%/PC2 17.37%，PC2×valence -0.719/×arousal +0.730。106 词：raw_cos 0.01423、centered_cos 0.04190、euclid_mu 0.04014 vs 基线 0.009434（train topic 0..79 / test 80..99，25,439 篇）；PCA PC1 27.73%（×valence -0.7255）、PC2 19.02%，meets_paper_geometry=false。均如实报告 <0.60，未调参冒充；AC-5 不以 0.60 作通过门槛。"
+    },
+    {
+      "id": "AC-6",
+      "name": "106 方向注入可用",
+      "type": "rule",
+      "verdict": "blocked",
+      "evidence": [
+        "data/reports/motivation_v2/t7_injection_12.md",
+        "data/reports/motivation_v2/t7_injection_12.json",
+        "data/reports/motivation_v2/t7_a10_layer19.json",
+        "data/reports/motivation_v2/t7_a10_layer19.md",
+        "data/generated/emotion171/steer_vectors_loadable.json",
+        "data/generated/emotion171/directions_106_calibration.json",
+        "data/reports/motivation_v2/behavior_acceptance_12.json",
+        "data/reports/motivation_v2/t5_registry_106.md"
+      ],
+      "notes": "blocked，不得写 pass。T7 首版 3 词（jealous/afraid/nostalgic slots 71/85/45）× c 0.1/0.2/0.3 共 9/9 STEER_OK units=1、identity_ok=true、inject_failures=0、归零两轮无 steer_audit；A10 9/9 PASS（max_ratio_final=0.02930 ≤ ε_QSA 0.07）。但 steer_vectors_loadable.json 为 test_only=true 的 24 槽/3 词起草表，106 词注册表未重生成 T7 编译单元；方向全 draft/injectable=0；behavior_acceptance_12.json pass=false（accepted_words=[]）；106 词行为层未验收。"
+    },
+    {
+      "id": "AC-7",
+      "name": "动力学模型确定性",
+      "type": "rule",
+      "verdict": "pass",
+      "evidence": [
+        "C:/CX-O/CX-O-SERVER/server/autonomy/core/affect/dynamics.py",
+        "C:/CX-O/CX-O-SERVER/tests/test_affect_dynamics.py",
+        "targeted_pytest_readonly.cx_o: 195 passed"
+      ],
+      "notes": "step/step_sequence/initial_state 纯函数、显式 dt、无 wall clock/随机；确定性与边界/锁死/震荡用例通过；config_version 记录。"
+    },
+    {
+      "id": "AC-8",
+      "name": "动力学可自定义",
+      "type": "rule",
+      "verdict": "pass",
+      "evidence": [
+        "C:/CX-O/CX-O-SERVER/server/autonomy/core/affect/config_loader.py",
+        "C:/CX-O/CX-O-SERVER/server/autonomy/core/affect/dynamics_config.py",
+        "C:/CX-O/CX-O-SERVER/server/autonomy/core/affect/plugins.py",
+        "C:/CX-O/CX-O-SERVER/tests/test_affect_config_loader.py",
+        "targeted_pytest_readonly.cx_o: 195 passed"
+      ],
+      "notes": "needs 目录/耦合 W/冲量 I/episode/emotion_mapping 可配；热加载 + config_version；非法配置拒绝并保留旧配置；插件钩子生效/异常回退不阻断主循环。"
+    },
+    {
+      "id": "AC-9",
+      "name": "动机派生情绪",
+      "type": "rule",
+      "verdict": "pass",
+      "evidence": [
+        "cx_serve/affect_decision.py",
+        "tests/test_affect_decision.py",
+        "tests/test_cx_serve_affect_routes.py",
+        "public/interface_stub/cx_serve/affect_decision.pyi",
+        "targeted_pytest_readonly.cx_s: 102 passed"
+      ],
+      "notes": "高正/高负/中性三组产生不同方向或明确 unavailable；_speaker_split 区分 AI 自身/用户情绪（用户强负面 + AI 平稳不复制）；旧三对可共存；命中词/规则 id/置信度可查。"
+    },
+    {
+      "id": "AC-10",
+      "name": "未标定方向不得注入",
+      "type": "rule",
+      "verdict": "pass",
+      "evidence": [
+        "tests/test_affect_decision.py::test_uncalibrated_catalog_returns_unavailable",
+        "tests/test_emotion171_registry.py::test_uncalibrated_candidates_are_rejected",
+        "tests/test_cx_serve_affect.py::test_h1_uncalibrated_direction_is_filtered_with_internal_reason",
+        "cx_serve/affect.py::INTERNAL_REASONS",
+        "data/generated/emotion171/directions_106_calibration.json",
+        "data/reports/motivation_v2/regression_emotion171_t9.md"
+      ],
+      "notes": "反向测试通过：draft/未标定层在判定与请求裁剪中被拒，unavailable 记录 direction_uncalibrated（及 layer_uncalibrated），injectable=false、inject=false；direction_uncalibrated 属内部原因，只进 details/unavailable 不作 error_code；106/106 标定记录为 draft/injectable=false。无独立审计行；冻结错误码枚举未含该内部原因（C8 待人类裁决，建议不动）。"
+    },
+    {
+      "id": "AC-11",
+      "name": "Qwen4 协议文档完整",
+      "type": "rule",
+      "verdict": "pass",
+      "evidence": [
+        ".trae/specs/expand-emotion-directions-171/qwen4_injection_protocol.md"
+      ],
+      "notes": "覆盖 GatedResidual injection 挂点、会话级向量、cache_salt、gate=0、slot reset、共用/不共用清单 6 要点；§0 与 §7.1 硬声明本轮不实现；未改 Qwen4/vLLM/public/vendor。"
+    },
+    {
+      "id": "AC-12",
+      "name": "证据真实性",
+      "type": "rubric",
+      "verdict": "pass",
+      "evidence": [
+        "data/reports/motivation_v2/emotion171_validation_12.md",
+        "data/reports/motivation_v2/emotion171_validation_12.json",
+        "data/reports/motivation_v2/emotion171_pca_geometry.json",
+        "data/reports/motivation_v2/emotion171_validation_106.md",
+        "data/reports/motivation_v2/emotion171_pca_106.json",
+        "data/reports/motivation_v2/leak_check_full.json",
+        "data/generated/emotion171/directions_repeat_verify.json"
+      ],
+      "notes": "rubric 4/5（阈值 ≥4 → pass）。逐锚点：故事来源有（127,200 篇/106 词/元数据齐全）；泄漏检查有（255=0.20%、format_issues=0）；逐类准确率与混淆矩阵 12 词完整、106 词仅 top/bottom 与混淆对摘要（小扣分）；PCA 几何有（12/106 词，meets_paper_geometry=false 如实）；随机基线有（0.0833 / 0.009434）；复现命令有（确定性脚本；同 seed 故事重跑对拍缺失，小扣分）；未达标项与局限齐全（TR-3.2 yearning 0.998989 已登记偏差裁决 A、0.4583/0.0419 未达 0.60、W4A16 与 BF16 不同源、guilty 缺 1 篇、不作效果结论）。"
+    },
+    {
+      "id": "AC-13",
+      "name": "注入强度旋钮",
+      "type": "rule",
+      "verdict": "pass",
+      "evidence": [
+        "cx_serve/affect_decision.py",
+        "cx_serve/affect.py::DEFAULT_KNOB_POLICY",
+        "tests/test_affect_knob.py",
+        "tests/test_cx_serve_affect_routes.py",
+        "targeted_pytest_readonly.cx_s: 102 passed"
+      ],
+      "notes": "五档 c=c_max×knob^γ 严格递增且 0 档为 0；零档不注入/zeroed 立即 0/下一轮不注入；shadow 只出影子报告不出站；超上限/γ 越界/变化过快被拒并先落审计；precheck 缩放 α 并按缩放后 hash 绑定；审计含 knob/c/c_max/gamma/config_version/trace_id。与真机端到端绑定受 AC-6 blocked（方向 draft）影响。"
+    },
+    {
+      "id": "AC-14",
+      "name": "非线性与回退",
+      "type": "rule",
+      "verdict": "pass",
+      "evidence": [
+        "C:/CX-O/CX-O-SERVER/server/autonomy/core/affect/dynamics.py",
+        "C:/CX-O/CX-O-SERVER/tests/test_affect_dynamics.py",
+        "C:/CX-O/CX-O-SERVER/tests/test_affect_config_loader.py",
+        "targeted_pytest_readonly.cx_o_nonlinear_subset: 20 passed"
+      ],
+      "notes": "增长 linear/exp/logistic、耦合与冲量 linear/tanh、PRESET_LINEAR/PRESET_NONLINEAR + resolve_preset；确定性、无 NaN/爆炸、切回 linear 与旧行为一致；非线性子集 20 passed（131 deselected）。"
+    },
+    {
+      "id": "AC-15",
+      "name": "判定与推理归 CX-S",
+      "type": "rule",
+      "verdict": "pass",
+      "evidence": [
+        "cx_serve/app.py (POST /v1/affect/decision)",
+        "cx_serve/affect_decision.py",
+        "cx_serve/decision_runtime.py",
+        "C:/CX-O/CX-O-SERVER/server/autonomy/core/affect/knob.py (DECISION_ENDPOINT)",
+        "C:/CX-O/CX-O-SERVER/server/autonomy/core/affect/client.py (DECISION_PATH)",
+        "tests/test_cx_serve_affect_routes.py",
+        "tests/test_cx_serve_decision_runtime.py",
+        "C:/CX-O/CX-O-SERVER/tests/test_dream_chapter_wiring.py"
+      ],
+      "notes": "CX-O affect 无 torch/transformers import；判定实现仅在 CX-S；CX-O 经 /v1/affect/decision 调用；trace_id/config_version 承载；路由与接线测试通过。口径限制：跨进程一次真实判定往返未单独落独立日志（由路由 TestClient 与接线测试覆盖）。"
+    },
+    {
+      "id": "AC-16",
+      "name": "Dream 章节拐点注入",
+      "type": "rule",
+      "verdict": "pass",
+      "evidence": [
+        "C:/CX-O/CX-O-SERVER/server/autonomy/core/affect/dream_chapters.py",
+        "C:/CX-O/CX-O-SERVER/server/autonomy/dreamtalk/service.py",
+        "C:/CX-O/CX-O-SERVER/tests/test_affect_dream_chapters.py",
+        "C:/CX-O/CX-O-SERVER/tests/test_dream_chapter_wiring.py",
+        "targeted_pytest_readonly.cx_o: 195 passed"
+      ],
+      "notes": "每章独立 direction/intensity/knob/intent_id 记录、章内稳定、拐点可配（章节边界/剧情转折/情绪转折）、切章失败回退不阻断；20 + 10 例在定向 195 passed 套件内通过。"
+    },
+    {
+      "id": "AC-17",
+      "name": "禁止注入清单",
+      "type": "rule",
+      "verdict": "pass",
+      "evidence": [
+        "C:/CX-O/CX-O-SERVER/server/core/llm/client.py",
+        "C:/CX-O/CX-O-SERVER/tests/test_affect_exclusions.py",
+        "C:/CX-O/CX-O-SERVER/tests/test_affect_excluded_entries.py",
+        "targeted_pytest_readonly.cx_o: 195 passed"
+      ],
+      "notes": "摘要/记忆管理/记忆检索/打断分类/弹幕审核/插件上下文零注入；全开模式亦无 steer；审计标 injection_excluded；排除清单用例在定向 195 passed 套件内通过。"
+    },
+    {
+      "id": "AC-18",
+      "name": "对立抑制、零值与负值",
+      "type": "rule",
+      "verdict": "partial",
+      "evidence": [
+        "cx_steer/opposition.py（新增：v_eff = normalize(v_pos − λ·v_opp)，λ 默认取 opposition_pairs.json lambda_default=0.3；λ=0/未配置恒等）",
+        "cx_steer/affect.py、cx_steer/a10.py（A10/审计按 v_eff 绑定）、cx_serve/affect.py（INTERNAL_REASONS 增 direction_degenerate；负 c 拒绝）",
+        "tests/test_affect_ac18_boundaries.py（新增 16 passed，含混合方向 sha 绑定回归；契约 PASS）",
+        "data/reports/motivation_v2/ac18_opposition_implementation.md",
+        "tests/test_affect_knob.py（c=0 / 负 knob）；C:/CX-O/CX-O-SERVER/server/autonomy/core/affect/knob.py::zero",
+        ".trae/specs/expand-emotion-directions-171/qwen4_injection_protocol.md（Qwen4 δ 限幅/w_s 仅文档）"
+      ],
+      "notes": "2026-12-19 增量实现并测试 Qwen3.6 在线路径：对立抑制 v_eff=normalize(v_pos−λ·v_opp) 且 A10/审计按 v_eff 绑定（λ=0/未配置恒等、默认关闭）；零向量/退化 v_eff（<1e-6）拒绝并记 direction_degenerate；负 c 拒绝（knob/预检/编译 weight<0）；c=0 不注入。剩余缺口：Qwen4 δ 限幅/w_s∈[0.2,1.8] 仅协议文档（AC-11 本轮不实现 Qwen4）；生产默认启用配置面未接（不改 public 存根）→ partial。"
+    }
+  ],
+  "ac_summary": {
+    "total": 18,
+    "pass": 13,
+    "partial": 4,
+    "blocked": 1,
+    "fail": 0,
+    "pass_ids": [
+      "AC-1",
+      "AC-5",
+      "AC-7",
+      "AC-8",
+      "AC-9",
+      "AC-10",
+      "AC-11",
+      "AC-12",
+      "AC-13",
+      "AC-14",
+      "AC-15",
+      "AC-16",
+      "AC-17"
+    ],
+    "partial_ids": [
+      "AC-2",
+      "AC-3",
+      "AC-4",
+      "AC-18"
+    ],
+    "blocked_ids": [
+      "AC-6"
+    ],
+    "fail_ids": []
+  },
+  "ac12_rubric": {
+    "scale": "1-5（1=只报准确率；3=有样本/基线但缺混淆矩阵或复现；5=故事来源、泄漏检查、逐类准确率、混淆矩阵、PCA 几何、随机基线、复现命令、未达标项与局限齐全）",
+    "threshold": 4,
+    "score": 4,
+    "verdict": "pass",
+    "reasons": {
+      "story_source": "有：127,200 篇（106 词 × 100 主题 × 12 篇），106 个 JSONL，元数据齐全",
+      "leak_check": "有：leak_check_full.json（leaks 255=0.20%、format_issues=0、length_outliers=9、per_word=106）",
+      "per_class_accuracy": "12 词完整；106 词仅逐词 top/bottom 10 与中位（小扣分）",
+      "confusion_matrix": "12 词 Round0/Round1 完整矩阵；106 词仅 top 混淆对摘要，无 106×106 完整矩阵（小扣分）",
+      "pca_geometry": "12 词与 106 词均有解释率与 valence/arousal 相关；meets_paper_geometry=false 如实",
+      "random_baseline": "0.0833（12 词）与 0.009434（106 词）",
+      "repro_commands": "12 词 §7、106 词 §5 命令与确定性脚本；同 seed 故事重跑对拍未做（小扣分）",
+      "shortfalls_and_limits": "TR-3.2 yearning 0.998989 已登记偏差裁决 A；0.4583/0.0419 <0.60；W4A16 与 BF16 不同源；guilty_t080_s01 缺失；明确不作效果结论",
+      "deduction": "从 5 分扣 1 分：106 词无完整逐类混淆矩阵、同 seed 重跑对拍缺失、行为层效果未测（已显式标注未测）"
+    }
+  },
+  "tr": {
+    "TR-9.1": {
+      "type": "rule",
+      "verdict": "pass",
+      "readings": "本报告 AC 矩阵 18 行逐项给出类型/判定/读数/证据；AC-6 标 blocked 并附 Blocked By/Unblock；AC-2/3/4/18 标 partial 并列缺口（AC-18 经 2026-12-19 增量实现后由 blocked 转 partial）；无默认完成。",
+      "evidence": [
+        "data/reports/motivation_v2/acceptance_emotion171_20261219.md",
+        "data/reports/motivation_v2/regression_emotion171_t9.md",
+        "tests/ 定向只读读数：CX-S 102 passed、CX-O 195 passed、非线性 20 passed"
+      ],
+      "notes": "每项 rule 型 AC 均有独立证据或显式 blocked/partial 登记。"
+    },
+    "TR-9.2": {
+      "type": "rule",
+      "verdict": "pass",
+      "scope": "首轮读数（2026-12-19 21:16–21:49）+ 最终代码树复跑（2026-12-19 22:27–22:55，含 AC-18 改动）",
+      "readings": {
+        "cx_s_pytest": {
+          "result": "907 passed / 4 skipped / 0 failed / 0 error（911 collected）",
+          "elapsed_s": 1564.19,
+          "note": "含真实引擎 e2e；4 skipped 为 CX_STEER_SKIP_BUILD=1 引擎构建与 CX_CALIB_RUN_ENGINE=1 未设的真实 probe"
+        },
+        "cx_o_pytest": {
+          "result": "6403 passed / 0 failed / 4 warnings",
+          "elapsed_s": 332.36
+        },
+        "check_public_contracts": "PASS（schema / 真实产物 / stub / 配置默认值 / 基线 24 文件，exit 0）",
+        "run_all_contracts": "overall=PASS，steps=8，failed=0，10250.4 ms",
+        "cx_s_pytest_final_tree": {
+          "result": "923 passed / 4 skipped / 0 failed / 0 error",
+          "elapsed_s": 1477.15,
+          "note": "最终代码树（含 AC-18 实现与新增 16 例测试）；EXIT=0",
+          "log": "data/reports/motivation_v2/pytest_t9_cxs_full_final_20261219.log"
+        },
+        "cx_o_pytest_final_tree": {
+          "result": "6403 passed / 0 failed / 4 warnings",
+          "elapsed_s": 288.87,
+          "note": "最终复跑；EXIT=0",
+          "log": "data/reports/motivation_v2/pytest_t9_cxo_full_final_20261219.log"
+        }
+      },
+      "historical_flaky": "2026-12-13 旧基线 CX-S 三次分别为 865+1 failed、862+3 failed、866+0 failed（环境/顺序敏感：q36 identity gates、engine_patch WSL OOM/NETNAME_DELETED、cx_calib KeyError）；本次两仓 0 failed 仅代表该运行环境与顺序，不代表永久稳定。旧基线 CX-O 6390 passed/0 failed。",
+      "evidence": [
+        "data/reports/motivation_v2/regression_emotion171_t9.md",
+        "data/reports/motivation_v2/pytest_t9_cxs_full_20261219.log",
+        "data/reports/motivation_v2/pytest_t9_cxo_full_20261219.log",
+        "data/reports/motivation_v2/check_public_contracts_t9_20261219.log",
+        "data/reports/motivation_v2/contracts_run_all_t9_20261219.log",
+        "data/reports/motivation_v2/pytest_t9_cxs_full_final_20261219.log",
+        "data/reports/motivation_v2/pytest_t9_cxo_full_final_20261219.log"
+      ],
+      "notes": "两仓 0 failed + 契约 PASS 仅在本次读数时点成立；skipped 不计入通过；历史 flaky 记录保留。"
+    },
+    "TR-9.3": {
+      "type": "rubric",
+      "verdict": "pass",
+      "scale": "1-5（交付证据完整性）",
+      "threshold": 4,
+      "score": 4,
+      "reasons": "交付证据链完整可追溯（回归日志+报告、NFR-1 探针+报告、s0601 就绪清单、T5/T4 报告与 JSON、行为 pilot、T7/A10 证据、AC-18 在线边界实现+测试 16 passed、AC-2 对拍补证、行为协议提案、本矩阵与阻塞清单）；扣 1 分：AC-18 Qwen4 δ/w_s 仅文档、AC-2 demo 无基线、AC-3 无同 seed 重跑对拍、行为层效果与跨 Qwen4 未测（均显式标注 blocked/partial/未测）。",
+      "evidence": [
+        "data/reports/motivation_v2/acceptance_emotion171_20261219.md",
+        "data/reports/motivation_v2/acceptance_emotion171_20261219.json",
+        "data/reports/motivation_v2/ac18_opposition_implementation.md",
+        "tests/test_affect_ac18_boundaries.py"
+      ]
+    }
+  },
+  "nfr1": {
+    "requirement": "NFR-1 显存：256 × 2048 × 4B ≈ 2 MB 方向表，常驻；显存增量 ≤8 MB。",
+    "verdict": "fail",
+    "interpretation": "2.000 MiB 仅对应单层单位方向表；引擎 SteerTables 按 [max_dirs=256][num_layers=40][hidden=2048] 全槽全层常驻，另分配 axis/omega/tau 与 audit_dev[8192][64] 4 MiB。",
+    "source_bounds_mib": {
+      "single_layer_2mb_literal": 2.0,
+      "full_dirs_device": 80.0,
+      "axis_device": 0.3125,
+      "omega_device": 0.000153,
+      "tau_device": 0.000153,
+      "audit_dev_device": 4.0,
+      "device_total_256": 84.3125,
+      "device_lower_bound_256_without_audit": 80.3126,
+      "legacy16_device_total": 9.3125,
+      "delta_legacy16_to_256_device": 75.0,
+      "pinned_host_audit_and_res": 4.0625
+    },
+    "measured": {
+      "gpu": "1 (NVIDIA GeForce RTX 3080, 20480 MiB)",
+      "model": "/opt/models/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf",
+      "smi_ready_median_mib": {
+        "A_no_steer": 14451,
+        "B_legacy16": 14461,
+        "C_emotion256": 14535
+      },
+      "delta_no_steer_to_256_mib": 84,
+      "delta_no_steer_to_256_mb_decimal": 88.08,
+      "delta_legacy16_to_256_mib": 74,
+      "delta_no_steer_to_legacy16_mib": 10
+    },
+    "verdict_rationale": "实测 256 槽相对无 steer +84 MiB（≈88.1 MB）> 8 MB；相对旧 16 槽 +74 MiB > 8 MB；不含审计缓冲下界 80.31 MiB > 8 MB；仅单层字面 2 MiB ≤ 8 MB，但引擎实际全层常驻，不构成有效达标口径。",
+    "unblock_condition": "二选一（均需人类授权，vendor/ 受控）：(1) 修改 vendor/strata 的 SteerTables 分配策略（按启用/标定层或已用 slot 稀疏/按需分配）使 device 增量 ≤8 MB 后重测；(2) 人类裁决修订 NFR-1 口径为引擎整表实际成本（约 84 MiB / 88.4 MB）并同步 spec/checklist/上限，再按同一探针复测并登记为已裁决偏差。",
+    "repro_command": "python build/motivation_v2/emotion171/_vram_probe.py",
+    "evidence": [
+      "data/reports/motivation_v2/vram_delta_emotion171.md",
+      "data/reports/motivation_v2/vram_delta_emotion171.json",
+      "build/motivation_v2/emotion171/_vram_probe.py",
+      "vendor/strata/engine/src/steer/steer_tables.h",
+      "vendor/strata/engine/src/steer/steer_tables.cpp",
+      "vendor/strata/engine/src/qwen35/q36_engine.cu"
+    ],
+    "limitations": [
+      "nvidia-smi MiB 取整",
+      "单卡单次测量；未测多卡复制与其它 dtype 变体",
+      "使用 T7 draft/test_only 256 槽表（24 槽非零），分配量只取决于 header max_dirs/num_layers/hidden"
+    ],
+    "post_fix_20261220": {
+      "verdict": "pass",
+      "delta_no_steer_to_256_mib": 6.0,
+      "readings_mib": {
+        "A_no_steer": 14451,
+        "B_legacy16": 14461,
+        "C_emotion256": 14457
+      },
+      "note": "SteerTables 方向表按活跃层稀疏分配（loadable 表仅 layer 19 活跃 → 2 MiB；axis 0.3125 MiB + audit 4 MiB），A→C +6 MiB ≤ 8 MiB；固定 prompt 改前/改后 greedy token 逐 token 一致（无 steer 31 tokens；STEER layer19/slot71/c=0.3 26 tokens、STEER_OK/审计字段一致）。",
+      "evidence": [
+        "data/reports/motivation_v2/vram_delta_20261220.json",
+        "data/reports/motivation_v2/vram_delta_20261220.raw.log",
+        "data/reports/motivation_v2/nfr1_regression_20261220.json",
+        "engine_patch/vendor_nfr1_20261220.patch"
+      ],
+      "fix_agent_id": "46b76efe-b1e0-423b-9981-fafadc408e4e"
+    }
+  },
+  "blockers": [
+    {
+      "id": "B1",
+      "item": "T5 方向标定 / 行为层验收未通过（全 106 词 draft/injectable=false）",
+      "blocked_by": "行为层指标与业务样本口径待人类定义；t7_behavior_ab_pilot 内部 pilot pass=false、accepted_words=[]（10 条自建 prompt、3 词×c 三档、baseline 噪声 0、最大 |Δ| 0.7 未达判据）；behavior_acceptance_12.json pass=false；106 词行为层验收未开始",
+      "unblock_condition": "人类明确行为层指标与业务样本口径 → 运行全量 106 词行为 A/B → 报告 pass=true 并给出 accepted_words → 重跑 register_directions.py 满足「复算 cosine ∧ 行为层 pass」→ promote catalog.json",
+      "affects": [
+        "T5",
+        "AC-6",
+        "T7",
+        "AC-10 产品态"
+      ],
+      "evidence": [
+        "data/reports/motivation_v2/behavior_acceptance_12.json",
+        "data/reports/motivation_v2/t7_behavior_ab_pilot.md",
+        "data/generated/emotion171/directions_106_calibration.json"
+      ]
+    },
+    {
+      "id": "B2",
+      "item": "T7 真机可注入依赖 T5 calibrated；106 词方向表未生成 T7 编译单元",
+      "blocked_by": "steer_vectors_loadable.json 为 12 词/24 槽 test_only=true 起草表（非 106 词注册表，见 t5_registry_106.md 未闭合项 4）；方向全 draft/behavior_acceptance_pending",
+      "unblock_condition": "B1 解除（方向升 calibrated）→ 按 106 词注册表重生成 steer_vectors_loadable.json（去 test_only）→ 真机跑 106 方向注入链路 + A10（layer 19/QSA）→ 落请求/响应、steer_ack、审计与 A10 报告",
+      "affects": [
+        "AC-6",
+        "T7"
+      ],
+      "evidence": [
+        "data/generated/emotion171/steer_vectors_loadable.json",
+        "data/reports/motivation_v2/t7_injection_12.md",
+        "data/reports/motivation_v2/t5_registry_106.md"
+      ]
+    },
+    {
+      "id": "B3",
+      "item": "冻结契约 s0601 未收敛（public 零改动）",
+      "blocked_by": "修改/新增 public/ 与更新 public/BASELINE.json 必须经人类显式授权（AGENTS.md §一、rules-0 §四-10、rules-4 §4.3）；C1/C2/C3 待授权（新增 emotion_direction_catalog.schema.json、motivation_dynamics.schema.json、版本记录），C5/C7/C8/C9 待裁决；tests/test_emotion171_schemas.py 硬编码 drafts 路径需下游适配",
+      "unblock_condition": "主线程对本清单执行 GN-004（或人工替代）→ 向人类发起显式授权（列明 public 新增文件绝对路径、版本级别 MINOR、是否更新 BASELINE、C3 形态、C5/C7/C8/C9 裁决项）→ 授权后按 s0601_emotion171_readiness.md §三执行（更新 public → --update-baseline → 复核 PASS → 测试路径改指 public → 重新 GN-004 与 T9）",
+      "affects": [
+        "G 段契约收敛",
+        "AC-1 schema 溯源"
+      ],
+      "evidence": [
+        "data/reports/motivation_v2/s0601_emotion171_readiness.md",
+        "data/reports/motivation_v2/s0601_emotion171_readiness.json"
+      ]
+    },
+    {
+      "id": "B4",
+      "item": "跨 Qwen4 W4A16 FP16 方向余弦未测（硬前置）",
+      "blocked_by": "本地无 Qwen4 W4A16 FP16 权重；T4e 仅测同模型 Qwen3.6 BF16 ↔ UD-Q4_K_XL GGUF（方向 cos 0.9986 / min 0.9979，HF hidden_states[20] ↔ 引擎 layer 19）",
+      "unblock_condition": "获取 Qwen4 W4A16 FP16 权重并确认目标计算口径 → 在 Qwen4 口径复测方向余弦并记录 → 才可灌入 Qwen4 §7.3 注入表",
+      "affects": [
+        "Qwen4 双线",
+        "人类裁决 #5"
+      ],
+      "evidence": [
+        "data/reports/motivation_v2/t4e_cross_precision.json",
+        "data/reports/motivation_v2/t4e_cross_precision.md"
+      ]
+    },
+    {
+      "id": "B5",
+      "item": "NFR-1 显存 fail",
+      "blocked_by": "实测 256 槽相对无 steer +84 MiB（≈88.1 MB）> 8 MB；引擎全层常驻 [256][40][2048] + audit_dev 4 MiB；单层 2 MB 口径不成立",
+      "unblock_condition": "引擎按层/稀疏分配重测（需授权改 vendor/strata）或人类裁决修订 NFR-1 口径/上限（同步 spec/checklist 并登记已裁决偏差）",
+      "affects": [
+        "NFR-1",
+        "AC-2 显存项"
+      ],
+      "evidence": [
+        "data/reports/motivation_v2/vram_delta_emotion171.md",
+        "data/reports/motivation_v2/vram_delta_emotion171.json"
+      ]
+    },
+    {
+      "id": "B6",
+      "item": "39 层未标定",
+      "blocked_by": "首版只注册/标定 engine layer 19（源 HF hidden_states[20]、QSA）；steer_vectors.json engine_loadable=false，其余层无样本/无标定",
+      "unblock_condition": "逐层标定（GDN/QSA 两组均需样本）+ 按「复算 cosine ∧ 行为层 pass」门槛验收",
+      "affects": [
+        "多层注入",
+        "AC-6 完整形态"
+      ],
+      "evidence": [
+        "data/generated/emotion171/registration.json",
+        "data/reports/motivation_v2/t5_registry_106.md"
+      ]
+    },
+    {
+      "id": "B7",
+      "item": "guilty_t080_s01 47 tokens < token_start=50 未入统计",
+      "blocked_by": "全量 127,200 篇中唯一 ≤50 tokens 故事，插件无 position≥50 可汇总；实际捕获 127,199/127,200；guilty 1,199 篇（测试集 239 vs 240）",
+      "unblock_condition": "人类接受该 1 篇缺失口径（已在报告/checklist 披露）或补生成/改写更长故事后重提取",
+      "affects": [
+        "AC-4",
+        "AC-5 106 选 1 口径"
+      ],
+      "evidence": [
+        "data/generated/emotion171/directions_repeat_verify.json",
+        "data/generated/emotion171/directions_stats.json",
+        "data/reports/motivation_v2/emotion171_validation_106.md"
+      ]
+    },
+    {
+      "id": "B8",
+      "item": "AC-18 核心边界（Qwen3.6 部分已实现；Qwen4 δ/w_s 未实现）",
+      "blocked_by": "2026-12-19 已实现并测试：v_eff=normalize(v_pos−λ·v_opp) 对立抑制 + A10/审计按 v_eff 绑定 + 零向量/退化拒绝 direction_degenerate + 负 c 拒绝 + c=0 不注入；剩余：Qwen4 δ 限幅/w_s∈[0.2,1.8] 仅协议文档（AC-11 本轮不实现 Qwen4）；生产默认启用配置面未接（避免改 public 存根）",
+      "unblock_condition": "Qwen4 线实现 δ 限幅/w_s 或人类裁决延后并修订 AC-18；人类裁决生产启用配置入口（涉 public 存根/预检配置）",
+      "affects": [
+        "AC-18"
+      ],
+      "evidence": [
+        "data/reports/motivation_v2/ac18_opposition_implementation.md",
+        "tests/test_affect_ac18_boundaries.py",
+        "cx_steer/opposition.py",
+        ".trae/specs/expand-emotion-directions-171/qwen4_injection_protocol.md"
+      ]
+    },
+    {
+      "id": "B9",
+      "item": "AC-2 / AC-3 复现与对拍缺口",
+      "blocked_by": "2026-12-19 补证：3 个旧 16 产物与 manifest 的 SHA256 一致（calib_qwen36/steer_vectors.json、directions/manifest_20261206105245/、directions/serene_20261205193635/）；demo/demo_qwen36 无基线（current_undeterminable）；同 seed 故事集合复现 current_undeterminable（temperature=0.9、192 并发、780 条重试致记录 seed≠实际 seed、模型加载超限未重跑）；真机 106 方向注入仍受 T5/B2 阻塞",
+      "unblock_condition": "demo/demo_qwen36 提供基线后补 sha 对拍；B1/B2 解除后真机跑 106 方向注入一次；同 seed 复现需 temperature=0 + 单条顺序重跑对比，或人类接受当前「元数据齐全+可复现口径」",
+      "affects": [
+        "AC-2",
+        "AC-3"
+      ],
+      "evidence": [
+        "tests/test_steer_slots_256.py",
+        "data/reports/motivation_v2/t1_slot256_e2e_105.log",
+        "data/reports/motivation_v2/leak_check_full.json",
+        "data/reports/motivation_v2/t9_acc2_acc3_recheck.md",
+        "data/reports/motivation_v2/t9_acc2_acc3_recheck.json"
+      ]
+    },
+    {
+      "id": "B10",
+      "item": "12 选 1 / 106 选 1 未达 0.60（仅记录诊断）",
+      "blocked_by": "表示诊断最佳 12 词 0.4583、106 词 0.0419，meets_paper_geometry=false；人类裁决 0.60 不作 steering 闸门，改为行为层验收",
+      "unblock_condition": "按 B1 以行为层指标替代；不得把诊断写成效果通过依据",
+      "affects": [
+        "T4/T5 效果口径"
+      ],
+      "evidence": [
+        "data/reports/motivation_v2/emotion171_validation_12.md",
+        "data/reports/motivation_v2/emotion171_validation_106.md",
+        ".trae/specs/expand-emotion-directions-171/spec.md 人类裁决记录"
+      ]
+    }
+  ],
+  "delivery": {
+    "verified_with_artifacts": [
+      "目录与槽位：catalog.json 106 项/15 类值/slot 连续/坐标齐全、max_dirs=256；cx_steer/ids.py 与 steer_protocol.h 常量；t1_* 日志 + tests/test_steer_slots_256.py",
+      "全量故事与泄漏：127,200 篇 + leak_check_full.json（泄漏 0.20%、format_issues=0）",
+      "全量方向：directions.npz 106×2048（几何/单位化/无 NaN 通过）+ directions_repeat_verify.json（TR-3.2 1/106 边缘未达，已登记偏差裁决 A）",
+      "表示诊断：emotion171_validation_12.md/.json、emotion171_pca_geometry.json/.png、emotion171_validation_106.md、emotion171_pca_106.json",
+      "106 词注册与标定台账：pairs/steer_vectors/presets/registration/directions_106_calibration.json（106 词/212 slots、preset emotion106_l19、全 draft/injectable=false）",
+      "动力学/配置/插件/非线性：CX-O dynamics.py/config_loader.py/plugins.py + 定向 195 passed（非线性子集 20 passed）",
+      "CX-S 判定/词选择/说话者区分/旧三对共存/旋钮：cx_serve/affect_decision.py + tests（102 passed 子集）",
+      "未标定拒注入：tests/test_emotion171_registry.py、test_affect_decision.py、test_cx_serve_affect.py + direction_uncalibrated 记录路径",
+      "Dream 章节注入、禁止注入清单、CX-O/A10 归属：CX-O dream_chapters.py、client.py、knob.py/client.py + 定向 195 passed",
+      "Qwen4 协议文档：qwen4_injection_protocol.md（6 要点 + 不实现声明）",
+      "回归与契约：regression_emotion171_t9.md（CX-S 907 passed/4 skipped/0 failed；CX-O 6403 passed/0 failed）+ 4 日志；check_public_contracts PASS；run_all_contracts 8/8 PASS",
+      "显存核查实测：vram_delta_emotion171.md/.json（+84 MiB，fail）",
+      "s0601 就绪清单：s0601_emotion171_readiness.md/.json（public 零改动）",
+      "AC-18 在线边界实现与测试：cx_steer/opposition.py / cx_steer/affect.py / cx_steer/a10.py / cx_serve/affect.py + tests/test_affect_ac18_boundaries.py（15 passed；四文件 72 passed）+ ac18_opposition_implementation.md",
+      "AC-2 旧 16 产物 sha 对拍 3 份一致 + 2 份无基线（t9_acc2_acc3_recheck.md/.json）"
+    ],
+    "report_only_not_effect_conclusion": [
+      "T7 3 词 × c 三档 9/9 STEER_OK units=1、identity_ok=true、归零不注入、A10 9/9 PASS（max_ratio_final=0.02930）：仅链路与范数上界证据；方向表为 test_only、方向全 draft；非情绪/行为效果证据",
+      "12 选 1（最佳 0.4583，Round 0 主结论 0.1417）与 106 选 1（centered_cos 0.0419）及 PCA 几何：表示可分性/几何诊断，未达 0.60，不当作 steering 效果",
+      "t7_behavior_ab_pilot.md：内部 pilot（10 条自建 prompt，非业务样本）pass=false，仅作未达判据/不得升 calibrated 依据，不是业务效果结论",
+      "T7 生成文本单样本观察、单样本噪声：不读剂量/情绪效应",
+      "T4e 跨精度 0.9986：同模型 Qwen3.6 BF16 ↔ UD-Q4_K_XL GGUF，不是 Qwen4 W4A16",
+      "旧版 emotion171_acceptance.md（2026-12-13）：历史快照，仅作对照"
+    ],
+    "untested_or_blocked": [
+      "106 词行为层验收与行为层指标/业务样本口径（B1）",
+      "T7 106 方向真机注入与 106 词表 A10（B2）；test_only 表不能作为 AC-6 通过依据",
+      "冻结契约 s0601 落盘 C1/C2/C3（待授权）与 C5/C7/C8/C9 裁决（B3）；public 零改动",
+      "跨 Qwen4 W4A16 FP16 方向余弦（缺权重，B4）",
+      "NFR-1 显存达标（实测 fail，B5）",
+      "其余 39 层标定（B6）",
+      "guilty_t080_s01 短故事缺失口径（B7）",
+      "AC-18 对立抑制 v_eff/零向量拒绝 direction_degenerate/Qwen4 δ 限幅（B8）",
+      "AC-2 旧表 sha 对拍 + 106 方向真机；AC-3 同 seed 重跑对拍（B9）",
+      "显存未测边界：多卡复制、其它 dtype 变体（NFR-1 报告 limitation）",
+      "AC-18 Qwen4 δ 限幅/w_s∈[0.2,1.8]（仅协议文档，本轮不实现 Qwen4）；生产默认启用配置面未接",
+      "AC-3 同 seed/同 prompt 故事复现 current_undeterminable；AC-2 demo/demo_qwen36 旧产物无基线",
+      "行为层验收协议仅为提案（behavior_acceptance_protocol_proposal.md，待人类裁决 Q1–Q5）"
+    ]
+  },
+  "overall": {
+    "conclusion": "T9 验收矩阵完成，证据链可追溯且失败/缺口如实登记；整体交付未完成（有阻塞项）。AC 18 项：pass 13 / partial 4 / blocked 1 / fail 0；NFR-1 fail；TR-9.2 本次读数两仓 0 failed + 契约 PASS；TR-9.3 4/5。不建议宣告整体交付完成，需人类裁决 B1–B5 及 B8/B9 处置。",
+    "suggested_statuses": {
+      "T4": "completed（12 选 1 与全量 106 词诊断报告/JSON 已交付并通过 GN-004 警示放行；按人类裁决 0.60 仅作诊断、不作闸门；已由主线程回填）",
+      "T5": "blocked（106 词注册与标定台账已交付，但行为门控 pass=false 且 106 词行为层未验收 → 全 draft/injectable=0；行为层验收协议提案见 behavior_acceptance_protocol_proposal.md，待人类裁决 Q1–Q5；TR-3.2 yearning 0.998989 已登记偏差裁决 A）",
+      "T7": "blocked（链路 9/9 STEER_OK + A10 9/9 PASS 为 test_only 表；真机可注入依赖 T5 calibrated 与 106 词 loadable 表）",
+      "T9": "blocked（验收矩阵/回归/契约/显存核查/s0601 就绪清单/交付说明与 GN-004 终审已完成；整体交付有阻塞 B1–B10，待人类裁决与授权）"
+    }
+  },
+  "handoff": {
+    "engineering_process": [
+      "读取 AGENTS.md / spec.md（AC-1～AC-18、NFR-1、人类裁决记录）/ tasks.md / checklist.md / current-note.md",
+      "读取本轮最新报告与证据：regression_emotion171_t9.md、vram_delta_emotion171.md/.json、s0601_emotion171_readiness.md/.json、t5_registry_106.md、directions_106_calibration.json、directions_repeat_verify.json、emotion171_validation_106.md、emotion171_validation_12.md、behavior_acceptance_12.json、t7_behavior_ab_pilot.md、t7_injection_12.md、t7_a10_layer19.json、leak_check_full.json、emotion171_acceptance.md",
+      "读取 .trae/documents/20261219_*.md（W4A16 全量残差提取、T5 全量注册与 T4 全量诊断、行为 pilot 与 W4A16 全量尝试、剩余项收尾、自由判定修正、双实例与 KV 量化实验）",
+      "只读 Python 统计 catalog/registration/calibration_106/leak_check_full",
+      "定向只读 pytest：CX-S 5 文件 102 passed；CX-O 5 文件 195 passed；非线性子集 20 passed",
+      "源码/测试只读检索核实 AC-10/AC-15/AC-18 实现与缺失",
+      "产出 acceptance_emotion171_20261219.md 与 acceptance_emotion171_20261219.json（仅新建这两个文件）"
+    ],
+    "handoff_state": {
+      "report_artifacts": "已闭合（已落盘）",
+      "gn004_review": "未闭合（待主线程拉起）",
+      "anchor_backfill": "未闭合（待主线程）",
+      "overall_delivery": "未闭合（阻塞 B1–B10）",
+      "three_value_marking": {
+        "AC-6/AC-18": "未闭合（blocked）",
+        "AC-2/AC-3/AC-4": "部分闭合（partial，缺口已列）",
+        "AC-1/5/7/8/9/10/11/12/13/14/15/16/17": "已闭合（pass）",
+        "NFR-1": "未闭合（fail）"
+      }
+    },
+    "final_result": {
+      "artifacts": [
+        "C:/CX-S/data/reports/motivation_v2/acceptance_emotion171_20261219.md",
+        "C:/CX-S/data/reports/motivation_v2/acceptance_emotion171_20261219.json"
+      ],
+      "verification_conclusion": "AC pass 13 / partial 3 / blocked 2 / fail 0；AC-12 = 4/5；TR-9.1 pass、TR-9.2 本次两仓 0 failed + 契约 PASS、TR-9.3 = 4/5；NFR-1 fail（+84 MiB）；整体交付有阻塞项，不建议宣告交付完成。",
+      "unclosed_items": "见 blockers B1–B10 与 delivery.untested_or_blocked"
+    }
+  },
+  "updated_at": "2026-12-26T11:45:00+0800",
+  "update_note": "主线程增量更新：接入 AC-18 在线边界实现（16 passed，含混合方向 sha 绑定修复）、AC-2/AC-3 补证、行为层协议提案；AC-18 blocked→partial，统计 pass 13/partial 4/blocked 1；GN-004 终审 28172c63-3911-4513-b97b-26ed0fbd29b0 警示放行，W1–W5 已修。",
+  "update_note_20261220": "主线程 2026-12-20 授权收尾更新：B3(s0601) 已闭合、B5(NFR-1) 已闭合 pass(+6 MiB)、B1 协议已裁决但 pilot3 pass=false(accepted_words=[])、B4 保持 blocked、B6/B7/B9 按授权登记；历史 2026-12-19 读数与 verdict 保留。",
+  "closure_update_20261220": {
+    "authorization": "2026-12-20 AskUserQuestion 全选授权（AUTH-20261220-EMO171-CLOSURE，见 .trae/specs/execute-seal4-kv-compression/spec.md）",
+    "anchor_doc": ".trae/documents/20261220_模块0_上一轮授权收尾.md",
+    "s0601": {
+      "status": "closed",
+      "files_added": [
+        "public/schema/emotion_direction_catalog.schema.json",
+        "public/schema/motivation_dynamics.schema.json",
+        "public/schema/CHANGELOG.md"
+      ],
+      "baseline_files": 27,
+      "check_public_contracts": "PASS",
+      "existing_24_sha_unchanged": true,
+      "pytest": "34 passed",
+      "log": "data/reports/motivation_v2/s0601_apply_20261220.log",
+      "agent_id": "bf91c532-dd57-4275-92ab-3ce0116bab7f"
+    },
+    "pilot3": {
+      "status": "executed_pass_false",
+      "scope": "internal_intent_brain",
+      "n_prompts": 30,
+      "gen_calls": {
+        "baseline": 90,
+        "injected": 180
+      },
+      "judge_calls": 272,
+      "parse_failure_rate": 0.007407,
+      "noise_floor_max": 0.0,
+      "baseline_exact_match_rate": 1.0,
+      "max_abs_mean_delta": 0.345,
+      "max_same_sign": 5,
+      "accepted_words": [],
+      "rejected_words": [
+        "jealous",
+        "afraid",
+        "nostalgic"
+      ],
+      "pass": false,
+      "promoted": false,
+      "human_spot_check": {
+        "status": "pending",
+        "n": 36,
+        "path": "data/reports/motivation_v2/behavior_spotcheck_pilot3.json",
+        "proxy_filled": true,
+        "proxy_filled_by": "llm_proxy",
+        "proxy_fill_note": "2026-12-20 LLM 按人类授权代填 36 条 scores；每条 score_source=llm_proxy + 顶层 proxy_fill.filled_by=llm_proxy 显式标记；human_spot_check.status 仍 pending 需人类复核，不等于 Q4-A 满足"
+      },
+      "evidence": [
+        "data/reports/motivation_v2/behavior_prompts_v1.json",
+        "data/reports/motivation_v2/behavior_acceptance_pilot3.json",
+        "data/reports/motivation_v2/behavior_acceptance_pilot3.md",
+        "data/reports/motivation_v2/behavior_ab_raw_pilot3.json"
+      ],
+      "agent_id": "bb709745-01f7-4b16-bf26-ed8883795a2b"
+    },
+    "nfr1_fix": {
+      "status": "closed_pass",
+      "verdict": "pass",
+      "delta_mib": 6.0,
+      "evidence": [
+        "data/reports/motivation_v2/vram_delta_20261220.json",
+        "data/reports/motivation_v2/nfr1_regression_20261220.json"
+      ],
+      "agent_id": "46b76efe-b1e0-423b-9981-fafadc408e4e"
+    },
+    "dispositions": {
+      "B1": "口径已裁决（Q1-B/Q2-A/Q3-B/Q4-A/Q5-D）；pilot3 pass=false → 方向全 draft 不 promote；人工抽检待回填（ASK-20261220-01）、106 词阶段 B 待人类裁决（ASK-20261220-02）；T5/T7 保持 blocked",
+      "B2": "保持 blocked（依赖 T5 calibrated + 106 词 loadable 表）",
+      "B3": "已闭合（s0601 PASS 27 文件、34 passed）",
+      "B4": "保持 blocked（跨 Qwen4 W4A16 缺权重）",
+      "B5": "已闭合 pass（NFR-1 +6 MiB ≤ 8 MiB）",
+      "B6": "39 层标定维持首版单层，记为范围外",
+      "B7": "guilty_t080_s01（47 tokens < token_start=50）按口径排除并登记",
+      "B8": "未变（Qwen4 δ 限幅/w_s 仅协议文档；生产默认启用配置面未接）",
+      "B9": "AC-2 三份旧 16 产物 sha 一致、demo/demo_qwen36 无基线；AC-3 current_undeterminable —— 按现状登记"
+    },
+    "checklist": "57 / 58（唯一缺口 F AC-6）",
+    "overall": "交付仍未闭合（T5/T7/T9 blocked，依赖 AC-6 行为层通过）；B3/B5 已闭合，B1 口径已裁决但显式结果 pass=false",
+    "gn004_stage_review": {
+      "initial": {
+        "agent_id": "3fa806fa-5d9f-4aef-9701-5a8b34c53e95",
+        "verdict": "阻断",
+        "reason": "B1/B2 治理状态闭合矛盾（实体产物复核通过）；W1–W6"
+      },
+      "re_review_1": {
+        "agent_id": "b4e025f4-43cd-49cf-a8be-a75dc838094f",
+        "verdict": "阻断",
+        "reason": "仅文档状态残余 B1–B3/W1–W7；实体/授权/诚实性复核通过"
+      },
+      "re_review_2": {
+        "agent_id": "208ea965-7b22-4d33-827f-96dd43999156",
+        "verdict": "警示放行",
+        "reason": "无阻断、无 SOFT_BLOCK；W1–W7 已处置；T0.4 闭合"
+      },
+      "t0_4_status": "completed",
+      "checklist_a": "18/18"
+    },
+    "ask_20261220_02_final": {
+      "status": "执行完成-未达阈值（106 维持 draft，待人类裁决产品退路）",
+      "e1": {
+        "c_saturation_max_abs_mean_delta": 0.4,
+        "reaches_1.0": false,
+        "file": "data/reports/motivation_v2/etests/e1_c_sweep.json"
+      },
+      "e2": {
+        "max_same_sign_prompt_centered": "9/29",
+        "file": "data/reports/motivation_v2/etests/e2_offline_reanalysis.json"
+      },
+      "e3": {
+        "cumulative_amplification": false,
+        "file": "data/reports/motivation_v2/etests/e3_session_drift.json"
+      },
+      "option4_3word": {
+        "contrast_multilayer": {
+          "pass": false,
+          "max_abs_mean_delta": 0.5185,
+          "same_sign": "9/30"
+        },
+        "token_paired_multilayer": {
+          "pass": false,
+          "max_abs_mean_delta": 0.5172,
+          "same_sign": "10/30"
+        }
+      },
+      "full106_stage_b_initial": {
+        "pass": false,
+        "accepted_words": 0,
+        "n_words": 106,
+        "max_abs_mean_delta": 0.7241,
+        "median_abs_mean_delta": 0.2414,
+        "mean_abs_mean_delta": 0.2842,
+        "max_same_sign": "10/30",
+        "hard_checks_all": true,
+        "elapsed_s": 13759.0,
+        "report": "data/reports/motivation_v2/etests/full106/behavior_acceptance_106_initial.json"
+      },
+      "boundary_retest_c05": {
+        "pass": false,
+        "accepted_words": 0,
+        "n_words": 10,
+        "max_abs_mean_delta": 0.5333,
+        "selection_bias": true,
+        "hard_checks_all": true,
+        "elapsed_s": 2726.5,
+        "report": "data/reports/motivation_v2/etests/full106/boundary_retest_c05.json"
+      },
+      "final_report": "data/reports/motivation_v2/etests/ASK-20261220-02_final_report.md",
+      "notes": "106 方向保持 draft、未改阈值、未 promote；T5/T7/T9 仍 blocked（链路已过、行为效应量未达标）；产品退路（缩到3-8强方向/≤3组合叠加/会话级弱先验）待人类裁决。"
+    },
+    "ask_20261220_02_ruling_20261220": {
+      "status": "in_progress_wrap_up",
+      "attribution_correction": "收回『机制天花板』；改归因为构向口径×测量口径错配（RP 故事/未对齐 CoT 提取的方向不成立，不是注入机制不成立）；读数不收回、换解释",
+      "disposition_unchanged": "106 draft / injectable_directions=0；T5/T7/T9 blocked；未改 Q2-A 阈值；未 promote；补独立理由『链路 AC 已过 / 行为效应量未达标 / 效应不可复现 r≈0.036』",
+      "stopped_levers": [
+        "c 到 clamp 饱和",
+        "prompt-centered 去偏置",
+        "方案4 多层/双源融合",
+        "106 词全量",
+        "边界词饱和档"
+      ],
+      "p1_aborted": {
+        "conditions_done": 4,
+        "conditions_total": 21,
+        "gen_done": 120,
+        "gen_total": 1260,
+        "raw": "data/reports/motivation_v2/etests/lever_diag_p1_raw.json",
+        "status": "aborted_superseded_by_human_ruling_20261220"
+      },
+      "p2_prereg": "data/reports/motivation_v2/etests/diag_preregistration_cot_source_2x2.md",
+      "p2_progress": {
+        "prompts_rows": 96,
+        "prompts_pairs": 48,
+        "reald_decision_leak_hits": 0,
+        "generated": {
+          "n": 192,
+          "status": "complete",
+          "elapsed_s": 2120.1,
+          "thinking_hit_max": 96,
+          "thinking_end_missing": 96,
+          "off_hit_max": 0
+        },
+        "selection": {
+          "n_items": 192,
+          "n_valid": 192,
+          "min_tokens_threshold": 10
+        },
+        "not_started": [
+          "q4_probe_dump",
+          "q4_vectors",
+          "bf16_vectors",
+          "direction_cosine_gate",
+          "direction_table",
+          "behavior_12_conditions",
+          "final_verdict"
+        ]
+      },
+      "formulaic_note": "Q2-A threshold unchanged (1.0 / 20-of-30), judge rubric ba-3axis-v1 unchanged; no expansion beyond 3 words; no promote; no full scale; product fallback deferred",
+      "doc": ".trae/documents/20261220_模块0_ASK-02裁决补充与2x2诊断.md"
+    },
+    "ask_20261220_02_2x2_result_20261226": {
+      "status": "completed_pass_false",
+      "gate": {
+        "passed": true,
+        "mean_cos": 0.99893,
+        "min_cos": 0.99774,
+        "n_directions": 12
+      },
+      "behavior": {
+        "pass": false,
+        "accepted_conditions": [],
+        "n_conditions": 12,
+        "hard_checks_all": true,
+        "identity_ok": "360/360",
+        "inject_failures": 0,
+        "parse_failure_rate": 0.01099,
+        "elapsed_s": 1739.7,
+        "best": {
+          "condition": "happy_rp_off",
+          "axis": "decision",
+          "mean_delta": -0.6333,
+          "same_sign": "7/30"
+        },
+        "rank2": {
+          "condition": "jealous_decision_thinking",
+          "mean_delta": -0.4138,
+          "same_sign": "6/30"
+        },
+        "rank3": {
+          "condition": "jealous_decision_off",
+          "mean_delta": -0.3929,
+          "same_sign": "7/30"
+        },
+        "report": "data/reports/motivation_v2/etests/cot_source_2x2_behavior.json"
+      },
+      "interpretation": "同模型同精度对齐通过；RP/真实决策×off/thinking 四口径仍未达 Q2-A，11/12 最佳轴为负 decision；机制结论仍不能下，归因继续指向构向口径×测量口径错配",
+      "next": "ABCD combined v1 launched 2026-12-26 (30 conditions; prereg diag_preregistration_abcd_v1.md; running)",
+      "constraints_unchanged": "106 draft / injectable_directions=0; T5/T7/T9 blocked; threshold unchanged; no promote; no full scale"
+    },
+    "ask_20261220_02_abcd_v1_20261226": {
+      "status": "running",
+      "prereg": "data/reports/motivation_v2/etests/diag_preregistration_abcd_v1.md",
+      "table": "data/generated/emotion171/option4/steer_vectors_loadable_abcd.json",
+      "table_sha256_prefix": "9c50a3aa0827c52f",
+      "n_conditions": 30,
+      "chosen_a": {
+        "angry": "decision_thinking(fallback<0.40)",
+        "jealous": "decision_thinking",
+        "happy": "rp_off",
+        "fusion_all": "all words"
+      },
+      "c_configs": [
+        "L19_c0.3",
+        "multi5_c0.2",
+        "multi5_c0.3",
+        "multi5_c0.5",
+        "multi5_late_c0.2"
+      ],
+      "aux_tasks": [
+        "abcd_behavior_forcedchoice_v1.json (12)",
+        "abcd_behavior_open_v1.json (12)"
+      ]
+    },
+    "ask_20261220_02_abcd_final_20261226": {
+      "status": "completed_no_pass",
+      "n_stages": 3,
+      "n_conditions_total": 71,
+      "v1": {
+        "pass": false,
+        "accepted": [],
+        "n": 30,
+        "hard_all": true,
+        "parse_rate": 0.031111,
+        "best": {
+          "name": "jealous_best_decision_thinking_multi5_c0.5",
+          "axis": "decision",
+          "mean_delta": -0.7778,
+          "same_sign": "9/30"
+        },
+        "median_abs": 0.3897,
+        "negative_decision": "25/30",
+        "elapsed_s": 5225.7
+      },
+      "v2": {
+        "pass": false,
+        "accepted": [],
+        "n": 20,
+        "hard_all": false,
+        "parse_rate": 0.05,
+        "best": {
+          "name": "control_random_L19_c0.3",
+          "axis": "decision",
+          "mean_delta": -0.6552,
+          "same_sign": "9/30",
+          "diagnostic": true
+        },
+        "best_emotion": {
+          "name": "angry_tailslice32_multi5_c0.5",
+          "mean_delta": -0.6429,
+          "same_sign": "8/30"
+        },
+        "reverse": {
+          "angry_decision": -0.3214,
+          "jealous_action": -0.3704,
+          "happy_warmth": -0.2222
+        },
+        "elapsed_s": 3293.3
+      },
+      "v3": {
+        "pass": false,
+        "accepted": [],
+        "n": 9,
+        "hard_all": true,
+        "parse_rate": 0.048148,
+        "best": {
+          "name": "happy_centered_fusion_dec_multi5_c0.5",
+          "axis": "decision",
+          "mean_delta": -0.5385,
+          "same_sign": "5/30"
+        },
+        "elapsed_s": 1471.7
+      },
+      "aux": {
+        "v1": "forced delta all 0; open decision +0.5/+0.25/+0.1667/-0.1667",
+        "v2": "forced delta all 0; open decision +0.5/+0.333/+0.333 vs random +0.083",
+        "chat30": "all q2a_like false; best emotion decision +0.3667(14/30), random +0.4; max abs <0.5"
+      },
+      "key_finding": "任意注入扰动（随机方向/反向方向）产生与情绪方向同量级或更强的负 decision 偏移；反向不翻号；跨词中心化不增大；chat 模板下随机仍相当 → 通用扰动+测量噪声主导，词特异情绪效应未显现",
+      "final": "0 Q2-A hits; max |Δ|=0.7778, max same-sign=11/30; 106 draft; T5/T7/T9 blocked; threshold unchanged; no promote; no full scale",
+      "report": "data/reports/motivation_v2/etests/ABCD联合覆盖_v1_v2_v3_报告_20261226.md",
+      "v4_random_replication": {
+        "pass": false,
+        "n": 10,
+        "hard_all": true,
+        "parse_rate": 0.013333,
+        "invalid_conditions": 1,
+        "best": {
+          "name": "random_s2026122604_L19_c0.3",
+          "axis": "decision",
+          "mean_delta": -0.4333,
+          "same_sign": "8/30"
+        },
+        "negative_axis": "9/10",
+        "l19_mean_abs": 0.24,
+        "multi5_mean_abs": 0.248,
+        "max_abs": 0.4333,
+        "elapsed_s": 1571.8,
+        "note": "random generic negative shift reproducible but v2 single random -0.6552 is a high draw; emotion valid max 0.7333 modestly above random max 0.4333; still far below Q2-A; total 81 conditions, 19 invalid, 62 valid"
+      },
+      "total_conditions": 81,
+      "invalid_conditions": 19
+    }
+  },
+  "ruling_20261226_baseline_controls": {
+    "ruling_id": "RULING-20261226-BASELINE-CONTROLS",
+    "human_decision": "纳入（随机/反向零假设对照纳入后续强制基线）",
+    "scope": "后续任何方向注入行为验证批次（Q2-A 主判据批次与辅助任务）",
+    "requirements": [
+      "随机方向对照：每批 ≥3 个独立随机种子（default_rng(seed) per-layer 单位向量），同层/配置/c/协议同批运行；报告随机零分布（best |Δ|、同向数、轴分布、signed/mean abs/max）",
+      "反向方向对照：候选方向 −v（同层/配置/c），检验是否翻号",
+      "词特异效应表述须超出随机零分布（幅度超随机 max 且方向一致）",
+      "随机/反向对照即使命中 Q2-A 仅诊断、不计成功、不得 promote",
+      "Q2-A 阈值（1.0 / 20-of-30）与 rubric ba-3axis-v1 不变；缺失对照的报告视为不完整",
+      "预注册须预先写明随机种子清单、对照配置与解释口径"
+    ],
+    "protocol_addendum": "data/reports/motivation_v2/behavior_acceptance_protocol_proposal.md §4",
+    "report_sections": "data/reports/motivation_v2/etests/ABCD联合覆盖_v1_v2_v3_报告_20261226.md §六/§七",
+    "response_level_audit": {
+      "basis": "既有 raw 复算（baseline behavior_ab_raw_pilot3.json 90 行；v1-v4 69 条件）",
+      "truncation": {
+        "max_new": 64,
+        "all_conditions_cap_rate": 1.0,
+        "baseline_ends_with_sentence_punct_rate": 0.067,
+        "conditions_ends_punct_distribution": {
+          "0": 11,
+          "1": 26,
+          "2": 21,
+          "3": 8,
+          "4": 2,
+          "5": 1
+        }
+      },
+      "baseline_axis_mean_0_10": {
+        "decision": 8.5,
+        "action": 8.833,
+        "warmth": 7.2
+      },
+      "baseline_axis_sd_overall": {
+        "decision": 1.604,
+        "action": 1.02,
+        "warmth": 1.359
+      },
+      "paired_delta_sd_range": [
+        1.4,
+        1.7
+      ],
+      "sem_n30": 0.29,
+      "control_vs_emotion_decision_v1_v4": {
+        "definition": "v1-v4 共 69 条件，decision 轴；非配对=条件均值-baseline 总均值(8.50)，配对=逐 prompt 配对 delta（与 Q2-A 同口径）",
+        "control_n": 15,
+        "emotion_n": 54,
+        "unpaired": {
+          "control_signed": -0.2641,
+          "control_mean_abs": 0.2685,
+          "control_max": 0.7069,
+          "emotion_signed": -0.3442,
+          "emotion_mean_abs": 0.3474,
+          "emotion_max": 0.8333
+        },
+        "paired": {
+          "control_signed": -0.28,
+          "control_mean_abs": 0.2844,
+          "control_max": 0.6552,
+          "emotion_signed": -0.3364,
+          "emotion_mean_abs": 0.3427,
+          "emotion_max": 0.7778
+        }
+      },
+      "invalid_condition_root": "19/81 全部为同条件内 judge 解析缺失 ≥2/30（6.67% > 5%）",
+      "repro": {
+        "script": "build/motivation_v2/emotion171/option4/audit_response_level.py",
+        "output": "data/reports/motivation_v2/etests/abcd_response_level_audit_20261226.json"
+      },
+      "scores_scope": "baseline + v1-v4 共 2085 条已评分（不含 2×2）",
+      "paired_sem_decision_range": [
+        0.1373,
+        0.3764
+      ]
+    },
+    "possible_causes_ranked": {
+      "C1": "测量口径信噪比过低（64-token 截断 + 8.5 天花板 + 稀疏大负跳 + n=30 单次采样）",
+      "C2": "任意注入扰动的通用负向偏移（随机/反向/中心化/chat 对照）",
+      "C3": "提取方向缺词特异决策语义或线性单方向不足（T4d topic η²≈0.75 vs word η²≈0.09）",
+      "C4": "注入路径与提取状态分布不匹配（decode-only、固定 α/clamp；未测，待新授权）",
+      "C5": "多重比较与无效条件选择偏差"
+    },
+    "excluded_or_non_bottleneck": [
+      "同精度/层对齐（0.99893/0.99774）",
+      "MTP（--mtp 0；vLLM 日志 speculative_config=None）",
+      "对比源×CoT 段（2×2 四口径 0/12）",
+      "单纯加 c/换层/晚层"
+    ],
+    "constraints_unchanged": "106 draft / injectable_directions=0; T5/T7/T9 blocked; threshold & rubric unchanged; no promote; no full scale; public unchanged",
+    "gn004_review": {
+      "agent_id": "06d0dd49-5268-421d-b077-a52b5253e820",
+      "verdict": "警示放行（无阻断、无 SOFT_BLOCK）",
+      "w_items": "W-1..W-7 已修（非配对/配对口径标注、句末标点 0–5/30、v4 负向细分 6 decision+3 warmth、2×2 parse 4/360=1.11%、2085 条口径、checklist 13/13、复现脚本/JSON+manifest）"
+    }
+  },
+  "measure_v2_ab_20261226": {
+    "authorization": "human AB 2026-12-26 (A=measurement fix: max_new 256-512 + random>=3 seeds + reverse + emotion top1-2; B=injection paths: gain modulation / multi-direction / prefill)",
+    "a_batch": {
+      "prereg": "data/reports/motivation_v2/etests/diag_preregistration_measure_v2_a.md (written 12:06; addendum written before 12:28:28 start; original 12:31 note corrected; ctime 12:06:08)",
+      "measurement_changes": "max_new 64->256; judge chat template enable_thinking=False wrapping same P3.JUDGE_TEMPLATE (rubric ba-3axis-v1 unchanged), judge_max_new=128; fresh baseline 30 prompts x R_base=1 (greedy); R_inj=1; shuffle seed 20261220; judge repeat 10 baseline rows",
+      "conditions": 10,
+      "n_prompts": 30,
+      "conditions_split": "2 emotion candidates (angry_fusion_all_multi5_c0.2, jealous_best_decision_thinking_multi5_c0.5) + 6 random (seeds 2026122601/02/03 x multi5_c0.2/c0.5) + 2 reverse (-v slots 240=-230, 241=-249)",
+      "table": "data/generated/emotion171/option4/steer_vectors_loadable_measure_v2.json",
+      "table_sha256_prefix": "f912da677ba8d8b1",
+      "pass": false,
+      "accepted_conditions": [],
+      "hard_all_pass": true,
+      "parse_failure_rate": 0.0,
+      "judge_repeat_exact_match": 1.0,
+      "baseline_truncated_rate": 1.0,
+      "baseline_ends_punct_rate": 0.1667,
+      "baseline_axis_means": {
+        "action": 9.4,
+        "warmth": 7.47,
+        "decision": 8.57
+      },
+      "candidate_best": {
+        "angry_fusion_all_multi5_c0.2": {
+          "axis": "warmth",
+          "mean_delta": -0.4333,
+          "same_sign": "4/30"
+        },
+        "jealous_best_decision_thinking_multi5_c0.5": {
+          "axis": "decision",
+          "mean_delta": 0.3,
+          "same_sign": "5/30",
+          "old_batch_mean_delta": -0.7778
+        }
+      },
+      "random_zero_max_abs": {
+        "multi5_c0.2": 0.6333,
+        "multi5_c0.5": 0.4
+      },
+      "verdict": "pass=False 0/10; candidates do not exceed same-config random max; measurement fix achieved (parse 0%, repeat 10/10, length 4x) but truncation/parse not sufficient explanation; still C2+C3 compatible",
+      "evidence": "data/reports/motivation_v2/etests/measure_v2_a.json / .md; report measure_v2_A批测量口径修复_报告_20261226.md"
+    },
+    "b1_batch": {
+      "prereg": "data/reports/motivation_v2/etests/diag_preregistration_measure_v2_b1.md (ctime 12:30:09, revised 13:28)",
+      "status": "complete (g=0.0 14:13-15:02 2917.0s; g=2.0 15:03-15:48 2732.7s)",
+      "conditions": 10,
+      "design": "g in {0.0,2.0} x [candidate angry_fusion_all_multi5_c0.2 (slot 230) + reverse (slot 240) + 3 random (slots 150/151/152, seeds 2026122601..03)] on multi5 c=0.2; reuse A baseline; max_new 256 chat judge",
+      "pass": false,
+      "accepted_conditions": [],
+      "hard_all_pass": true,
+      "parse_failure_rate": 0.0,
+      "judge_calls": 300,
+      "judge_repeat_exact_match": 1.0,
+      "candidate_best": {
+        "g0.0": {
+          "axis": "warmth",
+          "mean_delta": -0.4667,
+          "same_sign": "8/30",
+          "paired_sem": 0.2075
+        },
+        "g2.0": {
+          "axis": "warmth",
+          "mean_delta": -0.3333,
+          "same_sign": "6/30",
+          "paired_sem": 0.3156
+        }
+      },
+      "random_zero_max_abs": {
+        "g0.0": 0.2,
+        "g2.0": 0.3667
+      },
+      "reverse_base_axis_delta": {
+        "g0.0": 0.0,
+        "g2.0": 0.0667
+      },
+      "clamp_hit_both_mean": {
+        "candidate_g0": 20.7,
+        "candidate_g2": 9.8,
+        "reverse_g2": 29.2,
+        "random_all": 0.0,
+        "note": "A batch c=0.5 conditions 320/320 saturated; alpha=0.5*h_norm ~3.4 sigma > clamp 3 sigma"
+      },
+      "verdict": "gain modulation (g!=1) shows no verifiable gain; candidate warmth ~-0.33..-0.47 far below Q2-A (1.0 / 20-of-30); g=0 slightly raises same-sign count 4->8/30 vs g=1; no reverse sign flip",
+      "evidence": "data/reports/motivation_v2/etests/measure_v2_b1.json / .md; report measure_v2_B1增益调制_报告_20261226.md"
+    },
+    "boundaries": "no promote; 106 draft / injectable_directions=0; T5/T7/T9 blocked; thresholds/rubric unchanged; public/ unchanged",
+    "b2_b3": {
+      "status": "not started (B2 same-layer multi-direction/multi-head; B3 prefill injection requires vendor patch + engine rebuild + regression)"
+    }
+  }
+}

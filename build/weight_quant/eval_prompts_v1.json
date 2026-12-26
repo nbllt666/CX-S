@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "created_at_utc": "2026-12-20T01:30:00Z",
+  "description": "T7 反量化路径评测固定 prompt 集（8 条，中英混合；仅用于 logits MSE/余弦/一致性对比，不代表基准评测）",
+  "tokenizer": "/root/quant/models/Qwen3-0.6B",
+  "prompts": [
+    {
+      "id": "p01",
+      "lang": "en",
+      "text": "The capital of France is Paris. The capital of Germany is Berlin. The capital of Japan is"
+    },
+    {
+      "id": "p02",
+      "lang": "en",
+      "text": "Qwen3 is a family of large language models developed by Alibaba Cloud. Its key features include"
+    },
+    {
+      "id": "p03",
+      "lang": "en",
+      "text": "In 1969, humans first walked on the Moon. The mission was called Apollo 11, and the crew"
+    },
+    {
+      "id": "p04",
+      "lang": "en",
+      "text": "Write a short Python function that computes the factorial of a non-negative integer:\n\n```python\n"
+    },
+    {
+      "id": "p05",
+      "lang": "zh",
+      "text": "人工智能是计算机科学的一个重要分支，它主要研究"
+    },
+    {
+      "id": "p06",
+      "lang": "zh",
+      "text": "春天的杭州西湖景色宜人，"
+    },
+    {
+      "id": "p07",
+      "lang": "zh",
+      "text": "对于任意整数 n，如果 n 是偶数，那么"
+    },
+    {
+      "id": "p08",
+      "lang": "en",
+      "text": "The quick brown fox jumps over the lazy dog. This sentence is often used to"
+    }
+  ]
+}

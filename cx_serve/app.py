@@ -15,6 +15,8 @@
 - `GET  /v1/affect/ack`         按 `steer_request_id`（+ 可选 `binding_id`）只读查询
 - `GET  /v1/affect/capabilities` 能力协商快照
 - `POST /v1/affect/decision`    `state/episode/knob` → `Decision`（纯判定，不驱动引擎）
+- `POST /v1/affect/jev`         类 JEV 单题判定（`jevQuestion` + `observation_text` → `jevResult`）
+- `POST /v1/affect/appraise`    类 JEV 24 题库编排（`observation_text` → 受限 `appraisal` + `jev`）
 - `POST /v1/affect/delete`      删除作业 + `deletionReceipt`
 
 口径（写死）：
@@ -55,7 +57,7 @@ from cx_steer.presets import PresetTable
 from cx_steer.profiles import get_profile, resolve_profile
 from cx_steer.types import ModelProfile
 
-from . import affect, vision
+from . import affect, affect_config, vision
 from .config import REPO_ROOT, resolve_path
 from .steering import (
     GRAPH_ENGINE,
@@ -770,6 +772,51 @@ def create_app(
         """E4：能力协商快照（只读）。"""
         return _affect_services(app).capabilities()
 
+    @app.post("/v1/affect/jev")
+    async def affect_jev(request: Request) -> dict[str, Any]:
+        """类 JEV 单题判定：`question` + `observation_text` → `jevResult`。"""
+        _require_admin(request, service_config)
+        body = await _affect_body(request)
+        question = body.get("question")
+        if not isinstance(question, Mapping):
+            raise _affect_invalid("question", "jev 请求体缺 question 对象")
+        observation_text = body.get("observation_text")
+        if not isinstance(observation_text, str) or not observation_text.strip():
+            raise _affect_invalid("observation_text", "observation_text 必须是非空字符串")
+        vision_handle = body.get("vision_handle")
+        if vision_handle is not None and not isinstance(vision_handle, str):
+            raise _affect_invalid("vision_handle", "vision_handle 必须是字符串或 null")
+        _set_request_trace(request, body.get("trace_id"))
+        return await _affect_services(app).jev(
+            dict(question), observation_text, vision_handle=vision_handle
+        )
+
+    @app.post("/v1/affect/appraise")
+    async def affect_appraise(request: Request) -> dict[str, Any]:
+        """类 JEV 24 题库编排：`observation_text` → 受限 `appraisal` + `jev`。"""
+        _require_admin(request, service_config)
+        body = await _affect_body(request)
+        observation_text = body.get("observation_text")
+        if not isinstance(observation_text, str) or not observation_text.strip():
+            raise _affect_invalid("observation_text", "observation_text 必须是非空字符串")
+        include_decision = body.get("include_decision", False)
+        if not isinstance(include_decision, bool):
+            raise _affect_invalid("include_decision", "include_decision 必须是布尔值")
+        state = _optional_object(body, "state")
+        context = _optional_object(body, "context")
+        config = _optional_object(body, "config")
+        _set_request_trace(
+            request, (context or {}).get("trace_id"), body.get("trace_id")
+        )
+        return await _affect_services(app).appraise(
+            observation_text,
+            include_decision=include_decision,
+            state=state,
+            knob=body.get("knob"),
+            context=context,
+            config=config,
+        )
+
     @app.post("/v1/affect/decision")
     async def affect_decision(request: Request) -> dict[str, Any]:
         """判定端点：`state/episode/knob` → `Decision`（纯函数，不写盘、不驱动引擎）。"""
@@ -844,12 +891,56 @@ def _affect_services(app: FastAPI) -> affect.AffectServices:
     return services
 
 
+def _map_affect_file_config(
+    config: Mapping[str, Any], explicit: frozenset[str]
+) -> dict[str, Any]:
+    """把 `motivation_v2_config.json` 的显式键映射为 `build_services` 配置。
+
+    只映射显式出现的键（schema default 补全值不参与），且不映射任何隐私授权开关：
+    `visual_latent_retention_h` 只映射时长，不置 `visual_latent_enabled=true`。
+    """
+    mapped: dict[str, Any] = {}
+    if "cx_agent_mapping" in explicit:
+        mapped["cx_agent_mapping"] = dict(config.get("cx_agent_mapping") or {})
+    if "intent_ttl_s" in explicit:
+        mapped["intent_ttl_s"] = float(config["intent_ttl_s"])
+    if "a10_cache_ttl_s" in explicit:
+        mapped["a10_cache_ttl_s"] = float(config["a10_cache_ttl_s"])
+    if "decision_join_budget_ms" in explicit:
+        mapped["join_budget_ms"] = int(config["decision_join_budget_ms"])
+    if "intent_max_delta_per_min" in explicit:
+        mapped["knob_policy"] = {
+            "max_delta_per_min": float(config["intent_max_delta_per_min"])
+        }
+    retention: dict[str, Any] = {}
+    if "request_cache_ttl_s" in explicit:
+        retention["request_cache_ttl_s"] = float(config["request_cache_ttl_s"])
+    if "visual_latent_retention_h" in explicit:
+        retention["visual_latent_ttl_s"] = (
+            float(config["visual_latent_retention_h"]) * 3600.0
+        )
+    if retention:
+        mapped["retention"] = retention
+    return mapped
+
+
 def _build_affect_services(
     service_config: Any, runtime: _Runtime, profile: ModelProfile
 ) -> affect.AffectServices:
-    """按 `service.yaml` 的 `affect` 段装配六端点服务（缺省为 fail-closed 的最小装配）。"""
+    """按 `motivation_v2_config.json` + `service.yaml.affect` 装配 affect 服务。"""
     raw = _cfg(service_config, "affect", None)
-    config = dict(raw) if isinstance(raw, Mapping) else {}
+    service_affect = dict(raw) if isinstance(raw, Mapping) else {}
+    try:
+        file_config, explicit = affect_config.load_affect_config_explicit()
+    except affect_config.AffectConfigError as exc:
+        raise affect.ServiceError(
+            "cx_s_unavailable",
+            f"affect 配置非法: {exc}",
+            status=503,
+            details={"reason": "affect_config_invalid"},
+        ) from exc
+    config = _map_affect_file_config(file_config, explicit)
+    config.update(service_affect)
     return affect.build_services(
         config=config,
         model_tag=profile.model_tag,
@@ -857,6 +948,7 @@ def _build_affect_services(
         n_streams=int(profile.n_streams),
         weights_sha256=config.get("weights_sha256"),
         bind_ack=bool(config.get("bind_ack", False)),
+        jev_tolerance=affect_config.probability_sum_tolerance(file_config),
     )
 
 

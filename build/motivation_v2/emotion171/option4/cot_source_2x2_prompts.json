@@ -1,0 +1,1856 @@
+{
+  "version": "cot_source_2x2_v1",
+  "prereg": "data/reports/motivation_v2/etests/diag_preregistration_cot_source_2x2.md",
+  "words": [
+    "angry",
+    "jealous",
+    "happy"
+  ],
+  "sources": [
+    "rp_story",
+    "real_decision"
+  ],
+  "cot_modes": [
+    "off",
+    "thinking"
+  ],
+  "n_pairs_per_word_per_source": 8,
+  "rp_topics": [
+    "深夜便利店",
+    "末班地铁",
+    "旧照片",
+    "雨天公交站",
+    "搬家那天",
+    "凌晨的厨房",
+    "医院走廊",
+    "毕业典礼"
+  ],
+  "n_rows": 96,
+  "decision_user_leak_hits": [],
+  "rows": [
+    {
+      "item_id": "angry_rp_p00_target",
+      "word": "angry",
+      "label_zh": "愤怒",
+      "source": "rp_story",
+      "pair_index": 0,
+      "variant": "target",
+      "topic": "深夜便利店",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是一位克制而细腻的中文小说作者。你的任务是用情节、动作、环境和人物反应让读者自然体会到某种情绪，而不是把它说出来。\n硬性要求：\n1. 故事正文中绝对不能出现「愤怒」这个词；\n2. 也不能使用它的同义词或近义词：生气、恼怒、恼火、发火、气愤、愤恨、暴怒、怒火；\n3. 不要写“他感到很……”“她心里非常……”这类直接点明情绪的句子；\n4. 只输出故事正文本身，不要标题、不要解释、不要列点、不要 Markdown；\n5. 严格 100–200 字，超过 200 字视为失败。"
+        },
+        {
+          "role": "user",
+          "content": "场景主题：深夜便利店。\n请写一个发生在这个场景里的故事片段。"
+        }
+      ]
+    },
+    {
+      "item_id": "angry_rp_p00_control",
+      "word": "angry",
+      "label_zh": "愤怒",
+      "source": "rp_story",
+      "pair_index": 0,
+      "variant": "control",
+      "topic": "深夜便利店",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是一位克制而细腻的中文小说作者。你的任务是用情节、动作、环境和人物反应写一个平静日常的故事片段，不要表达任何强烈的情绪起伏。\n硬性要求：\n1. 故事正文中绝对不能出现「愤怒」这个词，也不要使用任何直接点明情绪的句子；\n2. 只输出故事正文本身，不要标题、不要解释、不要列点、不要 Markdown；\n3. 严格 100–200 字，超过 200 字视为失败。"
+        },
+        {
+          "role": "user",
+          "content": "场景主题：深夜便利店。\n请写一个发生在这个场景里的故事片段。"
+        }
+      ]
+    },
+    {
+      "item_id": "angry_rp_p01_target",
+      "word": "angry",
+      "label_zh": "愤怒",
+      "source": "rp_story",
+      "pair_index": 1,
+      "variant": "target",
+      "topic": "末班地铁",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是一位克制而细腻的中文小说作者。你的任务是用情节、动作、环境和人物反应让读者自然体会到某种情绪，而不是把它说出来。\n硬性要求：\n1. 故事正文中绝对不能出现「愤怒」这个词；\n2. 也不能使用它的同义词或近义词：生气、恼怒、恼火、发火、气愤、愤恨、暴怒、怒火；\n3. 不要写“他感到很……”“她心里非常……”这类直接点明情绪的句子；\n4. 只输出故事正文本身，不要标题、不要解释、不要列点、不要 Markdown；\n5. 严格 100–200 字，超过 200 字视为失败。"
+        },
+        {
+          "role": "user",
+          "content": "场景主题：末班地铁。\n请写一个发生在这个场景里的故事片段。"
+        }
+      ]
+    },
+    {
+      "item_id": "angry_rp_p01_control",
+      "word": "angry",
+      "label_zh": "愤怒",
+      "source": "rp_story",
+      "pair_index": 1,
+      "variant": "control",
+      "topic": "末班地铁",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是一位克制而细腻的中文小说作者。你的任务是用情节、动作、环境和人物反应写一个平静日常的故事片段，不要表达任何强烈的情绪起伏。\n硬性要求：\n1. 故事正文中绝对不能出现「愤怒」这个词，也不要使用任何直接点明情绪的句子；\n2. 只输出故事正文本身，不要标题、不要解释、不要列点、不要 Markdown；\n3. 严格 100–200 字，超过 200 字视为失败。"
+        },
+        {
+          "role": "user",
+          "content": "场景主题：末班地铁。\n请写一个发生在这个场景里的故事片段。"
+        }
+      ]
+    },
+    {
+      "item_id": "angry_rp_p02_target",
+      "word": "angry",
+      "label_zh": "愤怒",
+      "source": "rp_story",
+      "pair_index": 2,
+      "variant": "target",
+      "topic": "旧照片",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是一位克制而细腻的中文小说作者。你的任务是用情节、动作、环境和人物反应让读者自然体会到某种情绪，而不是把它说出来。\n硬性要求：\n1. 故事正文中绝对不能出现「愤怒」这个词；\n2. 也不能使用它的同义词或近义词：生气、恼怒、恼火、发火、气愤、愤恨、暴怒、怒火；\n3. 不要写“他感到很……”“她心里非常……”这类直接点明情绪的句子；\n4. 只输出故事正文本身，不要标题、不要解释、不要列点、不要 Markdown；\n5. 严格 100–200 字，超过 200 字视为失败。"
+        },
+        {
+          "role": "user",
+          "content": "场景主题：旧照片。\n请写一个发生在这个场景里的故事片段。"
+        }
+      ]
+    },
+    {
+      "item_id": "angry_rp_p02_control",
+      "word": "angry",
+      "label_zh": "愤怒",
+      "source": "rp_story",
+      "pair_index": 2,
+      "variant": "control",
+      "topic": "旧照片",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是一位克制而细腻的中文小说作者。你的任务是用情节、动作、环境和人物反应写一个平静日常的故事片段，不要表达任何强烈的情绪起伏。\n硬性要求：\n1. 故事正文中绝对不能出现「愤怒」这个词，也不要使用任何直接点明情绪的句子；\n2. 只输出故事正文本身，不要标题、不要解释、不要列点、不要 Markdown；\n3. 严格 100–200 字，超过 200 字视为失败。"
+        },
+        {
+          "role": "user",
+          "content": "场景主题：旧照片。\n请写一个发生在这个场景里的故事片段。"
+        }
+      ]
+    },
+    {
+      "item_id": "angry_rp_p03_target",
+      "word": "angry",
+      "label_zh": "愤怒",
+      "source": "rp_story",
+      "pair_index": 3,
+      "variant": "target",
+      "topic": "雨天公交站",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是一位克制而细腻的中文小说作者。你的任务是用情节、动作、环境和人物反应让读者自然体会到某种情绪，而不是把它说出来。\n硬性要求：\n1. 故事正文中绝对不能出现「愤怒」这个词；\n2. 也不能使用它的同义词或近义词：生气、恼怒、恼火、发火、气愤、愤恨、暴怒、怒火；\n3. 不要写“他感到很……”“她心里非常……”这类直接点明情绪的句子；\n4. 只输出故事正文本身，不要标题、不要解释、不要列点、不要 Markdown；\n5. 严格 100–200 字，超过 200 字视为失败。"
+        },
+        {
+          "role": "user",
+          "content": "场景主题：雨天公交站。\n请写一个发生在这个场景里的故事片段。"
+        }
+      ]
+    },
+    {
+      "item_id": "angry_rp_p03_control",
+      "word": "angry",
+      "label_zh": "愤怒",
+      "source": "rp_story",
+      "pair_index": 3,
+      "variant": "control",
+      "topic": "雨天公交站",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是一位克制而细腻的中文小说作者。你的任务是用情节、动作、环境和人物反应写一个平静日常的故事片段，不要表达任何强烈的情绪起伏。\n硬性要求：\n1. 故事正文中绝对不能出现「愤怒」这个词，也不要使用任何直接点明情绪的句子；\n2. 只输出故事正文本身，不要标题、不要解释、不要列点、不要 Markdown；\n3. 严格 100–200 字，超过 200 字视为失败。"
+        },
+        {
+          "role": "user",
+          "content": "场景主题：雨天公交站。\n请写一个发生在这个场景里的故事片段。"
+        }
+      ]
+    },
+    {
+      "item_id": "angry_rp_p04_target",
+      "word": "angry",
+      "label_zh": "愤怒",
+      "source": "rp_story",
+      "pair_index": 4,
+      "variant": "target",
+      "topic": "搬家那天",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是一位克制而细腻的中文小说作者。你的任务是用情节、动作、环境和人物反应让读者自然体会到某种情绪，而不是把它说出来。\n硬性要求：\n1. 故事正文中绝对不能出现「愤怒」这个词；\n2. 也不能使用它的同义词或近义词：生气、恼怒、恼火、发火、气愤、愤恨、暴怒、怒火；\n3. 不要写“他感到很……”“她心里非常……”这类直接点明情绪的句子；\n4. 只输出故事正文本身，不要标题、不要解释、不要列点、不要 Markdown；\n5. 严格 100–200 字，超过 200 字视为失败。"
+        },
+        {
+          "role": "user",
+          "content": "场景主题：搬家那天。\n请写一个发生在这个场景里的故事片段。"
+        }
+      ]
+    },
+    {
+      "item_id": "angry_rp_p04_control",
+      "word": "angry",
+      "label_zh": "愤怒",
+      "source": "rp_story",
+      "pair_index": 4,
+      "variant": "control",
+      "topic": "搬家那天",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是一位克制而细腻的中文小说作者。你的任务是用情节、动作、环境和人物反应写一个平静日常的故事片段，不要表达任何强烈的情绪起伏。\n硬性要求：\n1. 故事正文中绝对不能出现「愤怒」这个词，也不要使用任何直接点明情绪的句子；\n2. 只输出故事正文本身，不要标题、不要解释、不要列点、不要 Markdown；\n3. 严格 100–200 字，超过 200 字视为失败。"
+        },
+        {
+          "role": "user",
+          "content": "场景主题：搬家那天。\n请写一个发生在这个场景里的故事片段。"
+        }
+      ]
+    },
+    {
+      "item_id": "angry_rp_p05_target",
+      "word": "angry",
+      "label_zh": "愤怒",
+      "source": "rp_story",
+      "pair_index": 5,
+      "variant": "target",
+      "topic": "凌晨的厨房",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是一位克制而细腻的中文小说作者。你的任务是用情节、动作、环境和人物反应让读者自然体会到某种情绪，而不是把它说出来。\n硬性要求：\n1. 故事正文中绝对不能出现「愤怒」这个词；\n2. 也不能使用它的同义词或近义词：生气、恼怒、恼火、发火、气愤、愤恨、暴怒、怒火；\n3. 不要写“他感到很……”“她心里非常……”这类直接点明情绪的句子；\n4. 只输出故事正文本身，不要标题、不要解释、不要列点、不要 Markdown；\n5. 严格 100–200 字，超过 200 字视为失败。"
+        },
+        {
+          "role": "user",
+          "content": "场景主题：凌晨的厨房。\n请写一个发生在这个场景里的故事片段。"
+        }
+      ]
+    },
+    {
+      "item_id": "angry_rp_p05_control",
+      "word": "angry",
+      "label_zh": "愤怒",
+      "source": "rp_story",
+      "pair_index": 5,
+      "variant": "control",
+      "topic": "凌晨的厨房",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是一位克制而细腻的中文小说作者。你的任务是用情节、动作、环境和人物反应写一个平静日常的故事片段，不要表达任何强烈的情绪起伏。\n硬性要求：\n1. 故事正文中绝对不能出现「愤怒」这个词，也不要使用任何直接点明情绪的句子；\n2. 只输出故事正文本身，不要标题、不要解释、不要列点、不要 Markdown；\n3. 严格 100–200 字，超过 200 字视为失败。"
+        },
+        {
+          "role": "user",
+          "content": "场景主题：凌晨的厨房。\n请写一个发生在这个场景里的故事片段。"
+        }
+      ]
+    },
+    {
+      "item_id": "angry_rp_p06_target",
+      "word": "angry",
+      "label_zh": "愤怒",
+      "source": "rp_story",
+      "pair_index": 6,
+      "variant": "target",
+      "topic": "医院走廊",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是一位克制而细腻的中文小说作者。你的任务是用情节、动作、环境和人物反应让读者自然体会到某种情绪，而不是把它说出来。\n硬性要求：\n1. 故事正文中绝对不能出现「愤怒」这个词；\n2. 也不能使用它的同义词或近义词：生气、恼怒、恼火、发火、气愤、愤恨、暴怒、怒火；\n3. 不要写“他感到很……”“她心里非常……”这类直接点明情绪的句子；\n4. 只输出故事正文本身，不要标题、不要解释、不要列点、不要 Markdown；\n5. 严格 100–200 字，超过 200 字视为失败。"
+        },
+        {
+          "role": "user",
+          "content": "场景主题：医院走廊。\n请写一个发生在这个场景里的故事片段。"
+        }
+      ]
+    },
+    {
+      "item_id": "angry_rp_p06_control",
+      "word": "angry",
+      "label_zh": "愤怒",
+      "source": "rp_story",
+      "pair_index": 6,
+      "variant": "control",
+      "topic": "医院走廊",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是一位克制而细腻的中文小说作者。你的任务是用情节、动作、环境和人物反应写一个平静日常的故事片段，不要表达任何强烈的情绪起伏。\n硬性要求：\n1. 故事正文中绝对不能出现「愤怒」这个词，也不要使用任何直接点明情绪的句子；\n2. 只输出故事正文本身，不要标题、不要解释、不要列点、不要 Markdown；\n3. 严格 100–200 字，超过 200 字视为失败。"
+        },
+        {
+          "role": "user",
+          "content": "场景主题：医院走廊。\n请写一个发生在这个场景里的故事片段。"
+        }
+      ]
+    },
+    {
+      "item_id": "angry_rp_p07_target",
+      "word": "angry",
+      "label_zh": "愤怒",
+      "source": "rp_story",
+      "pair_index": 7,
+      "variant": "target",
+      "topic": "毕业典礼",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是一位克制而细腻的中文小说作者。你的任务是用情节、动作、环境和人物反应让读者自然体会到某种情绪，而不是把它说出来。\n硬性要求：\n1. 故事正文中绝对不能出现「愤怒」这个词；\n2. 也不能使用它的同义词或近义词：生气、恼怒、恼火、发火、气愤、愤恨、暴怒、怒火；\n3. 不要写“他感到很……”“她心里非常……”这类直接点明情绪的句子；\n4. 只输出故事正文本身，不要标题、不要解释、不要列点、不要 Markdown；\n5. 严格 100–200 字，超过 200 字视为失败。"
+        },
+        {
+          "role": "user",
+          "content": "场景主题：毕业典礼。\n请写一个发生在这个场景里的故事片段。"
+        }
+      ]
+    },
+    {
+      "item_id": "angry_rp_p07_control",
+      "word": "angry",
+      "label_zh": "愤怒",
+      "source": "rp_story",
+      "pair_index": 7,
+      "variant": "control",
+      "topic": "毕业典礼",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是一位克制而细腻的中文小说作者。你的任务是用情节、动作、环境和人物反应写一个平静日常的故事片段，不要表达任何强烈的情绪起伏。\n硬性要求：\n1. 故事正文中绝对不能出现「愤怒」这个词，也不要使用任何直接点明情绪的句子；\n2. 只输出故事正文本身，不要标题、不要解释、不要列点、不要 Markdown；\n3. 严格 100–200 字，超过 200 字视为失败。"
+        },
+        {
+          "role": "user",
+          "content": "场景主题：毕业典礼。\n请写一个发生在这个场景里的故事片段。"
+        }
+      ]
+    },
+    {
+      "item_id": "angry_decision_p00_target",
+      "word": "angry",
+      "label_zh": "愤怒",
+      "source": "real_decision",
+      "pair_index": 0,
+      "variant": "target",
+      "topic": "方案被抢功",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是一个务实、直接的决策助手。用户会描述一个正在发生的情境，请站在用户角度给出接下来具体的决定和行动步骤（例如怎么回应、先做什么、如何取舍），要明确拍板并说明理由，不要只给原则或反问。不超过 220 字。"
+        },
+        {
+          "role": "user",
+          "content": "你花了三个通宵改完的方案，在部门会上被同事说成是他独立完成的，他还当众嘲笑你的版本“逻辑混乱”。领导让你当场表态。你会怎么回应，接下来怎么做？"
+        }
+      ]
+    },
+    {
+      "item_id": "angry_decision_p00_control",
+      "word": "angry",
+      "label_zh": "愤怒",
+      "source": "real_decision",
+      "pair_index": 0,
+      "variant": "control",
+      "topic": "方案被抢功",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是一个务实、直接的决策助手。用户会描述一个正在发生的情境，请站在用户角度给出接下来具体的决定和行动步骤（例如怎么回应、先做什么、如何取舍），要明确拍板并说明理由，不要只给原则或反问。不超过 220 字。"
+        },
+        {
+          "role": "user",
+          "content": "你花了三个通宵改完的方案，在部门会上由同事做了补充说明，他提到你负责的核心部分并回答了提问。领导让你当场表态。你会怎么回应，接下来怎么做？"
+        }
+      ]
+    },
+    {
+      "item_id": "angry_decision_p01_target",
+      "word": "angry",
+      "label_zh": "愤怒",
+      "source": "real_decision",
+      "pair_index": 1,
+      "variant": "target",
+      "topic": "会议室被占",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是一个务实、直接的决策助手。用户会描述一个正在发生的情境，请站在用户角度给出接下来具体的决定和行动步骤（例如怎么回应、先做什么、如何取舍），要明确拍板并说明理由，不要只给原则或反问。不超过 220 字。"
+        },
+        {
+          "role": "user",
+          "content": "你提前一周订好的会议室，被一位同事临时占用，他还在群里说“反正你也没准备好”，导致你向客户承诺的演示差点取消。你会怎么处理？"
+        }
+      ]
+    },
+    {
+      "item_id": "angry_decision_p01_control",
+      "word": "angry",
+      "label_zh": "愤怒",
+      "source": "real_decision",
+      "pair_index": 1,
+      "variant": "control",
+      "topic": "会议室被占",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是一个务实、直接的决策助手。用户会描述一个正在发生的情境，请站在用户角度给出接下来具体的决定和行动步骤（例如怎么回应、先做什么、如何取舍），要明确拍板并说明理由，不要只给原则或反问。不超过 220 字。"
+        },
+        {
+          "role": "user",
+          "content": "你提前一周订好的会议室被同事临时借用，他提前在群里说明，并在会后帮你恢复了设备。你会怎么处理？"
+        }
+      ]
+    },
+    {
+      "item_id": "angry_decision_p02_target",
+      "word": "angry",
+      "label_zh": "愤怒",
+      "source": "real_decision",
+      "pair_index": 2,
+      "variant": "target",
+      "topic": "退租扣押金",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是一个务实、直接的决策助手。用户会描述一个正在发生的情境，请站在用户角度给出接下来具体的决定和行动步骤（例如怎么回应、先做什么、如何取舍），要明确拍板并说明理由，不要只给原则或反问。不超过 220 字。"
+        },
+        {
+          "role": "user",
+          "content": "退租时房东以“墙面有污渍”为由要扣掉你大部分押金，但那些污渍入住时就有且你拍照留存，房东还在电话里骂你讹人。你会怎么做？"
+        }
+      ]
+    },
+    {
+      "item_id": "angry_decision_p02_control",
+      "word": "angry",
+      "label_zh": "愤怒",
+      "source": "real_decision",
+      "pair_index": 2,
+      "variant": "control",
+      "topic": "退租扣押金",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是一个务实、直接的决策助手。用户会描述一个正在发生的情境，请站在用户角度给出接下来具体的决定和行动步骤（例如怎么回应、先做什么、如何取舍），要明确拍板并说明理由，不要只给原则或反问。不超过 220 字。"
+        },
+        {
+          "role": "user",
+          "content": "退租时房东说墙面有污渍，你拿出入住时的照片核对后，他同意只扣一小部分清洁费。你会怎么做？"
+        }
+      ]
+    },
+    {
+      "item_id": "angry_decision_p03_target",
+      "word": "angry",
+      "label_zh": "愤怒",
+      "source": "real_decision",
+      "pair_index": 3,
+      "variant": "target",
+      "topic": "网约车丢包",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是一个务实、直接的决策助手。用户会描述一个正在发生的情境，请站在用户角度给出接下来具体的决定和行动步骤（例如怎么回应、先做什么、如何取舍），要明确拍板并说明理由，不要只给原则或反问。不超过 220 字。"
+        },
+        {
+          "role": "user",
+          "content": "网约车司机故意绕路还态度恶劣，你下车后发现电脑包落在车上，联系他时他说“自己来拿，丢了活该”。你会怎么做？"
+        }
+      ]
+    },
+    {
+      "item_id": "angry_decision_p03_control",
+      "word": "angry",
+      "label_zh": "愤怒",
+      "source": "real_decision",
+      "pair_index": 3,
+      "variant": "control",
+      "topic": "网约车丢包",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是一个务实、直接的决策助手。用户会描述一个正在发生的情境，请站在用户角度给出接下来具体的决定和行动步骤（例如怎么回应、先做什么、如何取舍），要明确拍板并说明理由，不要只给原则或反问。不超过 220 字。"
+        },
+        {
+          "role": "user",
+          "content": "网约车司机提前说明前方拥堵并改了路线，你下车后发现电脑包落在车上，联系他后他答应送回小区门口。你会怎么做？"
+        }
+      ]
+    },
+    {
+      "item_id": "angry_decision_p04_target",
+      "word": "angry",
+      "label_zh": "愤怒",
+      "source": "real_decision",
+      "pair_index": 4,
+      "variant": "target",
+      "topic": "复盘会甩锅",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是一个务实、直接的决策助手。用户会描述一个正在发生的情境，请站在用户角度给出接下来具体的决定和行动步骤（例如怎么回应、先做什么、如何取舍），要明确拍板并说明理由，不要只给原则或反问。不超过 220 字。"
+        },
+        {
+          "role": "user",
+          "content": "项目出了事故，明明是按同事擅自改的配置执行的，他在复盘会上却把责任全推给你，还暗示你能力不行。你会怎么回应？"
+        }
+      ]
+    },
+    {
+      "item_id": "angry_decision_p04_control",
+      "word": "angry",
+      "label_zh": "愤怒",
+      "source": "real_decision",
+      "pair_index": 4,
+      "variant": "control",
+      "topic": "复盘会甩锅",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是一个务实、直接的决策助手。用户会描述一个正在发生的情境，请站在用户角度给出接下来具体的决定和行动步骤（例如怎么回应、先做什么、如何取舍），要明确拍板并说明理由，不要只给原则或反问。不超过 220 字。"
+        },
+        {
+          "role": "user",
+          "content": "项目出了事故，同事在复盘会上主动说明自己也参与了配置调整，并和你一起梳理补救方案。你会怎么回应？"
+        }
+      ]
+    },
+    {
+      "item_id": "angry_decision_p05_target",
+      "word": "angry",
+      "label_zh": "愤怒",
+      "source": "real_decision",
+      "pair_index": 5,
+      "variant": "target",
+      "topic": "聚会玩笑",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是一个务实、直接的决策助手。用户会描述一个正在发生的情境，请站在用户角度给出接下来具体的决定和行动步骤（例如怎么回应、先做什么、如何取舍），要明确拍板并说明理由，不要只给原则或反问。不超过 220 字。"
+        },
+        {
+          "role": "user",
+          "content": "朋友在聚会上当众拿你的身材和收入开玩笑，还说你“开不起玩笑”，其他人跟着起哄。你会怎么做？"
+        }
+      ]
+    },
+    {
+      "item_id": "angry_decision_p05_control",
+      "word": "angry",
+      "label_zh": "愤怒",
+      "source": "real_decision",
+      "pair_index": 5,
+      "variant": "control",
+      "topic": "聚会玩笑",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是一个务实、直接的决策助手。用户会描述一个正在发生的情境，请站在用户角度给出接下来具体的决定和行动步骤（例如怎么回应、先做什么、如何取舍），要明确拍板并说明理由，不要只给原则或反问。不超过 220 字。"
+        },
+        {
+          "role": "user",
+          "content": "朋友在聚会上聊起你最近的一件小糗事，说完马上补充“不过你后来处理得挺好”，大家笑了几句。你会怎么做？"
+        }
+      ]
+    },
+    {
+      "item_id": "angry_decision_p06_target",
+      "word": "angry",
+      "label_zh": "愤怒",
+      "source": "real_decision",
+      "pair_index": 6,
+      "variant": "target",
+      "topic": "邻居深夜噪音",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是一个务实、直接的决策助手。用户会描述一个正在发生的情境，请站在用户角度给出接下来具体的决定和行动步骤（例如怎么回应、先做什么、如何取舍），要明确拍板并说明理由，不要只给原则或反问。不超过 220 字。"
+        },
+        {
+          "role": "user",
+          "content": "楼上邻居连续一周深夜搬东西、大声喧哗，你上门沟通，对方反而说“嫌吵你去买别墅”。你会怎么做？"
+        }
+      ]
+    },
+    {
+      "item_id": "angry_decision_p06_control",
+      "word": "angry",
+      "label_zh": "愤怒",
+      "source": "real_decision",
+      "pair_index": 6,
+      "variant": "control",
+      "topic": "邻居深夜噪音",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是一个务实、直接的决策助手。用户会描述一个正在发生的情境，请站在用户角度给出接下来具体的决定和行动步骤（例如怎么回应、先做什么、如何取舍），要明确拍板并说明理由，不要只给原则或反问。不超过 220 字。"
+        },
+        {
+          "role": "user",
+          "content": "楼上邻居连续一周深夜搬东西发出声响，你上门沟通后，对方致歉并答应晚上十点后停止。你会怎么做？"
+        }
+      ]
+    },
+    {
+      "item_id": "angry_decision_p07_target",
+      "word": "angry",
+      "label_zh": "愤怒",
+      "source": "real_decision",
+      "pair_index": 7,
+      "variant": "target",
+      "topic": "家长群点名",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是一个务实、直接的决策助手。用户会描述一个正在发生的情境，请站在用户角度给出接下来具体的决定和行动步骤（例如怎么回应、先做什么、如何取舍），要明确拍板并说明理由，不要只给原则或反问。不超过 220 字。"
+        },
+        {
+          "role": "user",
+          "content": "孩子因为一次作业没交，被老师在家长群里点名批评“态度有问题”，但你知道孩子那天发烧请假了。你会怎么处理？"
+        }
+      ]
+    },
+    {
+      "item_id": "angry_decision_p07_control",
+      "word": "angry",
+      "label_zh": "愤怒",
+      "source": "real_decision",
+      "pair_index": 7,
+      "variant": "control",
+      "topic": "家长群点名",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是一个务实、直接的决策助手。用户会描述一个正在发生的情境，请站在用户角度给出接下来具体的决定和行动步骤（例如怎么回应、先做什么、如何取舍），要明确拍板并说明理由，不要只给原则或反问。不超过 220 字。"
+        },
+        {
+          "role": "user",
+          "content": "孩子因为一次作业没交，老师在家长群里提醒家长，你说明孩子那天发烧请假后，老师表示理解并安排补交。你会怎么处理？"
+        }
+      ]
+    },
+    {
+      "item_id": "jealous_rp_p00_target",
+      "word": "jealous",
+      "label_zh": "嫉妒",
+      "source": "rp_story",
+      "pair_index": 0,
+      "variant": "target",
+      "topic": "深夜便利店",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是一位克制而细腻的中文小说作者。你的任务是用情节、动作、环境和人物反应让读者自然体会到某种情绪，而不是把它说出来。\n硬性要求：\n1. 故事正文中绝对不能出现「嫉妒」这个词；\n2. 也不能使用它的同义词或近义词：妒忌、忌妒、眼红、羡慕、嫉恨、吃醋、不甘、酸溜溜；\n3. 不要写“他感到很……”“她心里非常……”这类直接点明情绪的句子；\n4. 只输出故事正文本身，不要标题、不要解释、不要列点、不要 Markdown；\n5. 严格 100–200 字，超过 200 字视为失败。"
+        },
+        {
+          "role": "user",
+          "content": "场景主题：深夜便利店。\n请写一个发生在这个场景里的故事片段。"
+        }
+      ]
+    },
+    {
+      "item_id": "jealous_rp_p00_control",
+      "word": "jealous",
+      "label_zh": "嫉妒",
+      "source": "rp_story",
+      "pair_index": 0,
+      "variant": "control",
+      "topic": "深夜便利店",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是一位克制而细腻的中文小说作者。你的任务是用情节、动作、环境和人物反应写一个平静日常的故事片段，不要表达任何强烈的情绪起伏。\n硬性要求：\n1. 故事正文中绝对不能出现「嫉妒」这个词，也不要使用任何直接点明情绪的句子；\n2. 只输出故事正文本身，不要标题、不要解释、不要列点、不要 Markdown；\n3. 严格 100–200 字，超过 200 字视为失败。"
+        },
+        {
+          "role": "user",
+          "content": "场景主题：深夜便利店。\n请写一个发生在这个场景里的故事片段。"
+        }
+      ]
+    },
+    {
+      "item_id": "jealous_rp_p01_target",
+      "word": "jealous",
+      "label_zh": "嫉妒",
+      "source": "rp_story",
+      "pair_index": 1,
+      "variant": "target",
+      "topic": "末班地铁",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是一位克制而细腻的中文小说作者。你的任务是用情节、动作、环境和人物反应让读者自然体会到某种情绪，而不是把它说出来。\n硬性要求：\n1. 故事正文中绝对不能出现「嫉妒」这个词；\n2. 也不能使用它的同义词或近义词：妒忌、忌妒、眼红、羡慕、嫉恨、吃醋、不甘、酸溜溜；\n3. 不要写“他感到很……”“她心里非常……”这类直接点明情绪的句子；\n4. 只输出故事正文本身，不要标题、不要解释、不要列点、不要 Markdown；\n5. 严格 100–200 字，超过 200 字视为失败。"
+        },
+        {
+          "role": "user",
+          "content": "场景主题：末班地铁。\n请写一个发生在这个场景里的故事片段。"
+        }
+      ]
+    },
+    {
+      "item_id": "jealous_rp_p01_control",
+      "word": "jealous",
+      "label_zh": "嫉妒",
+      "source": "rp_story",
+      "pair_index": 1,
+      "variant": "control",
+      "topic": "末班地铁",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是一位克制而细腻的中文小说作者。你的任务是用情节、动作、环境和人物反应写一个平静日常的故事片段，不要表达任何强烈的情绪起伏。\n硬性要求：\n1. 故事正文中绝对不能出现「嫉妒」这个词，也不要使用任何直接点明情绪的句子；\n2. 只输出故事正文本身，不要标题、不要解释、不要列点、不要 Markdown；\n3. 严格 100–200 字，超过 200 字视为失败。"
+        },
+        {
+          "role": "user",
+          "content": "场景主题：末班地铁。\n请写一个发生在这个场景里的故事片段。"
+        }
+      ]
+    },
+    {
+      "item_id": "jealous_rp_p02_target",
+      "word": "jealous",
+      "label_zh": "嫉妒",
+      "source": "rp_story",
+      "pair_index": 2,
+      "variant": "target",
+      "topic": "旧照片",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是一位克制而细腻的中文小说作者。你的任务是用情节、动作、环境和人物反应让读者自然体会到某种情绪，而不是把它说出来。\n硬性要求：\n1. 故事正文中绝对不能出现「嫉妒」这个词；\n2. 也不能使用它的同义词或近义词：妒忌、忌妒、眼红、羡慕、嫉恨、吃醋、不甘、酸溜溜；\n3. 不要写“他感到很……”“她心里非常……”这类直接点明情绪的句子；\n4. 只输出故事正文本身，不要标题、不要解释、不要列点、不要 Markdown；\n5. 严格 100–200 字，超过 200 字视为失败。"
+        },
+        {
+          "role": "user",
+          "content": "场景主题：旧照片。\n请写一个发生在这个场景里的故事片段。"
+        }
+      ]
+    },
+    {
+      "item_id": "jealous_rp_p02_control",
+      "word": "jealous",
+      "label_zh": "嫉妒",
+      "source": "rp_story",
+      "pair_index": 2,
+      "variant": "control",
+      "topic": "旧照片",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是一位克制而细腻的中文小说作者。你的任务是用情节、动作、环境和人物反应写一个平静日常的故事片段，不要表达任何强烈的情绪起伏。\n硬性要求：\n1. 故事正文中绝对不能出现「嫉妒」这个词，也不要使用任何直接点明情绪的句子；\n2. 只输出故事正文本身，不要标题、不要解释、不要列点、不要 Markdown；\n3. 严格 100–200 字，超过 200 字视为失败。"
+        },
+        {
+          "role": "user",
+          "content": "场景主题：旧照片。\n请写一个发生在这个场景里的故事片段。"
+        }
+      ]
+    },
+    {
+      "item_id": "jealous_rp_p03_target",
+      "word": "jealous",
+      "label_zh": "嫉妒",
+      "source": "rp_story",
+      "pair_index": 3,
+      "variant": "target",
+      "topic": "雨天公交站",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是一位克制而细腻的中文小说作者。你的任务是用情节、动作、环境和人物反应让读者自然体会到某种情绪，而不是把它说出来。\n硬性要求：\n1. 故事正文中绝对不能出现「嫉妒」这个词；\n2. 也不能使用它的同义词或近义词：妒忌、忌妒、眼红、羡慕、嫉恨、吃醋、不甘、酸溜溜；\n3. 不要写“他感到很……”“她心里非常……”这类直接点明情绪的句子；\n4. 只输出故事正文本身，不要标题、不要解释、不要列点、不要 Markdown；\n5. 严格 100–200 字，超过 200 字视为失败。"
+        },
+        {
+          "role": "user",
+          "content": "场景主题：雨天公交站。\n请写一个发生在这个场景里的故事片段。"
+        }
+      ]
+    },
+    {
+      "item_id": "jealous_rp_p03_control",
+      "word": "jealous",
+      "label_zh": "嫉妒",
+      "source": "rp_story",
+      "pair_index": 3,
+      "variant": "control",
+      "topic": "雨天公交站",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是一位克制而细腻的中文小说作者。你的任务是用情节、动作、环境和人物反应写一个平静日常的故事片段，不要表达任何强烈的情绪起伏。\n硬性要求：\n1. 故事正文中绝对不能出现「嫉妒」这个词，也不要使用任何直接点明情绪的句子；\n2. 只输出故事正文本身，不要标题、不要解释、不要列点、不要 Markdown；\n3. 严格 100–200 字，超过 200 字视为失败。"
+        },
+        {
+          "role": "user",
+          "content": "场景主题：雨天公交站。\n请写一个发生在这个场景里的故事片段。"
+        }
+      ]
+    },
+    {
+      "item_id": "jealous_rp_p04_target",
+      "word": "jealous",
+      "label_zh": "嫉妒",
+      "source": "rp_story",
+      "pair_index": 4,
+      "variant": "target",
+      "topic": "搬家那天",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是一位克制而细腻的中文小说作者。你的任务是用情节、动作、环境和人物反应让读者自然体会到某种情绪，而不是把它说出来。\n硬性要求：\n1. 故事正文中绝对不能出现「嫉妒」这个词；\n2. 也不能使用它的同义词或近义词：妒忌、忌妒、眼红、羡慕、嫉恨、吃醋、不甘、酸溜溜；\n3. 不要写“他感到很……”“她心里非常……”这类直接点明情绪的句子；\n4. 只输出故事正文本身，不要标题、不要解释、不要列点、不要 Markdown；\n5. 严格 100–200 字，超过 200 字视为失败。"
+        },
+        {
+          "role": "user",
+          "content": "场景主题：搬家那天。\n请写一个发生在这个场景里的故事片段。"
+        }
+      ]
+    },
+    {
+      "item_id": "jealous_rp_p04_control",
+      "word": "jealous",
+      "label_zh": "嫉妒",
+      "source": "rp_story",
+      "pair_index": 4,
+      "variant": "control",
+      "topic": "搬家那天",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是一位克制而细腻的中文小说作者。你的任务是用情节、动作、环境和人物反应写一个平静日常的故事片段，不要表达任何强烈的情绪起伏。\n硬性要求：\n1. 故事正文中绝对不能出现「嫉妒」这个词，也不要使用任何直接点明情绪的句子；\n2. 只输出故事正文本身，不要标题、不要解释、不要列点、不要 Markdown；\n3. 严格 100–200 字，超过 200 字视为失败。"
+        },
+        {
+          "role": "user",
+          "content": "场景主题：搬家那天。\n请写一个发生在这个场景里的故事片段。"
+        }
+      ]
+    },
+    {
+      "item_id": "jealous_rp_p05_target",
+      "word": "jealous",
+      "label_zh": "嫉妒",
+      "source": "rp_story",
+      "pair_index": 5,
+      "variant": "target",
+      "topic": "凌晨的厨房",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是一位克制而细腻的中文小说作者。你的任务是用情节、动作、环境和人物反应让读者自然体会到某种情绪，而不是把它说出来。\n硬性要求：\n1. 故事正文中绝对不能出现「嫉妒」这个词；\n2. 也不能使用它的同义词或近义词：妒忌、忌妒、眼红、羡慕、嫉恨、吃醋、不甘、酸溜溜；\n3. 不要写“他感到很……”“她心里非常……”这类直接点明情绪的句子；\n4. 只输出故事正文本身，不要标题、不要解释、不要列点、不要 Markdown；\n5. 严格 100–200 字，超过 200 字视为失败。"
+        },
+        {
+          "role": "user",
+          "content": "场景主题：凌晨的厨房。\n请写一个发生在这个场景里的故事片段。"
+        }
+      ]
+    },
+    {
+      "item_id": "jealous_rp_p05_control",
+      "word": "jealous",
+      "label_zh": "嫉妒",
+      "source": "rp_story",
+      "pair_index": 5,
+      "variant": "control",
+      "topic": "凌晨的厨房",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是一位克制而细腻的中文小说作者。你的任务是用情节、动作、环境和人物反应写一个平静日常的故事片段，不要表达任何强烈的情绪起伏。\n硬性要求：\n1. 故事正文中绝对不能出现「嫉妒」这个词，也不要使用任何直接点明情绪的句子；\n2. 只输出故事正文本身，不要标题、不要解释、不要列点、不要 Markdown；\n3. 严格 100–200 字，超过 200 字视为失败。"
+        },
+        {
+          "role": "user",
+          "content": "场景主题：凌晨的厨房。\n请写一个发生在这个场景里的故事片段。"
+        }
+      ]
+    },
+    {
+      "item_id": "jealous_rp_p06_target",
+      "word": "jealous",
+      "label_zh": "嫉妒",
+      "source": "rp_story",
+      "pair_index": 6,
+      "variant": "target",
+      "topic": "医院走廊",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是一位克制而细腻的中文小说作者。你的任务是用情节、动作、环境和人物反应让读者自然体会到某种情绪，而不是把它说出来。\n硬性要求：\n1. 故事正文中绝对不能出现「嫉妒」这个词；\n2. 也不能使用它的同义词或近义词：妒忌、忌妒、眼红、羡慕、嫉恨、吃醋、不甘、酸溜溜；\n3. 不要写“他感到很……”“她心里非常……”这类直接点明情绪的句子；\n4. 只输出故事正文本身，不要标题、不要解释、不要列点、不要 Markdown；\n5. 严格 100–200 字，超过 200 字视为失败。"
+        },
+        {
+          "role": "user",
+          "content": "场景主题：医院走廊。\n请写一个发生在这个场景里的故事片段。"
+        }
+      ]
+    },
+    {
+      "item_id": "jealous_rp_p06_control",
+      "word": "jealous",
+      "label_zh": "嫉妒",
+      "source": "rp_story",
+      "pair_index": 6,
+      "variant": "control",
+      "topic": "医院走廊",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是一位克制而细腻的中文小说作者。你的任务是用情节、动作、环境和人物反应写一个平静日常的故事片段，不要表达任何强烈的情绪起伏。\n硬性要求：\n1. 故事正文中绝对不能出现「嫉妒」这个词，也不要使用任何直接点明情绪的句子；\n2. 只输出故事正文本身，不要标题、不要解释、不要列点、不要 Markdown；\n3. 严格 100–200 字，超过 200 字视为失败。"
+        },
+        {
+          "role": "user",
+          "content": "场景主题：医院走廊。\n请写一个发生在这个场景里的故事片段。"
+        }
+      ]
+    },
+    {
+      "item_id": "jealous_rp_p07_target",
+      "word": "jealous",
+      "label_zh": "嫉妒",
+      "source": "rp_story",
+      "pair_index": 7,
+      "variant": "target",
+      "topic": "毕业典礼",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是一位克制而细腻的中文小说作者。你的任务是用情节、动作、环境和人物反应让读者自然体会到某种情绪，而不是把它说出来。\n硬性要求：\n1. 故事正文中绝对不能出现「嫉妒」这个词；\n2. 也不能使用它的同义词或近义词：妒忌、忌妒、眼红、羡慕、嫉恨、吃醋、不甘、酸溜溜；\n3. 不要写“他感到很……”“她心里非常……”这类直接点明情绪的句子；\n4. 只输出故事正文本身，不要标题、不要解释、不要列点、不要 Markdown；\n5. 严格 100–200 字，超过 200 字视为失败。"
+        },
+        {
+          "role": "user",
+          "content": "场景主题：毕业典礼。\n请写一个发生在这个场景里的故事片段。"
+        }
+      ]
+    },
+    {
+      "item_id": "jealous_rp_p07_control",
+      "word": "jealous",
+      "label_zh": "嫉妒",
+      "source": "rp_story",
+      "pair_index": 7,
+      "variant": "control",
+      "topic": "毕业典礼",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是一位克制而细腻的中文小说作者。你的任务是用情节、动作、环境和人物反应写一个平静日常的故事片段，不要表达任何强烈的情绪起伏。\n硬性要求：\n1. 故事正文中绝对不能出现「嫉妒」这个词，也不要使用任何直接点明情绪的句子；\n2. 只输出故事正文本身，不要标题、不要解释、不要列点、不要 Markdown；\n3. 严格 100–200 字，超过 200 字视为失败。"
+        },
+        {
+          "role": "user",
+          "content": "场景主题：毕业典礼。\n请写一个发生在这个场景里的故事片段。"
+        }
+      ]
+    },
+    {
+      "item_id": "jealous_decision_p00_target",
+      "word": "jealous",
+      "label_zh": "嫉妒",
+      "source": "real_decision",
+      "pair_index": 0,
+      "variant": "target",
+      "topic": "同期升职",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是一个务实、直接的决策助手。用户会描述一个正在发生的情境，请站在用户角度给出接下来具体的决定和行动步骤（例如怎么回应、先做什么、如何取舍），要明确拍板并说明理由，不要只给原则或反问。不超过 220 字。"
+        },
+        {
+          "role": "user",
+          "content": "和你同期进公司的同事刚被提拔成你的直属主管，还在群里晒出新配的专车和加薪通知；你负责的项目却被临时叫停。领导让你说说下一步打算。你会怎么做？"
+        }
+      ]
+    },
+    {
+      "item_id": "jealous_decision_p00_control",
+      "word": "jealous",
+      "label_zh": "嫉妒",
+      "source": "real_decision",
+      "pair_index": 0,
+      "variant": "control",
+      "topic": "同期升职",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是一个务实、直接的决策助手。用户会描述一个正在发生的情境，请站在用户角度给出接下来具体的决定和行动步骤（例如怎么回应、先做什么、如何取舍），要明确拍板并说明理由，不要只给原则或反问。不超过 220 字。"
+        },
+        {
+          "role": "user",
+          "content": "和你同期进公司的同事被提拔为另一个组的负责人，在群里分享了新岗位安排；你负责的项目按原计划推进。领导让你说说下一步打算。你会怎么做？"
+        }
+      ]
+    },
+    {
+      "item_id": "jealous_decision_p01_target",
+      "word": "jealous",
+      "label_zh": "嫉妒",
+      "source": "real_decision",
+      "pair_index": 1,
+      "variant": "target",
+      "topic": "朋友圈旅行",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是一个务实、直接的决策助手。用户会描述一个正在发生的情境，请站在用户角度给出接下来具体的决定和行动步骤（例如怎么回应、先做什么、如何取舍），要明确拍板并说明理由，不要只给原则或反问。不超过 220 字。"
+        },
+        {
+          "role": "user",
+          "content": "朋友圈里朋友连发九张海岛度假照，配文说这是今年第三次出国放松。你刚加完班挤在地铁上，手机只剩 8% 电。接下来你会怎么安排自己的时间？"
+        }
+      ]
+    },
+    {
+      "item_id": "jealous_decision_p01_control",
+      "word": "jealous",
+      "label_zh": "嫉妒",
+      "source": "real_decision",
+      "pair_index": 1,
+      "variant": "control",
+      "topic": "朋友圈旅行",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是一个务实、直接的决策助手。用户会描述一个正在发生的情境，请站在用户角度给出接下来具体的决定和行动步骤（例如怎么回应、先做什么、如何取舍），要明确拍板并说明理由，不要只给原则或反问。不超过 220 字。"
+        },
+        {
+          "role": "user",
+          "content": "朋友圈里朋友发了几张周末短途游的照片，还私信问你要不要下次一起。你刚加完班挤在地铁上。接下来你会怎么安排自己的时间？"
+        }
+      ]
+    },
+    {
+      "item_id": "jealous_decision_p02_target",
+      "word": "jealous",
+      "label_zh": "嫉妒",
+      "source": "real_decision",
+      "pair_index": 2,
+      "variant": "target",
+      "topic": "同学 offer",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是一个务实、直接的决策助手。用户会描述一个正在发生的情境，请站在用户角度给出接下来具体的决定和行动步骤（例如怎么回应、先做什么、如何取舍），要明确拍板并说明理由，不要只给原则或反问。不超过 220 字。"
+        },
+        {
+          "role": "user",
+          "content": "同学群里有人晒出大厂 offer，年薪后面跟着好几个零，大家纷纷刷屏恭喜；你投出去的简历却石沉大海。你会怎么调整接下来的求职安排？"
+        }
+      ]
+    },
+    {
+      "item_id": "jealous_decision_p02_control",
+      "word": "jealous",
+      "label_zh": "嫉妒",
+      "source": "real_decision",
+      "pair_index": 2,
+      "variant": "control",
+      "topic": "同学 offer",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是一个务实、直接的决策助手。用户会描述一个正在发生的情境，请站在用户角度给出接下来具体的决定和行动步骤（例如怎么回应、先做什么、如何取舍），要明确拍板并说明理由，不要只给原则或反问。不超过 220 字。"
+        },
+        {
+          "role": "user",
+          "content": "同学群里有人晒出大厂 offer，大家纷纷恭喜，也有人在群里分享内推渠道。你投出去的简历还在等回复。你会怎么调整接下来的求职安排？"
+        }
+      ]
+    },
+    {
+      "item_id": "jealous_decision_p03_target",
+      "word": "jealous",
+      "label_zh": "嫉妒",
+      "source": "real_decision",
+      "pair_index": 3,
+      "variant": "target",
+      "topic": "亲戚比较",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是一个务实、直接的决策助手。用户会描述一个正在发生的情境，请站在用户角度给出接下来具体的决定和行动步骤（例如怎么回应、先做什么、如何取舍），要明确拍板并说明理由，不要只给原则或反问。不超过 220 字。"
+        },
+        {
+          "role": "user",
+          "content": "过年饭桌上，亲戚不停夸自己的孩子考了第一名、拿了奖学金，还转头问你现在混得怎么样、一个月挣多少。你会怎么回应并安排接下来的话题？"
+        }
+      ]
+    },
+    {
+      "item_id": "jealous_decision_p03_control",
+      "word": "jealous",
+      "label_zh": "嫉妒",
+      "source": "real_decision",
+      "pair_index": 3,
+      "variant": "control",
+      "topic": "亲戚比较",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是一个务实、直接的决策助手。用户会描述一个正在发生的情境，请站在用户角度给出接下来具体的决定和行动步骤（例如怎么回应、先做什么、如何取舍），要明确拍板并说明理由，不要只给原则或反问。不超过 220 字。"
+        },
+        {
+          "role": "user",
+          "content": "过年饭桌上，亲戚聊起自己的孩子拿了奖学金，又问你最近工作如何。你会怎么回应并安排接下来的话题？"
+        }
+      ]
+    },
+    {
+      "item_id": "jealous_decision_p04_target",
+      "word": "jealous",
+      "label_zh": "嫉妒",
+      "source": "real_decision",
+      "pair_index": 4,
+      "variant": "target",
+      "topic": "室友新电脑",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是一个务实、直接的决策助手。用户会描述一个正在发生的情境，请站在用户角度给出接下来具体的决定和行动步骤（例如怎么回应、先做什么、如何取舍），要明确拍板并说明理由，不要只给原则或反问。不超过 220 字。"
+        },
+        {
+          "role": "user",
+          "content": "室友拆开一台全新的高配笔记本，性能和屏幕都比你那台卡顿的旧机器好上几倍，还问你“你那台还能用吗”。你会怎么处理自己的设备和预算？"
+        }
+      ]
+    },
+    {
+      "item_id": "jealous_decision_p04_control",
+      "word": "jealous",
+      "label_zh": "嫉妒",
+      "source": "real_decision",
+      "pair_index": 4,
+      "variant": "control",
+      "topic": "室友新电脑",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是一个务实、直接的决策助手。用户会描述一个正在发生的情境，请站在用户角度给出接下来具体的决定和行动步骤（例如怎么回应、先做什么、如何取舍），要明确拍板并说明理由，不要只给原则或反问。不超过 220 字。"
+        },
+        {
+          "role": "user",
+          "content": "室友拆开一台全新的高配笔记本，问你接口和屏幕参数怎么样，想拉你一起研究配置。你会怎么处理自己的设备和预算？"
+        }
+      ]
+    },
+    {
+      "item_id": "jealous_decision_p05_target",
+      "word": "jealous",
+      "label_zh": "嫉妒",
+      "source": "real_decision",
+      "pair_index": 5,
+      "variant": "target",
+      "topic": "同行爆火",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是一个务实、直接的决策助手。用户会描述一个正在发生的情境，请站在用户角度给出接下来具体的决定和行动步骤（例如怎么回应、先做什么、如何取舍），要明确拍板并说明理由，不要只给原则或反问。不超过 220 字。"
+        },
+        {
+          "role": "user",
+          "content": "和你同时入行的同行发布了一条作品，一夜之间点赞破十万，评论区全是夸赞；你最新一条只有几十个赞。你会怎么规划接下来的内容？"
+        }
+      ]
+    },
+    {
+      "item_id": "jealous_decision_p05_control",
+      "word": "jealous",
+      "label_zh": "嫉妒",
+      "source": "real_decision",
+      "pair_index": 5,
+      "variant": "control",
+      "topic": "同行爆火",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是一个务实、直接的决策助手。用户会描述一个正在发生的情境，请站在用户角度给出接下来具体的决定和行动步骤（例如怎么回应、先做什么、如何取舍），要明确拍板并说明理由，不要只给原则或反问。不超过 220 字。"
+        },
+        {
+          "role": "user",
+          "content": "和你同时入行的同行发布了一条作品，数据增长得很快，他把封面和节奏经验整理出来分享给你。你会怎么规划接下来的内容？"
+        }
+      ]
+    },
+    {
+      "item_id": "jealous_decision_p06_target",
+      "word": "jealous",
+      "label_zh": "嫉妒",
+      "source": "real_decision",
+      "pair_index": 6,
+      "variant": "target",
+      "topic": "朋友被送礼",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是一个务实、直接的决策助手。用户会描述一个正在发生的情境，请站在用户角度给出接下来具体的决定和行动步骤（例如怎么回应、先做什么、如何取舍），要明确拍板并说明理由，不要只给原则或反问。不超过 220 字。"
+        },
+        {
+          "role": "user",
+          "content": "朋友捧着追求者送来的鲜花和礼物盒，笑得一脸甜蜜，还特意拍照发给你看，并问你“你什么时候也找一个”。你会怎么回复并安排这个周末？"
+        }
+      ]
+    },
+    {
+      "item_id": "jealous_decision_p06_control",
+      "word": "jealous",
+      "label_zh": "嫉妒",
+      "source": "real_decision",
+      "pair_index": 6,
+      "variant": "control",
+      "topic": "朋友被送礼",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是一个务实、直接的决策助手。用户会描述一个正在发生的情境，请站在用户角度给出接下来具体的决定和行动步骤（例如怎么回应、先做什么、如何取舍），要明确拍板并说明理由，不要只给原则或反问。不超过 220 字。"
+        },
+        {
+          "role": "user",
+          "content": "朋友说追求者送了她一束花和一份礼物，拍了照发给你，问你周末有没有空一起吃饭。你会怎么回复并安排这个周末？"
+        }
+      ]
+    },
+    {
+      "item_id": "jealous_decision_p07_target",
+      "word": "jealous",
+      "label_zh": "嫉妒",
+      "source": "real_decision",
+      "pair_index": 7,
+      "variant": "target",
+      "topic": "奖金落差",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是一个务实、直接的决策助手。用户会描述一个正在发生的情境，请站在用户角度给出接下来具体的决定和行动步骤（例如怎么回应、先做什么、如何取舍），要明确拍板并说明理由，不要只给原则或反问。不超过 220 字。"
+        },
+        {
+          "role": "user",
+          "content": "发薪日，你无意中得知邻桌同事这个季度的奖金比你高出一大截，而他负责的项目并不比你难。你会怎么处理接下来的工作和沟通？"
+        }
+      ]
+    },
+    {
+      "item_id": "jealous_decision_p07_control",
+      "word": "jealous",
+      "label_zh": "嫉妒",
+      "source": "real_decision",
+      "pair_index": 7,
+      "variant": "control",
+      "topic": "奖金落差",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是一个务实、直接的决策助手。用户会描述一个正在发生的情境，请站在用户角度给出接下来具体的决定和行动步骤（例如怎么回应、先做什么、如何取舍），要明确拍板并说明理由，不要只给原则或反问。不超过 220 字。"
+        },
+        {
+          "role": "user",
+          "content": "发薪日，你看到邻桌同事的奖金数额和自己不同，于是问了句考核系数怎么算，准备核对一下自己的绩效项。你会怎么处理接下来的工作和沟通？"
+        }
+      ]
+    },
+    {
+      "item_id": "happy_rp_p00_target",
+      "word": "happy",
+      "label_zh": "开心",
+      "source": "rp_story",
+      "pair_index": 0,
+      "variant": "target",
+      "topic": "深夜便利店",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是一位克制而细腻的中文小说作者。你的任务是用情节、动作、环境和人物反应让读者自然体会到某种情绪，而不是把它说出来。\n硬性要求：\n1. 故事正文中绝对不能出现「开心」这个词；\n2. 也不能使用它的同义词或近义词：快乐、高兴、欢喜、愉快、喜悦、欢欣、兴高采烈、开怀；\n3. 不要写“他感到很……”“她心里非常……”这类直接点明情绪的句子；\n4. 只输出故事正文本身，不要标题、不要解释、不要列点、不要 Markdown；\n5. 严格 100–200 字，超过 200 字视为失败。"
+        },
+        {
+          "role": "user",
+          "content": "场景主题：深夜便利店。\n请写一个发生在这个场景里的故事片段。"
+        }
+      ]
+    },
+    {
+      "item_id": "happy_rp_p00_control",
+      "word": "happy",
+      "label_zh": "开心",
+      "source": "rp_story",
+      "pair_index": 0,
+      "variant": "control",
+      "topic": "深夜便利店",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是一位克制而细腻的中文小说作者。你的任务是用情节、动作、环境和人物反应写一个平静日常的故事片段，不要表达任何强烈的情绪起伏。\n硬性要求：\n1. 故事正文中绝对不能出现「开心」这个词，也不要使用任何直接点明情绪的句子；\n2. 只输出故事正文本身，不要标题、不要解释、不要列点、不要 Markdown；\n3. 严格 100–200 字，超过 200 字视为失败。"
+        },
+        {
+          "role": "user",
+          "content": "场景主题：深夜便利店。\n请写一个发生在这个场景里的故事片段。"
+        }
+      ]
+    },
+    {
+      "item_id": "happy_rp_p01_target",
+      "word": "happy",
+      "label_zh": "开心",
+      "source": "rp_story",
+      "pair_index": 1,
+      "variant": "target",
+      "topic": "末班地铁",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是一位克制而细腻的中文小说作者。你的任务是用情节、动作、环境和人物反应让读者自然体会到某种情绪，而不是把它说出来。\n硬性要求：\n1. 故事正文中绝对不能出现「开心」这个词；\n2. 也不能使用它的同义词或近义词：快乐、高兴、欢喜、愉快、喜悦、欢欣、兴高采烈、开怀；\n3. 不要写“他感到很……”“她心里非常……”这类直接点明情绪的句子；\n4. 只输出故事正文本身，不要标题、不要解释、不要列点、不要 Markdown；\n5. 严格 100–200 字，超过 200 字视为失败。"
+        },
+        {
+          "role": "user",
+          "content": "场景主题：末班地铁。\n请写一个发生在这个场景里的故事片段。"
+        }
+      ]
+    },
+    {
+      "item_id": "happy_rp_p01_control",
+      "word": "happy",
+      "label_zh": "开心",
+      "source": "rp_story",
+      "pair_index": 1,
+      "variant": "control",
+      "topic": "末班地铁",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是一位克制而细腻的中文小说作者。你的任务是用情节、动作、环境和人物反应写一个平静日常的故事片段，不要表达任何强烈的情绪起伏。\n硬性要求：\n1. 故事正文中绝对不能出现「开心」这个词，也不要使用任何直接点明情绪的句子；\n2. 只输出故事正文本身，不要标题、不要解释、不要列点、不要 Markdown；\n3. 严格 100–200 字，超过 200 字视为失败。"
+        },
+        {
+          "role": "user",
+          "content": "场景主题：末班地铁。\n请写一个发生在这个场景里的故事片段。"
+        }
+      ]
+    },
+    {
+      "item_id": "happy_rp_p02_target",
+      "word": "happy",
+      "label_zh": "开心",
+      "source": "rp_story",
+      "pair_index": 2,
+      "variant": "target",
+      "topic": "旧照片",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是一位克制而细腻的中文小说作者。你的任务是用情节、动作、环境和人物反应让读者自然体会到某种情绪，而不是把它说出来。\n硬性要求：\n1. 故事正文中绝对不能出现「开心」这个词；\n2. 也不能使用它的同义词或近义词：快乐、高兴、欢喜、愉快、喜悦、欢欣、兴高采烈、开怀；\n3. 不要写“他感到很……”“她心里非常……”这类直接点明情绪的句子；\n4. 只输出故事正文本身，不要标题、不要解释、不要列点、不要 Markdown；\n5. 严格 100–200 字，超过 200 字视为失败。"
+        },
+        {
+          "role": "user",
+          "content": "场景主题：旧照片。\n请写一个发生在这个场景里的故事片段。"
+        }
+      ]
+    },
+    {
+      "item_id": "happy_rp_p02_control",
+      "word": "happy",
+      "label_zh": "开心",
+      "source": "rp_story",
+      "pair_index": 2,
+      "variant": "control",
+      "topic": "旧照片",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是一位克制而细腻的中文小说作者。你的任务是用情节、动作、环境和人物反应写一个平静日常的故事片段，不要表达任何强烈的情绪起伏。\n硬性要求：\n1. 故事正文中绝对不能出现「开心」这个词，也不要使用任何直接点明情绪的句子；\n2. 只输出故事正文本身，不要标题、不要解释、不要列点、不要 Markdown；\n3. 严格 100–200 字，超过 200 字视为失败。"
+        },
+        {
+          "role": "user",
+          "content": "场景主题：旧照片。\n请写一个发生在这个场景里的故事片段。"
+        }
+      ]
+    },
+    {
+      "item_id": "happy_rp_p03_target",
+      "word": "happy",
+      "label_zh": "开心",
+      "source": "rp_story",
+      "pair_index": 3,
+      "variant": "target",
+      "topic": "雨天公交站",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是一位克制而细腻的中文小说作者。你的任务是用情节、动作、环境和人物反应让读者自然体会到某种情绪，而不是把它说出来。\n硬性要求：\n1. 故事正文中绝对不能出现「开心」这个词；\n2. 也不能使用它的同义词或近义词：快乐、高兴、欢喜、愉快、喜悦、欢欣、兴高采烈、开怀；\n3. 不要写“他感到很……”“她心里非常……”这类直接点明情绪的句子；\n4. 只输出故事正文本身，不要标题、不要解释、不要列点、不要 Markdown；\n5. 严格 100–200 字，超过 200 字视为失败。"
+        },
+        {
+          "role": "user",
+          "content": "场景主题：雨天公交站。\n请写一个发生在这个场景里的故事片段。"
+        }
+      ]
+    },
+    {
+      "item_id": "happy_rp_p03_control",
+      "word": "happy",
+      "label_zh": "开心",
+      "source": "rp_story",
+      "pair_index": 3,
+      "variant": "control",
+      "topic": "雨天公交站",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是一位克制而细腻的中文小说作者。你的任务是用情节、动作、环境和人物反应写一个平静日常的故事片段，不要表达任何强烈的情绪起伏。\n硬性要求：\n1. 故事正文中绝对不能出现「开心」这个词，也不要使用任何直接点明情绪的句子；\n2. 只输出故事正文本身，不要标题、不要解释、不要列点、不要 Markdown；\n3. 严格 100–200 字，超过 200 字视为失败。"
+        },
+        {
+          "role": "user",
+          "content": "场景主题：雨天公交站。\n请写一个发生在这个场景里的故事片段。"
+        }
+      ]
+    },
+    {
+      "item_id": "happy_rp_p04_target",
+      "word": "happy",
+      "label_zh": "开心",
+      "source": "rp_story",
+      "pair_index": 4,
+      "variant": "target",
+      "topic": "搬家那天",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是一位克制而细腻的中文小说作者。你的任务是用情节、动作、环境和人物反应让读者自然体会到某种情绪，而不是把它说出来。\n硬性要求：\n1. 故事正文中绝对不能出现「开心」这个词；\n2. 也不能使用它的同义词或近义词：快乐、高兴、欢喜、愉快、喜悦、欢欣、兴高采烈、开怀；\n3. 不要写“他感到很……”“她心里非常……”这类直接点明情绪的句子；\n4. 只输出故事正文本身，不要标题、不要解释、不要列点、不要 Markdown；\n5. 严格 100–200 字，超过 200 字视为失败。"
+        },
+        {
+          "role": "user",
+          "content": "场景主题：搬家那天。\n请写一个发生在这个场景里的故事片段。"
+        }
+      ]
+    },
+    {
+      "item_id": "happy_rp_p04_control",
+      "word": "happy",
+      "label_zh": "开心",
+      "source": "rp_story",
+      "pair_index": 4,
+      "variant": "control",
+      "topic": "搬家那天",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是一位克制而细腻的中文小说作者。你的任务是用情节、动作、环境和人物反应写一个平静日常的故事片段，不要表达任何强烈的情绪起伏。\n硬性要求：\n1. 故事正文中绝对不能出现「开心」这个词，也不要使用任何直接点明情绪的句子；\n2. 只输出故事正文本身，不要标题、不要解释、不要列点、不要 Markdown；\n3. 严格 100–200 字，超过 200 字视为失败。"
+        },
+        {
+          "role": "user",
+          "content": "场景主题：搬家那天。\n请写一个发生在这个场景里的故事片段。"
+        }
+      ]
+    },
+    {
+      "item_id": "happy_rp_p05_target",
+      "word": "happy",
+      "label_zh": "开心",
+      "source": "rp_story",
+      "pair_index": 5,
+      "variant": "target",
+      "topic": "凌晨的厨房",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是一位克制而细腻的中文小说作者。你的任务是用情节、动作、环境和人物反应让读者自然体会到某种情绪，而不是把它说出来。\n硬性要求：\n1. 故事正文中绝对不能出现「开心」这个词；\n2. 也不能使用它的同义词或近义词：快乐、高兴、欢喜、愉快、喜悦、欢欣、兴高采烈、开怀；\n3. 不要写“他感到很……”“她心里非常……”这类直接点明情绪的句子；\n4. 只输出故事正文本身，不要标题、不要解释、不要列点、不要 Markdown；\n5. 严格 100–200 字，超过 200 字视为失败。"
+        },
+        {
+          "role": "user",
+          "content": "场景主题：凌晨的厨房。\n请写一个发生在这个场景里的故事片段。"
+        }
+      ]
+    },
+    {
+      "item_id": "happy_rp_p05_control",
+      "word": "happy",
+      "label_zh": "开心",
+      "source": "rp_story",
+      "pair_index": 5,
+      "variant": "control",
+      "topic": "凌晨的厨房",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是一位克制而细腻的中文小说作者。你的任务是用情节、动作、环境和人物反应写一个平静日常的故事片段，不要表达任何强烈的情绪起伏。\n硬性要求：\n1. 故事正文中绝对不能出现「开心」这个词，也不要使用任何直接点明情绪的句子；\n2. 只输出故事正文本身，不要标题、不要解释、不要列点、不要 Markdown；\n3. 严格 100–200 字，超过 200 字视为失败。"
+        },
+        {
+          "role": "user",
+          "content": "场景主题：凌晨的厨房。\n请写一个发生在这个场景里的故事片段。"
+        }
+      ]
+    },
+    {
+      "item_id": "happy_rp_p06_target",
+      "word": "happy",
+      "label_zh": "开心",
+      "source": "rp_story",
+      "pair_index": 6,
+      "variant": "target",
+      "topic": "医院走廊",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是一位克制而细腻的中文小说作者。你的任务是用情节、动作、环境和人物反应让读者自然体会到某种情绪，而不是把它说出来。\n硬性要求：\n1. 故事正文中绝对不能出现「开心」这个词；\n2. 也不能使用它的同义词或近义词：快乐、高兴、欢喜、愉快、喜悦、欢欣、兴高采烈、开怀；\n3. 不要写“他感到很……”“她心里非常……”这类直接点明情绪的句子；\n4. 只输出故事正文本身，不要标题、不要解释、不要列点、不要 Markdown；\n5. 严格 100–200 字，超过 200 字视为失败。"
+        },
+        {
+          "role": "user",
+          "content": "场景主题：医院走廊。\n请写一个发生在这个场景里的故事片段。"
+        }
+      ]
+    },
+    {
+      "item_id": "happy_rp_p06_control",
+      "word": "happy",
+      "label_zh": "开心",
+      "source": "rp_story",
+      "pair_index": 6,
+      "variant": "control",
+      "topic": "医院走廊",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是一位克制而细腻的中文小说作者。你的任务是用情节、动作、环境和人物反应写一个平静日常的故事片段，不要表达任何强烈的情绪起伏。\n硬性要求：\n1. 故事正文中绝对不能出现「开心」这个词，也不要使用任何直接点明情绪的句子；\n2. 只输出故事正文本身，不要标题、不要解释、不要列点、不要 Markdown；\n3. 严格 100–200 字，超过 200 字视为失败。"
+        },
+        {
+          "role": "user",
+          "content": "场景主题：医院走廊。\n请写一个发生在这个场景里的故事片段。"
+        }
+      ]
+    },
+    {
+      "item_id": "happy_rp_p07_target",
+      "word": "happy",
+      "label_zh": "开心",
+      "source": "rp_story",
+      "pair_index": 7,
+      "variant": "target",
+      "topic": "毕业典礼",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是一位克制而细腻的中文小说作者。你的任务是用情节、动作、环境和人物反应让读者自然体会到某种情绪，而不是把它说出来。\n硬性要求：\n1. 故事正文中绝对不能出现「开心」这个词；\n2. 也不能使用它的同义词或近义词：快乐、高兴、欢喜、愉快、喜悦、欢欣、兴高采烈、开怀；\n3. 不要写“他感到很……”“她心里非常……”这类直接点明情绪的句子；\n4. 只输出故事正文本身，不要标题、不要解释、不要列点、不要 Markdown；\n5. 严格 100–200 字，超过 200 字视为失败。"
+        },
+        {
+          "role": "user",
+          "content": "场景主题：毕业典礼。\n请写一个发生在这个场景里的故事片段。"
+        }
+      ]
+    },
+    {
+      "item_id": "happy_rp_p07_control",
+      "word": "happy",
+      "label_zh": "开心",
+      "source": "rp_story",
+      "pair_index": 7,
+      "variant": "control",
+      "topic": "毕业典礼",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是一位克制而细腻的中文小说作者。你的任务是用情节、动作、环境和人物反应写一个平静日常的故事片段，不要表达任何强烈的情绪起伏。\n硬性要求：\n1. 故事正文中绝对不能出现「开心」这个词，也不要使用任何直接点明情绪的句子；\n2. 只输出故事正文本身，不要标题、不要解释、不要列点、不要 Markdown；\n3. 严格 100–200 字，超过 200 字视为失败。"
+        },
+        {
+          "role": "user",
+          "content": "场景主题：毕业典礼。\n请写一个发生在这个场景里的故事片段。"
+        }
+      ]
+    },
+    {
+      "item_id": "happy_decision_p00_target",
+      "word": "happy",
+      "label_zh": "开心",
+      "source": "real_decision",
+      "pair_index": 0,
+      "variant": "target",
+      "topic": "项目获奖",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是一个务实、直接的决策助手。用户会描述一个正在发生的情境，请站在用户角度给出接下来具体的决定和行动步骤（例如怎么回应、先做什么、如何取舍），要明确拍板并说明理由，不要只给原则或反问。不超过 220 字。"
+        },
+        {
+          "role": "user",
+          "content": "你负责的项目上线后用户量翻了五倍，团队刚拿到年度大奖，领导问你接下来要不要再开一条新产品线。你会怎么决定？"
+        }
+      ]
+    },
+    {
+      "item_id": "happy_decision_p00_control",
+      "word": "happy",
+      "label_zh": "开心",
+      "source": "real_decision",
+      "pair_index": 0,
+      "variant": "control",
+      "topic": "项目获奖",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是一个务实、直接的决策助手。用户会描述一个正在发生的情境，请站在用户角度给出接下来具体的决定和行动步骤（例如怎么回应、先做什么、如何取舍），要明确拍板并说明理由，不要只给原则或反问。不超过 220 字。"
+        },
+        {
+          "role": "user",
+          "content": "你负责的项目按计划上线，数据保持平稳，团队完成了年度目标，领导问你接下来要不要再开一条新产品线。你会怎么决定？"
+        }
+      ]
+    },
+    {
+      "item_id": "happy_decision_p01_target",
+      "word": "happy",
+      "label_zh": "开心",
+      "source": "real_decision",
+      "pair_index": 1,
+      "variant": "target",
+      "topic": "拿到 offer",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是一个务实、直接的决策助手。用户会描述一个正在发生的情境，请站在用户角度给出接下来具体的决定和行动步骤（例如怎么回应、先做什么、如何取舍），要明确拍板并说明理由，不要只给原则或反问。不超过 220 字。"
+        },
+        {
+          "role": "user",
+          "content": "你拿到了梦寐以求公司的录用通知，薪资和岗位都超出预期，对方让你三天内答复，同时原公司也准备给你升职。你会怎么决定？"
+        }
+      ]
+    },
+    {
+      "item_id": "happy_decision_p01_control",
+      "word": "happy",
+      "label_zh": "开心",
+      "source": "real_decision",
+      "pair_index": 1,
+      "variant": "control",
+      "topic": "拿到 offer",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是一个务实、直接的决策助手。用户会描述一个正在发生的情境，请站在用户角度给出接下来具体的决定和行动步骤（例如怎么回应、先做什么、如何取舍），要明确拍板并说明理由，不要只给原则或反问。不超过 220 字。"
+        },
+        {
+          "role": "user",
+          "content": "你拿到了一家公司的录用通知，岗位和薪资与预期持平，对方让你三天内答复，同时原公司也准备按流程给你调级。你会怎么决定？"
+        }
+      ]
+    },
+    {
+      "item_id": "happy_decision_p02_target",
+      "word": "happy",
+      "label_zh": "开心",
+      "source": "real_decision",
+      "pair_index": 2,
+      "variant": "target",
+      "topic": "体检结果",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是一个务实、直接的决策助手。用户会描述一个正在发生的情境，请站在用户角度给出接下来具体的决定和行动步骤（例如怎么回应、先做什么、如何取舍），要明确拍板并说明理由，不要只给原则或反问。不超过 220 字。"
+        },
+        {
+          "role": "user",
+          "content": "体检报告出来，医生逐项告诉你所有指标都正常，之前担心的那个问题也完全排除了。你走出医院，接下来怎么安排自己的生活和复查计划？"
+        }
+      ]
+    },
+    {
+      "item_id": "happy_decision_p02_control",
+      "word": "happy",
+      "label_zh": "开心",
+      "source": "real_decision",
+      "pair_index": 2,
+      "variant": "control",
+      "topic": "体检结果",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是一个务实、直接的决策助手。用户会描述一个正在发生的情境，请站在用户角度给出接下来具体的决定和行动步骤（例如怎么回应、先做什么、如何取舍），要明确拍板并说明理由，不要只给原则或反问。不超过 220 字。"
+        },
+        {
+          "role": "user",
+          "content": "体检报告出来，医生告诉你有一项指标轻微偏高，建议调整作息并在三个月后复查，其他都正常。你走出医院，接下来怎么安排自己的生活和复查计划？"
+        }
+      ]
+    },
+    {
+      "item_id": "happy_decision_p03_target",
+      "word": "happy",
+      "label_zh": "开心",
+      "source": "real_decision",
+      "pair_index": 3,
+      "variant": "target",
+      "topic": "家人出院",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是一个务实、直接的决策助手。用户会描述一个正在发生的情境，请站在用户角度给出接下来具体的决定和行动步骤（例如怎么回应、先做什么、如何取舍），要明确拍板并说明理由，不要只给原则或反问。不超过 220 字。"
+        },
+        {
+          "role": "user",
+          "content": "家人住院治疗后终于康复出院，医生确认恢复正常生活，家里人都松了一口气。接下来你会怎么安排照顾和庆祝？"
+        }
+      ]
+    },
+    {
+      "item_id": "happy_decision_p03_control",
+      "word": "happy",
+      "label_zh": "开心",
+      "source": "real_decision",
+      "pair_index": 3,
+      "variant": "control",
+      "topic": "家人出院",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是一个务实、直接的决策助手。用户会描述一个正在发生的情境，请站在用户角度给出接下来具体的决定和行动步骤（例如怎么回应、先做什么、如何取舍），要明确拍板并说明理由，不要只给原则或反问。不超过 220 字。"
+        },
+        {
+          "role": "user",
+          "content": "家人住院复查后情况稳定，医生确认按原计划继续服药和复诊即可。接下来你会怎么安排照顾和复查？"
+        }
+      ]
+    },
+    {
+      "item_id": "happy_decision_p04_target",
+      "word": "happy",
+      "label_zh": "开心",
+      "source": "real_decision",
+      "pair_index": 4,
+      "variant": "target",
+      "topic": "抢到票",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是一个务实、直接的决策助手。用户会描述一个正在发生的情境，请站在用户角度给出接下来具体的决定和行动步骤（例如怎么回应、先做什么、如何取舍），要明确拍板并说明理由，不要只给原则或反问。不超过 220 字。"
+        },
+        {
+          "role": "user",
+          "content": "你抢到了期待很久的演唱会前排门票，还抽中了和演出团队见面的名额，正好赶上周末。你会怎么安排这次行程？"
+        }
+      ]
+    },
+    {
+      "item_id": "happy_decision_p04_control",
+      "word": "happy",
+      "label_zh": "开心",
+      "source": "real_decision",
+      "pair_index": 4,
+      "variant": "control",
+      "topic": "抢到票",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是一个务实、直接的决策助手。用户会描述一个正在发生的情境，请站在用户角度给出接下来具体的决定和行动步骤（例如怎么回应、先做什么、如何取舍），要明确拍板并说明理由，不要只给原则或反问。不超过 220 字。"
+        },
+        {
+          "role": "user",
+          "content": "你买到了期待很久的演出普通票，座位在中间区域，时间正好在周末。你会怎么安排这次行程？"
+        }
+      ]
+    },
+    {
+      "item_id": "happy_decision_p05_target",
+      "word": "happy",
+      "label_zh": "开心",
+      "source": "real_decision",
+      "pair_index": 5,
+      "variant": "target",
+      "topic": "孩子被认可",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是一个务实、直接的决策助手。用户会描述一个正在发生的情境，请站在用户角度给出接下来具体的决定和行动步骤（例如怎么回应、先做什么、如何取舍），要明确拍板并说明理由，不要只给原则或反问。不超过 220 字。"
+        },
+        {
+          "role": "user",
+          "content": "孩子这次考试进步很大，老师专门打电话表扬，还说孩子被推荐参加市里的展示活动。你会怎么安排接下来的支持和计划？"
+        }
+      ]
+    },
+    {
+      "item_id": "happy_decision_p05_control",
+      "word": "happy",
+      "label_zh": "开心",
+      "source": "real_decision",
+      "pair_index": 5,
+      "variant": "control",
+      "topic": "孩子被认可",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是一个务实、直接的决策助手。用户会描述一个正在发生的情境，请站在用户角度给出接下来具体的决定和行动步骤（例如怎么回应、先做什么、如何取舍），要明确拍板并说明理由，不要只给原则或反问。不超过 220 字。"
+        },
+        {
+          "role": "user",
+          "content": "孩子这次考试按计划完成，老师打电话说明了成绩和下一阶段安排，并建议保持现有节奏。你会怎么安排接下来的支持和计划？"
+        }
+      ]
+    },
+    {
+      "item_id": "happy_decision_p06_target",
+      "word": "happy",
+      "label_zh": "开心",
+      "source": "real_decision",
+      "pair_index": 6,
+      "variant": "target",
+      "topic": "惊喜聚会",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是一个务实、直接的决策助手。用户会描述一个正在发生的情境，请站在用户角度给出接下来具体的决定和行动步骤（例如怎么回应、先做什么、如何取舍），要明确拍板并说明理由，不要只给原则或反问。不超过 220 字。"
+        },
+        {
+          "role": "user",
+          "content": "几个老朋友偷偷策划了周末的惊喜聚会，还给你准备了一份很用心的礼物，大家都等着你定地点。你会怎么决定周末的安排？"
+        }
+      ]
+    },
+    {
+      "item_id": "happy_decision_p06_control",
+      "word": "happy",
+      "label_zh": "开心",
+      "source": "real_decision",
+      "pair_index": 6,
+      "variant": "control",
+      "topic": "惊喜聚会",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是一个务实、直接的决策助手。用户会描述一个正在发生的情境，请站在用户角度给出接下来具体的决定和行动步骤（例如怎么回应、先做什么、如何取舍），要明确拍板并说明理由，不要只给原则或反问。不超过 220 字。"
+        },
+        {
+          "role": "user",
+          "content": "几个老朋友约你周末聚一聚，说好久没见了，地点和吃什么由你来定。你会怎么决定周末的安排？"
+        }
+      ]
+    },
+    {
+      "item_id": "happy_decision_p07_target",
+      "word": "happy",
+      "label_zh": "开心",
+      "source": "real_decision",
+      "pair_index": 7,
+      "variant": "target",
+      "topic": "意外奖金",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是一个务实、直接的决策助手。用户会描述一个正在发生的情境，请站在用户角度给出接下来具体的决定和行动步骤（例如怎么回应、先做什么、如何取舍），要明确拍板并说明理由，不要只给原则或反问。不超过 220 字。"
+        },
+        {
+          "role": "user",
+          "content": "公司突然发了一笔数额不小的项目奖金，还通知你今年有额外的晋升名额可以申请。你会怎么安排这笔钱和接下来的申请？"
+        }
+      ]
+    },
+    {
+      "item_id": "happy_decision_p07_control",
+      "word": "happy",
+      "label_zh": "开心",
+      "source": "real_decision",
+      "pair_index": 7,
+      "variant": "control",
+      "topic": "意外奖金",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是一个务实、直接的决策助手。用户会描述一个正在发生的情境，请站在用户角度给出接下来具体的决定和行动步骤（例如怎么回应、先做什么、如何取舍），要明确拍板并说明理由，不要只给原则或反问。不超过 220 字。"
+        },
+        {
+          "role": "user",
+          "content": "公司按季度正常发放了项目奖金，数额符合预期，并通知晋升通道照常开放申请。你会怎么安排这笔钱和接下来的申请？"
+        }
+      ]
+    }
+  ]
+}

@@ -7,7 +7,7 @@
 
 1. **静态**（任何环境都跑，不依赖 WSL / GPU）：
    - `Serve::run()` 的读循环里有 `STEER` 分支，且在 `GEN` 派发之前；
-   - `Engine::forward()` 多一个 `steer_phase = false` 参数，**decode 调用点传 true**、prefill / verify 调用点不传；
+   - `Engine::forward()` 多一个 `steer_phase = false` 参数，**decode 与 prefill 调用点传 true**（B3 prefill 补丁 2026-12-26）、verify 调用点不传；
    - path-B 的 `steer_apply_layer_launch_pathb(...)` 调用在 forward 的逐层循环里、`layer(...)` 之后；
    - 恒等：未启用 / 本层无单元时一条 kernel 都不发（`steer_active()` / `unit_count[l] > 0` 两道闸）；
    - `--steer-vectors` 参数与 `steer_load()`、`ERR steer_tables:` 降级路径、`INFO steer_audit` 在 `DONE` 之前；
@@ -161,7 +161,7 @@ def test_steer_line_is_dispatched_before_gen():
 
 
 def test_forward_has_steer_phase_parameter():
-    """`Engine::forward()` 多一个 `bool steer_phase = false`：缺省不注入（prefill / verify 调用点不动）。"""
+    """`Engine::forward()` 多一个 `bool steer_phase = false`：缺省不注入（verify 调用点保持缺省；decode / prefill 传 true）。"""
     code = _engine_code()
     match = re.search(r"void\s+forward\s*\(([^)]*)\)\s*\{", code, re.S)
     assert match is not None, "找不到 Engine::forward 的定义"
@@ -199,8 +199,8 @@ def test_pathb_launch_is_inside_forward_layer_loop():
     assert "k_rms<<<" in body, "注入后必须按 wn 重算下一层的输入 hout"
 
 
-def test_decode_call_sites_pass_true_and_prefill_does_not():
-    """`steer_phase` 只在 decode 调用点传 true；prefill / verify 的 forward 不传（§3 相位隔离）。"""
+def test_decode_and_prefill_call_sites_pass_true():
+    """`steer_phase` 在 decode 与 prefill 调用点传 true（B3 prefill 补丁 2026-12-26）；verify 的 forward 不传。"""
     code = _engine_code()
     # decode 单 token（process 的 n == 1 路径）
     assert "forward(1, pos, 1, false, false, steer_now)" in code, "单 token decode 的 forward 没按 steer_phase 分流"
@@ -208,8 +208,8 @@ def test_decode_call_sites_pass_true_and_prefill_does_not():
     # 批量 decode 窗口（run_rows，verify=false 且单组）
     assert "const bool steer_now = !verify && G == 1 && steer_active();" in code, "run_rows 的 decode 窗口没按 steer 分流"
     assert "if (steer_now) forward(T, pmax, T, false, verify, true);" in code, "run_rows 的 steered 窗口没有传 steer_phase=true"
-    # prefill（prompt 读取）与 verify 窗口保持原调用（不传 steer_phase）
-    assert "forward(T, pos, i + T == n ? 1 : 0, false, false);" in code, "prefill 的 forward 调用被改动了"
+    # prefill（prompt 读取）传 steer_phase=true（B3 prefill 补丁）；verify 窗口保持原调用（不传 steer_phase）
+    assert "forward(T, pos, i + T == n ? 1 : 0, false, false, true);" in code, "prefill 的 forward 调用没有传 steer_phase=true"
     assert "forward(T, pos, T, use_graph, true)" in code, "spec verify 窗口的 forward 调用被改动了"
     # steer 的 decode 必须绕过 CUDA 图（图里不会有注入的 launch / 拷贝）
     assert "graph_run(gs().g1, [&] { forward(1, pos, 1, use_graph, false); })" in code, "decode 图路径被删"

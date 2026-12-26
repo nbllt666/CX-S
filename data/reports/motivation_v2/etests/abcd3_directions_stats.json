@@ -1,0 +1,58 @@
+{
+  "task": "ABCD v3 centered directions",
+  "table_sha256": "cd93ef4d96f44b151feaeaf12315f9090a9601d6011c5d7cb27ef84f522b9435",
+  "table": "data/generated/emotion171/option4/steer_vectors_loadable_abcd3.json",
+  "condition_count": 9,
+  "centered_pairwise_cos": {
+    "centered_fusion_all:L9": {
+      "angry-jealous": -0.3556,
+      "angry-happy": -0.6334,
+      "jealous-happy": -0.4981
+    },
+    "centered_fusion_all:L14": {
+      "angry-jealous": -0.3502,
+      "angry-happy": -0.627,
+      "jealous-happy": -0.5101
+    },
+    "centered_fusion_all:L19": {
+      "angry-jealous": -0.3246,
+      "angry-happy": -0.6273,
+      "jealous-happy": -0.533
+    },
+    "centered_fusion_all:L24": {
+      "angry-jealous": -0.3232,
+      "angry-happy": -0.6414,
+      "jealous-happy": -0.5187
+    },
+    "centered_fusion_all:L29": {
+      "angry-jealous": -0.3467,
+      "angry-happy": -0.6474,
+      "jealous-happy": -0.4904
+    },
+    "centered_fusion_dec:L9": {
+      "angry-jealous": -0.3781,
+      "angry-happy": -0.6346,
+      "jealous-happy": -0.4755
+    },
+    "centered_fusion_dec:L14": {
+      "angry-jealous": -0.3883,
+      "angry-happy": -0.5965,
+      "jealous-happy": -0.508
+    },
+    "centered_fusion_dec:L19": {
+      "angry-jealous": -0.3501,
+      "angry-happy": -0.5954,
+      "jealous-happy": -0.5441
+    },
+    "centered_fusion_dec:L24": {
+      "angry-jealous": -0.3624,
+      "angry-happy": -0.6056,
+      "jealous-happy": -0.5221
+    },
+    "centered_fusion_dec:L29": {
+      "angry-jealous": -0.3701,
+      "angry-happy": -0.602,
+      "jealous-happy": -0.519
+    }
+  }
+}

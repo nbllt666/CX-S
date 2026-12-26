@@ -1,0 +1,185 @@
+{
+  "task": "T7-c A10 范数上界复算（engine layer 19 / 首版 3 词）",
+  "generated_at": "2026-12-19T07:26:21+0800",
+  "layer": 19,
+  "layer_group": "QSA",
+  "calibration": {
+    "p_bar": -0.003457486345529799,
+    "sigma": 0.38546874548265453,
+    "h_norm": 3.1591680396275943,
+    "layer_group": "QSA"
+  },
+  "dump_dir": "C:\\CX-S\\data\\generated\\calib_dump_qwen36",
+  "n_dumps": 124,
+  "eps": {
+    "GDN": 0.05,
+    "QSA": 0.07
+  },
+  "words": [
+    "jealous",
+    "afraid",
+    "nostalgic"
+  ],
+  "c_values": [
+    0.1,
+    0.2,
+    0.3
+  ],
+  "verdict": "PASS",
+  "max_ratio_final_overall": 0.029298932244709783,
+  "runs": [
+    {
+      "word": "jealous",
+      "dir_slot": 71,
+      "c": 0.1,
+      "alpha_abs": 0.315917,
+      "out": "C:\\CX-S\\data\\generated\\emotion171\\a10_layer19\\a10_jealous_c0.1.json",
+      "summary": {
+        "row_count": 124,
+        "pass_count": 124,
+        "max_ratio_final": 0.010477119220529893,
+        "max_ratio_layer": 19,
+        "max_ratio_probe": "axis_n_08",
+        "margin": 0.059522880779470114,
+        "verdict": "PASS",
+        "out": "C:\\CX-S\\data\\generated\\emotion171\\a10_layer19\\a10_jealous_c0.1.json"
+      }
+    },
+    {
+      "word": "jealous",
+      "dir_slot": 71,
+      "c": 0.2,
+      "alpha_abs": 0.631834,
+      "out": "C:\\CX-S\\data\\generated\\emotion171\\a10_layer19\\a10_jealous_c0.2.json",
+      "summary": {
+        "row_count": 124,
+        "pass_count": 124,
+        "max_ratio_final": 0.02027910127487787,
+        "max_ratio_layer": 19,
+        "max_ratio_probe": "axis_n_08",
+        "margin": 0.049720898725122135,
+        "verdict": "PASS",
+        "out": "C:\\CX-S\\data\\generated\\emotion171\\a10_layer19\\a10_jealous_c0.2.json"
+      }
+    },
+    {
+      "word": "jealous",
+      "dir_slot": 71,
+      "c": 0.3,
+      "alpha_abs": 0.94775,
+      "out": "C:\\CX-S\\data\\generated\\emotion171\\a10_layer19\\a10_jealous_c0.3.json",
+      "summary": {
+        "row_count": 124,
+        "pass_count": 124,
+        "max_ratio_final": 0.028952587769327486,
+        "max_ratio_layer": 19,
+        "max_ratio_probe": "pnav_n_04",
+        "margin": 0.04104741223067252,
+        "verdict": "PASS",
+        "out": "C:\\CX-S\\data\\generated\\emotion171\\a10_layer19\\a10_jealous_c0.3.json"
+      }
+    },
+    {
+      "word": "afraid",
+      "dir_slot": 85,
+      "c": 0.1,
+      "alpha_abs": 0.315917,
+      "out": "C:\\CX-S\\data\\generated\\emotion171\\a10_layer19\\a10_afraid_c0.1.json",
+      "summary": {
+        "row_count": 124,
+        "pass_count": 124,
+        "max_ratio_final": 0.010447012116162866,
+        "max_ratio_layer": 19,
+        "max_ratio_probe": "axis_n_08",
+        "margin": 0.059552987883837144,
+        "verdict": "PASS",
+        "out": "C:\\CX-S\\data\\generated\\emotion171\\a10_layer19\\a10_afraid_c0.1.json"
+      }
+    },
+    {
+      "word": "afraid",
+      "dir_slot": 85,
+      "c": 0.2,
+      "alpha_abs": 0.631834,
+      "out": "C:\\CX-S\\data\\generated\\emotion171\\a10_layer19\\a10_afraid_c0.2.json",
+      "summary": {
+        "row_count": 124,
+        "pass_count": 124,
+        "max_ratio_final": 0.02017035186570146,
+        "max_ratio_layer": 19,
+        "max_ratio_probe": "axis_n_08",
+        "margin": 0.04982964813429855,
+        "verdict": "PASS",
+        "out": "C:\\CX-S\\data\\generated\\emotion171\\a10_layer19\\a10_afraid_c0.2.json"
+      }
+    },
+    {
+      "word": "afraid",
+      "dir_slot": 85,
+      "c": 0.3,
+      "alpha_abs": 0.94775,
+      "out": "C:\\CX-S\\data\\generated\\emotion171\\a10_layer19\\a10_afraid_c0.3.json",
+      "summary": {
+        "row_count": 124,
+        "pass_count": 124,
+        "max_ratio_final": 0.02884569228927229,
+        "max_ratio_layer": 19,
+        "max_ratio_probe": "pnav_n_04",
+        "margin": 0.041154307710727714,
+        "verdict": "PASS",
+        "out": "C:\\CX-S\\data\\generated\\emotion171\\a10_layer19\\a10_afraid_c0.3.json"
+      }
+    },
+    {
+      "word": "nostalgic",
+      "dir_slot": 45,
+      "c": 0.1,
+      "alpha_abs": 0.315917,
+      "out": "C:\\CX-S\\data\\generated\\emotion171\\a10_layer19\\a10_nostalgic_c0.1.json",
+      "summary": {
+        "row_count": 124,
+        "pass_count": 124,
+        "max_ratio_final": 0.010528712897959909,
+        "max_ratio_layer": 19,
+        "max_ratio_probe": "axis_n_08",
+        "margin": 0.059471287102040096,
+        "verdict": "PASS",
+        "out": "C:\\CX-S\\data\\generated\\emotion171\\a10_layer19\\a10_nostalgic_c0.1.json"
+      }
+    },
+    {
+      "word": "nostalgic",
+      "dir_slot": 45,
+      "c": 0.2,
+      "alpha_abs": 0.631834,
+      "out": "C:\\CX-S\\data\\generated\\emotion171\\a10_layer19\\a10_nostalgic_c0.2.json",
+      "summary": {
+        "row_count": 124,
+        "pass_count": 124,
+        "max_ratio_final": 0.020467379698166133,
+        "max_ratio_layer": 19,
+        "max_ratio_probe": "axis_n_08",
+        "margin": 0.04953262030183388,
+        "verdict": "PASS",
+        "out": "C:\\CX-S\\data\\generated\\emotion171\\a10_layer19\\a10_nostalgic_c0.2.json"
+      }
+    },
+    {
+      "word": "nostalgic",
+      "dir_slot": 45,
+      "c": 0.3,
+      "alpha_abs": 0.94775,
+      "out": "C:\\CX-S\\data\\generated\\emotion171\\a10_layer19\\a10_nostalgic_c0.3.json",
+      "summary": {
+        "row_count": 124,
+        "pass_count": 124,
+        "max_ratio_final": 0.029298932244709783,
+        "max_ratio_layer": 19,
+        "max_ratio_probe": "axis_n_08",
+        "margin": 0.04070106775529023,
+        "verdict": "PASS",
+        "out": "C:\\CX-S\\data\\generated\\emotion171\\a10_layer19\\a10_nostalgic_c0.3.json"
+      }
+    }
+  ]
+}

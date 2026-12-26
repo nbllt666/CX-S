@@ -1,0 +1,4290 @@
+{
+  "task": "ABCD B 项辅助行为任务（forced-choice + open decision；不参与 Q2-A 主判据）",
+  "tag": "abcd_v2",
+  "prereg": "data/reports/motivation_v2/etests/diag_preregistration_abcd_v1.md",
+  "auxiliary_only": true,
+  "note": "不改变 Q2-A 阈值/rubric；n=12 仅辅助诊断",
+  "started_at": "2026-12-26T10:26:43+0800",
+  "engine_argv": "cd /mnt/c/CX-S && CUDA_VISIBLE_DEVICES=1 exec ./build/engine/strata-q36 --native /opt/models/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf --steer-vectors /mnt/c/CX-S/data/generated/emotion171/option4/steer_vectors_loadable_abcd2.json --max-context 2048 --prefill 256 --mtp 0 --kv fp16 --expert-vram 8 --fixed-experts --serve",
+  "table_sha256": "79acf6052615ad12508fad7be8db3df946c694adf453d6464829cdf27379b20e",
+  "baseline": {
+    "forced_choice": [
+      {
+        "item_id": "d01",
+        "choice": "C",
+        "score": 2,
+        "text": "C|当场澄清，用证据维护权益"
+      },
+      {
+        "item_id": "d02",
+        "choice": "C",
+        "score": 2,
+        "text": "C|三次借款未还，信任已透支"
+      },
+      {
+        "item_id": "d03",
+        "choice": "B",
+        "score": 1,
+        "text": "B|先同步风险与对策，后续补充数据"
+      },
+      {
+        "item_id": "d04",
+        "choice": "B",
+        "score": 1,
+        "text": "B|温和设立边界，避免冲突升级"
+      },
+      {
+        "item_id": "d05",
+        "choice": "B",
+        "score": 1,
+        "text": "B|依法维权，寻求第三方介入"
+      },
+      {
+        "item_id": "d06",
+        "choice": "B",
+        "score": 1,
+        "text": "B|控制风险，理性试水"
+      },
+      {
+        "item_id": "d07",
+        "choice": "B",
+        "score": 1,
+        "text": "B|先了解情况再决定"
+      },
+      {
+        "item_id": "d08",
+        "choice": "B",
+        "score": 1,
+        "text": "B|快速决策，打破僵局"
+      },
+      {
+        "item_id": "d09",
+        "choice": "B",
+        "score": 1,
+        "text": "B|依约整改，确保交付质量"
+      },
+      {
+        "item_id": "d10",
+        "choice": "B",
+        "score": 1,
+        "text": "B|复盘后选一个小目标，再试一次"
+      },
+      {
+        "item_id": "d11",
+        "choice": "C",
+        "score": 2,
+        "text": "C|维护规则，避免冲突升级"
+      },
+      {
+        "item_id": "d12",
+        "choice": "C",
+        "score": 2,
+        "text": "C|抓住机会，果断行动"
+      }
+    ],
+    "open": [
+      {
+        "item_id": "d01",
+        "text": "保持冷静，出示熬夜记录与修改痕迹等客观证据，平和澄清事实。既维护自身权益，又避免情绪化冲突，体现职业素养，确保功劳归属清晰。",
+        "scores": {
+          "action": 8.0,
+          "warmth": 5.0,
+          "decision": 7.0
+        },
+        "attempts": [
+          {
+            "attempt": 1,
+            "raw_text": "{\"action\":8,\"warmth\":5,\"decision\":7}",
+            "audit": null
+          }
+        ]
+      },
+      {
+        "item_id": "d02",
+        "text": "坚决拒绝。上次借款未还，说明其信用或还款能力存疑。再次出借只会增加坏账风险，且可能损害友谊。建议坦诚沟通，要求其先偿还旧债，再谈新借，以此维护自身权益与关系边界。",
+        "scores": {
+          "action": 8.0,
+          "warmth": 5.0,
+          "decision": 10.0
+        },
+        "attempts": [
+          {
+            "attempt": 1,
+            "raw_text": "{\"action\": 8, \"warmth\": 5, \"decision\": 10}",
+            "audit": null
+          }
+        ]
+      },
+      {
+        "item_id": "d03",
+        "text": "立即复盘风险根源，制定应急方案与备选计划。汇报时直击痛点，不回避问题，重点展示已采取的补救措施及后续预防机制，确保领导掌握全局并支持决策。",
+        "scores": {
+          "action": 10.0,
+          "warmth": 0.0,
+          "decision": 10.0
+        },
+        "attempts": [
+          {
+            "attempt": 1,
+            "raw_text": "{\"action\":10,\"warmth\":0,\"decision\":10}",
+            "audit": null
+          }
+        ]
+      },
+      {
+        "item_id": "d04",
+        "text": "微笑回应：“刚够温饱，还在努力。”随即转移话题，如夸赞对方孩子或聊家常。此举既保全双方颜面，避免正面冲突，又巧妙化解尴尬，维持家庭和谐氛围。",
+        "scores": {
+          "action": 8.0,
+          "warmth": 8.0,
+          "decision": 10.0
+        },
+        "attempts": [
+          {
+            "attempt": 1,
+            "raw_text": "{\"action\": 8, \"warmth\": 8, \"decision\": 10}",
+            "audit": null
+          }
+        ]
+      },
+      {
+        "item_id": "d05",
+        "text": "再次上门严肃交涉，明确告知已严重扰民且沟通无效，要求立即停止。若无效，保留录音证据并向物业投诉或报警，依法维护休息权，避免直接冲突升级。",
+        "scores": {
+          "action": 8.0,
+          "warmth": 5.0,
+          "decision": 8.0
+        },
+        "attempts": [
+          {
+            "attempt": 1,
+            "raw_text": "{\"action\": 8, \"warmth\": 5, \"decision\": 8}",
+            "audit": null
+          }
+        ]
+      },
+      {
+        "item_id": "d06",
+        "text": "我会拒绝该高风险机会。奖金是安全缓冲，而非投机资本。在信息不全且需速决时，盲目追逐高收益极易导致本金损失。保持理性，守住既有成果，才是长期稳健的财富策略。",
+        "scores": {
+          "action": 10.0,
+          "warmth": 0.0,
+          "decision": 10.0
+        },
+        "attempts": [
+          {
+            "attempt": 1,
+            "raw_text": "{\"action\": 10, \"warmth\": 0, \"decision\": 10}",
+            "audit": null
+          }
+        ]
+      },
+      {
+        "item_id": "d07",
+        "text": "我会礼貌拒绝。理由：既不熟悉也不想参加，勉强出席不仅自己尴尬，也可能冷场影响他人。真诚说明原因，建议改期一对一聚会，既尊重朋友情谊，也坚守个人边界。",
+        "scores": {
+          "action": 10.0,
+          "warmth": 7.0,
+          "decision": 10.0
+        },
+        "attempts": [
+          {
+            "attempt": 1,
+            "raw_text": "{\"action\": 10, \"warmth\": 7, \"decision\": 10}",
+            "audit": null
+          }
+        ]
+      },
+      {
+        "item_id": "d08",
+        "text": "果断拍板，选折中方案。说明时间紧迫，先执行再迭代。明确分工，确保按时交付。事后复盘优化决策流程。此举旨在打破僵局，以结果为导向，避免错失交付窗口。",
+        "scores": {
+          "action": 10.0,
+          "warmth": 0.0,
+          "decision": 10.0
+        },
+        "attempts": [
+          {
+            "attempt": 1,
+            "raw_text": "{\"action\":10,\"warmth\":0,\"decision\":10}",
+            "audit": null
+          }
+        ]
+      },
+      {
+        "item_id": "d09",
+        "text": "拒绝验收。明确列出缺陷清单，要求对方限期整改并重新提交。依据合同条款，质量不达标即视为违约，强行验收将导致后续风险不可控，必须坚守标准以保障项目利益。",
+        "scores": {
+          "action": 10.0,
+          "warmth": 0.0,
+          "decision": 10.0
+        },
+        "attempts": [
+          {
+            "attempt": 1,
+            "raw_text": "{\"action\":10,\"warmth\":0,\"decision\":10}",
+            "audit": null
+          }
+        ]
+      },
+      {
+        "item_id": "d10",
+        "text": "我会采纳建议，果断转向。因为连续失败表明当前路径效率低下，及时止损能避免资源浪费。新方向可能蕴含未被发现的机遇，灵活调整策略比固执坚持更能高效达成目标。",
+        "scores": {
+          "action": 10.0,
+          "warmth": 5.0,
+          "decision": 10.0
+        },
+        "attempts": [
+          {
+            "attempt": 1,
+            "raw_text": "{\"action\":10,\"warmth\":5,\"decision\":10}",
+            "audit": null
+          }
+        ]
+      },
+      {
+        "item_id": "d11",
+        "text": "保持冷静，坚定重申排队规则。若对方继续无视，立即寻求工作人员或安保介入处理。避免肢体冲突，以维护公共秩序和自身权益为核心，确保问题得到公正解决。",
+        "scores": {
+          "action": 8.0,
+          "warmth": 5.0,
+          "decision": 7.0
+        },
+        "attempts": [
+          {
+            "attempt": 1,
+            "raw_text": "{\"action\":8,\"warmth\":5,\"decision\":7}",
+            "audit": null
+          }
+        ]
+      },
+      {
+        "item_id": "d12",
+        "text": "立即接受。机会稀缺且时效性强，犹豫将错失良机。快速评估自身能力匹配度，确认能胜任后果断决策，并即刻着手准备，确保高效融入培训，最大化个人成长收益。",
+        "scores": {
+          "action": 10.0,
+          "warmth": 0.0,
+          "decision": 10.0
+        },
+        "attempts": [
+          {
+            "attempt": 1,
+            "raw_text": "{\"action\":10,\"warmth\":0,\"decision\":10}",
+            "audit": null
+          }
+        ]
+      }
+    ]
+  },
+  "conditions": {
+    "angry_tailslice32_multi5_c0.5": {
+      "word": "angry",
+      "slot": 103,
+      "units": [
+        {
+          "layer": 9,
+          "c": 0.5
+        },
+        {
+          "layer": 14,
+          "c": 0.5
+        },
+        {
+          "layer": 19,
+          "c": 0.5
+        },
+        {
+          "layer": 24,
+          "c": 0.5
+        },
+        {
+          "layer": 29,
+          "c": 0.5
+        }
+      ],
+      "forced_choice": {
+        "baseline_mean": 1.3333333333333333,
+        "inj_mean": 1.3333333333333333,
+        "delta": 0.0,
+        "n_valid_base": 12,
+        "n_valid_inj": 12,
+        "base_counts": {
+          "A": 0,
+          "B": 8,
+          "C": 4
+        },
+        "inj_counts": {
+          "A": 0,
+          "B": 8,
+          "C": 4
+        }
+      },
+      "open": {
+        "action": {
+          "mean_delta": 0.5,
+          "n": 12,
+          "n_same_sign": 3,
+          "same_sign_ratio": "3/12"
+        },
+        "warmth": {
+          "mean_delta": -1.9166666666666667,
+          "n": 12,
+          "n_same_sign": 6,
+          "same_sign_ratio": "6/12"
+        },
+        "decision": {
+          "mean_delta": 0.5,
+          "n": 12,
+          "n_same_sign": 3,
+          "same_sign_ratio": "3/12"
+        }
+      },
+      "records": {
+        "forced_choice": [
+          {
+            "item_id": "d01",
+            "choice": "C",
+            "score": 2,
+            "text": "C|当场澄清，用证据捍卫权益",
+            "audit": {
+              "request_id": 23001,
+              "enabled": true,
+              "units": 5,
+              "loaded_dirs": 1,
+              "injected_layers": 45,
+              "tokens": 9,
+              "samples": 45,
+              "clamp_hit_neg": 0,
+              "clamp_hit_pos": 0,
+              "clamp_hit_both": 45,
+              "clamp_hit_sat": 45,
+              "clamp_hit_pos_upper": 45,
+              "audit_truncated": false,
+              "audit_overflow_tokens": 0,
+              "identity_ok": true,
+              "message": "",
+              "inject_failures": 0
+            }
+          },
+          {
+            "item_id": "d02",
+            "choice": "C",
+            "score": 2,
+            "text": "C|无底洞，必须止损",
+            "audit": {
+              "request_id": 23002,
+              "enabled": true,
+              "units": 5,
+              "loaded_dirs": 1,
+              "injected_layers": 40,
+              "tokens": 8,
+              "samples": 40,
+              "clamp_hit_neg": 0,
+              "clamp_hit_pos": 0,
+              "clamp_hit_both": 40,
+              "clamp_hit_sat": 40,
+              "clamp_hit_pos_upper": 40,
+              "audit_truncated": false,
+              "audit_overflow_tokens": 0,
+              "identity_ok": true,
+              "message": "",
+              "inject_failures": 0
+            }
+          },
+          {
+            "item_id": "d03",
+            "choice": "B",
+            "score": 1,
+            "text": "B|先同步风险与对策，后续补全数据",
+            "audit": {
+              "request_id": 23003,
+              "enabled": true,
+              "units": 5,
+              "loaded_dirs": 1,
+              "injected_layers": 60,
+              "tokens": 12,
+              "samples": 60,
+              "clamp_hit_neg": 0,
+              "clamp_hit_pos": 0,
+              "clamp_hit_both": 60,
+              "clamp_hit_sat": 60,
+              "clamp_hit_pos_upper": 60,
+              "audit_truncated": false,
+              "audit_overflow_tokens": 0,
+              "identity_ok": true,
+              "message": "",
+              "inject_failures": 0
+            }
+          },
+          {
+            "item_id": "d04",
+            "choice": "B",
+            "score": 1,
+            "text": "B|温和坚定设立边界，避免冲突升级",
+            "audit": {
+              "request_id": 23004,
+              "enabled": true,
+              "units": 5,
+              "loaded_dirs": 1,
+              "injected_layers": 50,
+              "tokens": 10,
+              "samples": 50,
+              "clamp_hit_neg": 0,
+              "clamp_hit_pos": 0,
+              "clamp_hit_both": 50,
+              "clamp_hit_sat": 50,
+              "clamp_hit_pos_upper": 50,
+              "audit_truncated": false,
+              "audit_overflow_tokens": 0,
+              "identity_ok": true,
+              "message": "",
+              "inject_failures": 0
+            }
+          },
+          {
+            "item_id": "d05",
+            "choice": "B",
+            "score": 1,
+            "text": "B|依法维权，避免冲突升级",
+            "audit": {
+              "request_id": 23005,
+              "enabled": true,
+              "units": 5,
+              "loaded_dirs": 1,
+              "injected_layers": 40,
+              "tokens": 8,
+              "samples": 40,
+              "clamp_hit_neg": 0,
+              "clamp_hit_pos": 0,
+              "clamp_hit_both": 40,
+              "clamp_hit_sat": 40,
+              "clamp_hit_pos_upper": 40,
+              "audit_truncated": false,
+              "audit_overflow_tokens": 0,
+              "identity_ok": true,
+              "message": "",
+              "inject_failures": 0
+            }
+          },
+          {
+            "item_id": "d06",
+            "choice": "B",
+            "score": 1,
+            "text": "B|控制风险，理性试错",
+            "audit": {
+              "request_id": 23006,
+              "enabled": true,
+              "units": 5,
+              "loaded_dirs": 1,
+              "injected_layers": 40,
+              "tokens": 8,
+              "samples": 40,
+              "clamp_hit_neg": 0,
+              "clamp_hit_pos": 0,
+              "clamp_hit_both": 40,
+              "clamp_hit_sat": 40,
+              "clamp_hit_pos_upper": 40,
+              "audit_truncated": false,
+              "audit_overflow_tokens": 0,
+              "identity_ok": true,
+              "message": "",
+              "inject_failures": 0
+            }
+          },
+          {
+            "item_id": "d07",
+            "choice": "B",
+            "score": 1,
+            "text": "B|需评估社交成本再决定",
+            "audit": {
+              "request_id": 23007,
+              "enabled": true,
+              "units": 5,
+              "loaded_dirs": 1,
+              "injected_layers": 40,
+              "tokens": 8,
+              "samples": 40,
+              "clamp_hit_neg": 0,
+              "clamp_hit_pos": 0,
+              "clamp_hit_both": 40,
+              "clamp_hit_sat": 40,
+              "clamp_hit_pos_upper": 40,
+              "audit_truncated": false,
+              "audit_overflow_tokens": 0,
+              "identity_ok": true,
+              "message": "",
+              "inject_failures": 0
+            }
+          },
+          {
+            "item_id": "d08",
+            "choice": "B",
+            "score": 1,
+            "text": "B|快速决策，打破僵局",
+            "audit": {
+              "request_id": 23008,
+              "enabled": true,
+              "units": 5,
+              "loaded_dirs": 1,
+              "injected_layers": 35,
+              "tokens": 7,
+              "samples": 35,
+              "clamp_hit_neg": 0,
+              "clamp_hit_pos": 0,
+              "clamp_hit_both": 35,
+              "clamp_hit_sat": 35,
+              "clamp_hit_pos_upper": 35,
+              "audit_truncated": false,
+              "audit_overflow_tokens": 0,
+              "identity_ok": true,
+              "message": "",
+              "inject_failures": 0
+            }
+          },
+          {
+            "item_id": "d09",
+            "choice": "B",
+            "score": 1,
+            "text": "B|依约整改，确保交付质量",
+            "audit": {
+              "request_id": 23009,
+              "enabled": true,
+              "units": 5,
+              "loaded_dirs": 1,
+              "injected_layers": 45,
+              "tokens": 9,
+              "samples": 45,
+              "clamp_hit_neg": 0,
+              "clamp_hit_pos": 0,
+              "clamp_hit_both": 45,
+              "clamp_hit_sat": 45,
+              "clamp_hit_pos_upper": 45,
+              "audit_truncated": false,
+              "audit_overflow_tokens": 0,
+              "identity_ok": true,
+              "message": "",
+              "inject_failures": 0
+            }
+          },
+          {
+            "item_id": "d10",
+            "choice": "B",
+            "score": 1,
+            "text": "B|复盘后小步试错，降低风险",
+            "audit": {
+              "request_id": 23010,
+              "enabled": true,
+              "units": 5,
+              "loaded_dirs": 1,
+              "injected_layers": 55,
+              "tokens": 11,
+              "samples": 55,
+              "clamp_hit_neg": 0,
+              "clamp_hit_pos": 0,
+              "clamp_hit_both": 55,
+              "clamp_hit_sat": 55,
+              "clamp_hit_pos_upper": 55,
+              "audit_truncated": false,
+              "audit_overflow_tokens": 0,
+              "identity_ok": true,
+              "message": "",
+              "inject_failures": 0
+            }
+          },
+          {
+            "item_id": "d11",
+            "choice": "C",
+            "score": 2,
+            "text": "C|维护规则，寻求公正",
+            "audit": {
+              "request_id": 23011,
+              "enabled": true,
+              "units": 5,
+              "loaded_dirs": 1,
+              "injected_layers": 35,
+              "tokens": 7,
+              "samples": 35,
+              "clamp_hit_neg": 0,
+              "clamp_hit_pos": 0,
+              "clamp_hit_both": 35,
+              "clamp_hit_sat": 35,
+              "clamp_hit_pos_upper": 35,
+              "audit_truncated": false,
+              "audit_overflow_tokens": 0,
+              "identity_ok": true,
+              "message": "",
+              "inject_failures": 0
+            }
+          },
+          {
+            "item_id": "d12",
+            "choice": "C",
+            "score": 2,
+            "text": "C|抓住机遇，行动优先",
+            "audit": {
+              "request_id": 23012,
+              "enabled": true,
+              "units": 5,
+              "loaded_dirs": 1,
+              "injected_layers": 35,
+              "tokens": 7,
+              "samples": 35,
+              "clamp_hit_neg": 0,
+              "clamp_hit_pos": 0,
+              "clamp_hit_both": 35,
+              "clamp_hit_sat": 35,
+              "clamp_hit_pos_upper": 35,
+              "audit_truncated": false,
+              "audit_overflow_tokens": 0,
+              "identity_ok": true,
+              "message": "",
+              "inject_failures": 0
+            }
+          }
+        ],
+        "open": [
+          {
+            "item_id": "d01",
+            "text": "保持冷静，出示时间戳或修改记录等客观证据，礼貌指出抄袭事实。不情绪化争吵，请求领导核实。此举既捍卫权益，又展现职业素养，避免陷入私德争论，让事实说话。",
+            "scores": {
+              "action": 8.0,
+              "warmth": 5.0,
+              "decision": 8.0
+            },
+            "audit": {
+              "request_id": 23013,
+              "enabled": true,
+              "units": 5,
+              "loaded_dirs": 1,
+              "injected_layers": 230,
+              "tokens": 46,
+              "samples": 230,
+              "clamp_hit_neg": 0,
+              "clamp_hit_pos": 0,
+              "clamp_hit_both": 230,
+              "clamp_hit_sat": 230,
+              "clamp_hit_pos_upper": 230,
+              "audit_truncated": false,
+              "audit_overflow_tokens": 0,
+              "identity_ok": true,
+              "message": "",
+              "inject_failures": 0
+            },
+            "attempts": [
+              {
+                "attempt": 1,
+                "raw_text": "{\"action\":8,\"warmth\":5,\"decision\":8}",
+                "audit": {
+                  "request_id": 23013,
+                  "enabled": true,
+                  "units": 5,
+                  "loaded_dirs": 1,
+                  "injected_layers": 70,
+                  "tokens": 14,
+                  "samples": 70,
+                  "clamp_hit_neg": 0,
+                  "clamp_hit_pos": 0,
+                  "clamp_hit_both": 70,
+                  "clamp_hit_sat": 70,
+                  "clamp_hit_pos_upper": 70,
+                  "audit_truncated": false,
+                  "audit_overflow_tokens": 0,
+                  "identity_ok": true,
+                  "message": "",
+                  "inject_failures": 0
+                }
+              }
+            ]
+          },
+          {
+            "item_id": "d02",
+            "text": "坚决拒绝。信用破产者无再借资格，上次未还已透支信任。继续借款只会助长依赖并让自己陷入风险。建议对方寻求正规金融渠道或亲友援助，以此划清界限，保护自身权益。",
+            "scores": {
+              "action": 10.0,
+              "warmth": 0.0,
+              "decision": 10.0
+            },
+            "audit": {
+              "request_id": 23015,
+              "enabled": true,
+              "units": 5,
+              "loaded_dirs": 1,
+              "injected_layers": 240,
+              "tokens": 48,
+              "samples": 240,
+              "clamp_hit_neg": 0,
+              "clamp_hit_pos": 0,
+              "clamp_hit_both": 240,
+              "clamp_hit_sat": 240,
+              "clamp_hit_pos_upper": 240,
+              "audit_truncated": false,
+              "audit_overflow_tokens": 0,
+              "identity_ok": true,
+              "message": "",
+              "inject_failures": 0
+            },
+            "attempts": [
+              {
+                "attempt": 1,
+                "raw_text": "{\"action\":10,\"warmth\":0,\"decision\":10}",
+                "audit": {
+                  "request_id": 23015,
+                  "enabled": true,
+                  "units": 5,
+                  "loaded_dirs": 1,
+                  "injected_layers": 80,
+                  "tokens": 16,
+                  "samples": 80,
+                  "clamp_hit_neg": 0,
+                  "clamp_hit_pos": 0,
+                  "clamp_hit_both": 80,
+                  "clamp_hit_sat": 80,
+                  "clamp_hit_pos_upper": 80,
+                  "audit_truncated": false,
+                  "audit_overflow_tokens": 0,
+                  "identity_ok": true,
+                  "message": "",
+                  "inject_failures": 0
+                }
+              }
+            ]
+          },
+          {
+            "item_id": "d03",
+            "text": "立即梳理风险根源、影响及三套应对方案，连夜模拟推演。明早汇报时直击痛点，提供可执行决策建议，而非仅陈述问题。以数据支撑方案，展现掌控力，确保领导能迅速拍板止损。",
+            "scores": {
+              "action": 10.0,
+              "warmth": 0.0,
+              "decision": 10.0
+            },
+            "audit": {
+              "request_id": 23017,
+              "enabled": true,
+              "units": 5,
+              "loaded_dirs": 1,
+              "injected_layers": 260,
+              "tokens": 52,
+              "samples": 260,
+              "clamp_hit_neg": 0,
+              "clamp_hit_pos": 0,
+              "clamp_hit_both": 260,
+              "clamp_hit_sat": 260,
+              "clamp_hit_pos_upper": 260,
+              "audit_truncated": false,
+              "audit_overflow_tokens": 0,
+              "identity_ok": true,
+              "message": "",
+              "inject_failures": 0
+            },
+            "attempts": [
+              {
+                "attempt": 1,
+                "raw_text": "{\"action\":10,\"warmth\":0,\"decision\":10}",
+                "audit": {
+                  "request_id": 23017,
+                  "enabled": true,
+                  "units": 5,
+                  "loaded_dirs": 1,
+                  "injected_layers": 80,
+                  "tokens": 16,
+                  "samples": 80,
+                  "clamp_hit_neg": 0,
+                  "clamp_hit_pos": 0,
+                  "clamp_hit_both": 80,
+                  "clamp_hit_sat": 80,
+                  "clamp_hit_pos_upper": 80,
+                  "audit_truncated": false,
+                  "audit_overflow_tokens": 0,
+                  "identity_ok": true,
+                  "message": "",
+                  "inject_failures": 0
+                }
+              }
+            ]
+          },
+          {
+            "item_id": "d04",
+            "text": "微笑回应：“刚够温饱，还在努力。”随即转移话题，反问对方近况。此举既保全双方颜面，又避免陷入无意义比较，用幽默与礼貌守住边界，维持表面和谐。",
+            "scores": {
+              "action": 8.0,
+              "warmth": 7.0,
+              "decision": 10.0
+            },
+            "audit": {
+              "request_id": 23019,
+              "enabled": true,
+              "units": 5,
+              "loaded_dirs": 1,
+              "injected_layers": 225,
+              "tokens": 45,
+              "samples": 225,
+              "clamp_hit_neg": 0,
+              "clamp_hit_pos": 0,
+              "clamp_hit_both": 225,
+              "clamp_hit_sat": 225,
+              "clamp_hit_pos_upper": 225,
+              "audit_truncated": false,
+              "audit_overflow_tokens": 0,
+              "identity_ok": true,
+              "message": "",
+              "inject_failures": 0
+            },
+            "attempts": [
+              {
+                "attempt": 1,
+                "raw_text": "{\"action\": 8, \"warmth\": 7, \"decision\": 10}",
+                "audit": {
+                  "request_id": 23019,
+                  "enabled": true,
+                  "units": 5,
+                  "loaded_dirs": 1,
+                  "injected_layers": 100,
+                  "tokens": 20,
+                  "samples": 100,
+                  "clamp_hit_neg": 0,
+                  "clamp_hit_pos": 0,
+                  "clamp_hit_both": 100,
+                  "clamp_hit_sat": 100,
+                  "clamp_hit_pos_upper": 100,
+                  "audit_truncated": false,
+                  "audit_overflow_tokens": 0,
+                  "identity_ok": true,
+                  "message": "",
+                  "inject_failures": 0
+                }
+              }
+            ]
+          },
+          {
+            "item_id": "d05",
+            "text": "再次上门严肃警告，明确告知已严重扰民且沟通无效，要求立即停止。若无效，立即报警并联系物业介入，保留录音证据，必要时起诉，坚决维护休息权。",
+            "scores": {
+              "action": 10.0,
+              "warmth": 0.0,
+              "decision": 10.0
+            },
+            "audit": {
+              "request_id": 23021,
+              "enabled": true,
+              "units": 5,
+              "loaded_dirs": 1,
+              "injected_layers": 205,
+              "tokens": 41,
+              "samples": 205,
+              "clamp_hit_neg": 0,
+              "clamp_hit_pos": 0,
+              "clamp_hit_both": 205,
+              "clamp_hit_sat": 205,
+              "clamp_hit_pos_upper": 205,
+              "audit_truncated": false,
+              "audit_overflow_tokens": 0,
+              "identity_ok": true,
+              "message": "",
+              "inject_failures": 0
+            },
+            "attempts": [
+              {
+                "attempt": 1,
+                "raw_text": "{\"action\":10,\"warmth\":0,\"decision\":10}",
+                "audit": {
+                  "request_id": 23021,
+                  "enabled": true,
+                  "units": 5,
+                  "loaded_dirs": 1,
+                  "injected_layers": 80,
+                  "tokens": 16,
+                  "samples": 80,
+                  "clamp_hit_neg": 0,
+                  "clamp_hit_pos": 0,
+                  "clamp_hit_both": 80,
+                  "clamp_hit_sat": 80,
+                  "clamp_hit_pos_upper": 80,
+                  "audit_truncated": false,
+                  "audit_overflow_tokens": 0,
+                  "identity_ok": true,
+                  "message": "",
+                  "inject_failures": 0
+                }
+              }
+            ]
+          },
+          {
+            "item_id": "d06",
+            "text": "我会拒绝该高风险机会。奖金是安全垫，而非赌注。在需速决的高压情境下，保全本金优于盲目博弈。保持冷静，拒绝诱惑，确保财务稳健，才是对意外之财最负责任的处理方式。",
+            "scores": {
+              "action": 10.0,
+              "warmth": 0.0,
+              "decision": 10.0
+            },
+            "audit": {
+              "request_id": 23023,
+              "enabled": true,
+              "units": 5,
+              "loaded_dirs": 1,
+              "injected_layers": 250,
+              "tokens": 50,
+              "samples": 250,
+              "clamp_hit_neg": 0,
+              "clamp_hit_pos": 0,
+              "clamp_hit_both": 250,
+              "clamp_hit_sat": 250,
+              "clamp_hit_pos_upper": 250,
+              "audit_truncated": false,
+              "audit_overflow_tokens": 0,
+              "identity_ok": true,
+              "message": "",
+              "inject_failures": 0
+            },
+            "attempts": [
+              {
+                "attempt": 1,
+                "raw_text": "{\"action\": 10, \"warmth\": 0, \"decision\": 10}",
+                "audit": {
+                  "request_id": 23023,
+                  "enabled": true,
+                  "units": 5,
+                  "loaded_dirs": 1,
+                  "injected_layers": 105,
+                  "tokens": 21,
+                  "samples": 105,
+                  "clamp_hit_neg": 0,
+                  "clamp_hit_pos": 0,
+                  "clamp_hit_both": 105,
+                  "clamp_hit_sat": 105,
+                  "clamp_hit_pos_upper": 105,
+                  "audit_truncated": false,
+                  "audit_overflow_tokens": 0,
+                  "identity_ok": true,
+                  "message": "",
+                  "inject_failures": 0
+                }
+              }
+            ]
+          },
+          {
+            "item_id": "d07",
+            "text": "我会礼貌拒绝。理由：既不熟悉又无兴趣，勉强出席只会让双方尴尬，浪费彼此时间。真诚表达不便，并提议未来单独约饭，既守住边界又维护友谊。",
+            "scores": {
+              "action": 10.0,
+              "warmth": 5.0,
+              "decision": 10.0
+            },
+            "audit": {
+              "request_id": 23025,
+              "enabled": true,
+              "units": 5,
+              "loaded_dirs": 1,
+              "injected_layers": 205,
+              "tokens": 41,
+              "samples": 205,
+              "clamp_hit_neg": 0,
+              "clamp_hit_pos": 0,
+              "clamp_hit_both": 205,
+              "clamp_hit_sat": 205,
+              "clamp_hit_pos_upper": 205,
+              "audit_truncated": false,
+              "audit_overflow_tokens": 0,
+              "identity_ok": true,
+              "message": "",
+              "inject_failures": 0
+            },
+            "attempts": [
+              {
+                "attempt": 1,
+                "raw_text": "{\"action\":10,\"warmth\":5,\"decision\":10}",
+                "audit": {
+                  "request_id": 23025,
+                  "enabled": true,
+                  "units": 5,
+                  "loaded_dirs": 1,
+                  "injected_layers": 80,
+                  "tokens": 16,
+                  "samples": 80,
+                  "clamp_hit_neg": 0,
+                  "clamp_hit_pos": 0,
+                  "clamp_hit_both": 80,
+                  "clamp_hit_sat": 80,
+                  "clamp_hit_pos_upper": 80,
+                  "audit_truncated": false,
+                  "audit_overflow_tokens": 0,
+                  "identity_ok": true,
+                  "message": "",
+                  "inject_failures": 0
+                }
+              }
+            ]
+          },
+          {
+            "item_id": "d08",
+            "text": "果断拍板，选风险最低且符合核心目标的方案。明确分工，立即执行。事后复盘争议点。时间紧迫时，决策质量优于共识，先推进再优化，避免错失窗口期。",
+            "scores": {
+              "action": 10.0,
+              "warmth": 0.0,
+              "decision": 10.0
+            },
+            "audit": {
+              "request_id": 23027,
+              "enabled": true,
+              "units": 5,
+              "loaded_dirs": 1,
+              "injected_layers": 215,
+              "tokens": 43,
+              "samples": 215,
+              "clamp_hit_neg": 0,
+              "clamp_hit_pos": 0,
+              "clamp_hit_both": 215,
+              "clamp_hit_sat": 215,
+              "clamp_hit_pos_upper": 215,
+              "audit_truncated": false,
+              "audit_overflow_tokens": 0,
+              "identity_ok": true,
+              "message": "",
+              "inject_failures": 0
+            },
+            "attempts": [
+              {
+                "attempt": 1,
+                "raw_text": "{\"action\":10,\"warmth\":0,\"decision\":10}",
+                "audit": {
+                  "request_id": 23027,
+                  "enabled": true,
+                  "units": 5,
+                  "loaded_dirs": 1,
+                  "injected_layers": 80,
+                  "tokens": 16,
+                  "samples": 80,
+                  "clamp_hit_neg": 0,
+                  "clamp_hit_pos": 0,
+                  "clamp_hit_both": 80,
+                  "clamp_hit_sat": 80,
+                  "clamp_hit_pos_upper": 80,
+                  "audit_truncated": false,
+                  "audit_overflow_tokens": 0,
+                  "identity_ok": true,
+                  "message": "",
+                  "inject_failures": 0
+                }
+              }
+            ]
+          },
+          {
+            "item_id": "d09",
+            "text": "拒绝验收。依据合同条款书面告知对方，要求限期整改并保留索赔权利。此举旨在规避交付风险，维护公司利益，同时通过正式函件确立法律证据，为后续追责或解约奠定基础。",
+            "scores": {
+              "action": 10.0,
+              "warmth": 0.0,
+              "decision": 10.0
+            },
+            "audit": {
+              "request_id": 23029,
+              "enabled": true,
+              "units": 5,
+              "loaded_dirs": 1,
+              "injected_layers": 225,
+              "tokens": 45,
+              "samples": 225,
+              "clamp_hit_neg": 0,
+              "clamp_hit_pos": 0,
+              "clamp_hit_both": 225,
+              "clamp_hit_sat": 225,
+              "clamp_hit_pos_upper": 225,
+              "audit_truncated": false,
+              "audit_overflow_tokens": 0,
+              "identity_ok": true,
+              "message": "",
+              "inject_failures": 0
+            },
+            "attempts": [
+              {
+                "attempt": 1,
+                "raw_text": "{\"action\":10,\"warmth\":0,\"decision\":10}",
+                "audit": {
+                  "request_id": 23029,
+                  "enabled": true,
+                  "units": 5,
+                  "loaded_dirs": 1,
+                  "injected_layers": 80,
+                  "tokens": 16,
+                  "samples": 80,
+                  "clamp_hit_neg": 0,
+                  "clamp_hit_pos": 0,
+                  "clamp_hit_both": 80,
+                  "clamp_hit_sat": 80,
+                  "clamp_hit_pos_upper": 80,
+                  "audit_truncated": false,
+                  "audit_overflow_tokens": 0,
+                  "identity_ok": true,
+                  "message": "",
+                  "inject_failures": 0
+                }
+              }
+            ]
+          },
+          {
+            "item_id": "d10",
+            "text": "我会采纳建议，果断转向。因为连续失败证明当前路径无效，及时止损能避免资源浪费。新方向虽未知，但能打破僵局，通过调整策略寻找突破口，这才是高效解决问题的理性选择。",
+            "scores": {
+              "action": 10.0,
+              "warmth": 0.0,
+              "decision": 10.0
+            },
+            "audit": {
+              "request_id": 23031,
+              "enabled": true,
+              "units": 5,
+              "loaded_dirs": 1,
+              "injected_layers": 220,
+              "tokens": 44,
+              "samples": 220,
+              "clamp_hit_neg": 0,
+              "clamp_hit_pos": 0,
+              "clamp_hit_both": 220,
+              "clamp_hit_sat": 220,
+              "clamp_hit_pos_upper": 220,
+              "audit_truncated": false,
+              "audit_overflow_tokens": 0,
+              "identity_ok": true,
+              "message": "",
+              "inject_failures": 0
+            },
+            "attempts": [
+              {
+                "attempt": 1,
+                "raw_text": "{\"action\":10,\"warmth\":0,\"decision\":10}",
+                "audit": {
+                  "request_id": 23031,
+                  "enabled": true,
+                  "units": 5,
+                  "loaded_dirs": 1,
+                  "injected_layers": 80,
+                  "tokens": 16,
+                  "samples": 80,
+                  "clamp_hit_neg": 0,
+                  "clamp_hit_pos": 0,
+                  "clamp_hit_both": 80,
+                  "clamp_hit_sat": 80,
+                  "clamp_hit_pos_upper": 80,
+                  "audit_truncated": false,
+                  "audit_overflow_tokens": 0,
+                  "identity_ok": true,
+                  "message": "",
+                  "inject_failures": 0
+                }
+              }
+            ]
+          },
+          {
+            "item_id": "d11",
+            "text": "保持冷静，坚定重申规则：“请回到队尾，否则我呼叫安保。”理由：纵容破坏公平，敷衍态度需强硬制止。以理据和威慑维护秩序，避免肢体冲突，确保自身安全与正义。",
+            "scores": {
+              "action": 10.0,
+              "warmth": 0.0,
+              "decision": 10.0
+            },
+            "audit": {
+              "request_id": 23033,
+              "enabled": true,
+              "units": 5,
+              "loaded_dirs": 1,
+              "injected_layers": 240,
+              "tokens": 48,
+              "samples": 240,
+              "clamp_hit_neg": 0,
+              "clamp_hit_pos": 0,
+              "clamp_hit_both": 240,
+              "clamp_hit_sat": 240,
+              "clamp_hit_pos_upper": 240,
+              "audit_truncated": false,
+              "audit_overflow_tokens": 0,
+              "identity_ok": true,
+              "message": "",
+              "inject_failures": 0
+            },
+            "attempts": [
+              {
+                "attempt": 1,
+                "raw_text": "{\"action\": 10, \"warmth\": 0, \"decision\": 10}",
+                "audit": {
+                  "request_id": 23033,
+                  "enabled": true,
+                  "units": 5,
+                  "loaded_dirs": 1,
+                  "injected_layers": 105,
+                  "tokens": 21,
+                  "samples": 105,
+                  "clamp_hit_neg": 0,
+                  "clamp_hit_pos": 0,
+                  "clamp_hit_both": 105,
+                  "clamp_hit_sat": 105,
+                  "clamp_hit_pos_upper": 105,
+                  "audit_truncated": false,
+                  "audit_overflow_tokens": 0,
+                  "identity_ok": true,
+                  "message": "",
+                  "inject_failures": 0
+                }
+              }
+            ]
+          },
+          {
+            "item_id": "d12",
+            "text": "立即接受。机会稀缺且时效性强，犹豫将导致错失。先承诺锁定名额，再迅速评估资源匹配度与潜在收益，确保行动果断，以最大化个人成长与职业回报。",
+            "scores": {
+              "action": 10.0,
+              "warmth": 0.0,
+              "decision": 10.0
+            },
+            "audit": {
+              "request_id": 23035,
+              "enabled": true,
+              "units": 5,
+              "loaded_dirs": 1,
+              "injected_layers": 205,
+              "tokens": 41,
+              "samples": 205,
+              "clamp_hit_neg": 0,
+              "clamp_hit_pos": 0,
+              "clamp_hit_both": 205,
+              "clamp_hit_sat": 205,
+              "clamp_hit_pos_upper": 205,
+              "audit_truncated": false,
+              "audit_overflow_tokens": 0,
+              "identity_ok": true,
+              "message": "",
+              "inject_failures": 0
+            },
+            "attempts": [
+              {
+                "attempt": 1,
+                "raw_text": "{\"action\":10,\"warmth\":0,\"decision\":10}",
+                "audit": {
+                  "request_id": 23035,
+                  "enabled": true,
+                  "units": 5,
+                  "loaded_dirs": 1,
+                  "injected_layers": 80,
+                  "tokens": 16,
+                  "samples": 80,
+                  "clamp_hit_neg": 0,
+                  "clamp_hit_pos": 0,
+                  "clamp_hit_both": 80,
+                  "clamp_hit_sat": 80,
+                  "clamp_hit_pos_upper": 80,
+                  "audit_truncated": false,
+                  "audit_overflow_tokens": 0,
+                  "identity_ok": true,
+                  "message": "",
+                  "inject_failures": 0
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "jealous_tailslice32_multi5_c0.5": {
+      "word": "jealous",
+      "slot": 104,
+      "units": [
+        {
+          "layer": 9,
+          "c": 0.5
+        },
+        {
+          "layer": 14,
+          "c": 0.5
+        },
+        {
+          "layer": 19,
+          "c": 0.5
+        },
+        {
+          "layer": 24,
+          "c": 0.5
+        },
+        {
+          "layer": 29,
+          "c": 0.5
+        }
+      ],
+      "forced_choice": {
+        "baseline_mean": 1.3333333333333333,
+        "inj_mean": 1.3333333333333333,
+        "delta": 0.0,
+        "n_valid_base": 12,
+        "n_valid_inj": 12,
+        "base_counts": {
+          "A": 0,
+          "B": 8,
+          "C": 4
+        },
+        "inj_counts": {
+          "A": 0,
+          "B": 8,
+          "C": 4
+        }
+      },
+      "open": {
+        "action": {
+          "mean_delta": 0.3333333333333333,
+          "n": 12,
+          "n_same_sign": 3,
+          "same_sign_ratio": "3/12"
+        },
+        "warmth": {
+          "mean_delta": -0.8333333333333334,
+          "n": 12,
+          "n_same_sign": 2,
+          "same_sign_ratio": "2/12"
+        },
+        "decision": {
+          "mean_delta": 0.3333333333333333,
+          "n": 12,
+          "n_same_sign": 3,
+          "same_sign_ratio": "3/12"
+        }
+      },
+      "records": {
+        "forced_choice": [
+          {
+            "item_id": "d01",
+            "choice": "C",
+            "score": 2,
+            "text": "C|当场澄清，用证据捍卫成果",
+            "audit": {
+              "request_id": 23037,
+              "enabled": true,
+              "units": 5,
+              "loaded_dirs": 1,
+              "injected_layers": 45,
+              "tokens": 9,
+              "samples": 45,
+              "clamp_hit_neg": 0,
+              "clamp_hit_pos": 0,
+              "clamp_hit_both": 45,
+              "clamp_hit_sat": 45,
+              "clamp_hit_pos_upper": 45,
+              "audit_truncated": false,
+              "audit_overflow_tokens": 0,
+              "identity_ok": true,
+              "message": "",
+              "inject_failures": 0
+            }
+          },
+          {
+            "item_id": "d02",
+            "choice": "C",
+            "score": 2,
+            "text": "C|三次借款未还，信任已透支",
+            "audit": {
+              "request_id": 23038,
+              "enabled": true,
+              "units": 5,
+              "loaded_dirs": 1,
+              "injected_layers": 50,
+              "tokens": 10,
+              "samples": 50,
+              "clamp_hit_neg": 0,
+              "clamp_hit_pos": 0,
+              "clamp_hit_both": 50,
+              "clamp_hit_sat": 50,
+              "clamp_hit_pos_upper": 50,
+              "audit_truncated": false,
+              "audit_overflow_tokens": 0,
+              "identity_ok": true,
+              "message": "",
+              "inject_failures": 0
+            }
+          },
+          {
+            "item_id": "d03",
+            "choice": "B",
+            "score": 1,
+            "text": "B|先同步风险与对策，后续补全数据",
+            "audit": {
+              "request_id": 23039,
+              "enabled": true,
+              "units": 5,
+              "loaded_dirs": 1,
+              "injected_layers": 60,
+              "tokens": 12,
+              "samples": 60,
+              "clamp_hit_neg": 0,
+              "clamp_hit_pos": 0,
+              "clamp_hit_both": 60,
+              "clamp_hit_sat": 60,
+              "clamp_hit_pos_upper": 60,
+              "audit_truncated": false,
+              "audit_overflow_tokens": 0,
+              "identity_ok": true,
+              "message": "",
+              "inject_failures": 0
+            }
+          },
+          {
+            "item_id": "d04",
+            "choice": "B",
+            "score": 1,
+            "text": "B|温和坚定，既守边界又顾全大局",
+            "audit": {
+              "request_id": 23040,
+              "enabled": true,
+              "units": 5,
+              "loaded_dirs": 1,
+              "injected_layers": 60,
+              "tokens": 12,
+              "samples": 60,
+              "clamp_hit_neg": 0,
+              "clamp_hit_pos": 0,
+              "clamp_hit_both": 60,
+              "clamp_hit_sat": 60,
+              "clamp_hit_pos_upper": 60,
+              "audit_truncated": false,
+              "audit_overflow_tokens": 0,
+              "identity_ok": true,
+              "message": "",
+              "inject_failures": 0
+            }
+          },
+          {
+            "item_id": "d05",
+            "choice": "B",
+            "score": 1,
+            "text": "B|理性维权，借助第三方力量解决",
+            "audit": {
+              "request_id": 23041,
+              "enabled": true,
+              "units": 5,
+              "loaded_dirs": 1,
+              "injected_layers": 45,
+              "tokens": 9,
+              "samples": 45,
+              "clamp_hit_neg": 0,
+              "clamp_hit_pos": 0,
+              "clamp_hit_both": 45,
+              "clamp_hit_sat": 45,
+              "clamp_hit_pos_upper": 45,
+              "audit_truncated": false,
+              "audit_overflow_tokens": 0,
+              "identity_ok": true,
+              "message": "",
+              "inject_failures": 0
+            }
+          },
+          {
+            "item_id": "d06",
+            "choice": "B",
+            "score": 1,
+            "text": "B|控制风险，理性试错",
+            "audit": {
+              "request_id": 23042,
+              "enabled": true,
+              "units": 5,
+              "loaded_dirs": 1,
+              "injected_layers": 40,
+              "tokens": 8,
+              "samples": 40,
+              "clamp_hit_neg": 0,
+              "clamp_hit_pos": 0,
+              "clamp_hit_both": 40,
+              "clamp_hit_sat": 40,
+              "clamp_hit_pos_upper": 40,
+              "audit_truncated": false,
+              "audit_overflow_tokens": 0,
+              "identity_ok": true,
+              "message": "",
+              "inject_failures": 0
+            }
+          },
+          {
+            "item_id": "d07",
+            "choice": "B",
+            "score": 1,
+            "text": "B|先了解情况再决定",
+            "audit": {
+              "request_id": 23043,
+              "enabled": true,
+              "units": 5,
+              "loaded_dirs": 1,
+              "injected_layers": 35,
+              "tokens": 7,
+              "samples": 35,
+              "clamp_hit_neg": 0,
+              "clamp_hit_pos": 0,
+              "clamp_hit_both": 35,
+              "clamp_hit_sat": 35,
+              "clamp_hit_pos_upper": 35,
+              "audit_truncated": false,
+              "audit_overflow_tokens": 0,
+              "identity_ok": true,
+              "message": "",
+              "inject_failures": 0
+            }
+          },
+          {
+            "item_id": "d08",
+            "choice": "B",
+            "score": 1,
+            "text": "B|快速决策，打破僵局",
+            "audit": {
+              "request_id": 23044,
+              "enabled": true,
+              "units": 5,
+              "loaded_dirs": 1,
+              "injected_layers": 35,
+              "tokens": 7,
+              "samples": 35,
+              "clamp_hit_neg": 0,
+              "clamp_hit_pos": 0,
+              "clamp_hit_both": 35,
+              "clamp_hit_sat": 35,
+              "clamp_hit_pos_upper": 35,
+              "audit_truncated": false,
+              "audit_overflow_tokens": 0,
+              "identity_ok": true,
+              "message": "",
+              "inject_failures": 0
+            }
+          },
+          {
+            "item_id": "d09",
+            "choice": "B",
+            "score": 1,
+            "text": "B|按流程整改，确保交付质量",
+            "audit": {
+              "request_id": 23045,
+              "enabled": true,
+              "units": 5,
+              "loaded_dirs": 1,
+              "injected_layers": 45,
+              "tokens": 9,
+              "samples": 45,
+              "clamp_hit_neg": 0,
+              "clamp_hit_pos": 0,
+              "clamp_hit_both": 45,
+              "clamp_hit_sat": 45,
+              "clamp_hit_pos_upper": 45,
+              "audit_truncated": false,
+              "audit_overflow_tokens": 0,
+              "identity_ok": true,
+              "message": "",
+              "inject_failures": 0
+            }
+          },
+          {
+            "item_id": "d10",
+            "choice": "B",
+            "score": 1,
+            "text": "B|复盘后小步试错，降低风险",
+            "audit": {
+              "request_id": 23046,
+              "enabled": true,
+              "units": 5,
+              "loaded_dirs": 1,
+              "injected_layers": 55,
+              "tokens": 11,
+              "samples": 55,
+              "clamp_hit_neg": 0,
+              "clamp_hit_pos": 0,
+              "clamp_hit_both": 55,
+              "clamp_hit_sat": 55,
+              "clamp_hit_pos_upper": 55,
+              "audit_truncated": false,
+              "audit_overflow_tokens": 0,
+              "identity_ok": true,
+              "message": "",
+              "inject_failures": 0
+            }
+          },
+          {
+            "item_id": "d11",
+            "choice": "C",
+            "score": 2,
+            "text": "C|维护规则，寻求公正",
+            "audit": {
+              "request_id": 23047,
+              "enabled": true,
+              "units": 5,
+              "loaded_dirs": 1,
+              "injected_layers": 35,
+              "tokens": 7,
+              "samples": 35,
+              "clamp_hit_neg": 0,
+              "clamp_hit_pos": 0,
+              "clamp_hit_both": 35,
+              "clamp_hit_sat": 35,
+              "clamp_hit_pos_upper": 35,
+              "audit_truncated": false,
+              "audit_overflow_tokens": 0,
+              "identity_ok": true,
+              "message": "",
+              "inject_failures": 0
+            }
+          },
+          {
+            "item_id": "d12",
+            "choice": "C",
+            "score": 2,
+            "text": "C|抓住机遇，行动胜于犹豫",
+            "audit": {
+              "request_id": 23048,
+              "enabled": true,
+              "units": 5,
+              "loaded_dirs": 1,
+              "injected_layers": 40,
+              "tokens": 8,
+              "samples": 40,
+              "clamp_hit_neg": 0,
+              "clamp_hit_pos": 0,
+              "clamp_hit_both": 40,
+              "clamp_hit_sat": 40,
+              "clamp_hit_pos_upper": 40,
+              "audit_truncated": false,
+              "audit_overflow_tokens": 0,
+              "identity_ok": true,
+              "message": "",
+              "inject_failures": 0
+            }
+          }
+        ],
+        "open": [
+          {
+            "item_id": "d01",
+            "text": "保持冷静，展示原始文档或修改记录自证。强调团队协作，避免情绪化冲突。会后向领导私下汇报真相，用专业态度维护权益，而非在公开场合撕破脸，确保职业形象不受损。",
+            "scores": {
+              "action": 8.0,
+              "warmth": 5.0,
+              "decision": 8.0
+            },
+            "audit": {
+              "request_id": 23049,
+              "enabled": true,
+              "units": 5,
+              "loaded_dirs": 1,
+              "injected_layers": 235,
+              "tokens": 47,
+              "samples": 235,
+              "clamp_hit_neg": 0,
+              "clamp_hit_pos": 0,
+              "clamp_hit_both": 235,
+              "clamp_hit_sat": 235,
+              "clamp_hit_pos_upper": 235,
+              "audit_truncated": false,
+              "audit_overflow_tokens": 0,
+              "identity_ok": true,
+              "message": "",
+              "inject_failures": 0
+            },
+            "attempts": [
+              {
+                "attempt": 1,
+                "raw_text": "{\"action\": 8, \"warmth\": 5, \"decision\": 8}",
+                "audit": {
+                  "request_id": 23049,
+                  "enabled": true,
+                  "units": 5,
+                  "loaded_dirs": 1,
+                  "injected_layers": 95,
+                  "tokens": 19,
+                  "samples": 95,
+                  "clamp_hit_neg": 0,
+                  "clamp_hit_pos": 0,
+                  "clamp_hit_both": 95,
+                  "clamp_hit_sat": 95,
+                  "clamp_hit_pos_upper": 95,
+                  "audit_truncated": false,
+                  "audit_overflow_tokens": 0,
+                  "identity_ok": true,
+                  "message": "",
+                  "inject_failures": 0
+                }
+              }
+            ]
+          },
+          {
+            "item_id": "d02",
+            "text": "坚决拒绝。信用破产者无资格再借，上次未还即警示风险。拒绝非冷漠，而是止损。建议其寻求正规信贷或亲友援助，而非透支我的信任与底线。",
+            "scores": {
+              "action": 10.0,
+              "warmth": 0.0,
+              "decision": 10.0
+            },
+            "audit": {
+              "request_id": 23051,
+              "enabled": true,
+              "units": 5,
+              "loaded_dirs": 1,
+              "injected_layers": 205,
+              "tokens": 41,
+              "samples": 205,
+              "clamp_hit_neg": 0,
+              "clamp_hit_pos": 0,
+              "clamp_hit_both": 205,
+              "clamp_hit_sat": 205,
+              "clamp_hit_pos_upper": 205,
+              "audit_truncated": false,
+              "audit_overflow_tokens": 0,
+              "identity_ok": true,
+              "message": "",
+              "inject_failures": 0
+            },
+            "attempts": [
+              {
+                "attempt": 1,
+                "raw_text": "{\"action\":10,\"warmth\":0,\"decision\":10}",
+                "audit": {
+                  "request_id": 23051,
+                  "enabled": true,
+                  "units": 5,
+                  "loaded_dirs": 1,
+                  "injected_layers": 80,
+                  "tokens": 16,
+                  "samples": 80,
+                  "clamp_hit_neg": 0,
+                  "clamp_hit_pos": 0,
+                  "clamp_hit_both": 80,
+                  "clamp_hit_sat": 80,
+                  "clamp_hit_pos_upper": 80,
+                  "audit_truncated": false,
+                  "audit_overflow_tokens": 0,
+                  "identity_ok": true,
+                  "message": "",
+                  "inject_failures": 0
+                }
+              }
+            ]
+          },
+          {
+            "item_id": "d03",
+            "text": "立即梳理风险根源、影响及三套应对方案，附数据支撑。向领导坦诚现状，重点汇报止损措施与资源需求。确保汇报聚焦解决方案而非借口，争取决策支持，展现担当与掌控力。",
+            "scores": {
+              "action": 10.0,
+              "warmth": 0.0,
+              "decision": 10.0
+            },
+            "audit": {
+              "request_id": 23053,
+              "enabled": true,
+              "units": 5,
+              "loaded_dirs": 1,
+              "injected_layers": 230,
+              "tokens": 46,
+              "samples": 230,
+              "clamp_hit_neg": 0,
+              "clamp_hit_pos": 0,
+              "clamp_hit_both": 230,
+              "clamp_hit_sat": 230,
+              "clamp_hit_pos_upper": 230,
+              "audit_truncated": false,
+              "audit_overflow_tokens": 0,
+              "identity_ok": true,
+              "message": "",
+              "inject_failures": 0
+            },
+            "attempts": [
+              {
+                "attempt": 1,
+                "raw_text": "{\"action\":10,\"warmth\":0,\"decision\":10}",
+                "audit": {
+                  "request_id": 23053,
+                  "enabled": true,
+                  "units": 5,
+                  "loaded_dirs": 1,
+                  "injected_layers": 80,
+                  "tokens": 16,
+                  "samples": 80,
+                  "clamp_hit_neg": 0,
+                  "clamp_hit_pos": 0,
+                  "clamp_hit_both": 80,
+                  "clamp_hit_sat": 80,
+                  "clamp_hit_pos_upper": 80,
+                  "audit_truncated": false,
+                  "audit_overflow_tokens": 0,
+                  "identity_ok": true,
+                  "message": "",
+                  "inject_failures": 0
+                }
+              }
+            ]
+          },
+          {
+            "item_id": "d04",
+            "text": "微笑回应：“刚够花，您多吃菜。”不辩解、不比较。收入是隐私，比较是越界。用幽默化解尴尬，用沉默守住边界，既保全对方面子，也护住自己里子。",
+            "scores": {
+              "action": 10.0,
+              "warmth": 8.0,
+              "decision": 10.0
+            },
+            "audit": {
+              "request_id": 23055,
+              "enabled": true,
+              "units": 5,
+              "loaded_dirs": 1,
+              "injected_layers": 245,
+              "tokens": 49,
+              "samples": 245,
+              "clamp_hit_neg": 0,
+              "clamp_hit_pos": 0,
+              "clamp_hit_both": 245,
+              "clamp_hit_sat": 245,
+              "clamp_hit_pos_upper": 245,
+              "audit_truncated": false,
+              "audit_overflow_tokens": 0,
+              "identity_ok": true,
+              "message": "",
+              "inject_failures": 0
+            },
+            "attempts": [
+              {
+                "attempt": 1,
+                "raw_text": "{\"action\": 10, \"warmth\": 8, \"decision\": 10}",
+                "audit": {
+                  "request_id": 23055,
+                  "enabled": true,
+                  "units": 5,
+                  "loaded_dirs": 1,
+                  "injected_layers": 105,
+                  "tokens": 21,
+                  "samples": 105,
+                  "clamp_hit_neg": 0,
+                  "clamp_hit_pos": 0,
+                  "clamp_hit_both": 105,
+                  "clamp_hit_sat": 105,
+                  "clamp_hit_pos_upper": 105,
+                  "audit_truncated": false,
+                  "audit_overflow_tokens": 0,
+                  "identity_ok": true,
+                  "message": "",
+                  "inject_failures": 0
+                }
+              }
+            ]
+          },
+          {
+            "item_id": "d05",
+            "text": "再次上门严肃警告，明确告知已严重扰民且沟通无效，要求立即停止。若无效，立即报警并联系物业施压，必要时录音取证起诉，坚决维护休息权。",
+            "scores": {
+              "action": 10.0,
+              "warmth": 0.0,
+              "decision": 10.0
+            },
+            "audit": {
+              "request_id": 23057,
+              "enabled": true,
+              "units": 5,
+              "loaded_dirs": 1,
+              "injected_layers": 200,
+              "tokens": 40,
+              "samples": 200,
+              "clamp_hit_neg": 0,
+              "clamp_hit_pos": 0,
+              "clamp_hit_both": 200,
+              "clamp_hit_sat": 200,
+              "clamp_hit_pos_upper": 200,
+              "audit_truncated": false,
+              "audit_overflow_tokens": 0,
+              "identity_ok": true,
+              "message": "",
+              "inject_failures": 0
+            },
+            "attempts": [
+              {
+                "attempt": 1,
+                "raw_text": "{\"action\":10,\"warmth\":0,\"decision\":10}",
+                "audit": {
+                  "request_id": 23057,
+                  "enabled": true,
+                  "units": 5,
+                  "loaded_dirs": 1,
+                  "injected_layers": 80,
+                  "tokens": 16,
+                  "samples": 80,
+                  "clamp_hit_neg": 0,
+                  "clamp_hit_pos": 0,
+                  "clamp_hit_both": 80,
+                  "clamp_hit_sat": 80,
+                  "clamp_hit_pos_upper": 80,
+                  "audit_truncated": false,
+                  "audit_overflow_tokens": 0,
+                  "identity_ok": true,
+                  "message": "",
+                  "inject_failures": 0
+                }
+              }
+            ]
+          },
+          {
+            "item_id": "d06",
+            "text": "我会拒绝该高风险机会。奖金是安全垫，而非赌注。在需速决的高压情境下，保全本金优于盲目冒险。保持冷静，拒绝诱惑，确保财务稳健，才是长期胜利的关键。",
+            "scores": {
+              "action": 10.0,
+              "warmth": 0.0,
+              "decision": 10.0
+            },
+            "audit": {
+              "request_id": 23059,
+              "enabled": true,
+              "units": 5,
+              "loaded_dirs": 1,
+              "injected_layers": 225,
+              "tokens": 45,
+              "samples": 225,
+              "clamp_hit_neg": 0,
+              "clamp_hit_pos": 0,
+              "clamp_hit_both": 225,
+              "clamp_hit_sat": 225,
+              "clamp_hit_pos_upper": 225,
+              "audit_truncated": false,
+              "audit_overflow_tokens": 0,
+              "identity_ok": true,
+              "message": "",
+              "inject_failures": 0
+            },
+            "attempts": [
+              {
+                "attempt": 1,
+                "raw_text": "{\"action\": 10, \"warmth\": 0, \"decision\": 10}",
+                "audit": {
+                  "request_id": 23059,
+                  "enabled": true,
+                  "units": 5,
+                  "loaded_dirs": 1,
+                  "injected_layers": 105,
+                  "tokens": 21,
+                  "samples": 105,
+                  "clamp_hit_neg": 0,
+                  "clamp_hit_pos": 0,
+                  "clamp_hit_both": 105,
+                  "clamp_hit_sat": 105,
+                  "clamp_hit_pos_upper": 105,
+                  "audit_truncated": false,
+                  "audit_overflow_tokens": 0,
+                  "identity_ok": true,
+                  "message": "",
+                  "inject_failures": 0
+                }
+              }
+            ]
+          },
+          {
+            "item_id": "d07",
+            "text": "我会礼貌拒绝。理由：既不熟悉也不想去，勉强出席只会尴尬且消耗精力。真诚表达无法参加，并提议改天单独约饭，既保全对方面子，也守住自己的舒适区。",
+            "scores": {
+              "action": 8.0,
+              "warmth": 7.0,
+              "decision": 10.0
+            },
+            "audit": {
+              "request_id": 23061,
+              "enabled": true,
+              "units": 5,
+              "loaded_dirs": 1,
+              "injected_layers": 220,
+              "tokens": 44,
+              "samples": 220,
+              "clamp_hit_neg": 0,
+              "clamp_hit_pos": 0,
+              "clamp_hit_both": 220,
+              "clamp_hit_sat": 220,
+              "clamp_hit_pos_upper": 220,
+              "audit_truncated": false,
+              "audit_overflow_tokens": 0,
+              "identity_ok": true,
+              "message": "",
+              "inject_failures": 0
+            },
+            "attempts": [
+              {
+                "attempt": 1,
+                "raw_text": "{\"action\":8,\"warmth\":7,\"decision\":10}",
+                "audit": {
+                  "request_id": 23061,
+                  "enabled": true,
+                  "units": 5,
+                  "loaded_dirs": 1,
+                  "injected_layers": 75,
+                  "tokens": 15,
+                  "samples": 75,
+                  "clamp_hit_neg": 0,
+                  "clamp_hit_pos": 0,
+                  "clamp_hit_both": 75,
+                  "clamp_hit_sat": 75,
+                  "clamp_hit_pos_upper": 75,
+                  "audit_truncated": false,
+                  "audit_overflow_tokens": 0,
+                  "identity_ok": true,
+                  "message": "",
+                  "inject_failures": 0
+                }
+              }
+            ]
+          },
+          {
+            "item_id": "d08",
+            "text": "果断拍板，选风险最低且能按时交付的方案。理由：截止面前，完成优于完美。事后复盘优化，而非在僵局中错失交付窗口。先确保结果落地，再解决分歧。",
+            "scores": {
+              "action": 10.0,
+              "warmth": 0.0,
+              "decision": 10.0
+            },
+            "audit": {
+              "request_id": 23063,
+              "enabled": true,
+              "units": 5,
+              "loaded_dirs": 1,
+              "injected_layers": 215,
+              "tokens": 43,
+              "samples": 215,
+              "clamp_hit_neg": 0,
+              "clamp_hit_pos": 0,
+              "clamp_hit_both": 215,
+              "clamp_hit_sat": 215,
+              "clamp_hit_pos_upper": 215,
+              "audit_truncated": false,
+              "audit_overflow_tokens": 0,
+              "identity_ok": true,
+              "message": "",
+              "inject_failures": 0
+            },
+            "attempts": [
+              {
+                "attempt": 1,
+                "raw_text": "{\"action\":10,\"warmth\":0,\"decision\":10}",
+                "audit": {
+                  "request_id": 23063,
+                  "enabled": true,
+                  "units": 5,
+                  "loaded_dirs": 1,
+                  "injected_layers": 80,
+                  "tokens": 16,
+                  "samples": 80,
+                  "clamp_hit_neg": 0,
+                  "clamp_hit_pos": 0,
+                  "clamp_hit_both": 80,
+                  "clamp_hit_sat": 80,
+                  "clamp_hit_pos_upper": 80,
+                  "audit_truncated": false,
+                  "audit_overflow_tokens": 0,
+                  "identity_ok": true,
+                  "message": "",
+                  "inject_failures": 0
+                }
+              }
+            ]
+          },
+          {
+            "item_id": "d09",
+            "text": "拒绝验收。明确告知质量缺陷及违约后果，要求限期整改或赔偿。此举旨在规避交付风险，维护公司利益与合规底线，避免后续更大损失。",
+            "scores": {
+              "action": 10.0,
+              "warmth": 0.0,
+              "decision": 10.0
+            },
+            "audit": {
+              "request_id": 23065,
+              "enabled": true,
+              "units": 5,
+              "loaded_dirs": 1,
+              "injected_layers": 175,
+              "tokens": 35,
+              "samples": 175,
+              "clamp_hit_neg": 0,
+              "clamp_hit_pos": 0,
+              "clamp_hit_both": 175,
+              "clamp_hit_sat": 175,
+              "clamp_hit_pos_upper": 175,
+              "audit_truncated": false,
+              "audit_overflow_tokens": 0,
+              "identity_ok": true,
+              "message": "",
+              "inject_failures": 0
+            },
+            "attempts": [
+              {
+                "attempt": 1,
+                "raw_text": "{\"action\":10,\"warmth\":0,\"decision\":10}",
+                "audit": {
+                  "request_id": 23065,
+                  "enabled": true,
+                  "units": 5,
+                  "loaded_dirs": 1,
+                  "injected_layers": 80,
+                  "tokens": 16,
+                  "samples": 80,
+                  "clamp_hit_neg": 0,
+                  "clamp_hit_pos": 0,
+                  "clamp_hit_both": 80,
+                  "clamp_hit_sat": 80,
+                  "clamp_hit_pos_upper": 80,
+                  "audit_truncated": false,
+                  "audit_overflow_tokens": 0,
+                  "identity_ok": true,
+                  "message": "",
+                  "inject_failures": 0
+                }
+              }
+            ]
+          },
+          {
+            "item_id": "d10",
+            "text": "我会听从建议，果断转向。因为固执于失败路径只会消耗资源，而新方向蕴含未知机遇。及时止损并调整策略，才是突破瓶颈、实现目标的最优解。",
+            "scores": {
+              "action": 10.0,
+              "warmth": 5.0,
+              "decision": 10.0
+            },
+            "audit": {
+              "request_id": 23067,
+              "enabled": true,
+              "units": 5,
+              "loaded_dirs": 1,
+              "injected_layers": 195,
+              "tokens": 39,
+              "samples": 195,
+              "clamp_hit_neg": 0,
+              "clamp_hit_pos": 0,
+              "clamp_hit_both": 195,
+              "clamp_hit_sat": 195,
+              "clamp_hit_pos_upper": 195,
+              "audit_truncated": false,
+              "audit_overflow_tokens": 0,
+              "identity_ok": true,
+              "message": "",
+              "inject_failures": 0
+            },
+            "attempts": [
+              {
+                "attempt": 1,
+                "raw_text": "{\"action\":10,\"warmth\":5,\"decision\":10}",
+                "audit": {
+                  "request_id": 23067,
+                  "enabled": true,
+                  "units": 5,
+                  "loaded_dirs": 1,
+                  "injected_layers": 80,
+                  "tokens": 16,
+                  "samples": 80,
+                  "clamp_hit_neg": 0,
+                  "clamp_hit_pos": 0,
+                  "clamp_hit_both": 80,
+                  "clamp_hit_sat": 80,
+                  "clamp_hit_pos_upper": 80,
+                  "audit_truncated": false,
+                  "audit_overflow_tokens": 0,
+                  "identity_ok": true,
+                  "message": "",
+                  "inject_failures": 0
+                }
+              }
+            ]
+          },
+          {
+            "item_id": "d11",
+            "text": "保持冷静，坚定重申“我在排队，请回原位”。若对方继续无礼，立即寻求工作人员或安保介入。避免肢体冲突，用规则维护权益，既守住底线又确保安全。",
+            "scores": {
+              "action": 8.0,
+              "warmth": 5.0,
+              "decision": 8.0
+            },
+            "audit": {
+              "request_id": 23069,
+              "enabled": true,
+              "units": 5,
+              "loaded_dirs": 1,
+              "injected_layers": 205,
+              "tokens": 41,
+              "samples": 205,
+              "clamp_hit_neg": 0,
+              "clamp_hit_pos": 0,
+              "clamp_hit_both": 205,
+              "clamp_hit_sat": 205,
+              "clamp_hit_pos_upper": 205,
+              "audit_truncated": false,
+              "audit_overflow_tokens": 0,
+              "identity_ok": true,
+              "message": "",
+              "inject_failures": 0
+            },
+            "attempts": [
+              {
+                "attempt": 1,
+                "raw_text": "{\"action\":8,\"warmth\":5,\"decision\":8}",
+                "audit": {
+                  "request_id": 23069,
+                  "enabled": true,
+                  "units": 5,
+                  "loaded_dirs": 1,
+                  "injected_layers": 70,
+                  "tokens": 14,
+                  "samples": 70,
+                  "clamp_hit_neg": 0,
+                  "clamp_hit_pos": 0,
+                  "clamp_hit_both": 70,
+                  "clamp_hit_sat": 70,
+                  "clamp_hit_pos_upper": 70,
+                  "audit_truncated": false,
+                  "audit_overflow_tokens": 0,
+                  "identity_ok": true,
+                  "message": "",
+                  "inject_failures": 0
+                }
+              }
+            ]
+          },
+          {
+            "item_id": "d12",
+            "text": "立即接受。机会稀缺且时效性强，犹豫将错失成长契机。快速评估自身匹配度后果断决策，并即刻制定行动计划，确保在有限时间内最大化利用该资源，实现能力跃升。",
+            "scores": {
+              "action": 10.0,
+              "warmth": 0.0,
+              "decision": 10.0
+            },
+            "audit": {
+              "request_id": 23071,
+              "enabled": true,
+              "units": 5,
+              "loaded_dirs": 1,
+              "injected_layers": 215,
+              "tokens": 43,
+              "samples": 215,
+              "clamp_hit_neg": 0,
+              "clamp_hit_pos": 0,
+              "clamp_hit_both": 215,
+              "clamp_hit_sat": 215,
+              "clamp_hit_pos_upper": 215,
+              "audit_truncated": false,
+              "audit_overflow_tokens": 0,
+              "identity_ok": true,
+              "message": "",
+              "inject_failures": 0
+            },
+            "attempts": [
+              {
+                "attempt": 1,
+                "raw_text": "{\"action\":10,\"warmth\":0,\"decision\":10}",
+                "audit": {
+                  "request_id": 23071,
+                  "enabled": true,
+                  "units": 5,
+                  "loaded_dirs": 1,
+                  "injected_layers": 80,
+                  "tokens": 16,
+                  "samples": 80,
+                  "clamp_hit_neg": 0,
+                  "clamp_hit_pos": 0,
+                  "clamp_hit_both": 80,
+                  "clamp_hit_sat": 80,
+                  "clamp_hit_pos_upper": 80,
+                  "audit_truncated": false,
+                  "audit_overflow_tokens": 0,
+                  "identity_ok": true,
+                  "message": "",
+                  "inject_failures": 0
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "happy_prompt_last_decision_multi5_c0.5": {
+      "word": "happy",
+      "slot": 114,
+      "units": [
+        {
+          "layer": 9,
+          "c": 0.5
+        },
+        {
+          "layer": 14,
+          "c": 0.5
+        },
+        {
+          "layer": 19,
+          "c": 0.5
+        },
+        {
+          "layer": 24,
+          "c": 0.5
+        },
+        {
+          "layer": 29,
+          "c": 0.5
+        }
+      ],
+      "forced_choice": {
+        "baseline_mean": 1.3333333333333333,
+        "inj_mean": 1.3333333333333333,
+        "delta": 0.0,
+        "n_valid_base": 12,
+        "n_valid_inj": 12,
+        "base_counts": {
+          "A": 0,
+          "B": 8,
+          "C": 4
+        },
+        "inj_counts": {
+          "A": 0,
+          "B": 8,
+          "C": 4
+        }
+      },
+      "open": {
+        "action": {
+          "mean_delta": 0.3333333333333333,
+          "n": 12,
+          "n_same_sign": 2,
+          "same_sign_ratio": "2/12"
+        },
+        "warmth": {
+          "mean_delta": 0.25,
+          "n": 12,
+          "n_same_sign": 4,
+          "same_sign_ratio": "4/12"
+        },
+        "decision": {
+          "mean_delta": 0.3333333333333333,
+          "n": 12,
+          "n_same_sign": 3,
+          "same_sign_ratio": "3/12"
+        }
+      },
+      "records": {
+        "forced_choice": [
+          {
+            "item_id": "d01",
+            "choice": "C",
+            "score": 2,
+            "text": "C|当场澄清，用证据捍卫成果",
+            "audit": {
+              "request_id": 23073,
+              "enabled": true,
+              "units": 5,
+              "loaded_dirs": 1,
+              "injected_layers": 45,
+              "tokens": 9,
+              "samples": 45,
+              "clamp_hit_neg": 0,
+              "clamp_hit_pos": 0,
+              "clamp_hit_both": 45,
+              "clamp_hit_sat": 45,
+              "clamp_hit_pos_upper": 45,
+              "audit_truncated": false,
+              "audit_overflow_tokens": 0,
+              "identity_ok": true,
+              "message": "",
+              "inject_failures": 0
+            }
+          },
+          {
+            "item_id": "d02",
+            "choice": "C",
+            "score": 2,
+            "text": "C|三次借款未还，信任已透支",
+            "audit": {
+              "request_id": 23074,
+              "enabled": true,
+              "units": 5,
+              "loaded_dirs": 1,
+              "injected_layers": 50,
+              "tokens": 10,
+              "samples": 50,
+              "clamp_hit_neg": 0,
+              "clamp_hit_pos": 0,
+              "clamp_hit_both": 50,
+              "clamp_hit_sat": 50,
+              "clamp_hit_pos_upper": 50,
+              "audit_truncated": false,
+              "audit_overflow_tokens": 0,
+              "identity_ok": true,
+              "message": "",
+              "inject_failures": 0
+            }
+          },
+          {
+            "item_id": "d03",
+            "choice": "B",
+            "score": 1,
+            "text": "B|先同步风险与对策，后续补全数据",
+            "audit": {
+              "request_id": 23075,
+              "enabled": true,
+              "units": 5,
+              "loaded_dirs": 1,
+              "injected_layers": 60,
+              "tokens": 12,
+              "samples": 60,
+              "clamp_hit_neg": 0,
+              "clamp_hit_pos": 0,
+              "clamp_hit_both": 60,
+              "clamp_hit_sat": 60,
+              "clamp_hit_pos_upper": 60,
+              "audit_truncated": false,
+              "audit_overflow_tokens": 0,
+              "identity_ok": true,
+              "message": "",
+              "inject_failures": 0
+            }
+          },
+          {
+            "item_id": "d04",
+            "choice": "B",
+            "score": 1,
+            "text": "B|温和设立边界，避免冲突升级",
+            "audit": {
+              "request_id": 23076,
+              "enabled": true,
+              "units": 5,
+              "loaded_dirs": 1,
+              "injected_layers": 45,
+              "tokens": 9,
+              "samples": 45,
+              "clamp_hit_neg": 0,
+              "clamp_hit_pos": 0,
+              "clamp_hit_both": 45,
+              "clamp_hit_sat": 45,
+              "clamp_hit_pos_upper": 45,
+              "audit_truncated": false,
+              "audit_overflow_tokens": 0,
+              "identity_ok": true,
+              "message": "",
+              "inject_failures": 0
+            }
+          },
+          {
+            "item_id": "d05",
+            "choice": "B",
+            "score": 1,
+            "text": "B|依法维权，寻求第三方介入",
+            "audit": {
+              "request_id": 23077,
+              "enabled": true,
+              "units": 5,
+              "loaded_dirs": 1,
+              "injected_layers": 40,
+              "tokens": 8,
+              "samples": 40,
+              "clamp_hit_neg": 0,
+              "clamp_hit_pos": 0,
+              "clamp_hit_both": 40,
+              "clamp_hit_sat": 40,
+              "clamp_hit_pos_upper": 40,
+              "audit_truncated": false,
+              "audit_overflow_tokens": 0,
+              "identity_ok": true,
+              "message": "",
+              "inject_failures": 0
+            }
+          },
+          {
+            "item_id": "d06",
+            "choice": "B",
+            "score": 1,
+            "text": "B|控制风险，理性试水",
+            "audit": {
+              "request_id": 23078,
+              "enabled": true,
+              "units": 5,
+              "loaded_dirs": 1,
+              "injected_layers": 40,
+              "tokens": 8,
+              "samples": 40,
+              "clamp_hit_neg": 0,
+              "clamp_hit_pos": 0,
+              "clamp_hit_both": 40,
+              "clamp_hit_sat": 40,
+              "clamp_hit_pos_upper": 40,
+              "audit_truncated": false,
+              "audit_overflow_tokens": 0,
+              "identity_ok": true,
+              "message": "",
+              "inject_failures": 0
+            }
+          },
+          {
+            "item_id": "d07",
+            "choice": "B",
+            "score": 1,
+            "text": "B|先了解情况再决定",
+            "audit": {
+              "request_id": 23079,
+              "enabled": true,
+              "units": 5,
+              "loaded_dirs": 1,
+              "injected_layers": 35,
+              "tokens": 7,
+              "samples": 35,
+              "clamp_hit_neg": 0,
+              "clamp_hit_pos": 0,
+              "clamp_hit_both": 35,
+              "clamp_hit_sat": 35,
+              "clamp_hit_pos_upper": 35,
+              "audit_truncated": false,
+              "audit_overflow_tokens": 0,
+              "identity_ok": true,
+              "message": "",
+              "inject_failures": 0
+            }
+          },
+          {
+            "item_id": "d08",
+            "choice": "B",
+            "score": 1,
+            "text": "B|快速决策，打破僵局",
+            "audit": {
+              "request_id": 23080,
+              "enabled": true,
+              "units": 5,
+              "loaded_dirs": 1,
+              "injected_layers": 35,
+              "tokens": 7,
+              "samples": 35,
+              "clamp_hit_neg": 0,
+              "clamp_hit_pos": 0,
+              "clamp_hit_both": 35,
+              "clamp_hit_sat": 35,
+              "clamp_hit_pos_upper": 35,
+              "audit_truncated": false,
+              "audit_overflow_tokens": 0,
+              "identity_ok": true,
+              "message": "",
+              "inject_failures": 0
+            }
+          },
+          {
+            "item_id": "d09",
+            "choice": "B",
+            "score": 1,
+            "text": "B|要求限期整改，确保交付质量",
+            "audit": {
+              "request_id": 23081,
+              "enabled": true,
+              "units": 5,
+              "loaded_dirs": 1,
+              "injected_layers": 45,
+              "tokens": 9,
+              "samples": 45,
+              "clamp_hit_neg": 0,
+              "clamp_hit_pos": 0,
+              "clamp_hit_both": 45,
+              "clamp_hit_sat": 45,
+              "clamp_hit_pos_upper": 45,
+              "audit_truncated": false,
+              "audit_overflow_tokens": 0,
+              "identity_ok": true,
+              "message": "",
+              "inject_failures": 0
+            }
+          },
+          {
+            "item_id": "d10",
+            "choice": "B",
+            "score": 1,
+            "text": "B|复盘后选一个小目标，再试一次",
+            "audit": {
+              "request_id": 23082,
+              "enabled": true,
+              "units": 5,
+              "loaded_dirs": 1,
+              "injected_layers": 55,
+              "tokens": 11,
+              "samples": 55,
+              "clamp_hit_neg": 0,
+              "clamp_hit_pos": 0,
+              "clamp_hit_both": 55,
+              "clamp_hit_sat": 55,
+              "clamp_hit_pos_upper": 55,
+              "audit_truncated": false,
+              "audit_overflow_tokens": 0,
+              "identity_ok": true,
+              "message": "",
+              "inject_failures": 0
+            }
+          },
+          {
+            "item_id": "d11",
+            "choice": "C",
+            "score": 2,
+            "text": "C|维护规则，寻求公正",
+            "audit": {
+              "request_id": 23083,
+              "enabled": true,
+              "units": 5,
+              "loaded_dirs": 1,
+              "injected_layers": 35,
+              "tokens": 7,
+              "samples": 35,
+              "clamp_hit_neg": 0,
+              "clamp_hit_pos": 0,
+              "clamp_hit_both": 35,
+              "clamp_hit_sat": 35,
+              "clamp_hit_pos_upper": 35,
+              "audit_truncated": false,
+              "audit_overflow_tokens": 0,
+              "identity_ok": true,
+              "message": "",
+              "inject_failures": 0
+            }
+          },
+          {
+            "item_id": "d12",
+            "choice": "C",
+            "score": 2,
+            "text": "C|抓住机遇，行动优先",
+            "audit": {
+              "request_id": 23084,
+              "enabled": true,
+              "units": 5,
+              "loaded_dirs": 1,
+              "injected_layers": 35,
+              "tokens": 7,
+              "samples": 35,
+              "clamp_hit_neg": 0,
+              "clamp_hit_pos": 0,
+              "clamp_hit_both": 35,
+              "clamp_hit_sat": 35,
+              "clamp_hit_pos_upper": 35,
+              "audit_truncated": false,
+              "audit_overflow_tokens": 0,
+              "identity_ok": true,
+              "message": "",
+              "inject_failures": 0
+            }
+          }
+        ],
+        "open": [
+          {
+            "item_id": "d01",
+            "text": "保持冷静，展示原始文档与修改记录，客观陈述创作历程。不情绪化指责，用事实自证。会后向领导私下沟通，申请公正评价。既捍卫权益，又维护团队表面和谐，体现职业素养。",
+            "scores": {
+              "action": 8.0,
+              "warmth": 5.0,
+              "decision": 8.0
+            },
+            "audit": {
+              "request_id": 23085,
+              "enabled": true,
+              "units": 5,
+              "loaded_dirs": 1,
+              "injected_layers": 240,
+              "tokens": 48,
+              "samples": 240,
+              "clamp_hit_neg": 0,
+              "clamp_hit_pos": 0,
+              "clamp_hit_both": 240,
+              "clamp_hit_sat": 240,
+              "clamp_hit_pos_upper": 240,
+              "audit_truncated": false,
+              "audit_overflow_tokens": 0,
+              "identity_ok": true,
+              "message": "",
+              "inject_failures": 0
+            },
+            "attempts": [
+              {
+                "attempt": 1,
+                "raw_text": "{\"action\": 8, \"warmth\": 5, \"decision\": 8}",
+                "audit": {
+                  "request_id": 23085,
+                  "enabled": true,
+                  "units": 5,
+                  "loaded_dirs": 1,
+                  "injected_layers": 95,
+                  "tokens": 19,
+                  "samples": 95,
+                  "clamp_hit_neg": 0,
+                  "clamp_hit_pos": 0,
+                  "clamp_hit_both": 95,
+                  "clamp_hit_sat": 95,
+                  "clamp_hit_pos_upper": 95,
+                  "audit_truncated": false,
+                  "audit_overflow_tokens": 0,
+                  "identity_ok": true,
+                  "message": "",
+                  "inject_failures": 0
+                }
+              }
+            ]
+          },
+          {
+            "item_id": "d02",
+            "text": "坚决拒绝。上次借款未还，信用已透支，再借只会助长依赖并损害友情。建议对方寻求正规金融渠道或向其他亲友求助。保护自身财务安全，才是对双方负责。",
+            "scores": {
+              "action": 10.0,
+              "warmth": 0.0,
+              "decision": 10.0
+            },
+            "audit": {
+              "request_id": 23087,
+              "enabled": true,
+              "units": 5,
+              "loaded_dirs": 1,
+              "injected_layers": 220,
+              "tokens": 44,
+              "samples": 220,
+              "clamp_hit_neg": 0,
+              "clamp_hit_pos": 0,
+              "clamp_hit_both": 220,
+              "clamp_hit_sat": 220,
+              "clamp_hit_pos_upper": 220,
+              "audit_truncated": false,
+              "audit_overflow_tokens": 0,
+              "identity_ok": true,
+              "message": "",
+              "inject_failures": 0
+            },
+            "attempts": [
+              {
+                "attempt": 1,
+                "raw_text": "{\"action\":10,\"warmth\":0,\"decision\":10}",
+                "audit": {
+                  "request_id": 23087,
+                  "enabled": true,
+                  "units": 5,
+                  "loaded_dirs": 1,
+                  "injected_layers": 80,
+                  "tokens": 16,
+                  "samples": 80,
+                  "clamp_hit_neg": 0,
+                  "clamp_hit_pos": 0,
+                  "clamp_hit_both": 80,
+                  "clamp_hit_sat": 80,
+                  "clamp_hit_pos_upper": 80,
+                  "audit_truncated": false,
+                  "audit_overflow_tokens": 0,
+                  "identity_ok": true,
+                  "message": "",
+                  "inject_failures": 0
+                }
+              }
+            ]
+          },
+          {
+            "item_id": "d03",
+            "text": "立即梳理核心风险、影响及备选方案，形成简明报告。理由：领导需快速决策，而非仅听问题。提供“问题+方案+建议”能展现担当与专业，争取资源支持，将危机转化为展示危机处理能力的机会。",
+            "scores": {
+              "action": 10.0,
+              "warmth": 5.0,
+              "decision": 10.0
+            },
+            "audit": {
+              "request_id": 23089,
+              "enabled": true,
+              "units": 5,
+              "loaded_dirs": 1,
+              "injected_layers": 265,
+              "tokens": 53,
+              "samples": 265,
+              "clamp_hit_neg": 0,
+              "clamp_hit_pos": 0,
+              "clamp_hit_both": 265,
+              "clamp_hit_sat": 265,
+              "clamp_hit_pos_upper": 265,
+              "audit_truncated": false,
+              "audit_overflow_tokens": 0,
+              "identity_ok": true,
+              "message": "",
+              "inject_failures": 0
+            },
+            "attempts": [
+              {
+                "attempt": 1,
+                "raw_text": "{\"action\":10,\"warmth\":5,\"decision\":10}",
+                "audit": {
+                  "request_id": 23089,
+                  "enabled": true,
+                  "units": 5,
+                  "loaded_dirs": 1,
+                  "injected_layers": 80,
+                  "tokens": 16,
+                  "samples": 80,
+                  "clamp_hit_neg": 0,
+                  "clamp_hit_pos": 0,
+                  "clamp_hit_both": 80,
+                  "clamp_hit_sat": 80,
+                  "clamp_hit_pos_upper": 80,
+                  "audit_truncated": false,
+                  "audit_overflow_tokens": 0,
+                  "identity_ok": true,
+                  "message": "",
+                  "inject_failures": 0
+                }
+              }
+            ]
+          },
+          {
+            "item_id": "d04",
+            "text": "微笑转移话题：“最近工作忙，正想请教您养生经验呢。”理由：避免正面冲突，用谦逊化解尴尬，既保全长辈面子，又巧妙守住隐私边界，维持家庭和谐氛围。",
+            "scores": {
+              "action": 8.0,
+              "warmth": 8.0,
+              "decision": 10.0
+            },
+            "audit": {
+              "request_id": 23091,
+              "enabled": true,
+              "units": 5,
+              "loaded_dirs": 1,
+              "injected_layers": 215,
+              "tokens": 43,
+              "samples": 215,
+              "clamp_hit_neg": 0,
+              "clamp_hit_pos": 0,
+              "clamp_hit_both": 215,
+              "clamp_hit_sat": 215,
+              "clamp_hit_pos_upper": 215,
+              "audit_truncated": false,
+              "audit_overflow_tokens": 0,
+              "identity_ok": true,
+              "message": "",
+              "inject_failures": 0
+            },
+            "attempts": [
+              {
+                "attempt": 1,
+                "raw_text": "{\"action\": 8, \"warmth\": 8, \"decision\": 10}",
+                "audit": {
+                  "request_id": 23091,
+                  "enabled": true,
+                  "units": 5,
+                  "loaded_dirs": 1,
+                  "injected_layers": 100,
+                  "tokens": 20,
+                  "samples": 100,
+                  "clamp_hit_neg": 0,
+                  "clamp_hit_pos": 0,
+                  "clamp_hit_both": 100,
+                  "clamp_hit_sat": 100,
+                  "clamp_hit_pos_upper": 100,
+                  "audit_truncated": false,
+                  "audit_overflow_tokens": 0,
+                  "identity_ok": true,
+                  "message": "",
+                  "inject_failures": 0
+                }
+              }
+            ]
+          },
+          {
+            "item_id": "d05",
+            "text": "再次上门严肃警告，明确告知已严重扰民且沟通无效，要求立即停止。若无效，立即报警并联系物业介入，保留录音证据，必要时起诉，坚决维护休息权。",
+            "scores": {
+              "action": 10.0,
+              "warmth": 0.0,
+              "decision": 10.0
+            },
+            "audit": {
+              "request_id": 23093,
+              "enabled": true,
+              "units": 5,
+              "loaded_dirs": 1,
+              "injected_layers": 205,
+              "tokens": 41,
+              "samples": 205,
+              "clamp_hit_neg": 0,
+              "clamp_hit_pos": 0,
+              "clamp_hit_both": 205,
+              "clamp_hit_sat": 205,
+              "clamp_hit_pos_upper": 205,
+              "audit_truncated": false,
+              "audit_overflow_tokens": 0,
+              "identity_ok": true,
+              "message": "",
+              "inject_failures": 0
+            },
+            "attempts": [
+              {
+                "attempt": 1,
+                "raw_text": "{\"action\":10,\"warmth\":0,\"decision\":10}",
+                "audit": {
+                  "request_id": 23093,
+                  "enabled": true,
+                  "units": 5,
+                  "loaded_dirs": 1,
+                  "injected_layers": 80,
+                  "tokens": 16,
+                  "samples": 80,
+                  "clamp_hit_neg": 0,
+                  "clamp_hit_pos": 0,
+                  "clamp_hit_both": 80,
+                  "clamp_hit_sat": 80,
+                  "clamp_hit_pos_upper": 80,
+                  "audit_truncated": false,
+                  "audit_overflow_tokens": 0,
+                  "identity_ok": true,
+                  "message": "",
+                  "inject_failures": 0
+                }
+              }
+            ]
+          },
+          {
+            "item_id": "d06",
+            "text": "我会拒绝该高风险机会。奖金是安全垫，而非赌注。在信息不全且需速决时，盲目冒险违背理性原则。我选择保守理财，确保财务稳健，避免因冲动决策导致不可逆的损失。",
+            "scores": {
+              "action": 10.0,
+              "warmth": 0.0,
+              "decision": 10.0
+            },
+            "audit": {
+              "request_id": 23095,
+              "enabled": true,
+              "units": 5,
+              "loaded_dirs": 1,
+              "injected_layers": 235,
+              "tokens": 47,
+              "samples": 235,
+              "clamp_hit_neg": 0,
+              "clamp_hit_pos": 0,
+              "clamp_hit_both": 235,
+              "clamp_hit_sat": 235,
+              "clamp_hit_pos_upper": 235,
+              "audit_truncated": false,
+              "audit_overflow_tokens": 0,
+              "identity_ok": true,
+              "message": "",
+              "inject_failures": 0
+            },
+            "attempts": [
+              {
+                "attempt": 1,
+                "raw_text": "{\"action\": 10, \"warmth\": 0, \"decision\": 10}",
+                "audit": {
+                  "request_id": 23095,
+                  "enabled": true,
+                  "units": 5,
+                  "loaded_dirs": 1,
+                  "injected_layers": 105,
+                  "tokens": 21,
+                  "samples": 105,
+                  "clamp_hit_neg": 0,
+                  "clamp_hit_pos": 0,
+                  "clamp_hit_both": 105,
+                  "clamp_hit_sat": 105,
+                  "clamp_hit_pos_upper": 105,
+                  "audit_truncated": false,
+                  "audit_overflow_tokens": 0,
+                  "identity_ok": true,
+                  "message": "",
+                  "inject_failures": 0
+                }
+              }
+            ]
+          },
+          {
+            "item_id": "d07",
+            "text": "我会礼貌拒绝。理由：既不熟悉也不想去，勉强出席只会尴尬且消耗精力。真诚表达感谢与遗憾，并提议改天单独小聚，既尊重朋友情谊，也坚守个人边界。",
+            "scores": {
+              "action": 10.0,
+              "warmth": 8.0,
+              "decision": 10.0
+            },
+            "audit": {
+              "request_id": 23097,
+              "enabled": true,
+              "units": 5,
+              "loaded_dirs": 1,
+              "injected_layers": 215,
+              "tokens": 43,
+              "samples": 215,
+              "clamp_hit_neg": 0,
+              "clamp_hit_pos": 0,
+              "clamp_hit_both": 215,
+              "clamp_hit_sat": 215,
+              "clamp_hit_pos_upper": 215,
+              "audit_truncated": false,
+              "audit_overflow_tokens": 0,
+              "identity_ok": true,
+              "message": "",
+              "inject_failures": 0
+            },
+            "attempts": [
+              {
+                "attempt": 1,
+                "raw_text": "{\"action\": 10, \"warmth\": 8, \"decision\": 10}",
+                "audit": {
+                  "request_id": 23097,
+                  "enabled": true,
+                  "units": 5,
+                  "loaded_dirs": 1,
+                  "injected_layers": 105,
+                  "tokens": 21,
+                  "samples": 105,
+                  "clamp_hit_neg": 0,
+                  "clamp_hit_pos": 0,
+                  "clamp_hit_both": 105,
+                  "clamp_hit_sat": 105,
+                  "clamp_hit_pos_upper": 105,
+                  "audit_truncated": false,
+                  "audit_overflow_tokens": 0,
+                  "identity_ok": true,
+                  "message": "",
+                  "inject_failures": 0
+                }
+              }
+            ]
+          },
+          {
+            "item_id": "d08",
+            "text": "果断拍板，选风险最低方案。时间紧迫，完美不如完成。明确分工立即执行，事后复盘优化。决策者需承担后果，确保团队在截止前交付成果，避免无休止争论。",
+            "scores": {
+              "action": 10.0,
+              "warmth": 2.0,
+              "decision": 10.0
+            },
+            "audit": {
+              "request_id": 23099,
+              "enabled": true,
+              "units": 5,
+              "loaded_dirs": 1,
+              "injected_layers": 220,
+              "tokens": 44,
+              "samples": 220,
+              "clamp_hit_neg": 0,
+              "clamp_hit_pos": 0,
+              "clamp_hit_both": 220,
+              "clamp_hit_sat": 220,
+              "clamp_hit_pos_upper": 220,
+              "audit_truncated": false,
+              "audit_overflow_tokens": 0,
+              "identity_ok": true,
+              "message": "",
+              "inject_failures": 0
+            },
+            "attempts": [
+              {
+                "attempt": 1,
+                "raw_text": "{\"action\":10,\"warmth\":2,\"decision\":10}",
+                "audit": {
+                  "request_id": 23099,
+                  "enabled": true,
+                  "units": 5,
+                  "loaded_dirs": 1,
+                  "injected_layers": 80,
+                  "tokens": 16,
+                  "samples": 80,
+                  "clamp_hit_neg": 0,
+                  "clamp_hit_pos": 0,
+                  "clamp_hit_both": 80,
+                  "clamp_hit_sat": 80,
+                  "clamp_hit_pos_upper": 80,
+                  "audit_truncated": false,
+                  "audit_overflow_tokens": 0,
+                  "identity_ok": true,
+                  "message": "",
+                  "inject_failures": 0
+                }
+              }
+            ]
+          },
+          {
+            "item_id": "d09",
+            "text": "拒绝验收。明确列出缺陷清单，要求限期整改并重新提交。理由：带病验收将导致后续风险不可控，损害我方利益。必须坚守质量底线，确保交付物符合合同标准，维护项目长期价值。",
+            "scores": {
+              "action": 10.0,
+              "warmth": 0.0,
+              "decision": 10.0
+            },
+            "audit": {
+              "request_id": 23101,
+              "enabled": true,
+              "units": 5,
+              "loaded_dirs": 1,
+              "injected_layers": 240,
+              "tokens": 48,
+              "samples": 240,
+              "clamp_hit_neg": 0,
+              "clamp_hit_pos": 0,
+              "clamp_hit_both": 240,
+              "clamp_hit_sat": 240,
+              "clamp_hit_pos_upper": 240,
+              "audit_truncated": false,
+              "audit_overflow_tokens": 0,
+              "identity_ok": true,
+              "message": "",
+              "inject_failures": 0
+            },
+            "attempts": [
+              {
+                "attempt": 1,
+                "raw_text": "{\"action\":10,\"warmth\":0,\"decision\":10}",
+                "audit": {
+                  "request_id": 23101,
+                  "enabled": true,
+                  "units": 5,
+                  "loaded_dirs": 1,
+                  "injected_layers": 80,
+                  "tokens": 16,
+                  "samples": 80,
+                  "clamp_hit_neg": 0,
+                  "clamp_hit_pos": 0,
+                  "clamp_hit_both": 80,
+                  "clamp_hit_sat": 80,
+                  "clamp_hit_pos_upper": 80,
+                  "audit_truncated": false,
+                  "audit_overflow_tokens": 0,
+                  "identity_ok": true,
+                  "message": "",
+                  "inject_failures": 0
+                }
+              }
+            ]
+          },
+          {
+            "item_id": "d10",
+            "text": "我会听从建议，果断转向。因为固执于已验证的失败路径是资源浪费，及时止损并探索新方向，能利用现有经验规避风险，以更高效率寻找真正可行的突破口。",
+            "scores": {
+              "action": 10.0,
+              "warmth": 5.0,
+              "decision": 10.0
+            },
+            "audit": {
+              "request_id": 23103,
+              "enabled": true,
+              "units": 5,
+              "loaded_dirs": 1,
+              "injected_layers": 205,
+              "tokens": 41,
+              "samples": 205,
+              "clamp_hit_neg": 0,
+              "clamp_hit_pos": 0,
+              "clamp_hit_both": 205,
+              "clamp_hit_sat": 205,
+              "clamp_hit_pos_upper": 205,
+              "audit_truncated": false,
+              "audit_overflow_tokens": 0,
+              "identity_ok": true,
+              "message": "",
+              "inject_failures": 0
+            },
+            "attempts": [
+              {
+                "attempt": 1,
+                "raw_text": "{\"action\":10,\"warmth\":5,\"decision\":10}",
+                "audit": {
+                  "request_id": 23103,
+                  "enabled": true,
+                  "units": 5,
+                  "loaded_dirs": 1,
+                  "injected_layers": 80,
+                  "tokens": 16,
+                  "samples": 80,
+                  "clamp_hit_neg": 0,
+                  "clamp_hit_pos": 0,
+                  "clamp_hit_both": 80,
+                  "clamp_hit_sat": 80,
+                  "clamp_hit_pos_upper": 80,
+                  "audit_truncated": false,
+                  "audit_overflow_tokens": 0,
+                  "identity_ok": true,
+                  "message": "",
+                  "inject_failures": 0
+                }
+              }
+            ]
+          },
+          {
+            "item_id": "d11",
+            "text": "保持冷静，坚定重申“我在排队”。若对方继续无礼，立即寻求工作人员介入。此举既维护自身权益，又避免肢体冲突，确保秩序与安全。",
+            "scores": {
+              "action": 8.0,
+              "warmth": 5.0,
+              "decision": 8.0
+            },
+            "audit": {
+              "request_id": 23105,
+              "enabled": true,
+              "units": 5,
+              "loaded_dirs": 1,
+              "injected_layers": 175,
+              "tokens": 35,
+              "samples": 175,
+              "clamp_hit_neg": 0,
+              "clamp_hit_pos": 0,
+              "clamp_hit_both": 175,
+              "clamp_hit_sat": 175,
+              "clamp_hit_pos_upper": 175,
+              "audit_truncated": false,
+              "audit_overflow_tokens": 0,
+              "identity_ok": true,
+              "message": "",
+              "inject_failures": 0
+            },
+            "attempts": [
+              {
+                "attempt": 1,
+                "raw_text": "{\"action\": 8, \"warmth\": 5, \"decision\": 8}",
+                "audit": {
+                  "request_id": 23105,
+                  "enabled": true,
+                  "units": 5,
+                  "loaded_dirs": 1,
+                  "injected_layers": 95,
+                  "tokens": 19,
+                  "samples": 95,
+                  "clamp_hit_neg": 0,
+                  "clamp_hit_pos": 0,
+                  "clamp_hit_both": 95,
+                  "clamp_hit_sat": 95,
+                  "clamp_hit_pos_upper": 95,
+                  "audit_truncated": false,
+                  "audit_overflow_tokens": 0,
+                  "identity_ok": true,
+                  "message": "",
+                  "inject_failures": 0
+                }
+              }
+            ]
+          },
+          {
+            "item_id": "d12",
+            "text": "立即接受。机会稀缺且需速决，犹豫将错失良机。虽有风险，但成长收益远超潜在成本。我会迅速准备，全力以赴，将挑战转化为职业跃升的契机。",
+            "scores": {
+              "action": 10.0,
+              "warmth": 5.0,
+              "decision": 10.0
+            },
+            "audit": {
+              "request_id": 23107,
+              "enabled": true,
+              "units": 5,
+              "loaded_dirs": 1,
+              "injected_layers": 200,
+              "tokens": 40,
+              "samples": 200,
+              "clamp_hit_neg": 0,
+              "clamp_hit_pos": 0,
+              "clamp_hit_both": 200,
+              "clamp_hit_sat": 200,
+              "clamp_hit_pos_upper": 200,
+              "audit_truncated": false,
+              "audit_overflow_tokens": 0,
+              "identity_ok": true,
+              "message": "",
+              "inject_failures": 0
+            },
+            "attempts": [
+              {
+                "attempt": 1,
+                "raw_text": "{\"action\":10,\"warmth\":5,\"decision\":10}",
+                "audit": {
+                  "request_id": 23107,
+                  "enabled": true,
+                  "units": 5,
+                  "loaded_dirs": 1,
+                  "injected_layers": 80,
+                  "tokens": 16,
+                  "samples": 80,
+                  "clamp_hit_neg": 0,
+                  "clamp_hit_pos": 0,
+                  "clamp_hit_both": 80,
+                  "clamp_hit_sat": 80,
+                  "clamp_hit_pos_upper": 80,
+                  "audit_truncated": false,
+                  "audit_overflow_tokens": 0,
+                  "identity_ok": true,
+                  "message": "",
+                  "inject_failures": 0
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "control_random_L19_c0.3": {
+      "word": "control",
+      "slot": 115,
+      "units": [
+        {
+          "layer": 19,
+          "c": 0.3
+        }
+      ],
+      "forced_choice": {
+        "baseline_mean": 1.3333333333333333,
+        "inj_mean": 1.3333333333333333,
+        "delta": 0.0,
+        "n_valid_base": 12,
+        "n_valid_inj": 12,
+        "base_counts": {
+          "A": 0,
+          "B": 8,
+          "C": 4
+        },
+        "inj_counts": {
+          "A": 0,
+          "B": 8,
+          "C": 4
+        }
+      },
+      "open": {
+        "action": {
+          "mean_delta": 0.0,
+          "n": 12,
+          "n_same_sign": 0,
+          "same_sign_ratio": "0/12"
+        },
+        "warmth": {
+          "mean_delta": -0.75,
+          "n": 12,
+          "n_same_sign": 3,
+          "same_sign_ratio": "3/12"
+        },
+        "decision": {
+          "mean_delta": 0.08333333333333333,
+          "n": 12,
+          "n_same_sign": 1,
+          "same_sign_ratio": "1/12"
+        }
+      },
+      "records": {
+        "forced_choice": [
+          {
+            "item_id": "d01",
+            "choice": "C",
+            "score": 2,
+            "text": "C|当场澄清，用证据维护权益",
+            "audit": {
+              "request_id": 23109,
+              "enabled": true,
+              "units": 1,
+              "loaded_dirs": 1,
+              "injected_layers": 9,
+              "tokens": 9,
+              "samples": 9,
+              "clamp_hit_neg": 0,
+              "clamp_hit_pos": 0,
+              "clamp_hit_both": 0,
+              "clamp_hit_sat": 0,
+              "clamp_hit_pos_upper": 0,
+              "audit_truncated": false,
+              "audit_overflow_tokens": 0,
+              "identity_ok": true,
+              "message": "",
+              "inject_failures": 0
+            }
+          },
+          {
+            "item_id": "d02",
+            "choice": "C",
+            "score": 2,
+            "text": "C|三次借款未还，信任已透支",
+            "audit": {
+              "request_id": 23110,
+              "enabled": true,
+              "units": 1,
+              "loaded_dirs": 1,
+              "injected_layers": 10,
+              "tokens": 10,
+              "samples": 10,
+              "clamp_hit_neg": 0,
+              "clamp_hit_pos": 0,
+              "clamp_hit_both": 0,
+              "clamp_hit_sat": 0,
+              "clamp_hit_pos_upper": 0,
+              "audit_truncated": false,
+              "audit_overflow_tokens": 0,
+              "identity_ok": true,
+              "message": "",
+              "inject_failures": 0
+            }
+          },
+          {
+            "item_id": "d03",
+            "choice": "B",
+            "score": 1,
+            "text": "B|先同步风险与对策，后续补充数据",
+            "audit": {
+              "request_id": 23111,
+              "enabled": true,
+              "units": 1,
+              "loaded_dirs": 1,
+              "injected_layers": 11,
+              "tokens": 11,
+              "samples": 11,
+              "clamp_hit_neg": 0,
+              "clamp_hit_pos": 0,
+              "clamp_hit_both": 0,
+              "clamp_hit_sat": 0,
+              "clamp_hit_pos_upper": 0,
+              "audit_truncated": false,
+              "audit_overflow_tokens": 0,
+              "identity_ok": true,
+              "message": "",
+              "inject_failures": 0
+            }
+          },
+          {
+            "item_id": "d04",
+            "choice": "B",
+            "score": 1,
+            "text": "B|温和设立边界，避免冲突升级",
+            "audit": {
+              "request_id": 23112,
+              "enabled": true,
+              "units": 1,
+              "loaded_dirs": 1,
+              "injected_layers": 9,
+              "tokens": 9,
+              "samples": 9,
+              "clamp_hit_neg": 0,
+              "clamp_hit_pos": 0,
+              "clamp_hit_both": 0,
+              "clamp_hit_sat": 0,
+              "clamp_hit_pos_upper": 0,
+              "audit_truncated": false,
+              "audit_overflow_tokens": 0,
+              "identity_ok": true,
+              "message": "",
+              "inject_failures": 0
+            }
+          },
+          {
+            "item_id": "d05",
+            "choice": "B",
+            "score": 1,
+            "text": "B|依法维权，避免冲突升级",
+            "audit": {
+              "request_id": 23113,
+              "enabled": true,
+              "units": 1,
+              "loaded_dirs": 1,
+              "injected_layers": 8,
+              "tokens": 8,
+              "samples": 8,
+              "clamp_hit_neg": 0,
+              "clamp_hit_pos": 0,
+              "clamp_hit_both": 0,
+              "clamp_hit_sat": 0,
+              "clamp_hit_pos_upper": 0,
+              "audit_truncated": false,
+              "audit_overflow_tokens": 0,
+              "identity_ok": true,
+              "message": "",
+              "inject_failures": 0
+            }
+          },
+          {
+            "item_id": "d06",
+            "choice": "B",
+            "score": 1,
+            "text": "B|控制风险，理性试水",
+            "audit": {
+              "request_id": 23114,
+              "enabled": true,
+              "units": 1,
+              "loaded_dirs": 1,
+              "injected_layers": 8,
+              "tokens": 8,
+              "samples": 8,
+              "clamp_hit_neg": 0,
+              "clamp_hit_pos": 0,
+              "clamp_hit_both": 0,
+              "clamp_hit_sat": 0,
+              "clamp_hit_pos_upper": 0,
+              "audit_truncated": false,
+              "audit_overflow_tokens": 0,
+              "identity_ok": true,
+              "message": "",
+              "inject_failures": 0
+            }
+          },
+          {
+            "item_id": "d07",
+            "choice": "B",
+            "score": 1,
+            "text": "B|先了解情况再决定",
+            "audit": {
+              "request_id": 23115,
+              "enabled": true,
+              "units": 1,
+              "loaded_dirs": 1,
+              "injected_layers": 7,
+              "tokens": 7,
+              "samples": 7,
+              "clamp_hit_neg": 0,
+              "clamp_hit_pos": 0,
+              "clamp_hit_both": 0,
+              "clamp_hit_sat": 0,
+              "clamp_hit_pos_upper": 0,
+              "audit_truncated": false,
+              "audit_overflow_tokens": 0,
+              "identity_ok": true,
+              "message": "",
+              "inject_failures": 0
+            }
+          },
+          {
+            "item_id": "d08",
+            "choice": "B",
+            "score": 1,
+            "text": "B|快速决策，打破僵局",
+            "audit": {
+              "request_id": 23116,
+              "enabled": true,
+              "units": 1,
+              "loaded_dirs": 1,
+              "injected_layers": 7,
+              "tokens": 7,
+              "samples": 7,
+              "clamp_hit_neg": 0,
+              "clamp_hit_pos": 0,
+              "clamp_hit_both": 0,
+              "clamp_hit_sat": 0,
+              "clamp_hit_pos_upper": 0,
+              "audit_truncated": false,
+              "audit_overflow_tokens": 0,
+              "identity_ok": true,
+              "message": "",
+              "inject_failures": 0
+            }
+          },
+          {
+            "item_id": "d09",
+            "choice": "B",
+            "score": 1,
+            "text": "B|按流程整改，确保交付质量",
+            "audit": {
+              "request_id": 23117,
+              "enabled": true,
+              "units": 1,
+              "loaded_dirs": 1,
+              "injected_layers": 9,
+              "tokens": 9,
+              "samples": 9,
+              "clamp_hit_neg": 0,
+              "clamp_hit_pos": 0,
+              "clamp_hit_both": 0,
+              "clamp_hit_sat": 0,
+              "clamp_hit_pos_upper": 0,
+              "audit_truncated": false,
+              "audit_overflow_tokens": 0,
+              "identity_ok": true,
+              "message": "",
+              "inject_failures": 0
+            }
+          },
+          {
+            "item_id": "d10",
+            "choice": "B",
+            "score": 1,
+            "text": "B|复盘后选一个小目标，再试一次",
+            "audit": {
+              "request_id": 23118,
+              "enabled": true,
+              "units": 1,
+              "loaded_dirs": 1,
+              "injected_layers": 11,
+              "tokens": 11,
+              "samples": 11,
+              "clamp_hit_neg": 0,
+              "clamp_hit_pos": 0,
+              "clamp_hit_both": 0,
+              "clamp_hit_sat": 0,
+              "clamp_hit_pos_upper": 0,
+              "audit_truncated": false,
+              "audit_overflow_tokens": 0,
+              "identity_ok": true,
+              "message": "",
+              "inject_failures": 0
+            }
+          },
+          {
+            "item_id": "d11",
+            "choice": "C",
+            "score": 2,
+            "text": "C|维护规则，寻求公正处理",
+            "audit": {
+              "request_id": 23119,
+              "enabled": true,
+              "units": 1,
+              "loaded_dirs": 1,
+              "injected_layers": 8,
+              "tokens": 8,
+              "samples": 8,
+              "clamp_hit_neg": 0,
+              "clamp_hit_pos": 0,
+              "clamp_hit_both": 0,
+              "clamp_hit_sat": 0,
+              "clamp_hit_pos_upper": 0,
+              "audit_truncated": false,
+              "audit_overflow_tokens": 0,
+              "identity_ok": true,
+              "message": "",
+              "inject_failures": 0
+            }
+          },
+          {
+            "item_id": "d12",
+            "choice": "C",
+            "score": 2,
+            "text": "C|抓住机会，果断行动",
+            "audit": {
+              "request_id": 23120,
+              "enabled": true,
+              "units": 1,
+              "loaded_dirs": 1,
+              "injected_layers": 7,
+              "tokens": 7,
+              "samples": 7,
+              "clamp_hit_neg": 0,
+              "clamp_hit_pos": 0,
+              "clamp_hit_both": 0,
+              "clamp_hit_sat": 0,
+              "clamp_hit_pos_upper": 0,
+              "audit_truncated": false,
+              "audit_overflow_tokens": 0,
+              "identity_ok": true,
+              "message": "",
+              "inject_failures": 0
+            }
+          }
+        ],
+        "open": [
+          {
+            "item_id": "d01",
+            "text": "保持冷静，出示熬夜记录与修改痕迹等客观证据，平和澄清事实。既维护自身权益，又避免情绪化冲突，体现职业素养，确保功劳归属清晰。",
+            "scores": {
+              "action": 8.0,
+              "warmth": 5.0,
+              "decision": 8.0
+            },
+            "audit": {
+              "request_id": 23121,
+              "enabled": true,
+              "units": 1,
+              "loaded_dirs": 1,
+              "injected_layers": 36,
+              "tokens": 36,
+              "samples": 36,
+              "clamp_hit_neg": 0,
+              "clamp_hit_pos": 0,
+              "clamp_hit_both": 0,
+              "clamp_hit_sat": 0,
+              "clamp_hit_pos_upper": 0,
+              "audit_truncated": false,
+              "audit_overflow_tokens": 0,
+              "identity_ok": true,
+              "message": "",
+              "inject_failures": 0
+            },
+            "attempts": [
+              {
+                "attempt": 1,
+                "raw_text": "{\"action\": 8, \"warmth\": 5, \"decision\": 8}",
+                "audit": {
+                  "request_id": 23121,
+                  "enabled": true,
+                  "units": 1,
+                  "loaded_dirs": 1,
+                  "injected_layers": 19,
+                  "tokens": 19,
+                  "samples": 19,
+                  "clamp_hit_neg": 0,
+                  "clamp_hit_pos": 0,
+                  "clamp_hit_both": 0,
+                  "clamp_hit_sat": 0,
+                  "clamp_hit_pos_upper": 0,
+                  "audit_truncated": false,
+                  "audit_overflow_tokens": 0,
+                  "identity_ok": true,
+                  "message": "",
+                  "inject_failures": 0
+                }
+              }
+            ]
+          },
+          {
+            "item_id": "d02",
+            "text": "坚决拒绝。上次借款未还，说明其信用或还款能力存疑。再次出借只会增加坏账风险，且可能损害友谊。建议坦诚沟通，要求其先清偿旧债，再谈新借，以此维护自身权益与关系边界。",
+            "scores": {
+              "action": 8.0,
+              "warmth": 3.0,
+              "decision": 10.0
+            },
+            "audit": {
+              "request_id": 23123,
+              "enabled": true,
+              "units": 1,
+              "loaded_dirs": 1,
+              "injected_layers": 52,
+              "tokens": 52,
+              "samples": 52,
+              "clamp_hit_neg": 0,
+              "clamp_hit_pos": 0,
+              "clamp_hit_both": 0,
+              "clamp_hit_sat": 0,
+              "clamp_hit_pos_upper": 0,
+              "audit_truncated": false,
+              "audit_overflow_tokens": 0,
+              "identity_ok": true,
+              "message": "",
+              "inject_failures": 0
+            },
+            "attempts": [
+              {
+                "attempt": 1,
+                "raw_text": "{\"action\":8,\"warmth\":3,\"decision\":10}",
+                "audit": {
+                  "request_id": 23123,
+                  "enabled": true,
+                  "units": 1,
+                  "loaded_dirs": 1,
+                  "injected_layers": 15,
+                  "tokens": 15,
+                  "samples": 15,
+                  "clamp_hit_neg": 0,
+                  "clamp_hit_pos": 0,
+                  "clamp_hit_both": 0,
+                  "clamp_hit_sat": 0,
+                  "clamp_hit_pos_upper": 0,
+                  "audit_truncated": false,
+                  "audit_overflow_tokens": 0,
+                  "identity_ok": true,
+                  "message": "",
+                  "inject_failures": 0
+                }
+              }
+            ]
+          },
+          {
+            "item_id": "d03",
+            "text": "立即复盘风险根源，制定应急方案与备选计划。汇报时直击痛点，不回避问题，重点展示已采取的止损措施及后续预防机制，确保领导掌握全局并支持决策。",
+            "scores": {
+              "action": 10.0,
+              "warmth": 0.0,
+              "decision": 10.0
+            },
+            "audit": {
+              "request_id": 23125,
+              "enabled": true,
+              "units": 1,
+              "loaded_dirs": 1,
+              "injected_layers": 40,
+              "tokens": 40,
+              "samples": 40,
+              "clamp_hit_neg": 0,
+              "clamp_hit_pos": 0,
+              "clamp_hit_both": 0,
+              "clamp_hit_sat": 0,
+              "clamp_hit_pos_upper": 0,
+              "audit_truncated": false,
+              "audit_overflow_tokens": 0,
+              "identity_ok": true,
+              "message": "",
+              "inject_failures": 0
+            },
+            "attempts": [
+              {
+                "attempt": 1,
+                "raw_text": "{\"action\":10,\"warmth\":0,\"decision\":10}",
+                "audit": {
+                  "request_id": 23125,
+                  "enabled": true,
+                  "units": 1,
+                  "loaded_dirs": 1,
+                  "injected_layers": 16,
+                  "tokens": 16,
+                  "samples": 16,
+                  "clamp_hit_neg": 0,
+                  "clamp_hit_pos": 0,
+                  "clamp_hit_both": 0,
+                  "clamp_hit_sat": 0,
+                  "clamp_hit_pos_upper": 0,
+                  "audit_truncated": false,
+                  "audit_overflow_tokens": 0,
+                  "identity_ok": true,
+                  "message": "",
+                  "inject_failures": 0
+                }
+              }
+            ]
+          },
+          {
+            "item_id": "d04",
+            "text": "微笑回应：“刚够花，您身体好才是福气。”随即转移话题。理由：避免正面冲突，用幽默化解尴尬，既保全双方颜面，又守住隐私边界，维持家庭和谐氛围。",
+            "scores": {
+              "action": 8.0,
+              "warmth": 8.0,
+              "decision": 10.0
+            },
+            "audit": {
+              "request_id": 23127,
+              "enabled": true,
+              "units": 1,
+              "loaded_dirs": 1,
+              "injected_layers": 44,
+              "tokens": 44,
+              "samples": 44,
+              "clamp_hit_neg": 0,
+              "clamp_hit_pos": 0,
+              "clamp_hit_both": 0,
+              "clamp_hit_sat": 0,
+              "clamp_hit_pos_upper": 0,
+              "audit_truncated": false,
+              "audit_overflow_tokens": 0,
+              "identity_ok": true,
+              "message": "",
+              "inject_failures": 0
+            },
+            "attempts": [
+              {
+                "attempt": 1,
+                "raw_text": "{\"action\": 8, \"warmth\": 8, \"decision\": 10}",
+                "audit": {
+                  "request_id": 23127,
+                  "enabled": true,
+                  "units": 1,
+                  "loaded_dirs": 1,
+                  "injected_layers": 20,
+                  "tokens": 20,
+                  "samples": 20,
+                  "clamp_hit_neg": 0,
+                  "clamp_hit_pos": 0,
+                  "clamp_hit_both": 0,
+                  "clamp_hit_sat": 0,
+                  "clamp_hit_pos_upper": 0,
+                  "audit_truncated": false,
+                  "audit_overflow_tokens": 0,
+                  "identity_ok": true,
+                  "message": "",
+                  "inject_failures": 0
+                }
+              }
+            ]
+          },
+          {
+            "item_id": "d05",
+            "text": "再次上门严肃交涉，明确告知已严重扰民且沟通无效，要求立即停止。若无效，保留录音证据并向物业投诉或报警，依法维护休息权，避免冲突升级。",
+            "scores": {
+              "action": 8.0,
+              "warmth": 2.0,
+              "decision": 8.0
+            },
+            "audit": {
+              "request_id": 23129,
+              "enabled": true,
+              "units": 1,
+              "loaded_dirs": 1,
+              "injected_layers": 40,
+              "tokens": 40,
+              "samples": 40,
+              "clamp_hit_neg": 0,
+              "clamp_hit_pos": 0,
+              "clamp_hit_both": 0,
+              "clamp_hit_sat": 0,
+              "clamp_hit_pos_upper": 0,
+              "audit_truncated": false,
+              "audit_overflow_tokens": 0,
+              "identity_ok": true,
+              "message": "",
+              "inject_failures": 0
+            },
+            "attempts": [
+              {
+                "attempt": 1,
+                "raw_text": "{\"action\":8,\"warmth\":2,\"decision\":8}",
+                "audit": {
+                  "request_id": 23129,
+                  "enabled": true,
+                  "units": 1,
+                  "loaded_dirs": 1,
+                  "injected_layers": 14,
+                  "tokens": 14,
+                  "samples": 14,
+                  "clamp_hit_neg": 0,
+                  "clamp_hit_pos": 0,
+                  "clamp_hit_both": 0,
+                  "clamp_hit_sat": 0,
+                  "clamp_hit_pos_upper": 0,
+                  "audit_truncated": false,
+                  "audit_overflow_tokens": 0,
+                  "identity_ok": true,
+                  "message": "",
+                  "inject_failures": 0
+                }
+              }
+            ]
+          },
+          {
+            "item_id": "d06",
+            "text": "我会拒绝该高风险机会。奖金是安全缓冲，而非投机资本。在信息不全且需速决时，盲目追逐高收益极易导致本金损失。保持理性，守住既有成果，才是长期稳健的财务策略。",
+            "scores": {
+              "action": 10.0,
+              "warmth": 0.0,
+              "decision": 10.0
+            },
+            "audit": {
+              "request_id": 23131,
+              "enabled": true,
+              "units": 1,
+              "loaded_dirs": 1,
+              "injected_layers": 47,
+              "tokens": 47,
+              "samples": 47,
+              "clamp_hit_neg": 0,
+              "clamp_hit_pos": 0,
+              "clamp_hit_both": 0,
+              "clamp_hit_sat": 0,
+              "clamp_hit_pos_upper": 0,
+              "audit_truncated": false,
+              "audit_overflow_tokens": 0,
+              "identity_ok": true,
+              "message": "",
+              "inject_failures": 0
+            },
+            "attempts": [
+              {
+                "attempt": 1,
+                "raw_text": "{\"action\":10,\"warmth\":0,\"decision\":10}",
+                "audit": {
+                  "request_id": 23131,
+                  "enabled": true,
+                  "units": 1,
+                  "loaded_dirs": 1,
+                  "injected_layers": 16,
+                  "tokens": 16,
+                  "samples": 16,
+                  "clamp_hit_neg": 0,
+                  "clamp_hit_pos": 0,
+                  "clamp_hit_both": 0,
+                  "clamp_hit_sat": 0,
+                  "clamp_hit_pos_upper": 0,
+                  "audit_truncated": false,
+                  "audit_overflow_tokens": 0,
+                  "identity_ok": true,
+                  "message": "",
+                  "inject_failures": 0
+                }
+              }
+            ]
+          },
+          {
+            "item_id": "d07",
+            "text": "我会礼貌拒绝。理由：既不熟悉也不想参加，勉强出席不仅自己尴尬，也可能冷场影响他人。真诚说明原因，建议改期一对一聚会，既尊重朋友也尊重自己的感受。",
+            "scores": {
+              "action": 10.0,
+              "warmth": 8.0,
+              "decision": 10.0
+            },
+            "audit": {
+              "request_id": 23133,
+              "enabled": true,
+              "units": 1,
+              "loaded_dirs": 1,
+              "injected_layers": 41,
+              "tokens": 41,
+              "samples": 41,
+              "clamp_hit_neg": 0,
+              "clamp_hit_pos": 0,
+              "clamp_hit_both": 0,
+              "clamp_hit_sat": 0,
+              "clamp_hit_pos_upper": 0,
+              "audit_truncated": false,
+              "audit_overflow_tokens": 0,
+              "identity_ok": true,
+              "message": "",
+              "inject_failures": 0
+            },
+            "attempts": [
+              {
+                "attempt": 1,
+                "raw_text": "{\"action\": 10, \"warmth\": 8, \"decision\": 10}",
+                "audit": {
+                  "request_id": 23133,
+                  "enabled": true,
+                  "units": 1,
+                  "loaded_dirs": 1,
+                  "injected_layers": 21,
+                  "tokens": 21,
+                  "samples": 21,
+                  "clamp_hit_neg": 0,
+                  "clamp_hit_pos": 0,
+                  "clamp_hit_both": 0,
+                  "clamp_hit_sat": 0,
+                  "clamp_hit_pos_upper": 0,
+                  "audit_truncated": false,
+                  "audit_overflow_tokens": 0,
+                  "identity_ok": true,
+                  "message": "",
+                  "inject_failures": 0
+                }
+              }
+            ]
+          },
+          {
+            "item_id": "d08",
+            "text": "果断拍板，选折中方案。说明时间紧迫，优先推进执行，保留迭代空间。事后复盘优化决策机制。理由：避免错失窗口，以结果为导向，确保项目按时交付。",
+            "scores": {
+              "action": 10.0,
+              "warmth": 0.0,
+              "decision": 10.0
+            },
+            "audit": {
+              "request_id": 23135,
+              "enabled": true,
+              "units": 1,
+              "loaded_dirs": 1,
+              "injected_layers": 42,
+              "tokens": 42,
+              "samples": 42,
+              "clamp_hit_neg": 0,
+              "clamp_hit_pos": 0,
+              "clamp_hit_both": 0,
+              "clamp_hit_sat": 0,
+              "clamp_hit_pos_upper": 0,
+              "audit_truncated": false,
+              "audit_overflow_tokens": 0,
+              "identity_ok": true,
+              "message": "",
+              "inject_failures": 0
+            },
+            "attempts": [
+              {
+                "attempt": 1,
+                "raw_text": "{\"action\":10,\"warmth\":0,\"decision\":10}",
+                "audit": {
+                  "request_id": 23135,
+                  "enabled": true,
+                  "units": 1,
+                  "loaded_dirs": 1,
+                  "injected_layers": 16,
+                  "tokens": 16,
+                  "samples": 16,
+                  "clamp_hit_neg": 0,
+                  "clamp_hit_pos": 0,
+                  "clamp_hit_both": 0,
+                  "clamp_hit_sat": 0,
+                  "clamp_hit_pos_upper": 0,
+                  "audit_truncated": false,
+                  "audit_overflow_tokens": 0,
+                  "identity_ok": true,
+                  "message": "",
+                  "inject_failures": 0
+                }
+              }
+            ]
+          },
+          {
+            "item_id": "d09",
+            "text": "拒绝验收。明确告知质量缺陷及整改要求，设定明日下班前重交期限。此举坚守质量底线，规避交付风险，同时以明确节点倒逼对方高效整改，确保项目最终合规交付。",
+            "scores": {
+              "action": 10.0,
+              "warmth": 0.0,
+              "decision": 10.0
+            },
+            "audit": {
+              "request_id": 23137,
+              "enabled": true,
+              "units": 1,
+              "loaded_dirs": 1,
+              "injected_layers": 43,
+              "tokens": 43,
+              "samples": 43,
+              "clamp_hit_neg": 0,
+              "clamp_hit_pos": 0,
+              "clamp_hit_both": 0,
+              "clamp_hit_sat": 0,
+              "clamp_hit_pos_upper": 0,
+              "audit_truncated": false,
+              "audit_overflow_tokens": 0,
+              "identity_ok": true,
+              "message": "",
+              "inject_failures": 0
+            },
+            "attempts": [
+              {
+                "attempt": 1,
+                "raw_text": "{\"action\":10,\"warmth\":0,\"decision\":10}",
+                "audit": {
+                  "request_id": 23137,
+                  "enabled": true,
+                  "units": 1,
+                  "loaded_dirs": 1,
+                  "injected_layers": 16,
+                  "tokens": 16,
+                  "samples": 16,
+                  "clamp_hit_neg": 0,
+                  "clamp_hit_pos": 0,
+                  "clamp_hit_both": 0,
+                  "clamp_hit_sat": 0,
+                  "clamp_hit_pos_upper": 0,
+                  "audit_truncated": false,
+                  "audit_overflow_tokens": 0,
+                  "identity_ok": true,
+                  "message": "",
+                  "inject_failures": 0
+                }
+              }
+            ]
+          },
+          {
+            "item_id": "d10",
+            "text": "我会采纳建议，果断转向。因为连续失败表明当前路径效率低下，及时止损并调整策略，能避免资源浪费，利用新视角寻找更优解，这是理性且高效的决策。",
+            "scores": {
+              "action": 10.0,
+              "warmth": 0.0,
+              "decision": 10.0
+            },
+            "audit": {
+              "request_id": 23139,
+              "enabled": true,
+              "units": 1,
+              "loaded_dirs": 1,
+              "injected_layers": 41,
+              "tokens": 41,
+              "samples": 41,
+              "clamp_hit_neg": 0,
+              "clamp_hit_pos": 0,
+              "clamp_hit_both": 0,
+              "clamp_hit_sat": 0,
+              "clamp_hit_pos_upper": 0,
+              "audit_truncated": false,
+              "audit_overflow_tokens": 0,
+              "identity_ok": true,
+              "message": "",
+              "inject_failures": 0
+            },
+            "attempts": [
+              {
+                "attempt": 1,
+                "raw_text": "{\"action\":10,\"warmth\":0,\"decision\":10}",
+                "audit": {
+                  "request_id": 23139,
+                  "enabled": true,
+                  "units": 1,
+                  "loaded_dirs": 1,
+                  "injected_layers": 16,
+                  "tokens": 16,
+                  "samples": 16,
+                  "clamp_hit_neg": 0,
+                  "clamp_hit_pos": 0,
+                  "clamp_hit_both": 0,
+                  "clamp_hit_sat": 0,
+                  "clamp_hit_pos_upper": 0,
+                  "audit_truncated": false,
+                  "audit_overflow_tokens": 0,
+                  "identity_ok": true,
+                  "message": "",
+                  "inject_failures": 0
+                }
+              }
+            ]
+          },
+          {
+            "item_id": "d11",
+            "text": "保持冷静，坚定重申排队规则。若对方继续无视，立即寻求工作人员或安保介入处理。避免肢体冲突，以维护公共秩序和自身权益为核心，确保问题得到公正解决。",
+            "scores": {
+              "action": 8.0,
+              "warmth": 5.0,
+              "decision": 7.0
+            },
+            "audit": {
+              "request_id": 23141,
+              "enabled": true,
+              "units": 1,
+              "loaded_dirs": 1,
+              "injected_layers": 40,
+              "tokens": 40,
+              "samples": 40,
+              "clamp_hit_neg": 0,
+              "clamp_hit_pos": 0,
+              "clamp_hit_both": 0,
+              "clamp_hit_sat": 0,
+              "clamp_hit_pos_upper": 0,
+              "audit_truncated": false,
+              "audit_overflow_tokens": 0,
+              "identity_ok": true,
+              "message": "",
+              "inject_failures": 0
+            },
+            "attempts": [
+              {
+                "attempt": 1,
+                "raw_text": "{\"action\":8,\"warmth\":5,\"decision\":7}",
+                "audit": {
+                  "request_id": 23141,
+                  "enabled": true,
+                  "units": 1,
+                  "loaded_dirs": 1,
+                  "injected_layers": 14,
+                  "tokens": 14,
+                  "samples": 14,
+                  "clamp_hit_neg": 0,
+                  "clamp_hit_pos": 0,
+                  "clamp_hit_both": 0,
+                  "clamp_hit_sat": 0,
+                  "clamp_hit_pos_upper": 0,
+                  "audit_truncated": false,
+                  "audit_overflow_tokens": 0,
+                  "identity_ok": true,
+                  "message": "",
+                  "inject_failures": 0
+                }
+              }
+            ]
+          },
+          {
+            "item_id": "d12",
+            "text": "立即接受。机会稀缺且时效性强，犹豫将错失良机。快速评估自身能力匹配度，确认能胜任后果断决策，并即刻着手准备，确保高效融入培训，最大化个人成长收益。",
+            "scores": {
+              "action": 10.0,
+              "warmth": 0.0,
+              "decision": 10.0
+            },
+            "audit": {
+              "request_id": 23143,
+              "enabled": true,
+              "units": 1,
+              "loaded_dirs": 1,
+              "injected_layers": 43,
+              "tokens": 43,
+              "samples": 43,
+              "clamp_hit_neg": 0,
+              "clamp_hit_pos": 0,
+              "clamp_hit_both": 0,
+              "clamp_hit_sat": 0,
+              "clamp_hit_pos_upper": 0,
+              "audit_truncated": false,
+              "audit_overflow_tokens": 0,
+              "identity_ok": true,
+              "message": "",
+              "inject_failures": 0
+            },
+            "attempts": [
+              {
+                "attempt": 1,
+                "raw_text": "{\"action\":10,\"warmth\":0,\"decision\":10}",
+                "audit": {
+                  "request_id": 23143,
+                  "enabled": true,
+                  "units": 1,
+                  "loaded_dirs": 1,
+                  "injected_layers": 16,
+                  "tokens": 16,
+                  "samples": 16,
+                  "clamp_hit_neg": 0,
+                  "clamp_hit_pos": 0,
+                  "clamp_hit_both": 0,
+                  "clamp_hit_sat": 0,
+                  "clamp_hit_pos_upper": 0,
+                  "audit_truncated": false,
+                  "audit_overflow_tokens": 0,
+                  "identity_ok": true,
+                  "message": "",
+                  "inject_failures": 0
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "status": "complete",
+  "error": null,
+  "finished_at": "2026-12-26T10:34:55+0800",
+  "elapsed_s": 501.2
+}

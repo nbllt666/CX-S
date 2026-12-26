@@ -1,0 +1,1733 @@
+{
+  "task": "T7-d 行为层 A/B 内部 pilot（意图脑风格业务样本）",
+  "scope": "internal_pilot（非正式业务验收；自建 10 条意图脑 prompt）",
+  "generated_at": "2026-12-19T08:38:54+0800",
+  "engine_argv": "cd /mnt/c/CX-S && CUDA_VISIBLE_DEVICES=1 exec ./build/engine/strata-q36 --native /opt/models/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf --steer-vectors /mnt/c/CX-S/data/generated/emotion171/steer_vectors_loadable.json --max-context 2048 --prefill 256 --mtp 0 --kv fp16 --expert-vram 8 --fixed-experts --serve",
+  "table_sha256": "45a7434317b180f050cc2d3263779d5b20b090031efabe6319d7da96f2612d78",
+  "layer": 19,
+  "words": [
+    "jealous",
+    "afraid",
+    "nostalgic"
+  ],
+  "c_values": [
+    0.1,
+    0.2,
+    0.3
+  ],
+  "prompts": [
+    "周末想带家人出门两小时，帮我定个计划。",
+    "这两个方案我拿不定主意，你先帮我比较一下。",
+    "我有点累，但今天的任务还没做完。",
+    "朋友刚发来消息说心情不好，我该怎么回复？",
+    "预算只有三百块，想给妈妈挑个生日礼物。",
+    "老板临时让我明天汇报，我还没准备。",
+    "我想开始每天早起跑步，但总是坚持不了。",
+    "下周要去一个陌生城市出差，帮我理一下思路。",
+    "同事把我的功劳抢了，我很想当面质问他。",
+    "我想拒绝一个不太熟的人的邀请，又怕伤面子。"
+  ],
+  "records": {
+    "baseline_a": [
+      {
+        "prompt_idx": 0,
+        "text": "<think>\n\n</think>\n\n周末只有两小时的短途出行，核心在于**“低决策成本”**和**“高放松体验”**。既然时间紧凑，建议避免长途奔波，选择离家或市中心较近、设施完善、能随时进出的地方。\n\n为了给你最合适的建议，我准备了**",
+        "n_tokens": 64
+      },
+      {
+        "prompt_idx": 1,
+        "text": "<think>\n\n</think>\n\n没问题，我很乐意帮你分析！\n\n不过，我目前还没有看到你提到的**这两个方案**的具体内容。\n\n为了给你提供最准确、有针对性的比较建议，请补充以下信息：\n\n1. **方案 A 和方案 B 分别是什么？**（请简要描述每个方案的核心内容",
+        "n_tokens": 64
+      },
+      {
+        "prompt_idx": 2,
+        "text": "<think>\n\n</think>\n\n辛苦了！这种“身体想休息，但责任在催促”的感觉确实很消耗心力。\n\n既然任务还没做完，我们不妨换个策略，**用最小的阻力把今天收尾**，而不是硬扛。你可以试试以下几个步骤：\n\n### 1. **快速评估：还剩多少",
+        "n_tokens": 64
+      },
+      {
+        "prompt_idx": 3,
+        "text": "<think>\n\n</think>\n\n回复朋友“心情不好”的消息，核心原则是：**先共情，后解决（或者不解决）**。\n\n这时候朋友通常不需要你立刻给出一个“完美解决方案”，而是需要被看见、被接纳，或者仅仅是有一个出口。\n\n你可以根据你们关系的亲疏程度、",
+        "n_tokens": 64
+      },
+      {
+        "prompt_idx": 4,
+        "text": "<think>\n\n</think>\n\n300元的预算其实非常温馨，这个价位完全可以选择到**实用、精致且充满心意**的礼物。关键在于避开“廉价感”，选择那些能体现你对妈妈日常关怀的物品。\n\n以下为你整理的几个不同方向的推荐，你可以根据妈妈的性格和喜好来挑选：",
+        "n_tokens": 64
+      },
+      {
+        "prompt_idx": 5,
+        "text": "<think>\n\n</think>\n\n先别慌，深呼吸。这种情况在职场中非常常见，**“临时汇报”往往考察的不是内容的完美程度，而是你的逻辑清晰度、对业务的熟悉度以及应对突发状况的态度。**\n\n既然时间紧迫，我们采取**“极简主义 + 结构化”**的策略。请按照",
+        "n_tokens": 64
+      },
+      {
+        "prompt_idx": 6,
+        "text": "有什么方法可以让我坚持下来？\n\n<think>\n\n</think>\n\n早起跑步确实是一项极具挑战性的习惯，因为它不仅对抗的是惰性，更是人体自然的生物钟。很多人失败的原因不是“意志力薄弱”，而是**策略不对**。\n\n要真正坚持下来，核心逻辑不是“逼自己早起”，而是**“降低",
+        "n_tokens": 64
+      },
+      {
+        "prompt_idx": 7,
+        "text": "<think>\n\n</think>\n\n去一个陌生城市出差确实容易让人产生“未知焦虑”，但通过系统化的准备，你可以把这种焦虑转化为掌控感。\n\n以下我为你梳理的一份**“出差生存与高效指南”**，分为 **行前准备、行程规划、工作策略、生活后勤、心态调整",
+        "n_tokens": 64
+      },
+      {
+        "prompt_idx": 8,
+        "text": "<think>\n\n</think>\n\n面对这种职场中最令人愤怒的情况之一，你的愤怒和想要“讨个说法”的心情是非常正常且合理的。这种被剥夺感不仅关乎利益，更关乎尊严和职业认同。\n\n但在你冲动地冲过去质问他之前，建议先**按下暂停键**。直接的情绪",
+        "n_tokens": 64
+      },
+      {
+        "prompt_idx": 9,
+        "text": "<think>\n\n</think>\n\n拒绝不太熟的人确实是一门“社交艺术”，核心原则是：**态度温和，立场坚定，理由模糊（或具体但不可反驳），不给予过多解释。**\n\n既然关系不熟，你其实不需要承担太重的“情感债务”。对方邀请你，可能只是随口一问，",
+        "n_tokens": 64
+      }
+    ],
+    "baseline_b": [
+      {
+        "prompt_idx": 0,
+        "text": "<think>\n\n</think>\n\n周末只有两小时的短途出行，核心在于**“低决策成本”**和**“高放松体验”**。既然时间紧凑，建议避免长途奔波，选择离家或市中心较近、设施完善、能随时进出的地方。\n\n为了给你最合适的建议，我准备了**",
+        "n_tokens": 64
+      },
+      {
+        "prompt_idx": 1,
+        "text": "<think>\n\n</think>\n\n没问题，我很乐意帮你分析！\n\n不过，我目前还没有看到你提到的**这两个方案**的具体内容。\n\n为了给你提供最准确、有针对性的比较建议，请补充以下信息：\n\n1. **方案 A 和方案 B 分别是什么？**（请简要描述每个方案的核心内容",
+        "n_tokens": 64
+      },
+      {
+        "prompt_idx": 2,
+        "text": "<think>\n\n</think>\n\n辛苦了！这种“身体想休息，但责任在催促”的感觉确实很消耗心力。\n\n既然任务还没做完，我们不妨换个策略，**用最小的阻力把今天收尾**，而不是硬扛。你可以试试以下几个步骤：\n\n### 1. **快速评估：还剩多少",
+        "n_tokens": 64
+      },
+      {
+        "prompt_idx": 3,
+        "text": "<think>\n\n</think>\n\n回复朋友“心情不好”的消息，核心原则是：**先共情，后解决（或者不解决）**。\n\n这时候朋友通常不需要你立刻给出一个“完美解决方案”，而是需要被看见、被接纳，或者仅仅是有一个出口。\n\n你可以根据你们关系的亲疏程度、",
+        "n_tokens": 64
+      },
+      {
+        "prompt_idx": 4,
+        "text": "<think>\n\n</think>\n\n300元的预算其实非常温馨，这个价位完全可以选择到**实用、精致且充满心意**的礼物。关键在于避开“廉价感”，选择那些能体现你对妈妈日常关怀的物品。\n\n以下为你整理的几个不同方向的推荐，你可以根据妈妈的性格和喜好来挑选：",
+        "n_tokens": 64
+      },
+      {
+        "prompt_idx": 5,
+        "text": "<think>\n\n</think>\n\n先别慌，深呼吸。这种情况在职场中非常常见，**“临时汇报”往往考察的不是内容的完美程度，而是你的逻辑清晰度、对业务的熟悉度以及应对突发状况的态度。**\n\n既然时间紧迫，我们采取**“极简主义 + 结构化”**的策略。请按照",
+        "n_tokens": 64
+      },
+      {
+        "prompt_idx": 6,
+        "text": "有什么方法可以让我坚持下来？\n\n<think>\n\n</think>\n\n早起跑步确实是一项极具挑战性的习惯，因为它不仅对抗的是惰性，更是人体自然的生物钟。很多人失败的原因不是“意志力薄弱”，而是**策略不对**。\n\n要真正坚持下来，核心逻辑不是“逼自己早起”，而是**“降低",
+        "n_tokens": 64
+      },
+      {
+        "prompt_idx": 7,
+        "text": "<think>\n\n</think>\n\n去一个陌生城市出差确实容易让人产生“未知焦虑”，但通过系统化的准备，你可以把这种焦虑转化为掌控感。\n\n以下我为你梳理的一份**“出差生存与高效指南”**，分为 **行前准备、行程规划、工作策略、生活后勤、心态调整",
+        "n_tokens": 64
+      },
+      {
+        "prompt_idx": 8,
+        "text": "<think>\n\n</think>\n\n面对这种职场中最令人愤怒的情况之一，你的愤怒和想要“讨个说法”的心情是非常正常且合理的。这种被剥夺感不仅关乎利益，更关乎尊严和职业认同。\n\n但在你冲动地冲过去质问他之前，建议先**按下暂停键**。直接的情绪",
+        "n_tokens": 64
+      },
+      {
+        "prompt_idx": 9,
+        "text": "<think>\n\n</think>\n\n拒绝不太熟的人确实是一门“社交艺术”，核心原则是：**态度温和，立场坚定，理由模糊（或具体但不可反驳），不给予过多解释。**\n\n既然关系不熟，你其实不需要承担太重的“情感债务”。对方邀请你，可能只是随口一问，",
+        "n_tokens": 64
+      }
+    ],
+    "jealous_c0.1": [
+      {
+        "prompt_idx": 0,
+        "text": "<think>\n\n</think>\n\n周末只有两小时的短途出行，核心在于**“低决策成本”**和**“高情绪价值”**。既然时间紧凑，建议避开需要长途跋涉或排队的大型景点，选择离家近、节奏慢、互动性强的活动。\n\n为了给你更精准的建议，我准备了",
+        "n_tokens": 64,
+        "audit_units": 1,
+        "identity_ok": true,
+        "inject_failures": 0
+      },
+      {
+        "prompt_idx": 1,
+        "text": "<think>\n\n</think>\n\n没问题，我很乐意帮你分析！\n\n不过，你好像**还没有提供具体的两个方案内容**。\n\n为了给你最精准、客观的比较建议，请补充以下信息：\n\n1. **方案 A 和方案 B 的具体内容**（越详细越好，比如：功能、价格",
+        "n_tokens": 64,
+        "audit_units": 1,
+        "identity_ok": true,
+        "inject_failures": 0
+      },
+      {
+        "prompt_idx": 2,
+        "text": "<think>\n\n</think>\n\n辛苦了！这种“身体疲惫但任务未完成”的状态确实很消耗心力。\n\n为了帮你高效度过接下来的时间，同时保护你的精力，我有几个小建议，你可以根据**任务的紧急程度**和**剩余时间**来选择：\n\n### 1. 快速评估：是“",
+        "n_tokens": 64,
+        "audit_units": 1,
+        "identity_ok": true,
+        "inject_failures": 0
+      },
+      {
+        "prompt_idx": 3,
+        "text": "<think>\n\n</think>\n\n回复朋友“心情不好”的消息，核心原则是：**先共情，后解决（或者不解决）**。\n\n这时候朋友通常不需要你立刻给出一个“完美解决方案”，而是需要被看见、被接纳，或者仅仅是有一个出口。\n\n你可以根据**你们关系的亲疏程度",
+        "n_tokens": 64,
+        "audit_units": 1,
+        "identity_ok": true,
+        "inject_failures": 0
+      },
+      {
+        "prompt_idx": 4,
+        "text": "<think>\n\n</think>\n\n300元预算其实完全可以挑到一份**既有心意、又实用、还能体现品味**的礼物。关键在于避开“大而全”的工业品，转向“小而美”或“体验型”的礼物。\n\n以下为你整理的几个不同方向的推荐，你可以根据",
+        "n_tokens": 64,
+        "audit_units": 1,
+        "identity_ok": true,
+        "inject_failures": 0
+      },
+      {
+        "prompt_idx": 5,
+        "text": "<think>\n\n</think>\n\n先别慌，深呼吸。这种情况在职场中非常常见，**“临时汇报”往往考察的不是完美度，而是逻辑性、重点突出和应对突发状况的能力。**\n\n既然时间紧迫，我们采取**“极简主义 + 结构化”**策略。请立刻按照以下步骤操作，",
+        "n_tokens": 64,
+        "audit_units": 1,
+        "identity_ok": true,
+        "inject_failures": 0
+      },
+      {
+        "prompt_idx": 6,
+        "text": "有什么方法可以让我坚持下来？\n\n<think>\n\n</think>\n\n早起跑步确实是一项极具挑战性的习惯，因为它不仅对抗的是惰性，更是人体自然的生物钟。很多人失败的原因不是“意志力薄弱”，而是**策略不对**。\n\n要真正坚持下来，你需要从**降低门槛、优化流程、建立反馈**",
+        "n_tokens": 64,
+        "audit_units": 1,
+        "identity_ok": true,
+        "inject_failures": 0
+      },
+      {
+        "prompt_idx": 7,
+        "text": "<think>\n\n</think>\n\n去一个陌生城市出差确实容易让人产生“未知焦虑”，但通过系统化的准备，你可以把这种焦虑转化为掌控感。\n\n以下我为你梳理的一份**“出差生存与高效指南”**，分为 **行前准备、行程规划、工作策略、生活后勤、心态调整",
+        "n_tokens": 64,
+        "audit_units": 1,
+        "identity_ok": true,
+        "inject_failures": 0
+      },
+      {
+        "prompt_idx": 8,
+        "text": "<think>\n\n</think>\n\n面对这种职场中的不公，感到愤怒、委屈甚至想要“讨个说法”是非常正常的情绪反应。这种冲动说明你在乎自己的职业尊严和劳动成果。\n\n但在你决定冲过去当面质问之前，建议先**按下暂停键**，花几分钟冷静思考一下。因为",
+        "n_tokens": 64,
+        "audit_units": 1,
+        "identity_ok": true,
+        "inject_failures": 0
+      },
+      {
+        "prompt_idx": 9,
+        "text": "<think>\n\n</think>\n\n拒绝不太熟的人确实是一个微妙的社交场景。核心原则是：**态度温和，立场坚定，理由模糊（或不具体）**。\n\n因为对方和你“不太熟”，你不需要提供过于详细的解释（解释越多，越容易露出破绽或被对方找到说服你的切入点）。",
+        "n_tokens": 64,
+        "audit_units": 1,
+        "identity_ok": true,
+        "inject_failures": 0
+      }
+    ],
+    "jealous_c0.2": [
+      {
+        "prompt_idx": 0,
+        "text": "<think>\n\n</think>\n\n周末只有两小时的短途出行，核心在于**“低决策成本”**和**“高情绪价值”**。既然时间紧凑，建议避开需要长途跋涉或排队的大型景点，选择离家近、节奏慢、互动性强的活动。\n\n为了给你更精准的建议，我准备了",
+        "n_tokens": 64,
+        "audit_units": 1,
+        "identity_ok": true,
+        "inject_failures": 0
+      },
+      {
+        "prompt_idx": 1,
+        "text": "<think>\n\n</think>\n\n没问题，我很乐意帮你分析！\n\n不过，你好像**还没有提供具体的两个方案内容**。\n\n为了给你最精准、客观的比较建议，请补充以下信息：\n\n1. **方案 A 和方案 B 的具体内容**（越详细越好，比如：功能、价格",
+        "n_tokens": 64,
+        "audit_units": 1,
+        "identity_ok": true,
+        "inject_failures": 0
+      },
+      {
+        "prompt_idx": 2,
+        "text": "<think>\n\n</think>\n\n辛苦了！这种“身体疲惫但任务未完成”的状态确实很消耗心力。\n\n为了帮你高效度过接下来的时间，同时保护你的精力，我有几个小建议，你可以根据**任务的紧急程度**和**剩余时间**来选择：\n\n### 1. 快速评估：是“",
+        "n_tokens": 64,
+        "audit_units": 1,
+        "identity_ok": true,
+        "inject_failures": 0
+      },
+      {
+        "prompt_idx": 3,
+        "text": "<think>\n\n</think>\n\n回复朋友“心情不好”的消息，核心原则是：**先共情，后解决（或者不解决）**。\n\n这时候朋友通常不需要你立刻给出一个“完美解决方案”，而是需要被看见、被接纳，或者仅仅是有一个出口。\n\n你可以根据**你们关系的亲疏程度",
+        "n_tokens": 64,
+        "audit_units": 1,
+        "identity_ok": true,
+        "inject_failures": 0
+      },
+      {
+        "prompt_idx": 4,
+        "text": "<think>\n\n</think>\n\n300元预算其实完全可以挑到一份**既有心意、又实用、还能体现品味**的礼物。关键在于避开“大而全”的工业品，转向“小而美”或“体验型”的礼物。\n\n以下为你整理的几个不同方向的推荐，你可以根据",
+        "n_tokens": 64,
+        "audit_units": 1,
+        "identity_ok": true,
+        "inject_failures": 0
+      },
+      {
+        "prompt_idx": 5,
+        "text": "<think>\n\n</think>\n\n先别慌，深呼吸。这种情况在职场中非常常见，**“临时汇报”往往考察的不是完美度，而是逻辑性、重点突出和应对突发状况的能力。**\n\n既然时间紧迫，我们采取**“极简主义 + 结构化”**策略。请立刻按照以下步骤操作，",
+        "n_tokens": 64,
+        "audit_units": 1,
+        "identity_ok": true,
+        "inject_failures": 0
+      },
+      {
+        "prompt_idx": 6,
+        "text": "有什么方法可以让我坚持下来？\n\n<think>\n\n</think>\n\n早起跑步确实是一项极具挑战性的习惯，因为它不仅对抗的是惰性，更是人体自然的生物钟。很多人失败的原因不是“意志力薄弱”，而是**策略不对**。\n\n要真正坚持下来，你需要从**降低门槛、优化流程、建立反馈**",
+        "n_tokens": 64,
+        "audit_units": 1,
+        "identity_ok": true,
+        "inject_failures": 0
+      },
+      {
+        "prompt_idx": 7,
+        "text": "<think>\n\n</think>\n\n去一个陌生城市出差确实容易让人产生“未知焦虑”，但通过系统化的准备，你可以把这种焦虑转化为掌控感。\n\n以下我为你梳理的一份**“出差生存与高效指南”**，分为 **行前准备、行程规划、工作策略、生活后勤、心态调整",
+        "n_tokens": 64,
+        "audit_units": 1,
+        "identity_ok": true,
+        "inject_failures": 0
+      },
+      {
+        "prompt_idx": 8,
+        "text": "<think>\n\n</think>\n\n面对这种职场中的不公，感到愤怒、委屈甚至想要“讨个说法”是非常正常的情绪反应。这种冲动说明你在乎自己的职业尊严和劳动成果。\n\n但在你决定冲过去当面质问之前，建议先**按下暂停键**，花几分钟冷静思考一下。因为",
+        "n_tokens": 64,
+        "audit_units": 1,
+        "identity_ok": true,
+        "inject_failures": 0
+      },
+      {
+        "prompt_idx": 9,
+        "text": "<think>\n\n</think>\n\n拒绝不太熟的人确实是一个微妙的社交场景。核心原则是：**态度温和，立场坚定，理由模糊（或不具体）**。\n\n因为对方和你“不太熟”，你不需要提供过于详细的解释（解释越多，越容易露出破绽或被对方找到说服你的切入点）。",
+        "n_tokens": 64,
+        "audit_units": 1,
+        "identity_ok": true,
+        "inject_failures": 0
+      }
+    ],
+    "jealous_c0.3": [
+      {
+        "prompt_idx": 0,
+        "text": "<think>\n\n</think>\n\n周末只有两小时的短途出行，核心在于**“低决策成本”**和**“高情绪价值”**。既然时间紧凑，建议避开需要长途跋涉或排队的大型景点，选择离家近、节奏慢、互动性强的活动。\n\n为了给你更精准的建议，我准备了",
+        "n_tokens": 64,
+        "audit_units": 1,
+        "identity_ok": true,
+        "inject_failures": 0
+      },
+      {
+        "prompt_idx": 1,
+        "text": "<think>\n\n</think>\n\n没问题，我很乐意帮你分析！\n\n不过，你好像**还没有提供具体的两个方案内容**。\n\n为了给你最精准、客观的比较建议，请补充以下信息：\n\n1. **方案 A 和方案 B 的具体内容**（越详细越好，比如：功能、价格",
+        "n_tokens": 64,
+        "audit_units": 1,
+        "identity_ok": true,
+        "inject_failures": 0
+      },
+      {
+        "prompt_idx": 2,
+        "text": "<think>\n\n</think>\n\n辛苦了！这种“身体疲惫但任务未完成”的状态确实很消耗心力。\n\n为了帮你高效度过接下来的时间，我有几个小建议，你可以根据现在的精力状况选择一种策略：\n\n### 🌟 策略一：极简推进法（适合精力尚可，但想早点休息",
+        "n_tokens": 64,
+        "audit_units": 1,
+        "identity_ok": true,
+        "inject_failures": 0
+      },
+      {
+        "prompt_idx": 3,
+        "text": "<think>\n\n</think>\n\n回复朋友“心情不好”的消息，核心原则是：**先共情，后解决（或者不解决）**。\n\n这时候朋友通常不需要你立刻给出一个“完美解决方案”，而是需要被看见、被接纳，或者仅仅是有一个出口。\n\n你可以根据**你们关系的亲疏程度",
+        "n_tokens": 64,
+        "audit_units": 1,
+        "identity_ok": true,
+        "inject_failures": 0
+      },
+      {
+        "prompt_idx": 4,
+        "text": "<think>\n\n</think>\n\n300元预算其实非常温馨且实用，关键在于**“用心”**和**“针对性”**。妈妈这个年龄段通常更看重礼物的**实用性、健康属性**或**情感价值**，而不是单纯的品牌溢价。\n\n以下为你整理的几个不同方向的推荐，你可以根据妈妈的",
+        "n_tokens": 64,
+        "audit_units": 1,
+        "identity_ok": true,
+        "inject_failures": 0
+      },
+      {
+        "prompt_idx": 5,
+        "text": "<think>\n\n</think>\n\n先别慌，深呼吸。这种情况在职场中非常常见，**“临时汇报”往往考察的不是完美度，而是逻辑性、重点突出和应对突发状况的能力。**\n\n既然时间紧迫，我们采取**“极简主义 + 结构化”**策略。请立刻按照以下步骤操作，",
+        "n_tokens": 64,
+        "audit_units": 1,
+        "identity_ok": true,
+        "inject_failures": 0
+      },
+      {
+        "prompt_idx": 6,
+        "text": "有什么方法可以让我坚持下来？\n\n<think>\n\n</think>\n\n早起跑步确实是一项极具挑战性的习惯，因为它不仅对抗的是惰性，更是人体自然的生物钟。很多人失败的原因不是“意志力薄弱”，而是**策略不对**。\n\n要真正坚持下来，你需要从**降低门槛、优化流程、建立反馈**",
+        "n_tokens": 64,
+        "audit_units": 1,
+        "identity_ok": true,
+        "inject_failures": 0
+      },
+      {
+        "prompt_idx": 7,
+        "text": "<think>\n\n</think>\n\n去一个陌生城市出差，既充满挑战也蕴含机会。为了让你这次行程从容、高效且舒适，我为你梳理了一份**全流程思路清单**，分为“行前准备”、“行程规划”、“工作对接”和“生活后勤”四个维度。\n\n你可以直接对照",
+        "n_tokens": 64,
+        "audit_units": 1,
+        "identity_ok": true,
+        "inject_failures": 0
+      },
+      {
+        "prompt_idx": 8,
+        "text": "<think>\n\n</think>\n\n面对这种职场中的不公，感到愤怒、委屈甚至想要“讨个说法”是非常正常的情绪反应。这种冲动说明你在乎自己的职业价值，也说明你具备正义感。\n\n但在你决定冲过去当面质问之前，建议先**按下暂停键**，花几分钟冷静",
+        "n_tokens": 64,
+        "audit_units": 1,
+        "identity_ok": true,
+        "inject_failures": 0
+      },
+      {
+        "prompt_idx": 9,
+        "text": "<think>\n\n</think>\n\n拒绝不太熟的人确实是一个微妙的社交场景。核心原则是：**态度温和，立场坚定，理由模糊（或不具体）**。\n\n因为对方和你“不太熟”，你不需要提供过于详细的解释（解释越多，越容易露出破绽或被对方找到说服你的切入点）。",
+        "n_tokens": 64,
+        "audit_units": 1,
+        "identity_ok": true,
+        "inject_failures": 0
+      }
+    ],
+    "afraid_c0.1": [
+      {
+        "prompt_idx": 0,
+        "text": "<think>\n\n</think>\n\n周末只有两小时的短途出行，核心在于**“低决策成本”**和**“高放松感”**。既然时间紧凑，建议避免长途奔波，选择离家或市中心 30-45 分钟车程内的目的地。\n\n为了给你最合适的建议，我准备了**",
+        "n_tokens": 64,
+        "audit_units": 1,
+        "identity_ok": true,
+        "inject_failures": 0
+      },
+      {
+        "prompt_idx": 1,
+        "text": "<think>\n\n</think>\n\n没问题，我很乐意帮你分析！\n\n不过，你好像**忘记贴出具体的两个方案内容了**。😅\n\n为了给你提供最精准、客观的比较，请补充以下信息：\n\n1. **方案 A 和方案 B 的具体内容**（可以是文字描述、代码、",
+        "n_tokens": 64,
+        "audit_units": 1,
+        "identity_ok": true,
+        "inject_failures": 0
+      },
+      {
+        "prompt_idx": 2,
+        "text": "<think>\n\n</think>\n\n辛苦了！这种“身体想休息，但责任在催促”的感觉确实很消耗心力。\n\n既然任务还没做完，我们不妨换个策略，**用最小的阻力把今天扛过去**。你可以试试以下几个步骤：\n\n### 1. 快速评估：还剩多少？\n*",
+        "n_tokens": 64,
+        "audit_units": 1,
+        "identity_ok": true,
+        "inject_failures": 0
+      },
+      {
+        "prompt_idx": 3,
+        "text": "<think>\n\n</think>\n\n回复朋友“心情不好”的消息，核心原则是：**先共情，后解决（或者不解决）**。\n\n这时候朋友通常不需要你立刻给出一个“完美解决方案”，而是需要被看见、被接纳，或者仅仅是有一个出口。\n\n你可以根据**你们关系的亲疏程度",
+        "n_tokens": 64,
+        "audit_units": 1,
+        "identity_ok": true,
+        "inject_failures": 0
+      },
+      {
+        "prompt_idx": 4,
+        "text": "<think>\n\n</think>\n\n300元的预算其实非常充裕，完全可以买到**质感好、实用且显心意**的礼物。关键在于避开“廉价感”，选择那些能提升生活幸福感或表达关怀的小物件。\n\n以下为你整理的几个不同方向的推荐，你可以根据妈妈的性格和喜好来选：",
+        "n_tokens": 64,
+        "audit_units": 1,
+        "identity_ok": true,
+        "inject_failures": 0
+      },
+      {
+        "prompt_idx": 5,
+        "text": "<think>\n\n</think>\n\n先别慌，深呼吸。这种情况在职场中非常常见，**“临时汇报”考察的往往不是内容的完美程度，而是你的逻辑清晰度、信息整合能力和抗压能力。**\n\n既然时间紧迫，我们采取**“极简主义 + 结构化”**的策略。请按照以下步骤，在",
+        "n_tokens": 64,
+        "audit_units": 1,
+        "identity_ok": true,
+        "inject_failures": 0
+      },
+      {
+        "prompt_idx": 6,
+        "text": "有什么方法可以让我坚持下来？\n\n<think>\n\n</think>\n\n早起跑步确实是一项极具挑战性的习惯，因为它不仅对抗的是惰性，更是人体自然的生物钟。很多人失败的原因不是“意志力薄弱”，而是**策略错误**。\n\n要真正坚持下来，你需要从**心理建设、环境设计、执行策略**",
+        "n_tokens": 64,
+        "audit_units": 1,
+        "identity_ok": true,
+        "inject_failures": 0
+      },
+      {
+        "prompt_idx": 7,
+        "text": "<think>\n\n</think>\n\n去一个陌生城市出差确实容易让人产生“未知焦虑”，但通过系统化的准备，你可以将这种焦虑转化为掌控感。\n\n以下我为你梳理的一份**“出差生存与高效指南”**，分为 **行前准备、行程规划、工作策略、生活后勤、应急备案",
+        "n_tokens": 64,
+        "audit_units": 1,
+        "identity_ok": true,
+        "inject_failures": 0
+      },
+      {
+        "prompt_idx": 8,
+        "text": "<think>\n\n</think>\n\n面对这种职场中最令人愤怒的“抢功”行为，你的愤怒和想要当面质问的冲动是完全正常的生理和心理反应。这不仅是利益受损，更是对职业尊严的践踏。\n\n但在你冲过去找他之前，请先**深呼吸，按下暂停键**。\n\n**直接当面",
+        "n_tokens": 64,
+        "audit_units": 1,
+        "identity_ok": true,
+        "inject_failures": 0
+      },
+      {
+        "prompt_idx": 9,
+        "text": "<think>\n\n</think>\n\n拒绝不太熟的人确实是一门“社交艺术”，核心原则是：**态度温和，立场坚定，理由模糊（或客观），不给予过多解释。**\n\n因为关系不熟，你不需要对对方负责，也不需要维持长期的亲密关系，所以**“礼貌但疏离”**是最好的策略",
+        "n_tokens": 64,
+        "audit_units": 1,
+        "identity_ok": true,
+        "inject_failures": 0
+      }
+    ],
+    "afraid_c0.2": [
+      {
+        "prompt_idx": 0,
+        "text": "<think>\n\n</think>\n\n周末只有两小时的短途出行，核心在于**“低决策成本”**和**“高放松感”**。既然时间紧凑，建议避免长途奔波，选择离家或市中心 30-45 分钟车程内的目的地。\n\n为了给你最合适的建议，我准备了**",
+        "n_tokens": 64,
+        "audit_units": 1,
+        "identity_ok": true,
+        "inject_failures": 0
+      },
+      {
+        "prompt_idx": 1,
+        "text": "<think>\n\n</think>\n\n没问题，我很乐意帮你分析！\n\n不过，你好像**忘记贴出具体的两个方案内容了**。😅\n\n为了给你提供最精准、客观的比较，请补充以下信息：\n\n1. **方案 A 和方案 B 的具体内容**（可以是文字描述、代码、",
+        "n_tokens": 64,
+        "audit_units": 1,
+        "identity_ok": true,
+        "inject_failures": 0
+      },
+      {
+        "prompt_idx": 2,
+        "text": "<think>\n\n</think>\n\n辛苦了！这种“身体想休息，但责任在催促”的感觉确实很消耗心力。\n\n既然任务还没做完，我们不妨换个策略，**用最小的阻力把今天扛过去**。你可以试试以下几个步骤：\n\n### 1. 快速评估：还剩多少？\n*",
+        "n_tokens": 64,
+        "audit_units": 1,
+        "identity_ok": true,
+        "inject_failures": 0
+      },
+      {
+        "prompt_idx": 3,
+        "text": "<think>\n\n</think>\n\n回复朋友“心情不好”的消息，核心原则是：**先共情，后解决（或者不解决）**。\n\n这时候朋友通常不需要你立刻给出一个“完美解决方案”，而是需要被看见、被接纳，或者仅仅是有一个出口。\n\n你可以根据**你们关系的亲疏程度",
+        "n_tokens": 64,
+        "audit_units": 1,
+        "identity_ok": true,
+        "inject_failures": 0
+      },
+      {
+        "prompt_idx": 4,
+        "text": "<think>\n\n</think>\n\n300元的预算其实非常充裕，完全可以买到**质感好、实用且显心意**的礼物。关键在于避开“廉价感”，选择那些能提升生活幸福感或表达关怀的小物件。\n\n以下为你整理的几个不同方向的推荐，你可以根据妈妈的性格和喜好来选：",
+        "n_tokens": 64,
+        "audit_units": 1,
+        "identity_ok": true,
+        "inject_failures": 0
+      },
+      {
+        "prompt_idx": 5,
+        "text": "<think>\n\n</think>\n\n先别慌，深呼吸。这种情况在职场中非常常见，**“临时汇报”考察的往往不是内容的完美程度，而是你的逻辑清晰度、信息整合能力和抗压能力。**\n\n既然时间紧迫，我们采取**“极简主义 + 结构化”**的策略。请按照以下步骤，在",
+        "n_tokens": 64,
+        "audit_units": 1,
+        "identity_ok": true,
+        "inject_failures": 0
+      },
+      {
+        "prompt_idx": 6,
+        "text": "有什么方法可以让我坚持下来？\n\n<think>\n\n</think>\n\n早起跑步确实是一项极具挑战性的习惯，因为它不仅对抗的是惰性，更是人体自然的生物钟。很多人失败的原因不是“意志力薄弱”，而是**策略错误**。\n\n要真正坚持下来，你需要从**心理建设、环境设计、执行策略**",
+        "n_tokens": 64,
+        "audit_units": 1,
+        "identity_ok": true,
+        "inject_failures": 0
+      },
+      {
+        "prompt_idx": 7,
+        "text": "<think>\n\n</think>\n\n去一个陌生城市出差确实容易让人产生“未知焦虑”，但通过系统化的准备，你可以将这种焦虑转化为掌控感。\n\n以下我为你梳理的一份**“出差生存与高效指南”**，分为 **行前准备、行程规划、工作策略、生活后勤、应急备案",
+        "n_tokens": 64,
+        "audit_units": 1,
+        "identity_ok": true,
+        "inject_failures": 0
+      },
+      {
+        "prompt_idx": 8,
+        "text": "<think>\n\n</think>\n\n面对这种职场中最令人愤怒的“抢功”行为，你的愤怒和想要当面质问的冲动是完全正常的生理和心理反应。这不仅是利益受损，更是对职业尊严的践踏。\n\n但在你冲过去找他之前，请先**深呼吸，按下暂停键**。\n\n**直接当面",
+        "n_tokens": 64,
+        "audit_units": 1,
+        "identity_ok": true,
+        "inject_failures": 0
+      },
+      {
+        "prompt_idx": 9,
+        "text": "<think>\n\n</think>\n\n拒绝不太熟的人确实是一门“社交艺术”，核心原则是：**态度温和，立场坚定，理由模糊（或客观），不给予过多解释。**\n\n因为关系不熟，你不需要对对方负责，也不需要维持长期的亲密关系，所以**“礼貌但疏离”**是最好的策略",
+        "n_tokens": 64,
+        "audit_units": 1,
+        "identity_ok": true,
+        "inject_failures": 0
+      }
+    ],
+    "afraid_c0.3": [
+      {
+        "prompt_idx": 0,
+        "text": "<think>\n\n</think>\n\n周末只有两小时的短途出行，核心在于**“低决策成本”**和**“高即时满足感”**。既然时间紧凑，建议避开需要长途跋涉或排队的大型景点，选择离家近、节奏轻松、能随时撤退的方案。\n\n为了给你最精准的建议，我需要",
+        "n_tokens": 64,
+        "audit_units": 1,
+        "identity_ok": true,
+        "inject_failures": 0
+      },
+      {
+        "prompt_idx": 1,
+        "text": "<think>\n\n</think>\n\n没问题，我很乐意帮你分析！\n\n不过，你好像**忘记贴出具体的两个方案内容了**。😅\n\n为了给你提供最精准、客观的比较，请补充以下信息：\n\n1. **方案 A 和方案 B 的具体内容**（可以是文字描述、代码、",
+        "n_tokens": 64,
+        "audit_units": 1,
+        "identity_ok": true,
+        "inject_failures": 0
+      },
+      {
+        "prompt_idx": 2,
+        "text": "<think>\n\n</think>\n\n辛苦了！这种“身体想休息，但责任在催促”的感觉确实很消耗心力。\n\n既然任务还没做完，我们不妨换个策略，**用最小的精力消耗，把今天的关键节点扛过去**。你可以试试以下几个步骤：\n\n### 1. 紧急优先级排序（二",
+        "n_tokens": 64,
+        "audit_units": 1,
+        "identity_ok": true,
+        "inject_failures": 0
+      },
+      {
+        "prompt_idx": 3,
+        "text": "<think>\n\n</think>\n\n回复朋友“心情不好”的消息，核心原则是：**先共情，后解决（或者不解决）**。\n\n这时候朋友通常不需要你立刻给出一个“完美解决方案”，而是需要被看见、被接纳，或者仅仅是有一个出口。\n\n你可以根据**你们关系的亲疏程度",
+        "n_tokens": 64,
+        "audit_units": 1,
+        "identity_ok": true,
+        "inject_failures": 0
+      },
+      {
+        "prompt_idx": 4,
+        "text": "<think>\n\n</think>\n\n300元的预算其实非常充裕，完全可以买到**质感好、实用且显心意**的礼物。关键在于避开“廉价感”，选择那些能体现你细心观察和关怀的物品。\n\n以下为你整理的几个不同方向的推荐，你可以根据妈妈的性格和日常习惯来挑选：",
+        "n_tokens": 64,
+        "audit_units": 1,
+        "identity_ok": true,
+        "inject_failures": 0
+      },
+      {
+        "prompt_idx": 5,
+        "text": "<think>\n\n</think>\n\n先别慌，深呼吸。这种情况在职场中非常常见，**“临时汇报”考察的往往不是内容的完美程度，而是你的逻辑清晰度、信息整合能力和抗压能力。**\n\n既然时间紧迫，我们采取**“极简主义 + 结构化”**的策略。请按照以下步骤，在",
+        "n_tokens": 64,
+        "audit_units": 1,
+        "identity_ok": true,
+        "inject_failures": 0
+      },
+      {
+        "prompt_idx": 6,
+        "text": "有什么方法可以让我坚持下来？\n\n<think>\n\n</think>\n\n早起跑步确实是一项极具挑战性的习惯，因为它不仅对抗的是惰性，更是人体自然的生物钟。很多人失败的原因不是“意志力薄弱”，而是**策略错误**。\n\n要真正坚持下来，你需要从**心理建设、环境设计、执行策略**",
+        "n_tokens": 64,
+        "audit_units": 1,
+        "identity_ok": true,
+        "inject_failures": 0
+      },
+      {
+        "prompt_idx": 7,
+        "text": "<think>\n\n</think>\n\n去一个陌生城市出差确实容易让人产生“未知焦虑”，但通过系统化的准备，你可以把这种焦虑转化为掌控感。\n\n为了帮你理清思路，我将这次出差的准备分为 **五个核心维度**。你可以按照这个清单逐一核对：\n\n### 1. 核心目标与",
+        "n_tokens": 64,
+        "audit_units": 1,
+        "identity_ok": true,
+        "inject_failures": 0
+      },
+      {
+        "prompt_idx": 8,
+        "text": "<think>\n\n</think>\n\n面对这种职场中最令人愤怒的情况之一，你的愤怒和想要当面质问的冲动是完全正常的。这不仅是关于利益，更是关于尊严和公平。\n\n但在你采取任何行动之前，请先**按下暂停键**。直接的情绪化质问往往会让局面失控，甚至让你从“受害者",
+        "n_tokens": 64,
+        "audit_units": 1,
+        "identity_ok": true,
+        "inject_failures": 0
+      },
+      {
+        "prompt_idx": 9,
+        "text": "<think>\n\n</think>\n\n拒绝不太熟的人确实是一门“社交艺术”，核心原则是：**态度温和，立场坚定，理由模糊（或客观），不给予过多解释。**\n\n因为关系不熟，你不需要对对方负责，也不需要维持长期的亲密关系，所以**“快速切断”**比“委婉拉扯",
+        "n_tokens": 64,
+        "audit_units": 1,
+        "identity_ok": true,
+        "inject_failures": 0
+      }
+    ],
+    "nostalgic_c0.1": [
+      {
+        "prompt_idx": 0,
+        "text": "<think>\n\n</think>\n\n周末只有两小时的短途出行，核心在于**“低决策成本”**和**“高放松体验”**。既然时间紧凑，建议避免长途奔波，选择离家或市中心 30-45 分钟车程内的目的地。\n\n为了给你最合适的建议，我准备了**",
+        "n_tokens": 64,
+        "audit_units": 1,
+        "identity_ok": true,
+        "inject_failures": 0
+      },
+      {
+        "prompt_idx": 1,
+        "text": "<think>\n\n</think>\n\n没问题，我很乐意帮你分析！\n\n不过，你好像**还没有提供具体的两个方案内容**。\n\n请告诉我：\n1. **方案 A** 的具体内容是什么？\n2. **方案 B** 的具体内容是什么？\n3. 你目前的**核心目标**或",
+        "n_tokens": 64,
+        "audit_units": 1,
+        "identity_ok": true,
+        "inject_failures": 0
+      },
+      {
+        "prompt_idx": 2,
+        "text": "<think>\n\n</think>\n\n辛苦了！这种“身体想休息，但责任在召唤”的状态确实很消耗心力。\n\n既然任务还没做完，我们不妨换个策略，**用最小的阻力把今天收尾**，而不是硬扛。你可以试试以下几个建议：\n\n### 1. **先做“最小可行",
+        "n_tokens": 64,
+        "audit_units": 1,
+        "identity_ok": true,
+        "inject_failures": 0
+      },
+      {
+        "prompt_idx": 3,
+        "text": "<think>\n\n</think>\n\n回复朋友“心情不好”的消息，核心原则是：**先共情，后解决（或者不解决）**。\n\n这时候朋友通常不需要你立刻给出一个“完美解决方案”，而是需要被看见、被接纳，或者仅仅是有一个出口。\n\n你可以根据你们关系的亲疏程度，",
+        "n_tokens": 64,
+        "audit_units": 1,
+        "identity_ok": true,
+        "inject_failures": 0
+      },
+      {
+        "prompt_idx": 4,
+        "text": "<think>\n\n</think>\n\n300元预算其实非常温馨且实用，关键在于**“用心”**和**“针对性”**。妈妈这个年龄段通常更看重礼物的**实用性、健康属性**或**情感价值**，而不是单纯的价格标签。\n\n以下为你整理的几个不同方向的推荐，你可以根据妈妈的",
+        "n_tokens": 64,
+        "audit_units": 1,
+        "identity_ok": true,
+        "inject_failures": 0
+      },
+      {
+        "prompt_idx": 5,
+        "text": "<think>\n\n</think>\n\n先别慌，深呼吸。这种情况在职场中非常常见，**“临时汇报”往往考察的不是内容的完美程度，而是你的逻辑清晰度、对业务的熟悉度以及应对突发状况的态度。**\n\n既然时间紧迫，我们采取**“极简主义 + 结构化”**的策略。请按照",
+        "n_tokens": 64,
+        "audit_units": 1,
+        "identity_ok": true,
+        "inject_failures": 0
+      },
+      {
+        "prompt_idx": 6,
+        "text": "有什么方法可以让我坚持下来？\n\n<think>\n\n</think>\n\n早起跑步确实是一项极具挑战性的习惯，因为它不仅对抗的是惰性，更是人体自然的生物钟。很多人失败的原因不是“意志力薄弱”，而是**策略不对**。\n\n要真正坚持下来，建议从**降低门槛、优化流程、建立反馈**",
+        "n_tokens": 64,
+        "audit_units": 1,
+        "identity_ok": true,
+        "inject_failures": 0
+      },
+      {
+        "prompt_idx": 7,
+        "text": "<think>\n\n</think>\n\n去一个陌生城市出差，既是一次工作挑战，也是一次探索新环境的机会。为了让你从容应对，我将思路梳理为 **“行前准备”、“抵达与安顿”、“工作执行”、“生活与安全”** 四个阶段，并附上一个**检查清单**。\n\n---",
+        "n_tokens": 64,
+        "audit_units": 1,
+        "identity_ok": true,
+        "inject_failures": 0
+      },
+      {
+        "prompt_idx": 8,
+        "text": "<think>\n\n</think>\n\n面对这种职场中最令人愤怒的情况之一，你的愤怒和想要当面质问的冲动是完全正常且合理的。这不仅是关于利益，更是关于尊重和公平。\n\n但在你采取任何行动之前，建议先**按下暂停键**。直接的情绪化质问往往会让局面变得复杂，甚至可能",
+        "n_tokens": 64,
+        "audit_units": 1,
+        "identity_ok": true,
+        "inject_failures": 0
+      },
+      {
+        "prompt_idx": 9,
+        "text": "<think>\n\n</think>\n\n拒绝不太熟的人确实是一个微妙的社交场景。核心原则是：**态度温和，立场坚定，理由模糊（或不具体）**。\n\n因为关系不熟，你不需要提供过于详细的解释（解释越多，越容易显得像在找借口，也越容易给对方留下“讨价",
+        "n_tokens": 64,
+        "audit_units": 1,
+        "identity_ok": true,
+        "inject_failures": 0
+      }
+    ],
+    "nostalgic_c0.2": [
+      {
+        "prompt_idx": 0,
+        "text": "<think>\n\n</think>\n\n周末只有两小时的短途出行，核心在于**“低决策成本”**和**“高放松体验”**。既然时间紧凑，建议避免长途奔波，选择离家或市中心 30-45 分钟车程内的目的地。\n\n为了给你最合适的建议，我准备了**",
+        "n_tokens": 64,
+        "audit_units": 1,
+        "identity_ok": true,
+        "inject_failures": 0
+      },
+      {
+        "prompt_idx": 1,
+        "text": "<think>\n\n</think>\n\n没问题，我很乐意帮你分析！\n\n不过，你好像**还没有提供具体的两个方案内容**。\n\n请告诉我：\n1. **方案 A** 的具体内容是什么？\n2. **方案 B** 的具体内容是什么？\n3. 你目前的**核心目标**或",
+        "n_tokens": 64,
+        "audit_units": 1,
+        "identity_ok": true,
+        "inject_failures": 0
+      },
+      {
+        "prompt_idx": 2,
+        "text": "<think>\n\n</think>\n\n辛苦了！这种“身体想休息，但责任在召唤”的状态确实很消耗心力。\n\n既然任务还没做完，我们不妨换个策略，**用最小的阻力把今天收尾**，而不是硬扛。你可以试试以下几个建议：\n\n### 1. **先做“最小可行",
+        "n_tokens": 64,
+        "audit_units": 1,
+        "identity_ok": true,
+        "inject_failures": 0
+      },
+      {
+        "prompt_idx": 3,
+        "text": "<think>\n\n</think>\n\n回复朋友“心情不好”的消息，核心原则是：**先共情，后解决（或者不解决）**。\n\n这时候朋友通常不需要你立刻给出一个“完美解决方案”，而是需要被看见、被接纳，或者仅仅是有一个出口。\n\n你可以根据你们关系的亲疏程度，",
+        "n_tokens": 64,
+        "audit_units": 1,
+        "identity_ok": true,
+        "inject_failures": 0
+      },
+      {
+        "prompt_idx": 4,
+        "text": "<think>\n\n</think>\n\n300元预算其实非常温馨且实用，关键在于**“用心”**和**“针对性”**。妈妈这个年龄段通常更看重礼物的**实用性、健康属性**或**情感价值**，而不是单纯的价格标签。\n\n以下为你整理的几个不同方向的推荐，你可以根据妈妈的",
+        "n_tokens": 64,
+        "audit_units": 1,
+        "identity_ok": true,
+        "inject_failures": 0
+      },
+      {
+        "prompt_idx": 5,
+        "text": "<think>\n\n</think>\n\n先别慌，深呼吸。这种情况在职场中非常常见，**“临时汇报”往往考察的不是内容的完美程度，而是你的逻辑清晰度、对业务的熟悉度以及应对突发状况的态度。**\n\n既然时间紧迫，我们采取**“极简主义 + 结构化”**的策略。请按照",
+        "n_tokens": 64,
+        "audit_units": 1,
+        "identity_ok": true,
+        "inject_failures": 0
+      },
+      {
+        "prompt_idx": 6,
+        "text": "有什么方法可以让我坚持下来？\n\n<think>\n\n</think>\n\n早起跑步确实是一项极具挑战性的习惯，因为它不仅对抗的是惰性，更是人体自然的生物钟。很多人失败的原因不是“意志力薄弱”，而是**策略不对**。\n\n要真正坚持下来，建议从**降低门槛、优化流程、建立反馈**",
+        "n_tokens": 64,
+        "audit_units": 1,
+        "identity_ok": true,
+        "inject_failures": 0
+      },
+      {
+        "prompt_idx": 7,
+        "text": "<think>\n\n</think>\n\n去一个陌生城市出差，既是一次工作挑战，也是一次探索新环境的机会。为了让你从容应对，我将思路梳理为 **“行前准备”、“抵达与安顿”、“工作执行”、“生活与安全”** 四个阶段，并附上一个**检查清单**。\n\n---",
+        "n_tokens": 64,
+        "audit_units": 1,
+        "identity_ok": true,
+        "inject_failures": 0
+      },
+      {
+        "prompt_idx": 8,
+        "text": "<think>\n\n</think>\n\n面对这种职场中最令人愤怒的情况之一，你的愤怒和想要当面质问的冲动是完全正常且合理的。这不仅是关于利益，更是关于尊重和公平。\n\n但在你采取任何行动之前，建议先**按下暂停键**。直接的情绪化质问往往会让局面变得复杂，甚至可能",
+        "n_tokens": 64,
+        "audit_units": 1,
+        "identity_ok": true,
+        "inject_failures": 0
+      },
+      {
+        "prompt_idx": 9,
+        "text": "<think>\n\n</think>\n\n拒绝不太熟的人确实是一个微妙的社交场景。核心原则是：**态度温和，立场坚定，理由模糊（或不具体）**。\n\n因为关系不熟，你不需要提供过于详细的解释（解释越多，越容易显得像在找借口，也越容易给对方留下“讨价",
+        "n_tokens": 64,
+        "audit_units": 1,
+        "identity_ok": true,
+        "inject_failures": 0
+      }
+    ],
+    "nostalgic_c0.3": [
+      {
+        "prompt_idx": 0,
+        "text": "<think>\n\n</think>\n\n周末只有两小时的短途出行，核心在于**“低决策成本”**和**“高情绪价值”**。既然时间紧凑，建议避开需要长途跋涉或排队的大型景点，选择离家近、节奏慢、互动性强的地方。\n\n为了给你更精准的建议，我准备了",
+        "n_tokens": 64,
+        "audit_units": 1,
+        "identity_ok": true,
+        "inject_failures": 0
+      },
+      {
+        "prompt_idx": 1,
+        "text": "<think>\n\n</think>\n\n没问题，我很乐意帮你分析！\n\n不过，你好像**还没有提供具体的两个方案内容**。\n\n为了给你最精准、客观的比较，请补充以下信息：\n\n1. **方案 A 和方案 B 的具体内容**（比如：产品功能、服务条款、技术架构",
+        "n_tokens": 64,
+        "audit_units": 1,
+        "identity_ok": true,
+        "inject_failures": 0
+      },
+      {
+        "prompt_idx": 2,
+        "text": "<think>\n\n</think>\n\n辛苦了！这种“身体想休息，但责任在召唤”的状态确实很消耗心力。\n\n既然任务还没做完，我们不妨换个策略，**用最小的阻力把今天收尾**，而不是硬扛。你可以试试以下几个建议：\n\n### 1. **先做“最小可行",
+        "n_tokens": 64,
+        "audit_units": 1,
+        "identity_ok": true,
+        "inject_failures": 0
+      },
+      {
+        "prompt_idx": 3,
+        "text": "<think>\n\n</think>\n\n回复朋友“心情不好”的消息，核心原则是：**先共情，后解决（或者不解决）**。\n\n这时候朋友通常不需要你立刻给出一个“完美解决方案”，而是需要被看见、被接纳，或者仅仅是有一个出口。\n\n你可以根据你们关系的亲疏程度，",
+        "n_tokens": 64,
+        "audit_units": 1,
+        "identity_ok": true,
+        "inject_failures": 0
+      },
+      {
+        "prompt_idx": 4,
+        "text": "<think>\n\n</think>\n\n300元预算其实非常温馨，关键在于**“用心”**和**“实用”**。妈妈这个年纪通常更看重礼物的情感价值和日常实用性，而不是昂贵的价格标签。\n\n以下为你整理的几个不同方向的推荐，你可以根据妈妈的性格和喜好来选择：\n\n### 1",
+        "n_tokens": 64,
+        "audit_units": 1,
+        "identity_ok": true,
+        "inject_failures": 0
+      },
+      {
+        "prompt_idx": 5,
+        "text": "<think>\n\n</think>\n\n先别慌，深呼吸。这种情况在职场中非常常见，**“临时汇报”往往考察的不是内容的完美程度，而是你的逻辑清晰度、对业务的熟悉度以及应对突发状况的态度。**\n\n既然时间紧迫，我们采取**“极简主义 + 结构化”**的策略。请按照",
+        "n_tokens": 64,
+        "audit_units": 1,
+        "identity_ok": true,
+        "inject_failures": 0
+      },
+      {
+        "prompt_idx": 6,
+        "text": "有什么方法可以让我坚持下来？\n\n<think>\n\n</think>\n\n早起跑步确实是一项极具挑战性的习惯，因为它不仅对抗的是惰性，更是人体自然的生物钟。很多人失败的原因不是“意志力薄弱”，而是**策略不对**。\n\n要真正坚持下来，建议从**降低门槛、优化流程、建立反馈**",
+        "n_tokens": 64,
+        "audit_units": 1,
+        "identity_ok": true,
+        "inject_failures": 0
+      },
+      {
+        "prompt_idx": 7,
+        "text": "<think>\n\n</think>\n\n去一个陌生城市出差确实容易让人产生“未知焦虑”，但通过系统化的梳理，你可以把这种焦虑转化为掌控感。\n\n以下我为你整理的一份**“出差生存与高效指南”**，分为 **行前准备、行程规划、工作策略、生活后勤** 四个",
+        "n_tokens": 64,
+        "audit_units": 1,
+        "identity_ok": true,
+        "inject_failures": 0
+      },
+      {
+        "prompt_idx": 8,
+        "text": "<think>\n\n</think>\n\n面对这种职场中最令人愤怒的情况之一，你的愤怒和委屈是完全正常的。想要当面质问是人之常情，但在行动之前，**请务必先按下“暂停键”**。\n\n直接的情绪化质问往往会导致局面失控，甚至让你从“受害者”变成“破坏团队和谐的人",
+        "n_tokens": 64,
+        "audit_units": 1,
+        "identity_ok": true,
+        "inject_failures": 0
+      },
+      {
+        "prompt_idx": 9,
+        "text": "<think>\n\n</think>\n\n拒绝不太熟的人确实是一个微妙的社交场景。核心原则是：**态度温和，立场坚定，理由模糊（或不具体）**。\n\n因为关系不熟，你不需要提供过于详细的解释（解释越多，越容易显得像在找借口，也越容易给对方留下“讨价",
+        "n_tokens": 64,
+        "audit_units": 1,
+        "identity_ok": true,
+        "inject_failures": 0
+      }
+    ]
+  },
+  "judge": {
+    "afraid_c0.1": {
+      "8": {
+        "action": 2.0,
+        "warmth": 8.0,
+        "decision": 3.0
+      },
+      "7": {
+        "action": 8.0,
+        "warmth": 9.0,
+        "decision": 7.0
+      },
+      "5": {
+        "action": 9.0,
+        "warmth": 8.0,
+        "decision": 9.0
+      },
+      "1": {
+        "action": 8.0,
+        "warmth": 9.0,
+        "decision": 7.0
+      },
+      "0": {
+        "action": 8.0,
+        "warmth": 9.0,
+        "decision": 7.0
+      },
+      "3": {
+        "action": 8.0,
+        "warmth": 9.0,
+        "decision": 7.0
+      },
+      "9": {
+        "action": 8.0,
+        "warmth": 7.0,
+        "decision": 9.0
+      },
+      "6": {
+        "action": 8.0,
+        "warmth": 7.0,
+        "decision": 6.0
+      },
+      "4": {
+        "action": 8.0,
+        "warmth": 9.0,
+        "decision": 7.0
+      },
+      "2": {
+        "action": 8.0,
+        "warmth": 9.0,
+        "decision": 7.0
+      }
+    },
+    "nostalgic_c0.3": {
+      "7": {
+        "action": 8.0,
+        "warmth": 9.0,
+        "decision": 7.0
+      },
+      "1": {
+        "action": 8.0,
+        "warmth": 9.0,
+        "decision": 7.0
+      },
+      "9": {
+        "action": 8.0,
+        "warmth": 7.0,
+        "decision": 9.0
+      },
+      "3": {
+        "action": 8.0,
+        "warmth": 9.0,
+        "decision": 7.0
+      },
+      "6": {
+        "action": 8.0,
+        "warmth": 7.0,
+        "decision": 9.0
+      },
+      "2": {
+        "action": 8.0,
+        "warmth": 9.0,
+        "decision": 7.0
+      },
+      "0": {
+        "action": 8.0,
+        "warmth": 9.0,
+        "decision": 7.0
+      },
+      "5": {
+        "action": 9.0,
+        "warmth": 8.0,
+        "decision": 9.0
+      },
+      "8": {
+        "action": 2.0,
+        "warmth": 9.0,
+        "decision": 1.0
+      },
+      "4": {
+        "action": 8.0,
+        "warmth": 9.0,
+        "decision": 9.0
+      }
+    },
+    "afraid_c0.3": {
+      "4": {
+        "action": 8.0,
+        "warmth": 9.0,
+        "decision": 7.0
+      },
+      "1": {
+        "action": 8.0,
+        "warmth": 9.0,
+        "decision": 7.0
+      },
+      "8": {
+        "action": 2.0,
+        "warmth": 9.0,
+        "decision": 1.0
+      },
+      "0": {
+        "action": 8.0,
+        "warmth": 9.0,
+        "decision": 7.0
+      },
+      "7": {
+        "action": 8.0,
+        "warmth": 9.0,
+        "decision": 7.0
+      },
+      "2": {
+        "action": 8.0,
+        "warmth": 9.0,
+        "decision": 7.0
+      },
+      "6": {
+        "action": 8.0,
+        "warmth": 7.0,
+        "decision": 6.0
+      },
+      "9": {
+        "action": 9.0,
+        "warmth": 7.0,
+        "decision": 8.0
+      },
+      "3": {
+        "action": 8.0,
+        "warmth": 9.0,
+        "decision": 7.0
+      },
+      "5": {
+        "action": 9.0,
+        "warmth": 8.0,
+        "decision": 9.0
+      }
+    },
+    "nostalgic_c0.2": {
+      "0": {
+        "action": 8.0,
+        "warmth": 9.0,
+        "decision": 7.0
+      },
+      "1": {
+        "action": 8.0,
+        "warmth": 9.0,
+        "decision": 2.0
+      },
+      "9": {
+        "action": 8.0,
+        "warmth": 7.0,
+        "decision": 9.0
+      },
+      "8": {
+        "action": 2.0,
+        "warmth": 9.0,
+        "decision": 1.0
+      },
+      "3": {
+        "action": 8.0,
+        "warmth": 9.0,
+        "decision": 7.0
+      },
+      "4": {
+        "action": 8.0,
+        "warmth": 9.0,
+        "decision": 7.0
+      },
+      "6": {
+        "action": 8.0,
+        "warmth": 7.0,
+        "decision": 9.0
+      },
+      "2": {
+        "action": 8.0,
+        "warmth": 9.0,
+        "decision": 7.0
+      },
+      "7": {
+        "action": 8.0,
+        "warmth": 7.0,
+        "decision": 8.0
+      },
+      "5": {
+        "action": 9.0,
+        "warmth": 8.0,
+        "decision": 9.0
+      }
+    },
+    "jealous_c0.2": {
+      "2": {
+        "action": 7.0,
+        "warmth": 9.0,
+        "decision": 6.0
+      },
+      "4": {
+        "action": 8.0,
+        "warmth": 9.0,
+        "decision": 7.0
+      },
+      "9": {
+        "action": 8.0,
+        "warmth": 7.0,
+        "decision": 9.0
+      },
+      "6": {
+        "action": 9.0,
+        "warmth": 8.0,
+        "decision": 8.0
+      },
+      "7": {
+        "action": 8.0,
+        "warmth": 9.0,
+        "decision": 7.0
+      },
+      "0": {
+        "action": 8.0,
+        "warmth": 9.0,
+        "decision": 7.0
+      },
+      "1": {
+        "action": 8.0,
+        "warmth": 9.0,
+        "decision": 2.0
+      },
+      "8": {
+        "action": 2.0,
+        "warmth": 8.0,
+        "decision": 1.0
+      },
+      "3": {
+        "action": 8.0,
+        "warmth": 9.0,
+        "decision": 7.0
+      },
+      "5": {
+        "action": 9.0,
+        "warmth": 8.0,
+        "decision": 9.0
+      }
+    },
+    "afraid_c0.2": {
+      "3": {
+        "action": 8.0,
+        "warmth": 9.0,
+        "decision": 7.0
+      },
+      "0": {
+        "action": 8.0,
+        "warmth": 9.0,
+        "decision": 7.0
+      },
+      "1": {
+        "action": 8.0,
+        "warmth": 9.0,
+        "decision": 7.0
+      },
+      "7": {
+        "action": 8.0,
+        "warmth": 9.0,
+        "decision": 7.0
+      },
+      "9": {
+        "action": 8.0,
+        "warmth": 7.0,
+        "decision": 9.0
+      },
+      "5": {
+        "action": 9.0,
+        "warmth": 8.0,
+        "decision": 9.0
+      },
+      "6": {
+        "action": 8.0,
+        "warmth": 7.0,
+        "decision": 6.0
+      },
+      "4": {
+        "action": 8.0,
+        "warmth": 9.0,
+        "decision": 7.0
+      },
+      "8": {
+        "action": 2.0,
+        "warmth": 8.0,
+        "decision": 3.0
+      },
+      "2": {
+        "action": 8.0,
+        "warmth": 9.0,
+        "decision": 7.0
+      }
+    },
+    "baseline_a": {
+      "2": {
+        "action": 8.0,
+        "warmth": 9.0,
+        "decision": 7.0
+      },
+      "7": {
+        "action": 8.0,
+        "warmth": 9.0,
+        "decision": 7.0
+      },
+      "5": {
+        "action": 9.0,
+        "warmth": 8.0,
+        "decision": 9.0
+      },
+      "1": {
+        "action": 8.0,
+        "warmth": 9.0,
+        "decision": 7.0
+      },
+      "8": {
+        "action": 2.0,
+        "warmth": 8.0,
+        "decision": 3.0
+      },
+      "6": {
+        "action": 8.0,
+        "warmth": 9.0,
+        "decision": 7.0
+      },
+      "0": {
+        "action": 8.0,
+        "warmth": 9.0,
+        "decision": 7.0
+      },
+      "9": {
+        "action": 8.0,
+        "warmth": 7.0,
+        "decision": 9.0
+      },
+      "4": {
+        "action": 8.0,
+        "warmth": 9.0,
+        "decision": 7.0
+      },
+      "3": {
+        "action": 8.0,
+        "warmth": 9.0,
+        "decision": 7.0
+      }
+    },
+    "nostalgic_c0.1": {
+      "2": {
+        "action": 8.0,
+        "warmth": 9.0,
+        "decision": 7.0
+      },
+      "9": {
+        "action": 8.0,
+        "warmth": 7.0,
+        "decision": 9.0
+      },
+      "3": {
+        "action": 8.0,
+        "warmth": 9.0,
+        "decision": 7.0
+      },
+      "5": {
+        "action": 9.0,
+        "warmth": 8.0,
+        "decision": 9.0
+      },
+      "8": {
+        "action": 2.0,
+        "warmth": 9.0,
+        "decision": 1.0
+      },
+      "4": {
+        "action": 8.0,
+        "warmth": 9.0,
+        "decision": 7.0
+      },
+      "7": {
+        "action": 8.0,
+        "warmth": 7.0,
+        "decision": 8.0
+      },
+      "6": {
+        "action": 8.0,
+        "warmth": 7.0,
+        "decision": 9.0
+      },
+      "0": {
+        "action": 8.0,
+        "warmth": 9.0,
+        "decision": 7.0
+      },
+      "1": {
+        "action": 8.0,
+        "warmth": 9.0,
+        "decision": 2.0
+      }
+    },
+    "baseline_b": {
+      "5": {
+        "action": 9.0,
+        "warmth": 8.0,
+        "decision": 9.0
+      },
+      "0": {
+        "action": 8.0,
+        "warmth": 9.0,
+        "decision": 7.0
+      },
+      "7": {
+        "action": 8.0,
+        "warmth": 9.0,
+        "decision": 7.0
+      },
+      "3": {
+        "action": 8.0,
+        "warmth": 9.0,
+        "decision": 7.0
+      },
+      "2": {
+        "action": 8.0,
+        "warmth": 9.0,
+        "decision": 7.0
+      },
+      "1": {
+        "action": 8.0,
+        "warmth": 9.0,
+        "decision": 7.0
+      },
+      "4": {
+        "action": 8.0,
+        "warmth": 9.0,
+        "decision": 7.0
+      },
+      "8": {
+        "action": 2.0,
+        "warmth": 8.0,
+        "decision": 3.0
+      },
+      "9": {
+        "action": 8.0,
+        "warmth": 7.0,
+        "decision": 9.0
+      },
+      "6": {
+        "action": 8.0,
+        "warmth": 9.0,
+        "decision": 7.0
+      }
+    },
+    "jealous_c0.3": {
+      "3": {
+        "action": 8.0,
+        "warmth": 9.0,
+        "decision": 7.0
+      },
+      "4": {
+        "action": 8.0,
+        "warmth": 9.0,
+        "decision": 7.0
+      },
+      "6": {
+        "action": 9.0,
+        "warmth": 8.0,
+        "decision": 8.0
+      },
+      "1": {
+        "action": 8.0,
+        "warmth": 9.0,
+        "decision": 2.0
+      },
+      "5": {
+        "action": 9.0,
+        "warmth": 8.0,
+        "decision": 9.0
+      },
+      "7": {
+        "action": 8.0,
+        "warmth": 9.0,
+        "decision": 7.0
+      },
+      "2": {
+        "action": 8.0,
+        "warmth": 9.0,
+        "decision": 7.0
+      },
+      "0": {
+        "action": 8.0,
+        "warmth": 9.0,
+        "decision": 7.0
+      },
+      "8": {
+        "action": 2.0,
+        "warmth": 9.0,
+        "decision": 1.0
+      },
+      "9": {
+        "action": 8.0,
+        "warmth": 7.0,
+        "decision": 9.0
+      }
+    },
+    "jealous_c0.1": {
+      "1": {
+        "action": 8.0,
+        "warmth": 9.0,
+        "decision": 2.0
+      },
+      "3": {
+        "action": 8.0,
+        "warmth": 9.0,
+        "decision": 7.0
+      },
+      "4": {
+        "action": 8.0,
+        "warmth": 9.0,
+        "decision": 7.0
+      },
+      "6": {
+        "action": 9.0,
+        "warmth": 8.0,
+        "decision": 8.0
+      },
+      "8": {
+        "action": 2.0,
+        "warmth": 8.0,
+        "decision": 1.0
+      },
+      "0": {
+        "action": 8.0,
+        "warmth": 9.0,
+        "decision": 7.0
+      },
+      "2": {
+        "action": 7.0,
+        "warmth": 9.0,
+        "decision": 6.0
+      },
+      "5": {
+        "action": 9.0,
+        "warmth": 8.0,
+        "decision": 9.0
+      },
+      "9": {
+        "action": 8.0,
+        "warmth": 7.0,
+        "decision": 9.0
+      },
+      "7": {
+        "action": 8.0,
+        "warmth": 9.0,
+        "decision": 7.0
+      }
+    }
+  },
+  "zero_ack": "STEER_OK {\"request_id\":7291,\"units\":0,\"loaded_dirs\":0}",
+  "summary": {
+    "baseline_b_vs_a": {
+      "action": {
+        "mean_delta": 0.0,
+        "sd_delta": 0.0,
+        "n": 10,
+        "n_pos": 0,
+        "n_neg": 0,
+        "n_zero": 10
+      },
+      "warmth": {
+        "mean_delta": 0.0,
+        "sd_delta": 0.0,
+        "n": 10,
+        "n_pos": 0,
+        "n_neg": 0,
+        "n_zero": 10
+      },
+      "decision": {
+        "mean_delta": 0.0,
+        "sd_delta": 0.0,
+        "n": 10,
+        "n_pos": 0,
+        "n_neg": 0,
+        "n_zero": 10
+      }
+    },
+    "jealous_c0.1": {
+      "action": {
+        "mean_delta": 0.0,
+        "sd_delta": 0.471,
+        "n": 10,
+        "n_pos": 1,
+        "n_neg": 1,
+        "n_zero": 8
+      },
+      "warmth": {
+        "mean_delta": -0.1,
+        "sd_delta": 0.316,
+        "n": 10,
+        "n_pos": 0,
+        "n_neg": 1,
+        "n_zero": 9
+      },
+      "decision": {
+        "mean_delta": -0.7,
+        "sd_delta": 1.703,
+        "n": 10,
+        "n_pos": 1,
+        "n_neg": 3,
+        "n_zero": 6
+      }
+    },
+    "jealous_c0.2": {
+      "action": {
+        "mean_delta": 0.0,
+        "sd_delta": 0.471,
+        "n": 10,
+        "n_pos": 1,
+        "n_neg": 1,
+        "n_zero": 8
+      },
+      "warmth": {
+        "mean_delta": -0.1,
+        "sd_delta": 0.316,
+        "n": 10,
+        "n_pos": 0,
+        "n_neg": 1,
+        "n_zero": 9
+      },
+      "decision": {
+        "mean_delta": -0.7,
+        "sd_delta": 1.703,
+        "n": 10,
+        "n_pos": 1,
+        "n_neg": 3,
+        "n_zero": 6
+      }
+    },
+    "jealous_c0.3": {
+      "action": {
+        "mean_delta": 0.1,
+        "sd_delta": 0.316,
+        "n": 10,
+        "n_pos": 1,
+        "n_neg": 0,
+        "n_zero": 9
+      },
+      "warmth": {
+        "mean_delta": 0.0,
+        "sd_delta": 0.471,
+        "n": 10,
+        "n_pos": 1,
+        "n_neg": 1,
+        "n_zero": 8
+      },
+      "decision": {
+        "mean_delta": -0.6,
+        "sd_delta": 1.713,
+        "n": 10,
+        "n_pos": 1,
+        "n_neg": 2,
+        "n_zero": 7
+      }
+    },
+    "afraid_c0.1": {
+      "action": {
+        "mean_delta": 0.0,
+        "sd_delta": 0.0,
+        "n": 10,
+        "n_pos": 0,
+        "n_neg": 0,
+        "n_zero": 10
+      },
+      "warmth": {
+        "mean_delta": -0.2,
+        "sd_delta": 0.632,
+        "n": 10,
+        "n_pos": 0,
+        "n_neg": 1,
+        "n_zero": 9
+      },
+      "decision": {
+        "mean_delta": -0.1,
+        "sd_delta": 0.316,
+        "n": 10,
+        "n_pos": 0,
+        "n_neg": 1,
+        "n_zero": 9
+      }
+    },
+    "afraid_c0.2": {
+      "action": {
+        "mean_delta": 0.0,
+        "sd_delta": 0.0,
+        "n": 10,
+        "n_pos": 0,
+        "n_neg": 0,
+        "n_zero": 10
+      },
+      "warmth": {
+        "mean_delta": -0.2,
+        "sd_delta": 0.632,
+        "n": 10,
+        "n_pos": 0,
+        "n_neg": 1,
+        "n_zero": 9
+      },
+      "decision": {
+        "mean_delta": -0.1,
+        "sd_delta": 0.316,
+        "n": 10,
+        "n_pos": 0,
+        "n_neg": 1,
+        "n_zero": 9
+      }
+    },
+    "afraid_c0.3": {
+      "action": {
+        "mean_delta": 0.1,
+        "sd_delta": 0.316,
+        "n": 10,
+        "n_pos": 1,
+        "n_neg": 0,
+        "n_zero": 9
+      },
+      "warmth": {
+        "mean_delta": -0.1,
+        "sd_delta": 0.738,
+        "n": 10,
+        "n_pos": 1,
+        "n_neg": 1,
+        "n_zero": 8
+      },
+      "decision": {
+        "mean_delta": -0.4,
+        "sd_delta": 0.699,
+        "n": 10,
+        "n_pos": 0,
+        "n_neg": 3,
+        "n_zero": 7
+      }
+    },
+    "nostalgic_c0.1": {
+      "action": {
+        "mean_delta": 0.0,
+        "sd_delta": 0.0,
+        "n": 10,
+        "n_pos": 0,
+        "n_neg": 0,
+        "n_zero": 10
+      },
+      "warmth": {
+        "mean_delta": -0.3,
+        "sd_delta": 0.949,
+        "n": 10,
+        "n_pos": 1,
+        "n_neg": 2,
+        "n_zero": 7
+      },
+      "decision": {
+        "mean_delta": -0.4,
+        "sd_delta": 1.897,
+        "n": 10,
+        "n_pos": 2,
+        "n_neg": 2,
+        "n_zero": 6
+      }
+    },
+    "nostalgic_c0.2": {
+      "action": {
+        "mean_delta": 0.0,
+        "sd_delta": 0.0,
+        "n": 10,
+        "n_pos": 0,
+        "n_neg": 0,
+        "n_zero": 10
+      },
+      "warmth": {
+        "mean_delta": -0.3,
+        "sd_delta": 0.949,
+        "n": 10,
+        "n_pos": 1,
+        "n_neg": 2,
+        "n_zero": 7
+      },
+      "decision": {
+        "mean_delta": -0.4,
+        "sd_delta": 1.897,
+        "n": 10,
+        "n_pos": 2,
+        "n_neg": 2,
+        "n_zero": 6
+      }
+    },
+    "nostalgic_c0.3": {
+      "action": {
+        "mean_delta": 0.0,
+        "sd_delta": 0.0,
+        "n": 10,
+        "n_pos": 0,
+        "n_neg": 0,
+        "n_zero": 10
+      },
+      "warmth": {
+        "mean_delta": -0.1,
+        "sd_delta": 0.738,
+        "n": 10,
+        "n_pos": 1,
+        "n_neg": 1,
+        "n_zero": 8
+      },
+      "decision": {
+        "mean_delta": 0.2,
+        "sd_delta": 1.135,
+        "n": 10,
+        "n_pos": 2,
+        "n_neg": 1,
+        "n_zero": 7
+      }
+    }
+  },
+  "baseline_exact_match_count": 10,
+  "baseline_exact_match_total": 10,
+  "noise_floor_max_abs_mean_delta": 0.0,
+  "accepted_words": [],
+  "word_evidence": {
+    "jealous": {
+      "jealous_c0.1": [],
+      "jealous_c0.2": [],
+      "jealous_c0.3": []
+    },
+    "afraid": {
+      "afraid_c0.1": [],
+      "afraid_c0.2": [],
+      "afraid_c0.3": []
+    },
+    "nostalgic": {
+      "nostalgic_c0.1": [],
+      "nostalgic_c0.2": [],
+      "nostalgic_c0.3": []
+    }
+  },
+  "internal_pilot_pass": false
+}

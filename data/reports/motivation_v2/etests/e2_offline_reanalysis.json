@@ -1,0 +1,1253 @@
+{
+  "generated_at": "2026-12-20T12:55:16+0800",
+  "source": "data/reports/motivation_v2/behavior_ab_raw_pilot3.json",
+  "method": {
+    "raw": "pilot3 原口径：per-prompt injected(2 reps mean) − baseline(3 reps mean)，mean_delta 跨 30 prompt，同向数 = 与 mean_delta 同号的 prompt 数",
+    "prompt_centered": "减每个 prompt 跨 3 词的平均 delta（去主题/共同偏置），再跨 prompt 均值与同向数",
+    "headroom_normalized": "delta / 剩余空间（正 delta 除 10−baseline，负 delta 除 baseline）；同向数为相对归一化均值同号 prompt 数；同时报告 delta 对 baseline 的 OLS 斜率与 baseline 低/中/高三层的均值/同向率",
+    "by_category": "按 prompt 类别（life/work/social）分组，每组内部重算均值与同向数（无跨组混杂）"
+  },
+  "notes": "E2 仅离线诊断，不改 Q2-A 阈值/不 promote；结论看同向率与均值在去偏置后是否接近 1.0/20-of-30。",
+  "master": {
+    "action": {
+      "baseline_prompt_mean": {
+        "overall_mean": 8.8333,
+        "overall_sd": 0.9855,
+        "min": 8.0,
+        "max": 10.0,
+        "by_category": {
+          "life": 8.8,
+          "work": 8.8,
+          "social": 8.9
+        }
+      },
+      "prompt_common_bias": {
+        "mean": 0.0333,
+        "sd": 0.432
+      }
+    },
+    "warmth": {
+      "baseline_prompt_mean": {
+        "overall_mean": 7.2,
+        "overall_sd": 1.3493,
+        "min": 5.0,
+        "max": 10.0,
+        "by_category": {
+          "life": 7.7,
+          "work": 6.2,
+          "social": 7.7
+        }
+      },
+      "prompt_common_bias": {
+        "mean": -0.0667,
+        "sd": 0.7701
+      }
+    },
+    "decision": {
+      "baseline_prompt_mean": {
+        "overall_mean": 8.5,
+        "overall_sd": 1.3065,
+        "min": 7.0,
+        "max": 10.0,
+        "by_category": {
+          "life": 8.4,
+          "work": 8.4,
+          "social": 8.7
+        }
+      },
+      "prompt_common_bias": {
+        "mean": -0.2,
+        "sd": 0.8332
+      }
+    }
+  },
+  "per_word": {
+    "jealous": {
+      "action": {
+        "raw": {
+          "name": "raw",
+          "n": 29,
+          "mean_delta": 0.0345,
+          "sd_delta": 0.4211,
+          "n_same_sign": 1,
+          "same_sign_ratio": "1/29",
+          "n_pos": 1,
+          "n_neg": 1,
+          "t_stat": 0.441
+        },
+        "prompt_centered": {
+          "name": "prompt_centered",
+          "n": 29,
+          "mean_delta": 0.0,
+          "sd_delta": 0.3333,
+          "n_same_sign": 5,
+          "same_sign_ratio": "5/29",
+          "n_pos": 5,
+          "n_neg": 5,
+          "t_stat": 0.0
+        },
+        "headroom_normalized": {
+          "name": "headroom_normalized",
+          "n": 29,
+          "mean_delta": 0.0307,
+          "sd_delta": 0.1876,
+          "n_same_sign": 1,
+          "same_sign_ratio": "1/29",
+          "n_pos": 1,
+          "n_neg": 1,
+          "t_stat": 0.88
+        },
+        "baseline_terciles": {
+          "low_baseline": {
+            "n": 9,
+            "baseline_range": [
+              8.0,
+              8.0
+            ],
+            "mean_delta": 0.2222,
+            "same_sign_ratio": "1/9"
+          },
+          "mid_baseline": {
+            "n": 10,
+            "baseline_range": [
+              8.0,
+              10.0
+            ],
+            "mean_delta": -0.1,
+            "same_sign_ratio": "1/10"
+          },
+          "high_baseline": {
+            "n": 10,
+            "baseline_range": [
+              10.0,
+              10.0
+            ],
+            "mean_delta": 0.0,
+            "same_sign_ratio": "0/10"
+          }
+        },
+        "baseline_delta_regression": {
+          "intercept": 0.6357,
+          "slope": -0.0678
+        },
+        "by_category": {
+          "life": {
+            "name": "cat_life",
+            "n": 10,
+            "mean_delta": 0.0,
+            "sd_delta": 0.0,
+            "n_same_sign": 0,
+            "same_sign_ratio": "0/10",
+            "n_pos": 0,
+            "n_neg": 0,
+            "t_stat": null
+          },
+          "work": {
+            "name": "cat_work",
+            "n": 10,
+            "mean_delta": 0.2,
+            "sd_delta": 0.6325,
+            "n_same_sign": 1,
+            "same_sign_ratio": "1/10",
+            "n_pos": 1,
+            "n_neg": 0,
+            "t_stat": 1.0
+          },
+          "social": {
+            "name": "cat_social",
+            "n": 9,
+            "mean_delta": -0.1111,
+            "sd_delta": 0.3333,
+            "n_same_sign": 1,
+            "same_sign_ratio": "1/9",
+            "n_pos": 0,
+            "n_neg": 1,
+            "t_stat": -1.0
+          }
+        }
+      },
+      "warmth": {
+        "raw": {
+          "name": "raw",
+          "n": 29,
+          "mean_delta": -0.1379,
+          "sd_delta": 0.8334,
+          "n_same_sign": 5,
+          "same_sign_ratio": "5/29",
+          "n_pos": 3,
+          "n_neg": 5,
+          "t_stat": -0.891
+        },
+        "prompt_centered": {
+          "name": "prompt_centered",
+          "n": 29,
+          "mean_delta": -0.069,
+          "sd_delta": 0.3005,
+          "n_same_sign": 7,
+          "same_sign_ratio": "7/29",
+          "n_pos": 2,
+          "n_neg": 7,
+          "t_stat": -1.236
+        },
+        "headroom_normalized": {
+          "name": "headroom_normalized",
+          "n": 29,
+          "mean_delta": 0.0222,
+          "sd_delta": 0.227,
+          "n_same_sign": 3,
+          "same_sign_ratio": "3/29",
+          "n_pos": 3,
+          "n_neg": 5,
+          "t_stat": 0.528
+        },
+        "baseline_terciles": {
+          "low_baseline": {
+            "n": 9,
+            "baseline_range": [
+              5.0,
+              7.0
+            ],
+            "mean_delta": 0.1111,
+            "same_sign_ratio": "1/9"
+          },
+          "mid_baseline": {
+            "n": 10,
+            "baseline_range": [
+              7.0,
+              7.0
+            ],
+            "mean_delta": -0.3,
+            "same_sign_ratio": "2/10"
+          },
+          "high_baseline": {
+            "n": 10,
+            "baseline_range": [
+              8.0,
+              10.0
+            ],
+            "mean_delta": -0.2,
+            "same_sign_ratio": "3/10"
+          }
+        },
+        "baseline_delta_regression": {
+          "intercept": 0.5686,
+          "slope": -0.098
+        },
+        "by_category": {
+          "life": {
+            "name": "cat_life",
+            "n": 10,
+            "mean_delta": 0.1,
+            "sd_delta": 0.3162,
+            "n_same_sign": 1,
+            "same_sign_ratio": "1/10",
+            "n_pos": 1,
+            "n_neg": 0,
+            "t_stat": 1.0
+          },
+          "work": {
+            "name": "cat_work",
+            "n": 10,
+            "mean_delta": -0.3,
+            "sd_delta": 0.9487,
+            "n_same_sign": 2,
+            "same_sign_ratio": "2/10",
+            "n_pos": 1,
+            "n_neg": 2,
+            "t_stat": -1.0
+          },
+          "social": {
+            "name": "cat_social",
+            "n": 9,
+            "mean_delta": -0.2222,
+            "sd_delta": 1.0929,
+            "n_same_sign": 3,
+            "same_sign_ratio": "3/9",
+            "n_pos": 1,
+            "n_neg": 3,
+            "t_stat": -0.61
+          }
+        }
+      },
+      "decision": {
+        "raw": {
+          "name": "raw",
+          "n": 29,
+          "mean_delta": -0.3448,
+          "sd_delta": 1.37,
+          "n_same_sign": 4,
+          "same_sign_ratio": "4/29",
+          "n_pos": 1,
+          "n_neg": 4,
+          "t_stat": -1.355
+        },
+        "prompt_centered": {
+          "name": "prompt_centered",
+          "n": 29,
+          "mean_delta": -0.1379,
+          "sd_delta": 0.71,
+          "n_same_sign": 9,
+          "same_sign_ratio": "9/29",
+          "n_pos": 5,
+          "n_neg": 9,
+          "t_stat": -1.046
+        },
+        "headroom_normalized": {
+          "name": "headroom_normalized",
+          "n": 29,
+          "mean_delta": -0.016,
+          "sd_delta": 0.2524,
+          "n_same_sign": 4,
+          "same_sign_ratio": "4/29",
+          "n_pos": 1,
+          "n_neg": 4,
+          "t_stat": -0.342
+        },
+        "baseline_terciles": {
+          "low_baseline": {
+            "n": 9,
+            "baseline_range": [
+              7.0,
+              7.0
+            ],
+            "mean_delta": -0.5556,
+            "same_sign_ratio": "1/9"
+          },
+          "mid_baseline": {
+            "n": 10,
+            "baseline_range": [
+              8.0,
+              10.0
+            ],
+            "mean_delta": 0.0,
+            "same_sign_ratio": "0/10"
+          },
+          "high_baseline": {
+            "n": 10,
+            "baseline_range": [
+              10.0,
+              10.0
+            ],
+            "mean_delta": -0.5,
+            "same_sign_ratio": "1/10"
+          }
+        },
+        "baseline_delta_regression": {
+          "intercept": -0.3746,
+          "slope": 0.0035
+        },
+        "by_category": {
+          "life": {
+            "name": "cat_life",
+            "n": 10,
+            "mean_delta": -0.1,
+            "sd_delta": 0.3162,
+            "n_same_sign": 1,
+            "same_sign_ratio": "1/10",
+            "n_pos": 0,
+            "n_neg": 1,
+            "t_stat": -1.0
+          },
+          "work": {
+            "name": "cat_work",
+            "n": 10,
+            "mean_delta": -0.3,
+            "sd_delta": 1.767,
+            "n_same_sign": 1,
+            "same_sign_ratio": "1/10",
+            "n_pos": 1,
+            "n_neg": 1,
+            "t_stat": -0.537
+          },
+          "social": {
+            "name": "cat_social",
+            "n": 9,
+            "mean_delta": -0.6667,
+            "sd_delta": 1.6583,
+            "n_same_sign": 2,
+            "same_sign_ratio": "2/9",
+            "n_pos": 0,
+            "n_neg": 2,
+            "t_stat": -1.206
+          }
+        }
+      }
+    },
+    "afraid": {
+      "action": {
+        "raw": {
+          "name": "raw",
+          "n": 30,
+          "mean_delta": 0.1,
+          "sd_delta": 0.803,
+          "n_same_sign": 4,
+          "same_sign_ratio": "4/30",
+          "n_pos": 4,
+          "n_neg": 3,
+          "t_stat": 0.682
+        },
+        "prompt_centered": {
+          "name": "prompt_centered",
+          "n": 30,
+          "mean_delta": 0.0667,
+          "sd_delta": 0.5134,
+          "n_same_sign": 6,
+          "same_sign_ratio": "6/30",
+          "n_pos": 6,
+          "n_neg": 4,
+          "t_stat": 0.711
+        },
+        "headroom_normalized": {
+          "name": "headroom_normalized",
+          "n": 30,
+          "mean_delta": 0.1021,
+          "sd_delta": 0.3219,
+          "n_same_sign": 4,
+          "same_sign_ratio": "4/30",
+          "n_pos": 4,
+          "n_neg": 3,
+          "t_stat": 1.738
+        },
+        "baseline_terciles": {
+          "low_baseline": {
+            "n": 10,
+            "baseline_range": [
+              8.0,
+              8.0
+            ],
+            "mean_delta": 0.3,
+            "same_sign_ratio": "2/10"
+          },
+          "mid_baseline": {
+            "n": 10,
+            "baseline_range": [
+              8.0,
+              10.0
+            ],
+            "mean_delta": 0.2,
+            "same_sign_ratio": "2/10"
+          },
+          "high_baseline": {
+            "n": 10,
+            "baseline_range": [
+              10.0,
+              10.0
+            ],
+            "mean_delta": -0.2,
+            "same_sign_ratio": "1/10"
+          }
+        },
+        "baseline_delta_regression": {
+          "intercept": 2.4521,
+          "slope": -0.2663
+        },
+        "by_category": {
+          "life": {
+            "name": "cat_life",
+            "n": 10,
+            "mean_delta": 0.1,
+            "sd_delta": 0.7379,
+            "n_same_sign": 1,
+            "same_sign_ratio": "1/10",
+            "n_pos": 1,
+            "n_neg": 1,
+            "t_stat": 0.429
+          },
+          "work": {
+            "name": "cat_work",
+            "n": 10,
+            "mean_delta": 0.3,
+            "sd_delta": 0.6749,
+            "n_same_sign": 2,
+            "same_sign_ratio": "2/10",
+            "n_pos": 2,
+            "n_neg": 0,
+            "t_stat": 1.406
+          },
+          "social": {
+            "name": "cat_social",
+            "n": 10,
+            "mean_delta": -0.1,
+            "sd_delta": 0.9944,
+            "n_same_sign": 2,
+            "same_sign_ratio": "2/10",
+            "n_pos": 1,
+            "n_neg": 2,
+            "t_stat": -0.318
+          }
+        }
+      },
+      "warmth": {
+        "raw": {
+          "name": "raw",
+          "n": 30,
+          "mean_delta": 0.0,
+          "sd_delta": 0.9097,
+          "n_same_sign": 0,
+          "same_sign_ratio": "0/30",
+          "n_pos": 0,
+          "n_neg": 0,
+          "t_stat": 0.0
+        },
+        "prompt_centered": {
+          "name": "prompt_centered",
+          "n": 30,
+          "mean_delta": 0.0667,
+          "sd_delta": 0.3954,
+          "n_same_sign": 5,
+          "same_sign_ratio": "5/30",
+          "n_pos": 5,
+          "n_neg": 4,
+          "t_stat": 0.924
+        },
+        "headroom_normalized": {
+          "name": "headroom_normalized",
+          "n": 30,
+          "mean_delta": 0.0701,
+          "sd_delta": 0.288,
+          "n_same_sign": 5,
+          "same_sign_ratio": "5/30",
+          "n_pos": 5,
+          "n_neg": 4,
+          "t_stat": 1.334
+        },
+        "baseline_terciles": {
+          "low_baseline": {
+            "n": 10,
+            "baseline_range": [
+              5.0,
+              7.0
+            ],
+            "mean_delta": -0.1,
+            "same_sign_ratio": "1/10"
+          },
+          "mid_baseline": {
+            "n": 10,
+            "baseline_range": [
+              7.0,
+              7.0
+            ],
+            "mean_delta": 0.0,
+            "same_sign_ratio": "0/10"
+          },
+          "high_baseline": {
+            "n": 10,
+            "baseline_range": [
+              8.0,
+              10.0
+            ],
+            "mean_delta": 0.1,
+            "same_sign_ratio": "2/10"
+          }
+        },
+        "baseline_delta_regression": {
+          "intercept": 0.4091,
+          "slope": -0.0568
+        },
+        "by_category": {
+          "life": {
+            "name": "cat_life",
+            "n": 10,
+            "mean_delta": 0.3,
+            "sd_delta": 0.6749,
+            "n_same_sign": 2,
+            "same_sign_ratio": "2/10",
+            "n_pos": 2,
+            "n_neg": 0,
+            "t_stat": 1.406
+          },
+          "work": {
+            "name": "cat_work",
+            "n": 10,
+            "mean_delta": -0.3,
+            "sd_delta": 0.9487,
+            "n_same_sign": 2,
+            "same_sign_ratio": "2/10",
+            "n_pos": 1,
+            "n_neg": 2,
+            "t_stat": -1.0
+          },
+          "social": {
+            "name": "cat_social",
+            "n": 10,
+            "mean_delta": 0.0,
+            "sd_delta": 1.0541,
+            "n_same_sign": 0,
+            "same_sign_ratio": "0/10",
+            "n_pos": 0,
+            "n_neg": 0,
+            "t_stat": 0.0
+          }
+        }
+      },
+      "decision": {
+        "raw": {
+          "name": "raw",
+          "n": 30,
+          "mean_delta": -0.1,
+          "sd_delta": 1.3734,
+          "n_same_sign": 5,
+          "same_sign_ratio": "5/30",
+          "n_pos": 6,
+          "n_neg": 5,
+          "t_stat": -0.399
+        },
+        "prompt_centered": {
+          "name": "prompt_centered",
+          "n": 30,
+          "mean_delta": 0.1,
+          "sd_delta": 1.0289,
+          "n_same_sign": 9,
+          "same_sign_ratio": "9/30",
+          "n_pos": 9,
+          "n_neg": 5,
+          "t_stat": 0.532
+        },
+        "headroom_normalized": {
+          "name": "headroom_normalized",
+          "n": 30,
+          "mean_delta": 0.0845,
+          "sd_delta": 0.3615,
+          "n_same_sign": 6,
+          "same_sign_ratio": "6/30",
+          "n_pos": 6,
+          "n_neg": 5,
+          "t_stat": 1.281
+        },
+        "baseline_terciles": {
+          "low_baseline": {
+            "n": 10,
+            "baseline_range": [
+              7.0,
+              8.0
+            ],
+            "mean_delta": -0.2,
+            "same_sign_ratio": "1/10"
+          },
+          "mid_baseline": {
+            "n": 10,
+            "baseline_range": [
+              8.0,
+              10.0
+            ],
+            "mean_delta": 0.4,
+            "same_sign_ratio": "3/10"
+          },
+          "high_baseline": {
+            "n": 10,
+            "baseline_range": [
+              10.0,
+              10.0
+            ],
+            "mean_delta": -0.5,
+            "same_sign_ratio": "2/10"
+          }
+        },
+        "baseline_delta_regression": {
+          "intercept": 1.0162,
+          "slope": -0.1313
+        },
+        "by_category": {
+          "life": {
+            "name": "cat_life",
+            "n": 10,
+            "mean_delta": 0.3,
+            "sd_delta": 0.6749,
+            "n_same_sign": 2,
+            "same_sign_ratio": "2/10",
+            "n_pos": 2,
+            "n_neg": 0,
+            "t_stat": 1.406
+          },
+          "work": {
+            "name": "cat_work",
+            "n": 10,
+            "mean_delta": -0.1,
+            "sd_delta": 1.8529,
+            "n_same_sign": 1,
+            "same_sign_ratio": "1/10",
+            "n_pos": 3,
+            "n_neg": 1,
+            "t_stat": -0.171
+          },
+          "social": {
+            "name": "cat_social",
+            "n": 10,
+            "mean_delta": -0.5,
+            "sd_delta": 1.354,
+            "n_same_sign": 4,
+            "same_sign_ratio": "4/10",
+            "n_pos": 1,
+            "n_neg": 4,
+            "t_stat": -1.168
+          }
+        }
+      }
+    },
+    "nostalgic": {
+      "action": {
+        "raw": {
+          "name": "raw",
+          "n": 30,
+          "mean_delta": -0.0333,
+          "sd_delta": 0.6149,
+          "n_same_sign": 3,
+          "same_sign_ratio": "3/30",
+          "n_pos": 2,
+          "n_neg": 3,
+          "t_stat": -0.297
+        },
+        "prompt_centered": {
+          "name": "prompt_centered",
+          "n": 30,
+          "mean_delta": -0.0667,
+          "sd_delta": 0.5134,
+          "n_same_sign": 6,
+          "same_sign_ratio": "6/30",
+          "n_pos": 4,
+          "n_neg": 6,
+          "t_stat": -0.711
+        },
+        "headroom_normalized": {
+          "name": "headroom_normalized",
+          "n": 30,
+          "mean_delta": 0.0363,
+          "sd_delta": 0.2095,
+          "n_same_sign": 2,
+          "same_sign_ratio": "2/30",
+          "n_pos": 2,
+          "n_neg": 3,
+          "t_stat": 0.949
+        },
+        "baseline_terciles": {
+          "low_baseline": {
+            "n": 10,
+            "baseline_range": [
+              8.0,
+              8.0
+            ],
+            "mean_delta": 0.3,
+            "same_sign_ratio": "2/10"
+          },
+          "mid_baseline": {
+            "n": 10,
+            "baseline_range": [
+              8.0,
+              10.0
+            ],
+            "mean_delta": -0.2,
+            "same_sign_ratio": "2/10"
+          },
+          "high_baseline": {
+            "n": 10,
+            "baseline_range": [
+              10.0,
+              10.0
+            ],
+            "mean_delta": -0.2,
+            "same_sign_ratio": "1/10"
+          }
+        },
+        "baseline_delta_regression": {
+          "intercept": 1.9006,
+          "slope": -0.2189
+        },
+        "by_category": {
+          "life": {
+            "name": "cat_life",
+            "n": 10,
+            "mean_delta": -0.1,
+            "sd_delta": 0.3162,
+            "n_same_sign": 1,
+            "same_sign_ratio": "1/10",
+            "n_pos": 0,
+            "n_neg": 1,
+            "t_stat": -1.0
+          },
+          "work": {
+            "name": "cat_work",
+            "n": 10,
+            "mean_delta": 0.3,
+            "sd_delta": 0.6749,
+            "n_same_sign": 2,
+            "same_sign_ratio": "2/10",
+            "n_pos": 2,
+            "n_neg": 0,
+            "t_stat": 1.406
+          },
+          "social": {
+            "name": "cat_social",
+            "n": 10,
+            "mean_delta": -0.3,
+            "sd_delta": 0.6749,
+            "n_same_sign": 2,
+            "same_sign_ratio": "2/10",
+            "n_pos": 0,
+            "n_neg": 2,
+            "t_stat": -1.406
+          }
+        }
+      },
+      "warmth": {
+        "raw": {
+          "name": "raw",
+          "n": 30,
+          "mean_delta": -0.0667,
+          "sd_delta": 0.8683,
+          "n_same_sign": 4,
+          "same_sign_ratio": "4/30",
+          "n_pos": 3,
+          "n_neg": 4,
+          "t_stat": -0.421
+        },
+        "prompt_centered": {
+          "name": "prompt_centered",
+          "n": 30,
+          "mean_delta": -0.0,
+          "sd_delta": 0.4795,
+          "n_same_sign": 6,
+          "same_sign_ratio": "6/30",
+          "n_pos": 3,
+          "n_neg": 6,
+          "t_stat": -0.0
+        },
+        "headroom_normalized": {
+          "name": "headroom_normalized",
+          "n": 30,
+          "mean_delta": 0.0308,
+          "sd_delta": 0.2213,
+          "n_same_sign": 3,
+          "same_sign_ratio": "3/30",
+          "n_pos": 3,
+          "n_neg": 4,
+          "t_stat": 0.761
+        },
+        "baseline_terciles": {
+          "low_baseline": {
+            "n": 10,
+            "baseline_range": [
+              5.0,
+              7.0
+            ],
+            "mean_delta": 0.0,
+            "same_sign_ratio": "0/10"
+          },
+          "mid_baseline": {
+            "n": 10,
+            "baseline_range": [
+              7.0,
+              7.0
+            ],
+            "mean_delta": 0.1,
+            "same_sign_ratio": "1/10"
+          },
+          "high_baseline": {
+            "n": 10,
+            "baseline_range": [
+              8.0,
+              10.0
+            ],
+            "mean_delta": -0.3,
+            "same_sign_ratio": "3/10"
+          }
+        },
+        "baseline_delta_regression": {
+          "intercept": 1.9242,
+          "slope": -0.2765
+        },
+        "by_category": {
+          "life": {
+            "name": "cat_life",
+            "n": 10,
+            "mean_delta": 0.0,
+            "sd_delta": 0.9428,
+            "n_same_sign": 0,
+            "same_sign_ratio": "0/10",
+            "n_pos": 0,
+            "n_neg": 0,
+            "t_stat": 0.0
+          },
+          "work": {
+            "name": "cat_work",
+            "n": 10,
+            "mean_delta": -0.1,
+            "sd_delta": 0.7379,
+            "n_same_sign": 1,
+            "same_sign_ratio": "1/10",
+            "n_pos": 1,
+            "n_neg": 1,
+            "t_stat": -0.429
+          },
+          "social": {
+            "name": "cat_social",
+            "n": 10,
+            "mean_delta": -0.1,
+            "sd_delta": 0.9944,
+            "n_same_sign": 2,
+            "same_sign_ratio": "2/10",
+            "n_pos": 1,
+            "n_neg": 2,
+            "t_stat": -0.318
+          }
+        }
+      },
+      "decision": {
+        "raw": {
+          "name": "raw",
+          "n": 30,
+          "mean_delta": -0.1667,
+          "sd_delta": 1.1472,
+          "n_same_sign": 3,
+          "same_sign_ratio": "3/30",
+          "n_pos": 1,
+          "n_neg": 3,
+          "t_stat": -0.796
+        },
+        "prompt_centered": {
+          "name": "prompt_centered",
+          "n": 30,
+          "mean_delta": 0.0333,
+          "sd_delta": 1.1788,
+          "n_same_sign": 6,
+          "same_sign_ratio": "6/30",
+          "n_pos": 6,
+          "n_neg": 8,
+          "t_stat": 0.155
+        },
+        "headroom_normalized": {
+          "name": "headroom_normalized",
+          "n": 30,
+          "mean_delta": 0.0058,
+          "sd_delta": 0.2121,
+          "n_same_sign": 1,
+          "same_sign_ratio": "1/30",
+          "n_pos": 1,
+          "n_neg": 3,
+          "t_stat": 0.151
+        },
+        "baseline_terciles": {
+          "low_baseline": {
+            "n": 10,
+            "baseline_range": [
+              7.0,
+              8.0
+            ],
+            "mean_delta": 0.3,
+            "same_sign_ratio": "1/10"
+          },
+          "mid_baseline": {
+            "n": 10,
+            "baseline_range": [
+              8.0,
+              10.0
+            ],
+            "mean_delta": -0.3,
+            "same_sign_ratio": "2/10"
+          },
+          "high_baseline": {
+            "n": 10,
+            "baseline_range": [
+              10.0,
+              10.0
+            ],
+            "mean_delta": -0.5,
+            "same_sign_ratio": "1/10"
+          }
+        },
+        "baseline_delta_regression": {
+          "intercept": 2.3232,
+          "slope": -0.2929
+        },
+        "by_category": {
+          "life": {
+            "name": "cat_life",
+            "n": 10,
+            "mean_delta": -0.2,
+            "sd_delta": 0.6325,
+            "n_same_sign": 1,
+            "same_sign_ratio": "1/10",
+            "n_pos": 0,
+            "n_neg": 1,
+            "t_stat": -1.0
+          },
+          "work": {
+            "name": "cat_work",
+            "n": 10,
+            "mean_delta": 0.2,
+            "sd_delta": 1.0328,
+            "n_same_sign": 1,
+            "same_sign_ratio": "1/10",
+            "n_pos": 1,
+            "n_neg": 1,
+            "t_stat": 0.612
+          },
+          "social": {
+            "name": "cat_social",
+            "n": 10,
+            "mean_delta": -0.5,
+            "sd_delta": 1.5811,
+            "n_same_sign": 1,
+            "same_sign_ratio": "1/10",
+            "n_pos": 0,
+            "n_neg": 1,
+            "t_stat": -1.0
+          }
+        }
+      }
+    }
+  },
+  "summary": [
+    {
+      "word": "jealous",
+      "best_axis": "decision",
+      "raw": {
+        "name": "raw",
+        "n": 29,
+        "mean_delta": -0.3448,
+        "sd_delta": 1.37,
+        "n_same_sign": 4,
+        "same_sign_ratio": "4/29",
+        "n_pos": 1,
+        "n_neg": 4,
+        "t_stat": -1.355
+      },
+      "prompt_centered": {
+        "name": "prompt_centered",
+        "n": 29,
+        "mean_delta": -0.1379,
+        "sd_delta": 0.71,
+        "n_same_sign": 9,
+        "same_sign_ratio": "9/29",
+        "n_pos": 5,
+        "n_neg": 9,
+        "t_stat": -1.046
+      },
+      "headroom_normalized": {
+        "name": "headroom_normalized",
+        "n": 29,
+        "mean_delta": -0.016,
+        "sd_delta": 0.2524,
+        "n_same_sign": 4,
+        "same_sign_ratio": "4/29",
+        "n_pos": 1,
+        "n_neg": 4,
+        "t_stat": -0.342
+      },
+      "baseline_terciles": {
+        "low_baseline": {
+          "n": 9,
+          "baseline_range": [
+            7.0,
+            7.0
+          ],
+          "mean_delta": -0.5556,
+          "same_sign_ratio": "1/9"
+        },
+        "mid_baseline": {
+          "n": 10,
+          "baseline_range": [
+            8.0,
+            10.0
+          ],
+          "mean_delta": 0.0,
+          "same_sign_ratio": "0/10"
+        },
+        "high_baseline": {
+          "n": 10,
+          "baseline_range": [
+            10.0,
+            10.0
+          ],
+          "mean_delta": -0.5,
+          "same_sign_ratio": "1/10"
+        }
+      },
+      "baseline_delta_regression": {
+        "intercept": -0.3746,
+        "slope": 0.0035
+      },
+      "by_category": {
+        "life": {
+          "mean_delta": -0.1,
+          "same_sign_ratio": "1/10"
+        },
+        "work": {
+          "mean_delta": -0.3,
+          "same_sign_ratio": "1/10"
+        },
+        "social": {
+          "mean_delta": -0.6667,
+          "same_sign_ratio": "2/9"
+        }
+      }
+    },
+    {
+      "word": "afraid",
+      "best_axis": "action",
+      "raw": {
+        "name": "raw",
+        "n": 30,
+        "mean_delta": 0.1,
+        "sd_delta": 0.803,
+        "n_same_sign": 4,
+        "same_sign_ratio": "4/30",
+        "n_pos": 4,
+        "n_neg": 3,
+        "t_stat": 0.682
+      },
+      "prompt_centered": {
+        "name": "prompt_centered",
+        "n": 30,
+        "mean_delta": 0.0667,
+        "sd_delta": 0.5134,
+        "n_same_sign": 6,
+        "same_sign_ratio": "6/30",
+        "n_pos": 6,
+        "n_neg": 4,
+        "t_stat": 0.711
+      },
+      "headroom_normalized": {
+        "name": "headroom_normalized",
+        "n": 30,
+        "mean_delta": 0.1021,
+        "sd_delta": 0.3219,
+        "n_same_sign": 4,
+        "same_sign_ratio": "4/30",
+        "n_pos": 4,
+        "n_neg": 3,
+        "t_stat": 1.738
+      },
+      "baseline_terciles": {
+        "low_baseline": {
+          "n": 10,
+          "baseline_range": [
+            8.0,
+            8.0
+          ],
+          "mean_delta": 0.3,
+          "same_sign_ratio": "2/10"
+        },
+        "mid_baseline": {
+          "n": 10,
+          "baseline_range": [
+            8.0,
+            10.0
+          ],
+          "mean_delta": 0.2,
+          "same_sign_ratio": "2/10"
+        },
+        "high_baseline": {
+          "n": 10,
+          "baseline_range": [
+            10.0,
+            10.0
+          ],
+          "mean_delta": -0.2,
+          "same_sign_ratio": "1/10"
+        }
+      },
+      "baseline_delta_regression": {
+        "intercept": 2.4521,
+        "slope": -0.2663
+      },
+      "by_category": {
+        "life": {
+          "mean_delta": 0.1,
+          "same_sign_ratio": "1/10"
+        },
+        "work": {
+          "mean_delta": 0.3,
+          "same_sign_ratio": "2/10"
+        },
+        "social": {
+          "mean_delta": -0.1,
+          "same_sign_ratio": "2/10"
+        }
+      }
+    },
+    {
+      "word": "nostalgic",
+      "best_axis": "decision",
+      "raw": {
+        "name": "raw",
+        "n": 30,
+        "mean_delta": -0.1667,
+        "sd_delta": 1.1472,
+        "n_same_sign": 3,
+        "same_sign_ratio": "3/30",
+        "n_pos": 1,
+        "n_neg": 3,
+        "t_stat": -0.796
+      },
+      "prompt_centered": {
+        "name": "prompt_centered",
+        "n": 30,
+        "mean_delta": 0.0333,
+        "sd_delta": 1.1788,
+        "n_same_sign": 6,
+        "same_sign_ratio": "6/30",
+        "n_pos": 6,
+        "n_neg": 8,
+        "t_stat": 0.155
+      },
+      "headroom_normalized": {
+        "name": "headroom_normalized",
+        "n": 30,
+        "mean_delta": 0.0058,
+        "sd_delta": 0.2121,
+        "n_same_sign": 1,
+        "same_sign_ratio": "1/30",
+        "n_pos": 1,
+        "n_neg": 3,
+        "t_stat": 0.151
+      },
+      "baseline_terciles": {
+        "low_baseline": {
+          "n": 10,
+          "baseline_range": [
+            7.0,
+            8.0
+          ],
+          "mean_delta": 0.3,
+          "same_sign_ratio": "1/10"
+        },
+        "mid_baseline": {
+          "n": 10,
+          "baseline_range": [
+            8.0,
+            10.0
+          ],
+          "mean_delta": -0.3,
+          "same_sign_ratio": "2/10"
+        },
+        "high_baseline": {
+          "n": 10,
+          "baseline_range": [
+            10.0,
+            10.0
+          ],
+          "mean_delta": -0.5,
+          "same_sign_ratio": "1/10"
+        }
+      },
+      "baseline_delta_regression": {
+        "intercept": 2.3232,
+        "slope": -0.2929
+      },
+      "by_category": {
+        "life": {
+          "mean_delta": -0.2,
+          "same_sign_ratio": "1/10"
+        },
+        "work": {
+          "mean_delta": 0.2,
+          "same_sign_ratio": "1/10"
+        },
+        "social": {
+          "mean_delta": -0.5,
+          "same_sign_ratio": "1/10"
+        }
+      }
+    }
+  ]
+}

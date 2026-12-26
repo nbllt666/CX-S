@@ -1,0 +1,175 @@
+{
+  "schema": "motivation_v2.vram_delta_emotion171/1",
+  "generated_on": "2026-12-19",
+  "checklist_ref": ".trae/specs/expand-emotion-directions-171/checklist.md:19",
+  "requirement": "NFR-1 显存：256 × 2048 × 4B ≈ 2 MB 方向表，常驻；显存增量 ≤8 MB。",
+  "interpretation": {
+    "literal_2mb": "256×2048×4B = 2,097,152 B = 2.000 MiB，仅对应单层方向表",
+    "engine_reality": "SteerTables 按 [max_dirs][num_layers][hidden] 全槽全层常驻（load 时 max_dirs 取 kMaxDirs=256，num_layers=40）；另分配 axis[40][2048] 与 device 审计缓冲 audit_dev[8192][64]，以及 pinned host audit_host/res_host",
+    "nfr_attribution": "「显存增量」应归因于启用 --steer-vectors（256 槽表）相对未启用 steer 的 GPU 显存增量（辅以相对旧 16 槽表的增量对照）；单层 2 MB 不是引擎实际分配形态"
+  },
+  "source_evidence": [
+    {
+      "file": "vendor/strata/engine/src/steer/steer_tables.h",
+      "lines": "17-24",
+      "fact": "布局 dirs[slot][layer][d] → device [max_dirs][num_layers][hidden]，axis[layer][d] → device [num_layers][hidden]，omega/tau 按 [num_layers][n_streams]/[num_layers]；每卡一份完整全表"
+    },
+    {
+      "file": "vendor/strata/engine/src/steer/steer_tables.cpp",
+      "lines": "467-477",
+      "fact": "reset(): dirs.assign(max_dirs*num_layers*hidden, 0.0f); axis.assign(num_layers*hidden, 0.0f)"
+    },
+    {
+      "file": "vendor/strata/engine/src/steer/steer_tables.cpp",
+      "lines": "885-914",
+      "fact": "replicate_to_device(): dir_bytes=dirs.size()*4; axis_bytes=axis.size()*4; 每卡 cudaMalloc(dirs)+cudaMalloc(axis)+cudaMemcpy"
+    },
+    {
+      "file": "vendor/strata/engine/src/steer/steer_tables.cpp",
+      "lines": "981-1010",
+      "fact": "upload_omega_tau(): omega_bytes=num_layers*n_streams*4; tau_bytes=num_layers*4; 每卡 cudaMalloc+cudaMemcpy"
+    },
+    {
+      "file": "vendor/strata/engine/src/steer/steer_protocol.h",
+      "lines": "27-31",
+      "fact": "kMaxUnits=64; kMaxDirs=256; kLegacyMaxDirs=16; kLayerMax=39"
+    },
+    {
+      "file": "vendor/strata/engine/src/steer/steer_protocol.h",
+      "lines": "46-55",
+      "fact": "sizeof(SteerAuditSlot) == 8 字节"
+    },
+    {
+      "file": "vendor/strata/engine/src/qwen35/q36_engine.cu",
+      "lines": "1693-1701",
+      "fact": "SteerRun: kAuditRows=8192; audit_dev [kAuditRows][kMaxUnits] COLD 期 cudaMalloc; audit_host pinned 镜像; res_host host 暂存"
+    },
+    {
+      "file": "vendor/strata/engine/src/qwen35/q36_engine.cu",
+      "lines": "1793-1860",
+      "fact": "steer_load(): 以 kMaxDirs=256 load（旧表回退 kLegacyMaxDirs=16）→ replicate_to_device(1) → upload_omega_tau → cudaMalloc(audit_dev, 8192*64*8) → cudaMallocHost(audit_host, 同大小) → cudaMallocHost(res_host, kVerify*hidden*4); 打印装载横幅"
+    },
+    {
+      "file": "vendor/strata/engine/src/qwen35/q36_engine.cu",
+      "lines": "1799",
+      "fact": "qwen3.6 n_streams=1"
+    },
+    {
+      "file": "vendor/strata/engine/src/qwen35/q36_engine.cu",
+      "lines": "1643,1845",
+      "fact": "kVerify=8; res_host=8*2048*4 B=65,536 B pinned host（非显存）"
+    },
+    {
+      "file": "data/reports/motivation_v2/t7_injection_12.json",
+      "lines": "10",
+      "fact": "既有装载横幅：256 dirs x 40 layers x 2048 hidden; audit 8192 x 64 slots"
+    },
+    {
+      "file": "build/motivation_v2/emotion171/t7_build_loadable.py",
+      "lines": "44-46,127-160",
+      "fact": "实际加载表 header: hidden=2048, num_layers=40, max_dirs=256（24 个槽带非零方向）"
+    }
+  ],
+  "bounds_mib": {
+    "single_layer_2mb_literal": 2.0,
+    "full_dirs_device": 80.0,
+    "axis_device": 0.3125,
+    "omega_device": 0.000153,
+    "tau_device": 0.000153,
+    "audit_dev_device": 4.0,
+    "device_total_256": 84.3125,
+    "device_lower_bound_256_without_audit": 80.3126,
+    "legacy16_device_total": 9.3125,
+    "delta_legacy16_to_256_device": 75.0,
+    "pinned_host_audit_and_res": 4.0625
+  },
+  "bounds_mb_decimal": {
+    "single_layer_2mb_literal": 2.097,
+    "full_dirs_device": 83.886,
+    "device_total_256": 88.408,
+    "device_lower_bound_256_without_audit": 84.214,
+    "delta_legacy16_to_256_device": 78.643
+  },
+  "measured": true,
+  "measured_values": {
+    "gpu": "1 (NVIDIA GeForce RTX 3080, 20480 MiB)",
+    "model": "/opt/models/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf",
+    "engine_args": "--max-context 2048 --prefill 256 --mtp 0 --kv fp16 --expert-vram 8 --serve",
+    "smi_before_mib": 17,
+    "smi_after_each_run_mib": 17,
+    "runs": [
+      {
+        "label": "A_no_steer",
+        "table": null,
+        "smi_ready_median_mib": 14451,
+        "smi_ready_samples_mib": [14451, 14451, 14451, 14451, 14451, 14451],
+        "steer_banner": "strata-q36: --steer-vectors not given: `STEER` lines are refused and the engine runs identically"
+      },
+      {
+        "label": "B_legacy16",
+        "table": "C:/CX-S/data/generated/calib_qwen36/steer_vectors.json",
+        "smi_ready_median_mib": 14461,
+        "smi_ready_samples_mib": [14461, 14461, 14461, 14461, 14461, 14461],
+        "steer_banner": "strata-q36: steer tables /mnt/c/CX-S/data/generated/calib_qwen36/steer_vectors.json (json): 16 dirs x 40 layers x 2048 hidden; audit 8192 x 64 slots"
+      },
+      {
+        "label": "C_emotion256",
+        "table": "C:/CX-S/data/generated/emotion171/steer_vectors_loadable.json",
+        "smi_ready_median_mib": 14535,
+        "smi_ready_samples_mib": [14535, 14535, 14535, 14535, 14535, 14535],
+        "steer_banner": "strata-q36: steer tables /mnt/c/CX-S/data/generated/emotion171/steer_vectors_loadable.json (json): 256 dirs x 40 layers x 2048 hidden; audit 8192 x 64 slots"
+      }
+    ],
+    "delta_no_steer_to_256_mib": 84,
+    "delta_no_steer_to_256_mb_decimal": 88.08,
+    "delta_legacy16_to_256_mib": 74,
+    "delta_no_steer_to_legacy16_mib": 10,
+    "measurement_notes": "每配置单次启动；READY 后连续 6 次 nvidia-smi 采样稳定；三次均 READY 2048 stop 且 STOP 后 exit=0；audit_host/res_host 为 pinned host 不计入显存"
+  },
+  "verdict": "fail",
+  "verdict_rationale": "实测 256 槽表相对无 steer 增量 84 MiB（≈88.1 MB）> 8 MB；相对旧 16 槽增量 74 MiB（≈77.6 MB）> 8 MB；不含 4 MiB 审计缓冲的方向表本体也达 80.31 MiB > 8 MB。仅按单层字面 2.00 MiB ≤ 8 MB，但引擎实际为 [256][40][2048] 全层常驻分配，不构成有效达标口径。",
+  "method": "同一引擎二进制 build/engine/strata-q36、同一模型档，在 GPU1 顺序启动三种配置（无 steer / legacy 16 槽 / 256 槽），等待 stdout READY 后以 nvidia-smi -i 1 采样显存 6 次取中位数，发送 STOP 回收并复核清空；同时与 steer_tables.cpp/q36_engine.cu 源码分配公式对照复核。",
+  "repro_command": "python build/motivation_v2/emotion171/_vram_probe.py",
+  "probe_script_path": "build/motivation_v2/emotion171/_vram_probe.py",
+  "unblock_condition": "二选一：(1) 修改 vendor/strata 的 SteerTables 分配策略（按启用/标定层或已用 slot 稀疏分配，使 device 增量 ≤8 MB）并重测；(2) 人类裁决将 NFR-1 口径修订为引擎整表实际成本（约 84 MiB / 88.4 MB，或明确接受全层常驻并调整上限），同步更新 spec/checklist 后再按同一探针复测。二者均需人类授权（vendor/ 受控）。",
+  "limitations": [
+    "nvidia-smi 以 MiB 取整；实测增量 84 MiB 与源码推算 84.3125 MiB 在取整误差内一致",
+    "单卡单次测量；未测多卡复制（每卡一份完整副本）与其它 dtype 变体",
+    "使用的 256 槽表为 T7 draft/test_only 表（24 个槽非零），分配量仅由 header max_dirs/num_layers/hidden 决定"
+  ],
+  "gn004_note": "当前 subagent 上下文无法拉起 GN-004：请主线程对本产出执行 GN-004 审查或人工替代审查。",
+  "nfr1_fix_20261220": {
+    "generated_on": "2026-12-20",
+    "task": "T0.3 NFR-1 方向表按活跃层稀疏分配后复测（仅追加，不改写原字段）",
+    "engine_binary": "build/engine/strata-q36",
+    "engine_sha256": "43c73da094b8d4ad66df3b42daf25b22fe1f71c86d67b02c10fb5b54f8f7ac07",
+    "probe_command": "python build/motivation_v2/emotion171/_vram_probe.py",
+    "raw_stdout": "data/reports/motivation_v2/vram_delta_20261220.raw.log",
+    "measurements_json": "data/reports/motivation_v2/vram_delta_20261220.json",
+    "active_layers": {
+      "definition": "layer in [1,num_layers) with any nonzero direction row; layer 0 never active",
+      "loadable_table_emotion171": [19],
+      "legacy16_table_calib_qwen36": "layers 1..39 all active"
+    },
+    "expected_device_bytes": {
+      "dirs_active_only_mib": 2.0,
+      "axis_mib": 0.3125,
+      "omega_tau_mib": 0.0003,
+      "audit_dev_mib": 4.0,
+      "total_mib": 6.3128
+    },
+    "runs": [
+      {"label": "A_no_steer", "smi_ready_median_mib": 14451, "smi_ready_samples_mib": [14451, 14451, 14451, 14451, 14451, 14451]},
+      {"label": "B_legacy16", "table": "data/generated/calib_qwen36/steer_vectors.json", "smi_ready_median_mib": 14461, "smi_ready_samples_mib": [14461, 14461, 14461, 14461, 14461, 14461]},
+      {"label": "C_emotion256", "table": "data/generated/emotion171/steer_vectors_loadable.json", "smi_ready_median_mib": 14457, "smi_ready_samples_mib": [14457, 14457, 14457, 14457, 14457, 14457]}
+    ],
+    "delta_no_steer_to_256_mib": 6,
+    "delta_legacy16_to_256_mib": -4,
+    "delta_no_steer_to_legacy16_mib": 10,
+    "threshold_mib": 8,
+    "verdict": "pass",
+    "verdict_rationale": "改后 256 槽 loadable 表仅 layer 19 为活跃层（1 层），dirs 常驻 2 MiB + axis 0.3125 MiB + audit_dev 4 MiB ≈ 6.31 MiB；实测相对无 steer 增量 6 MiB ≤ 8 MiB。原 84 MiB fail 作为历史保留。",
+    "semantic_regression": "data/reports/motivation_v2/nfr1_regression_20261220.json（no_steer 31 tokens / steer_c03 26 tokens 改前后逐 token 一致；STEER_OK 与 INFO steer_audit 全部关键字段一致）",
+    "gn004_note": "当前 subagent 上下文无法拉起 GN-004：请主线程对本产出执行 GN-004 审查或人工替代审查。"
+  }
+}

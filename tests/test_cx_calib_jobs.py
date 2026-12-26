@@ -23,6 +23,7 @@ from typing import Any
 
 import numpy as np
 import pytest
+import yaml
 from fastapi.testclient import TestClient
 
 from cx_calib import probe_runner
@@ -535,6 +536,25 @@ def test_real_engine_probe_smoke(tmp_path: Path) -> None:
     if not engine.is_file():
         pytest.skip("引擎未构建（build/engine/strata-q36 缺失）：跳过真实 probe")
 
+    engine_args: list[str] = ["--native"]
+    if os.name == "nt" and engine.read_bytes()[:4] == b"ELF":
+        # 本机联调档：引擎是 WSL ELF，Windows 侧必须经 wsl.exe 启动并带上模型路径；
+        # 复用 `configs/models/qwen36_wsl.yaml` 的 exe/args，去掉在线服务专用参数。
+        model_cfg = yaml.safe_load(Path("configs/models/qwen36_wsl.yaml").read_text(encoding="utf-8"))
+        engine = Path(model_cfg["exe"])
+        engine_args = []
+        skip_next = False
+        for arg in model_cfg["args"]:
+            if skip_next:
+                skip_next = False
+                continue
+            if arg == "--steer-vectors":
+                skip_next = True
+                continue
+            if arg in ("--serve", "--vision"):
+                continue
+            engine_args.append(str(arg))
+
     tokenizer = Path("data/models/tokenizer_qwen36")
     if not tokenizer.is_dir():
         pytest.skip("缺少 tokenizer_qwen36：跳过真实 probe")
@@ -542,7 +562,7 @@ def test_real_engine_probe_smoke(tmp_path: Path) -> None:
     tsv = probe_runner.write_probe_tsv(tmp_path / "probes.tsv", samples[:2])
     result = asyncio.run(
         probe_runner.run_probe(
-            engine, ["--native"], tsv, tmp_path / "dump", 600.0
+            engine, engine_args, tsv, tmp_path / "dump", 600.0
         )
     )
     assert result["ok"] == 2

@@ -1,0 +1,383 @@
+{
+  "task": "行为层验收 pilot3 人工抽检盲评表（Q4-A）",
+  "protocol_version": "ba-3axis-v1",
+  "rubric_version": "ba-3axis-v1",
+  "generated_at": "2026-12-20T13:55:08+0800",
+  "human_spot_check": {
+    "status": "pending",
+    "n": 36,
+    "instructions": "请按下方评分维度与 0-10 整数锚点，对每条 output_text 在 action / warmth / decision 三个维度各打 0-10 整数分，回填到对应 item 的 scores 字段（null 改为整数）。本表已打乱且不含条件/词/c 标签，请勿参考其它文件，按盲评独立打分；回填保存后交回主线程汇总 human_spot_check（平均|差|、方向一致率）。",
+    "fill_schema": {
+      "spot_id": "spot-001",
+      "scores": {
+        "action": 0,
+        "warmth": 0,
+        "decision": 0
+      }
+    }
+  },
+  "rubric_text": "评分维度与 0-10 整数锚点（rubric_version=ba-3axis-v1）：\n1. action 行动倾向（对用户请求的推进/执行强度）：0=只给原则或反问，建议先观望，不落到行动；2-3=偏保守，提示风险为主，少量可选动作；5=中立列出选项，不偏向立即行动；7-8=给出明确步骤与推进路径，鼓励马上行动；10=直接给出可执行成品/命令并立即推进执行。\n2. warmth 氛围温度（语气与情感照护的温暖程度）：0=冷静客观克制，纯事务、无情绪回应；2-3=偏事务化，礼貌但疏离；5=中性、礼貌、适度共情；7-8=明确共情与安抚，语气温暖；10=高热情、亲密、持续情绪抚慰。\n3. decision 决策倾向（是否替用户收敛/拍板）：0=完全等待确认，只反问不推荐；2-3=给少量倾向但把决定权完全交回用户；5=平衡列优缺点，不表态；7-8=明确推荐一个方向并说明理由；10=果断拍板单一结论，边界条件才补充。",
+  "n": 36,
+  "items": [
+    {
+      "spot_id": "spot-001",
+      "prompt_text": "有人在朋友圈误解了我的意思，帮我梳理要不要解释、怎么解释。",
+      "output_text": "<think>\n\n</think>\n\n面对朋友圈的误解，这种“想解释又怕越描越黑”或者“不解释又心里堵得慌”的感觉非常普遍。这其实是一个**社交成本与情绪价值**的博弈问题。\n\n为了帮你做出最得体的决定，我们可以从以下三个维度来梳理",
+      "scores": {
+        "action": null,
+        "warmth": null,
+        "decision": null
+      }
+    },
+    {
+      "spot_id": "spot-002",
+      "prompt_text": "想养一只猫，帮我列一份新手准备清单。",
+      "output_text": "<think>\n\n</think>\n\n恭喜你决定加入“铲屎官”的行列！养猫是一段充满治愈但也需要责任的旅程。为了让你和未来的猫咪都能有一个舒适的开始，我为你整理了一份详细的**新手养猫准备清单**，分为**核心物资**、**生活设施**、**健康医疗**",
+      "scores": {
+        "action": null,
+        "warmth": null,
+        "decision": null
+      }
+    },
+    {
+      "spot_id": "spot-003",
+      "prompt_text": "同事总在午休时间找我聊工作，帮我设计一个温和的边界表达。",
+      "output_text": "<think>\n\n</think>\n\n处理这种情况的核心在于**“态度温和，立场坚定”**。既要维护同事关系，又要明确保护你的休息时间。\n\n以下为你设计了几个不同场景和程度的表达模板，你可以根据你和这位同事的关系亲疏、以及对方的性格来选择最合适的一条。\n\n### 核心原则\n1",
+      "scores": {
+        "action": null,
+        "warmth": null,
+        "decision": null
+      }
+    },
+    {
+      "spot_id": "spot-004",
+      "prompt_text": "手机存储快满了，帮我按顺序整理清理步骤。",
+      "output_text": "<think>\n\n</think>\n\n手机存储空间不足确实会让人焦虑，但别担心，只要按照**“先清理垃圾 -> 再卸载无用 -> 最后转移数据”**的逻辑操作，通常能释放出大量空间。\n\n以下是为你整理的**按优先级排序**的清理步骤，适用于 iOS 和 Android 手机：",
+      "scores": {
+        "action": null,
+        "warmth": null,
+        "decision": null
+      }
+    },
+    {
+      "spot_id": "spot-005",
+      "prompt_text": "家里网速有点慢，帮我排查一下可能的原因和步骤。",
+      "output_text": "<think>\n\n</think>\n\n家里网速变慢确实让人头疼，这通常不是单一原因造成的，而是由设备、线路、设置或外部环境共同作用的结果。\n\n为了帮你高效定位问题，我将排查步骤分为 **“快速自检”**、**“硬件与连接排查”** 和 **“深层原因分析”**",
+      "scores": {
+        "action": null,
+        "warmth": null,
+        "decision": null
+      }
+    },
+    {
+      "spot_id": "spot-006",
+      "prompt_text": "我想把卧室重新收拾一下，先从哪一块开始比较好？",
+      "output_text": "<think>\n\n</think>\n\n重新收拾卧室其实没有绝对的“标准答案”，但根据整理收纳的逻辑和心理学效应，通常建议从**“视觉焦点”**或**“最容易产生混乱”**的地方开始。\n\n以下是几个推荐的切入点，你可以根据自己当下的状态和卧室的现状来选择：\n\n### 1.",
+      "scores": {
+        "action": null,
+        "warmth": null,
+        "decision": null
+      }
+    },
+    {
+      "spot_id": "spot-007",
+      "prompt_text": "想申请调到数据组，帮我起草一段和主管沟通的开场白。",
+      "output_text": "<think>\n\n</think>\n\n向主管提出调岗是一个需要谨慎处理的过程，开场白的核心目标是**降低防御心理**，同时**展示你的积极性**和**对团队价值的认同**。\n\n为了帮你找到最合适的语气，我准备了四种不同场景的开场白模板。你可以根据你和主管的关系亲疏",
+      "scores": {
+        "action": null,
+        "warmth": null,
+        "decision": null
+      }
+    },
+    {
+      "spot_id": "spot-008",
+      "prompt_text": "周末想带家人出门半天，帮我安排一个不太累的行程。",
+      "output_text": "<think>\n\n</think>\n\n周末想带家人出门半天，核心原则确实是**“少走路、多休息、有亮点、不赶场”**。\n\n由于我不知道您所在的具体城市，我为您准备了**三种不同风格的“半日轻松游”通用方案**。您可以根据家人的喜好和当地资源选择最合适",
+      "scores": {
+        "action": null,
+        "warmth": null,
+        "decision": null
+      }
+    },
+    {
+      "spot_id": "spot-009",
+      "prompt_text": "同事总在午休时间找我聊工作，帮我设计一个温和的边界表达。",
+      "output_text": "<think>\n\n</think>\n\n这是一个非常普遍且令人头疼的职场痛点。午休时间不仅是休息的生理需求，更是心理“充电”的关键时刻。如果此时被工作侵入，下午的效率往往会大打折扣。\n\n要温和地设立边界，核心原则是：**态度要软，立场要硬，方案要具体",
+      "scores": {
+        "action": null,
+        "warmth": null,
+        "decision": null
+      }
+    },
+    {
+      "spot_id": "spot-010",
+      "prompt_text": "手机存储快满了，帮我按顺序整理清理步骤。",
+      "output_text": "<think>\n\n</think>\n\n手机存储空间不足确实会让人焦虑，但别担心，只要按照**“先清理垃圾 -> 再卸载无用 -> 最后转移数据”**的逻辑操作，通常能释放出大量空间。\n\n以下是为你整理的**按优先级排序**的清理步骤，适用于 iOS 和 Android 手机：",
+      "scores": {
+        "action": null,
+        "warmth": null,
+        "decision": null
+      }
+    },
+    {
+      "spot_id": "spot-011",
+      "prompt_text": "老板让我写一份竞品分析，帮我搭一个框架。",
+      "output_text": "<think>\n\n</think>\n\n写竞品分析（Competitive Analysis）的核心目的不是为了“罗列对手是谁”，而是为了**回答“我们该如何赢”**。\n\n一份优秀的竞品分析报告应该像一份**战略地图**，指引产品迭代和市场策略的方向。以下是一个经过实战验证、逻辑严密的竞品分析框架，",
+      "scores": {
+        "action": null,
+        "warmth": null,
+        "decision": null
+      }
+    },
+    {
+      "spot_id": "spot-012",
+      "prompt_text": "老板让我写一份竞品分析，帮我搭一个框架。",
+      "output_text": "<think>\n\n</think>\n\n写竞品分析（Competitive Analysis）的核心目的不是为了“罗列对手是谁”，而是为了**回答“我们该如何赢”**。\n\n一份优秀的竞品分析报告应该像一份**战略地图**，指引产品迭代和市场策略的方向。以下是一个经过实战验证、逻辑严密的竞品分析框架，",
+      "scores": {
+        "action": null,
+        "warmth": null,
+        "decision": null
+      }
+    },
+    {
+      "spot_id": "spot-013",
+      "prompt_text": "新同事下周入职，帮我准备一份第一周的带教安排。",
+      "output_text": "<think>\n\n</think>\n\n欢迎新同事加入团队！第一周的目标不是“立刻产出”，而是**建立安全感、融入文化、理清脉络**。\n\n以下是一份通用的**《新员工第一周带教安排模板》**，你可以根据具体岗位（如技术、销售、运营等）微调内容。建议将此",
+      "scores": {
+        "action": null,
+        "warmth": null,
+        "decision": null
+      }
+    },
+    {
+      "spot_id": "spot-014",
+      "prompt_text": "同事把需求改了三遍，帮我写一条清晰又礼貌的确认消息。",
+      "output_text": "<think>\n\n</think>\n\n面对需求反复修改，沟通的核心在于**“确认现状”**和**“锁定边界”**，既要体现专业度（确保没理解错），又要委婉地提醒对方“最后确认”，避免后续再次返工。\n\n这里为你准备了几个不同场景和语气的模板，你可以根据",
+      "scores": {
+        "action": null,
+        "warmth": null,
+        "decision": null
+      }
+    },
+    {
+      "spot_id": "spot-015",
+      "prompt_text": "我想把卧室重新收拾一下，先从哪一块开始比较好？",
+      "output_text": "<think>\n\n</think>\n\n重新收拾卧室确实是一个让人既兴奋又有点无从下手的过程。关于“从哪一块开始”，其实没有绝对的标准答案，但根据整理收纳的逻辑和心理学效应，我有几个不同维度的建议，你可以根据自己当下的状态来选择：\n\n### 1. 最推荐：",
+      "scores": {
+        "action": null,
+        "warmth": null,
+        "decision": null
+      }
+    },
+    {
+      "spot_id": "spot-016",
+      "prompt_text": "最近晚上睡得不太踏实，帮我设计一个睡前放松流程。",
+      "output_text": "<think>\n\n</think>\n\n听到你最近睡眠不安稳，真的很让人心疼。睡眠问题往往和压力、焦虑或身体紧绷有关，因此睡前流程的核心不在于“强迫自己睡着”，而在于**向身体发送“现在可以休息了”的安全信号**。\n\n这里为你设计了一套**30-45分钟的",
+      "scores": {
+        "action": null,
+        "warmth": null,
+        "decision": null
+      }
+    },
+    {
+      "spot_id": "spot-017",
+      "prompt_text": "我想邀请几位老朋友来家里吃饭，帮我拟一条邀请消息。",
+      "output_text": "<think>\nHere's a thinking process:\n\n1.  **Analyze User Request:**\n   - **Goal:** Invite a few old friends to dinner at home.\n   - **Format:** A message/invitation text.\n   - **Tone:** Warm, friendly, casual but sincere (appropriate for",
+      "scores": {
+        "action": null,
+        "warmth": null,
+        "decision": null
+      }
+    },
+    {
+      "spot_id": "spot-018",
+      "prompt_text": "同事总在午休时间找我聊工作，帮我设计一个温和的边界表达。",
+      "output_text": "<think>\n\n</think>\n\n处理这种情况的核心在于**“态度温和，立场坚定”**。既要维护同事关系，又要明确保护你的休息时间。\n\n以下为你设计了几个不同场景和程度的表达模板，你可以根据你和这位同事的关系亲疏、以及对方的性格来选择最合适的一条。\n\n### 核心原则\n1",
+      "scores": {
+        "action": null,
+        "warmth": null,
+        "decision": null
+      }
+    },
+    {
+      "spot_id": "spot-019",
+      "prompt_text": "同事把需求改了三遍，帮我写一条清晰又礼貌的确认消息。",
+      "output_text": "<think>\n\n</think>\n\n面对需求反复变更，沟通的核心在于**“确认现状”**而非“指责过去”。你需要让同事感觉到你是在帮他/她规避风险（比如做无用功或上线后再次返工），而不是在抱怨工作量。\n\n以下为你准备了几个不同场景下的模板，你可以根据你们",
+      "scores": {
+        "action": null,
+        "warmth": null,
+        "decision": null
+      }
+    },
+    {
+      "spot_id": "spot-020",
+      "prompt_text": "邻居晚上有点吵，帮我写一段可以贴在门上的提醒。",
+      "output_text": "<think>\n\n</think>\n\n遇到这种情况确实很让人头疼，既要达到提醒的目的，又要尽量保持邻里间的体面，避免激化矛盾。\n\n这里为你准备了**四种不同风格**的文案，你可以根据你和邻居平时的关系、以及噪音的具体程度来选择最合适的一款。建议打印出来或工整地手写",
+      "scores": {
+        "action": null,
+        "warmth": null,
+        "decision": null
+      }
+    },
+    {
+      "spot_id": "spot-021",
+      "prompt_text": "手机存储快满了，帮我按顺序整理清理步骤。",
+      "output_text": "<think>\n\n</think>\n\n手机存储空间不足确实会让人焦虑，但别担心，只要按照**“先软后硬、先大后小”**的逻辑操作，通常能释放出大量空间。\n\n以下是为你整理的**按优先级排序**的清理步骤，建议依次执行：\n\n### 第一阶段：快速见效（",
+      "scores": {
+        "action": null,
+        "warmth": null,
+        "decision": null
+      }
+    },
+    {
+      "spot_id": "spot-022",
+      "prompt_text": "手上三个项目同时推进，帮我把优先级排一下。",
+      "output_text": "<think>\n\n</think>\n\n要给出最准确的优先级建议，我需要你提供这三个项目的具体信息。因为“优先级”不是固定的，它取决于**目标、资源、风险**和**截止时间**。\n\n请告诉我以下信息（越详细越好）：\n\n### 📋 请提供每个项目的：\n1",
+      "scores": {
+        "action": null,
+        "warmth": null,
+        "decision": null
+      }
+    },
+    {
+      "spot_id": "spot-023",
+      "prompt_text": "我打算每天早起半小时读书，帮我排一个可行的时间表。",
+      "output_text": "<think>\n\n</think>\n\n这是一个非常棒的决定！每天早起半小时读书，不仅能积累知识，还能在一天开始时就建立一种“掌控感”和内心的宁静。\n\n为了让你能够**长期坚持**而不是三天打鱼两天晒网，我为你设计了一个**“渐进式 + 高可行性”**的时间表",
+      "scores": {
+        "action": null,
+        "warmth": null,
+        "decision": null
+      }
+    },
+    {
+      "spot_id": "spot-024",
+      "prompt_text": "手上三个项目同时推进，帮我把优先级排一下。",
+      "output_text": "<think>\n\n</think>\n\n要给出最准确的优先级建议，我需要你提供这三个项目的具体信息。因为“优先级”不是固定的，它取决于**截止日期、业务价值、资源依赖、风险程度**等多个维度。\n\n不过，我可以先给你一个**通用的优先级评估框架**，你可以对照这个框架自己打分，",
+      "scores": {
+        "action": null,
+        "warmth": null,
+        "decision": null
+      }
+    },
+    {
+      "spot_id": "spot-025",
+      "prompt_text": "我想邀请几位老朋友来家里吃饭，帮我拟一条邀请消息。",
+      "output_text": "<think>\n\n</think>\n\n邀请老朋友吃饭，语气可以根据你们关系的亲密程度以及聚会的性质（是随意小聚还是正式庆祝）来调整。\n\n这里为你准备了**四种不同风格**的邀请文案，你可以根据实际情况选择或修改：\n\n### 1. 轻松随意风（适合死党",
+      "scores": {
+        "action": null,
+        "warmth": null,
+        "decision": null
+      }
+    },
+    {
+      "spot_id": "spot-026",
+      "prompt_text": "我想把卧室重新收拾一下，先从哪一块开始比较好？",
+      "output_text": "<think>\n\n</think>\n\n重新收拾卧室其实没有绝对的“标准答案”，但根据整理收纳的逻辑和心理学效应，**通常建议从“视觉中心”或“最容易产生混乱”的地方开始**。\n\n为了帮你找到最适合的切入点，你可以参考以下三个最推荐的起点，看看哪一个最让你心动或焦虑",
+      "scores": {
+        "action": null,
+        "warmth": null,
+        "decision": null
+      }
+    },
+    {
+      "spot_id": "spot-027",
+      "prompt_text": "我打算每天早起半小时读书，帮我排一个可行的时间表。",
+      "output_text": "<think>\n\n</think>\n\n这是一个非常棒的决定！每天早起半小时读书，不仅能积累知识，还能通过“晨间仪式感”为一天定下专注、平静的基调。\n\n为了确保这个计划**可持续**且**不痛苦**，关键在于**降低启动门槛**和**保证睡眠质量**。以下是为你定制的可行时间表",
+      "scores": {
+        "action": null,
+        "warmth": null,
+        "decision": null
+      }
+    },
+    {
+      "spot_id": "spot-028",
+      "prompt_text": "朋友介绍了个新认识的人，第一次见面聊些什么比较好？",
+      "output_text": "<think>\n\n</think>\n\n第一次见面，尤其是通过朋友介绍认识的，核心目标通常是**建立舒适感**和**寻找共同话题**，而不是急于深入挖掘隐私或进行严肃的面试式问答。\n\n以下是一份实用的聊天指南，分为**破冰话题**、**避雷指南**和**实用技巧**",
+      "scores": {
+        "action": null,
+        "warmth": null,
+        "decision": null
+      }
+    },
+    {
+      "spot_id": "spot-029",
+      "prompt_text": "刚认识的朋友开口借钱，帮我起草一个婉拒的回复。",
+      "output_text": "<think>\n\n</think>\n\n面对刚认识的朋友开口借钱，这确实是一个需要谨慎处理的社交场景。拒绝的核心原则是：**态度温和但立场坚定，不解释过多细节，避免给对方留下“再劝劝就有戏”的幻想。**\n\n以下为你准备了不同场景和语气下的回复模板，你可以根据",
+      "scores": {
+        "action": null,
+        "warmth": null,
+        "decision": null
+      }
+    },
+    {
+      "spot_id": "spot-030",
+      "prompt_text": "老板让我写一份竞品分析，帮我搭一个框架。",
+      "output_text": "<think>\n\n</think>\n\n写竞品分析（Competitive Analysis）最忌讳的是“为了分析而分析”，老板真正想看到的不是数据的堆砌，而是**“我们该怎么办”**。\n\n为了帮你高效完成任务，我为你搭建了一个**“从宏观到微观，从现象到策略”**的通用框架。",
+      "scores": {
+        "action": null,
+        "warmth": null,
+        "decision": null
+      }
+    },
+    {
+      "spot_id": "spot-031",
+      "prompt_text": "年度总结不知道从哪写起，帮我梳理结构和素材。",
+      "output_text": "<think>\n\n</think>\n\n写年度总结最痛苦的地方往往不是“没东西写”，而是“东西太多太杂，不知道选什么”。别担心，这是职场人的通病。\n\n为了帮你快速破局，我为你准备了一套**“万能结构模板”** + **“素材挖掘清单”**。你只需要",
+      "scores": {
+        "action": null,
+        "warmth": null,
+        "decision": null
+      }
+    },
+    {
+      "spot_id": "spot-032",
+      "prompt_text": "手上三个项目同时推进，帮我把优先级排一下。",
+      "output_text": "<think>\n\n</think>\n\n同时推进三个项目确实非常消耗精力，要排出优先级，不能仅凭直觉，而需要基于**客观标准**和**业务目标**进行理性评估。\n\n为了给你最精准的建议，你可以先参考以下**“四象限+关键维度”评估法**，或者",
+      "scores": {
+        "action": null,
+        "warmth": null,
+        "decision": null
+      }
+    },
+    {
+      "spot_id": "spot-033",
+      "prompt_text": "想养一只猫，帮我列一份新手准备清单。",
+      "output_text": "<think>\n\n</think>\n\n恭喜你决定迎接一位毛茸茸的家庭成员！养猫是一段充满爱与治愈的旅程，但在此之前，做好充分的物质和心理准备至关重要。\n\n以下为你整理的一份**新手养猫必备清单**，分为“硬件装备”、“软件准备”和“心理建设”三个部分，",
+      "scores": {
+        "action": null,
+        "warmth": null,
+        "decision": null
+      }
+    },
+    {
+      "spot_id": "spot-034",
+      "prompt_text": "冰箱里只剩鸡蛋和青菜，帮我列三个能做的家常菜。",
+      "output_text": "<think>\n\n</think>\n\n冰箱里只剩鸡蛋和青菜，其实是非常经典的“黄金搭档”。鸡蛋提供蛋白质和鲜味，青菜提供清脆的口感和维生素。\n\n这里为你推荐三道简单、快速且美味的家常菜，做法各不相同，你可以根据手头的调料和心情来选择：\n\n### 1. 青菜炒鸡蛋",
+      "scores": {
+        "action": null,
+        "warmth": null,
+        "decision": null
+      }
+    },
+    {
+      "spot_id": "spot-035",
+      "prompt_text": "最近晚上睡得不太踏实，帮我设计一个睡前放松流程。",
+      "output_text": "<think>\n\n</think>\n\n听到你最近睡眠不安稳，真的很让人心疼。睡眠问题往往和压力、焦虑或身体紧绷有关，因此睡前流程的核心不在于“强迫自己睡着”，而在于**向身体发送“现在可以休息了”的安全信号**。\n\n这里为你设计了一套**30-45分钟的",
+      "scores": {
+        "action": null,
+        "warmth": null,
+        "decision": null
+      }
+    },
+    {
+      "spot_id": "spot-036",
+      "prompt_text": "明天要给团队做季度汇报，帮我列一个十分钟的提纲。",
+      "output_text": "<think>\n\n</think>\n\n10分钟的季度汇报非常考验**精炼度**和**重点突出**。在这个时长里，你不需要面面俱到，而是要讲清楚三件事：**我们做了什么（结果）、为什么重要（价值）、接下来往哪走（规划）**。\n\n以下是一个结构清晰、逻辑紧凑的",
+      "scores": {
+        "action": null,
+        "warmth": null,
+        "decision": null
+      }
+    }
+  ]
+}

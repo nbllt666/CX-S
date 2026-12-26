@@ -24,6 +24,7 @@ from typing import Any, Mapping
 
 from .compiler import CompileRequest, DirCoeff, LayerDirs, SteerCompiler
 from .errors import ContractError
+from .opposition import effective_vector, normalize_opposition_config, vector_sha256
 from .presets import MappingGAConfig, mapping_ga
 from .types import CalibData, IdRegistry, ModelProfile, Preset
 
@@ -348,6 +349,10 @@ class SteeringContext:
     mapping_ga: MappingGAConfig | Mapping[str, Any] | None = None
     layer_set: tuple[int, ...] = DEFAULT_LAYER_SET
     schema_version: int = 1
+    #: AC-18：方向向量（dir_id → 一维向量）；显式传入时执行零向量守卫
+    direction_vectors: Mapping[str, Any] | None = None
+    #: AC-18：对立抑制配置（`opposition_pairs.json` 形状或归一化配置）；None=关闭，保持旧行为
+    opposition: Mapping[str, Any] | None = None
 
 
 # --------------------------------------------------------------------------
@@ -508,7 +513,15 @@ def select_directions(
             add_unavailable("direction_uncalibrated", dir_id)
             continue
 
-        weights[dir_id] = weights.get(dir_id, 0.0) + float(rule["weight"])
+        rule_weight = float(rule["weight"])
+        if not math.isfinite(rule_weight) or rule_weight < 0.0:
+            raise ContractError(
+                f"规则 {rule.get('rule_id')!r} 的权重 c={rule['weight']!r} 必须非负"
+                f"（负 c 禁止冒充对立抑制）",
+                status=422,
+                code="knob_out_of_range",
+            )
+        weights[dir_id] = weights.get(dir_id, 0.0) + rule_weight
         families.setdefault(dir_id, set()).add(str(rule.get("family") or "affect"))
         matched.append(str(rule.get("rule_id")))
 
@@ -652,6 +665,63 @@ def compile_candidate(candidate: Candidate, steering_ctx: SteeringContext) -> Ex
             code="direction_vector_missing",
         )
 
+    # AC-18：负强度系数 c 稳定拒绝（复用旋钮内部词 knob_out_of_range，不造新码）
+    for direction in candidate.directions:
+        weight = float(direction.weight)
+        if not math.isfinite(weight) or weight < 0.0:
+            raise ContractError(
+                f"方向 {direction.dir_id!r} 的 c={direction.weight!r} 必须非负"
+                f"（负 c 禁止冒充对立抑制）",
+                status=422,
+                code="knob_out_of_range",
+            )
+
+    # AC-18：对立抑制 `v_eff = normalize(v_pos − λ·v_opp)` + 零向量守卫。
+    # 默认 None → 不读向量、不改 sha、不加审计字段，旧制品逐字节不变。
+    opposition_cfg = (
+        normalize_opposition_config(ctx.opposition) if ctx.opposition is not None else None
+    )
+    check_vectors = ctx.direction_vectors is not None or bool(
+        opposition_cfg is not None and opposition_cfg.get("enabled")
+    )
+    opposition_rows: list[dict[str, Any]] = []
+    effective_vectors: dict[str, list[float]] = {}
+    effective_changed = False
+    changed_ids: set[str] = set()
+    if check_vectors:
+        vector_map = ctx.direction_vectors or {}
+        for direction in candidate.directions:
+            dir_id = direction.dir_id
+            if dir_id not in vector_map:
+                raise ContractError(
+                    f"方向 {dir_id!r} 缺少方向向量（无法执行零向量校验/对立抑制）",
+                    status=422,
+                    code="direction_vector_missing",
+                )
+            outcome = effective_vector(
+                dir_id, vector_map[dir_id], vector_map, opposition_cfg
+            )
+            effective_vectors[dir_id] = list(outcome["v_eff"])
+            opposition_rows.append(dict(outcome["audit"]))
+            if outcome["changed"]:
+                effective_changed = True
+                changed_ids.add(dir_id)
+    if effective_changed:
+        # A10/审计按 v_eff 绑定：仅被对立抑制改动的方向替换为 v_eff 的向量 sha，
+        # 未改动方向保留原 vector_table_sha256（避免混合候选时未改动方向绑定漂移）
+        vector_shas = {
+            dir_id: (
+                vector_sha256(effective_vectors[dir_id])
+                if dir_id in changed_ids
+                else str(ctx.vector_table_sha256[dir_id])
+            )
+            for dir_id in dir_ids
+        }
+    else:
+        vector_shas = {
+            dir_id: str(ctx.vector_table_sha256[dir_id]) for dir_id in dir_ids
+        }
+
     # 系数唯一路径：服务端 mapping_GA（映射层不施加 κ，也不产出 alpha_norm/g_raw）
     coeffs = {
         direction.dir_id: _coeff_of(direction, kappa, ctx.mapping_ga)
@@ -694,11 +764,18 @@ def compile_candidate(candidate: Candidate, steering_ctx: SteeringContext) -> Ex
             {
                 "dir_id": direction.dir_id,
                 "dir_slot": int(ctx.registry.slot(direction.dir_id)),
-                "vector_table_sha256": str(ctx.vector_table_sha256[direction.dir_id]),
+                "vector_table_sha256": vector_shas[direction.dir_id],
             }
             for direction in candidate.directions
         ],
     }
+    if effective_changed:
+        payload["opposition"] = {
+            "version": str(opposition_cfg.get("version") or ""),
+            "lambda_default": float(opposition_cfg.get("lambda_default", 0.0)),
+            "source": str(opposition_cfg.get("source") or ""),
+            "directions": [dict(row) for row in opposition_rows],
+        }
     return ExecutionArtifact(payload=payload, candidate_execution_hash=execution_hash(payload))
 
 

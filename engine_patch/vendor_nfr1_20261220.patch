@@ -1,0 +1,331 @@
+# vendor/strata NFR-1 patch (2026-12-20): direction tables allocated only for active layers
+# base: engine_patch/backup_vendor_20261220/ (vendor working tree with existing 6-file T1/T9a/--fixed-experts changes)
+# apply: cd vendor/strata && git apply ../../engine_patch/vendor_nfr1_20261220.patch
+# revert (NFR-1 only): cd vendor/strata && git apply --reverse ../../engine_patch/vendor_nfr1_20261220.patch
+--- a/engine/src/steer/steer_tables.h
++++ b/engine/src/steer/steer_tables.h
+@@ -14,14 +14,18 @@
+ //      "directions":{"<slot>":{"<layer>":[floats...]}},"assistant_axis":{"<layer>":[floats...]}}
+ //     只写 layer 1..num_layers-1；缺层 / 维度错 / 非有限 / 轴非单位化都返回错误码。
+ //
+-// 布局（与 §8 的固定 GPU 表一一对应，每卡一份完整全表）：
+-//   dirs[slot][layer][d]  → device `[max_dirs][num_layers][hidden]`
+-//   axis[layer][d]        → device `[num_layers][hidden]`
++// 布局（NFR-1：方向表只对「活跃层」常驻——layer ∈ [1, num_layers) 中至少一个槽存在非零方向行；layer 0 恒非活跃）：
++//   dirs[slot][active_idx][d] → device `[max_dirs][n_active][hidden]`
++//   axis[layer][d]            → device `[num_layers][hidden]`（全层，含 layer 0 零行）
+ //   omega[layer][s] / tau[layer] → device `[num_layers][n_streams]` / `[num_layers]`
++// 加载/校验仍按文件声明的全层（JSON 必须带全层、GGUF 必须每槽 1..num_layers-1 齐全），校验通过后再压缩为
++// 仅活跃层常驻；非活跃层的方向行按全零处理，读取时走共享零表（语义与旧全层零行等价）。
+ //
+ // 逐层切片（kernel 的输入形态）不需要额外拷贝：`device_layer_dirs(gpu, l)` 返回
+-// `dev_dirs + l*hidden`、行距 `num_layers*hidden`，正好使 `dir_table + slot*dir_stride + d` 命中
+-// `dirs[slot][l][d]`（kernel 只读 d ∈ [0, hidden)）。
++// `dev_dirs + active_index(l)*hidden`、行距 `n_active*hidden`（非活跃层返回 nullptr），正好使
++// `dir_table + slot*dir_stride + d` 命中活跃层的 `dirs[slot][active_idx][d]`（kernel 只读 d ∈ [0, hidden)）。
++// path-B launcher 的 host 视图用 `layer_dirs_host(l, stride)`：活跃层指向紧凑表，非活跃层指向共享零表
++// （stride = hidden），保持与改前零方向行一致的注入/审计语义。
+ #pragma once
+ 
+ #include <cstddef>
+@@ -69,19 +73,29 @@
+   int max_dirs = 0;      ///< 方向槽位数（≤ kMaxDirs = 16）
+   std::string format;    ///< "gguf" / "json"（`load()` 成功后写入）
+ 
+-  std::vector<float> dirs;              ///< `[max_dirs][num_layers][hidden]`（行优先，缺省全 0）
++  std::vector<float> dirs;              ///< `[max_dirs][n_active][hidden]`（仅活跃层常驻；行优先）
+   std::vector<float> axis;              ///< `[num_layers][hidden]`（layer 0 零行）
+   std::vector<unsigned char> has_slot;  ///< `[max_dirs]`：该槽是否真的带方向（0 = 空槽，整列为零）
++  std::vector<int> active_layers;       ///< 活跃层号（升序，∈ [1, num_layers)）；dirs 的第二维按它排列
+ 
+   /// 读文件并校验（自动判定 GGUF / JSON）。成功返回 kSteerTableOk。
+   /// 期望值全部由调用方给出（不在这里假设模型常数）：hidden / num_layers / max_dirs。
+   /// 失败时 `err` 给出首个违约点，对象保持“空表 + 已释放”的状态（调用方降级恒等）。
+   int load(const std::string& path, int hidden, int num_layers, int max_dirs, std::string& err);
+ 
+-  /// 方向行 `v̂`（CPU）：`dirs + (slot*num_layers + layer)*hidden`；空槽返回全零行。
++  /// 方向行 `v̂`（CPU）：活跃层 `dirs + (slot*n_active + active_index(layer))*hidden`；
++  /// 空槽 / 非活跃层（含 layer 0）返回共享全零行（与改前零行等价，非 nullptr）。
+   const float* direction(int slot, int layer) const;
+   /// Assistant Axis 行 `â_ℓ`（CPU）：`axis + layer*hidden`。
+   const float* assistant_axis(int layer) const;
++
++  /// 活跃层数量 / 某层是否活跃（layer 0 恒 false；越界 false）。
++  int active_layer_count() const { return static_cast<int>(active_layers.size()); }
++  bool layer_is_active(int layer) const;
++  /// path-B launcher 的 host 方向表视图：返回 dir_table 基址并写出 slot 行距 `dir_stride`。
++  /// 活跃层 → 紧凑表 `dirs + active_index*hidden`、行距 `n_active*hidden`；
++  /// 非活跃层（方向行全零）→ 共享零表 `[max_dirs][hidden]`（惰性分配，每槽一行零）、行距 `hidden`。
++  const float* layer_dirs_host(int layer, int& dir_stride) const;
+ 
+   /// 把整份全表复制到前 `devices` 张卡（每卡一份完整副本；COLD 期一次）。
+   /// 已复制过时先 `free()` 再重新分配（幂等）。成功返回 kSteerTableOk。
+@@ -93,11 +107,11 @@
+ 
+   // ---- device 视图（每卡一份；gpu 越界返回 nullptr）----
+   int replicas() const { return static_cast<int>(dev_dirs_.size()); }
+-  int device_dir_stride() const { return num_layers * hidden; }  ///< 方向表的 slot 行距
++  int device_dir_stride() const { return active_layer_count() * hidden; }  ///< 紧凑方向表的 slot 行距
+ 
+   const float* device_dirs(int gpu) const;
+   const float* device_axis(int gpu) const;
+-  const float* device_layer_dirs(int gpu, int layer) const;      ///< = device_dirs(gpu) + layer*hidden
++  const float* device_layer_dirs(int gpu, int layer) const;      ///< = device_dirs(gpu) + active_index(layer)*hidden；非活跃 nullptr
+   const float* device_omega(int gpu) const;                      ///< `[num_layers][n_streams]`，未上传为 nullptr
+   const float* device_layer_omega(int gpu, int layer) const;     ///< 长度 n_streams
+   const float* device_tau(int gpu) const;                        ///< `[num_layers]`，未上传为 nullptr
+@@ -111,7 +125,12 @@
+   int load_json(const std::string& path, std::string& err);
+   int load_gguf(const std::string& path, std::string& err);
+   void reset(int hidden, int num_layers, int max_dirs);
++  /// 全层加载/校验完成后：识别活跃层并把 `dirs` 压缩为 `[max_dirs][n_active][hidden]`。
++  void finalize_active_layers();
+ 
++  std::vector<int> layer_active_index_;   ///< `[num_layers]` → 活跃层索引；-1 = 非活跃
++  std::vector<float> zero_row_;           ///< `[hidden]` 共享零行（`direction()` 的非活跃 / 空槽返回）
++  mutable std::vector<float> zero_dirs_;  ///< 惰性共享零表 `[max_dirs][hidden]`（非活跃层的 path-B host 视图）
+   std::vector<float*> dev_dirs_;
+   std::vector<float*> dev_axis_;
+   std::vector<float*> dev_omega_;
+--- a/engine/src/steer/steer_tables.cpp
++++ b/engine/src/steer/steer_tables.cpp
+@@ -469,11 +469,56 @@
+   num_layers = layers;
+   max_dirs = dirs_count;
+   format.clear();
++  // 加载期间先按全层暂存（JSON/GGUF 的校验与逐层填充沿用原布局），成功后再由 finalize_active_layers()
++  // 压缩为仅活跃层常驻；失败路径 reset(0,0,0) 会清空全部成员（含活跃层与零表）。
+   dirs.assign(static_cast<std::size_t>(h > 0 ? h : 0) * static_cast<std::size_t>(layers > 0 ? layers : 0) *
+                   static_cast<std::size_t>(dirs_count > 0 ? dirs_count : 0),
+               0.0f);
+   axis.assign(static_cast<std::size_t>(h > 0 ? h : 0) * static_cast<std::size_t>(layers > 0 ? layers : 0), 0.0f);
+   has_slot.assign(static_cast<std::size_t>(dirs_count > 0 ? dirs_count : 0), 0);
++  active_layers.clear();
++  layer_active_index_.assign(static_cast<std::size_t>(layers > 0 ? layers : 0), -1);
++  zero_row_.assign(static_cast<std::size_t>(h > 0 ? h : 0), 0.0f);
++  zero_dirs_.clear();
++}
++
++void SteerTables::finalize_active_layers() {
++  active_layers.clear();
++  layer_active_index_.assign(static_cast<std::size_t>(num_layers > 0 ? num_layers : 0), -1);
++  zero_dirs_.clear();
++  if (hidden <= 0 || num_layers <= 0 || max_dirs <= 0) {
++    dirs.clear();
++    return;
++  }
++  const std::size_t full_expect = static_cast<std::size_t>(max_dirs) * static_cast<std::size_t>(num_layers) *
++                                  static_cast<std::size_t>(hidden);
++  if (dirs.size() != full_expect) return;  // 不合法状态：保持空表（调用方不会走到这里）
++  for (int l = kLayerMin; l < num_layers; ++l) {
++    bool active = false;
++    for (int slot = 0; slot < max_dirs && !active; ++slot) {
++      const float* row = &dirs[(static_cast<std::size_t>(slot) * static_cast<std::size_t>(num_layers) +
++                                static_cast<std::size_t>(l)) *
++                               static_cast<std::size_t>(hidden)];
++      active = !row_is_zero(row, hidden);
++    }
++    if (active) {
++      layer_active_index_[static_cast<std::size_t>(l)] = static_cast<int>(active_layers.size());
++      active_layers.push_back(l);
++    }
++  }
++  const std::size_t n_active = active_layers.size();
++  std::vector<float> compact(static_cast<std::size_t>(max_dirs) * n_active * static_cast<std::size_t>(hidden), 0.0f);
++  for (int slot = 0; slot < max_dirs; ++slot) {
++    for (std::size_t ai = 0; ai < n_active; ++ai) {
++      const int l = active_layers[ai];
++      const float* src = &dirs[(static_cast<std::size_t>(slot) * static_cast<std::size_t>(num_layers) +
++                                static_cast<std::size_t>(l)) *
++                               static_cast<std::size_t>(hidden)];
++      float* dst = &compact[(static_cast<std::size_t>(slot) * n_active + ai) * static_cast<std::size_t>(hidden)];
++      std::memcpy(dst, src, static_cast<std::size_t>(hidden) * sizeof(float));
++    }
++  }
++  dirs.swap(compact);  // 旧的 80 MiB 级临时全表随局部 vector 析构释放
+ }
+ 
+ int SteerTables::load(const std::string& path, int hidden_in, int num_layers_in, int max_dirs_in, std::string& err) {
+@@ -513,6 +558,7 @@
+     reset(0, 0, 0);
+     return rc;
+   }
++  finalize_active_layers();  // 校验通过后只常驻活跃层（layer 0 永不在内）
+   format = is_gguf ? "gguf" : "json";
+   return kSteerTableOk;
+ }
+@@ -828,9 +874,38 @@
+ 
+ const float* SteerTables::direction(int slot, int layer) const {
+   if (slot < 0 || slot >= max_dirs || layer < 0 || layer >= num_layers || hidden <= 0) return nullptr;
+-  return &dirs[(static_cast<std::size_t>(slot) * static_cast<std::size_t>(num_layers) +
+-                static_cast<std::size_t>(layer)) *
++  const int ai = layer < static_cast<int>(layer_active_index_.size()) ? layer_active_index_[static_cast<std::size_t>(layer)] : -1;
++  if (ai < 0) return zero_row_.size() == static_cast<std::size_t>(hidden) ? zero_row_.data() : nullptr;
++  const std::size_t n_active = active_layers.size();
++  const std::size_t need = static_cast<std::size_t>(max_dirs) * n_active * static_cast<std::size_t>(hidden);
++  if (n_active == 0 || dirs.size() < need) {
++    return zero_row_.size() == static_cast<std::size_t>(hidden) ? zero_row_.data() : nullptr;
++  }
++  return &dirs[(static_cast<std::size_t>(slot) * n_active + static_cast<std::size_t>(ai)) *
+                static_cast<std::size_t>(hidden)];
++}
++
++bool SteerTables::layer_is_active(int layer) const {
++  return layer >= 0 && layer < num_layers && layer < static_cast<int>(layer_active_index_.size()) &&
++         layer_active_index_[static_cast<std::size_t>(layer)] >= 0;
++}
++
++const float* SteerTables::layer_dirs_host(int layer, int& dir_stride) const {
++  if (hidden > 0 && layer_is_active(layer)) {
++    const int ai = layer_active_index_[static_cast<std::size_t>(layer)];
++    const std::size_t n_active = active_layers.size();
++    const std::size_t need = static_cast<std::size_t>(max_dirs) * n_active * static_cast<std::size_t>(hidden);
++    if (ai >= 0 && dirs.size() >= need) {
++      dir_stride = static_cast<int>(n_active) * hidden;
++      return dirs.data() + static_cast<std::size_t>(ai) * static_cast<std::size_t>(hidden);
++    }
++  }
++  // 非活跃层（方向行全零）：共享零表 `[max_dirs][hidden]`，每槽一整行零；path-B 上传/点积结果与旧零行等价。
++  dir_stride = hidden > 0 ? hidden : 0;
++  if (hidden <= 0 || max_dirs <= 0) return nullptr;
++  const std::size_t need = static_cast<std::size_t>(max_dirs) * static_cast<std::size_t>(hidden);
++  if (zero_dirs_.size() != need) zero_dirs_.assign(need, 0.0f);
++  return zero_dirs_.data();
+ }
+ 
+ const float* SteerTables::assistant_axis(int layer) const {
+@@ -861,8 +936,8 @@
+ int SteerTables::replicate_to_device(int devices, std::string& err) {
+   err.clear();
+   if (hidden < 1 || num_layers < 2 || max_dirs < 1 ||
+-      dirs.size() != static_cast<std::size_t>(max_dirs) * static_cast<std::size_t>(num_layers) *
+-                          static_cast<std::size_t>(hidden) ||
++      active_layers.size() > static_cast<std::size_t>(num_layers) ||
++      dirs.size() != static_cast<std::size_t>(max_dirs) * active_layers.size() * static_cast<std::size_t>(hidden) ||
+       axis.size() != static_cast<std::size_t>(num_layers) * static_cast<std::size_t>(hidden)) {
+     err = "steer_tables: load() must succeed before replicate_to_device()";
+     return kSteerTableErrDevice;
+@@ -896,13 +971,16 @@
+     }
+     float* dd = nullptr;
+     float* da = nullptr;
+-    cudaError_t e = cudaMalloc(reinterpret_cast<void**>(&dd), dir_bytes);
+-    if (e != cudaSuccess) {
+-      status = static_cast<int>(e);
+-      where = "cudaMalloc(dirs) on device " + std::to_string(g);
+-      break;
+-    }
+-    dev_dirs_[static_cast<std::size_t>(g)] = dd;
++    cudaError_t e = cudaSuccess;
++    if (dir_bytes > 0) {  // 无活跃层时不分配方向表（device_dirs() 返回 nullptr）
++      e = cudaMalloc(reinterpret_cast<void**>(&dd), dir_bytes);
++      if (e != cudaSuccess) {
++        status = static_cast<int>(e);
++        where = "cudaMalloc(dirs) on device " + std::to_string(g);
++        break;
++      }
++      dev_dirs_[static_cast<std::size_t>(g)] = dd;
++    }
+     e = cudaMalloc(reinterpret_cast<void**>(&da), axis_bytes);
+     if (e != cudaSuccess) {
+       status = static_cast<int>(e);
+@@ -910,7 +988,7 @@
+       break;
+     }
+     dev_axis_[static_cast<std::size_t>(g)] = da;
+-    e = cudaMemcpy(dd, dirs.data(), dir_bytes, cudaMemcpyHostToDevice);
++    if (dir_bytes > 0) e = cudaMemcpy(dd, dirs.data(), dir_bytes, cudaMemcpyHostToDevice);
+     if (e == cudaSuccess) e = cudaMemcpy(da, axis.data(), axis_bytes, cudaMemcpyHostToDevice);
+     if (e != cudaSuccess) {
+       status = static_cast<int>(e);
+@@ -1041,8 +1119,11 @@
+ 
+ const float* SteerTables::device_layer_dirs(int gpu, int layer) const {
+   const float* base = device_dirs(gpu);
+-  if (base == nullptr || layer < 0 || layer >= num_layers) return nullptr;
+-  return base + static_cast<std::size_t>(layer) * static_cast<std::size_t>(hidden);
++  if (base == nullptr || layer < 0 || layer >= num_layers || hidden <= 0) return nullptr;
++  if (layer >= static_cast<int>(layer_active_index_.size())) return nullptr;
++  const int ai = layer_active_index_[static_cast<std::size_t>(layer)];
++  if (ai < 0) return nullptr;  // 非活跃层不在 device 紧凑表内
++  return base + static_cast<std::size_t>(ai) * static_cast<std::size_t>(hidden);
+ }
+ 
+ const float* SteerTables::device_omega(int gpu) const {
+--- a/engine/src/steer/steer_tables_test.cpp
++++ b/engine/src/steer/steer_tables_test.cpp
+@@ -200,10 +200,15 @@
+   const int rc = tables.replicate_to_device(1, err);
+   check(rc == strata::steer::kSteerTableOk, "replicate_to_device(1): " + err);
+   check(tables.replicas() == 1, "replicas() == 1");
+-  check(tables.device_dir_stride() == tables.num_layers * tables.hidden, "device dir stride == num_layers*hidden");
++  check(tables.active_layer_count() > 0, "活跃层已识别（NFR-1 稀疏分配）");
++  check(tables.device_dir_stride() == tables.active_layer_count() * tables.hidden,
++        "device dir stride == n_active*hidden（仅活跃层常驻）");
+   check(tables.device_dirs(0) != nullptr && tables.device_axis(0) != nullptr, "device tables allocated");
+-  check(tables.device_layer_dirs(0, 2) == tables.device_dirs(0) + 2 * tables.hidden,
+-        "device_layer_dirs(l) == base + l*hidden（逐层切片不需要额外拷贝）");
++  check(tables.device_layer_dirs(0, 1) == tables.device_dirs(0),
++        "device_layer_dirs(first active layer 1) == base（active_index=0）");
++  check(tables.device_layer_dirs(0, 2) == tables.device_dirs(0) + 1 * tables.hidden,
++        "device_layer_dirs(l) == base + active_index(l)*hidden（紧凑切片）");
++  check(tables.device_layer_dirs(0, 0) == nullptr, "device_layer_dirs(inactive layer 0) == nullptr");
+   check(tables.device_layer_dirs(0, tables.num_layers) == nullptr, "device_layer_dirs(out of range) == nullptr");
+ 
+   // ω̃ [num_layers][1] / τ [num_layers] 合法上传
+@@ -282,6 +287,22 @@
+     check(t.assistant_axis(0) != nullptr && all_zero(t.assistant_axis(0), kHidden), "assistant_axis(0) 是零行");
+     check(t.direction(kDirs, 1) == nullptr && t.assistant_axis(kLayers) == nullptr, "越界访问返回 nullptr");
+ 
++    // NFR-1：只常驻活跃层（layer 1..3 有非零方向；layer 0 恒非活跃），host 紧凑布局 [slot][active][hidden]
++    check(t.active_layer_count() == kLayers - 1 && t.active_layers.size() == 3 &&
++              t.active_layers[0] == 1 && t.active_layers[1] == 2 && t.active_layers[2] == 3,
++          "活跃层列表 = {1,2,3}（layer 0 非活跃）");
++    check(t.layer_is_active(1) && t.layer_is_active(3) && !t.layer_is_active(0),
++          "layer_is_active(1/3)=true, layer_is_active(0)=false");
++    int stride1 = 0, stride2 = 0, stride0 = 0;
++    const float* h1 = t.layer_dirs_host(1, stride1);
++    const float* h2 = t.layer_dirs_host(2, stride2);
++    const float* h0 = t.layer_dirs_host(0, stride0);
++    check(stride1 == 3 * kHidden && h2 == h1 + kHidden,
++          "layer_dirs_host 紧凑布局：dir_stride = n_active*hidden，相邻活跃层差 hidden");
++    check(h0 != nullptr && stride0 == kHidden && all_zero(h0, kDirs * kHidden),
++          "非活跃层 layer_dirs_host 返回共享零表（stride=hidden，全零）");
++    check(t.direction(0, 1) == h1 && t.direction(0, 2) == h2, "direction() 指向紧凑表对应活跃层槽行");
++
+     double norm = 0.0;
+     const float* a1 = t.assistant_axis(1);
+     for (int d = 0; d < kHidden; ++d) norm += static_cast<double>(a1[d]) * static_cast<double>(a1[d]);
+--- a/engine/src/qwen35/q36_engine.cu
++++ b/engine/src/qwen35/q36_engine.cu
+@@ -2015,10 +2015,11 @@
+         }
+         const float eps[strata::steer::kGroupCount] = {b.epsilon[0], b.epsilon[1]};
+         std::string err;
++        int dir_stride = 0;
++        const float* dir_table = steer.tables.layer_dirs_host(layer, dir_stride);  // 仅活跃层常驻；非活跃层走共享零表
+         const int rc = strata::steer::steer_apply_layer_launch_pathb(
+             steer.res_host, T, steer.n_streams, N, b.units + b.unit_base[layer], n,
+-            steer.tables.dirs.data() + (size_t) layer * (size_t) N,   // 逐层切片；行距 = num_layers*hidden（§13.3）
+-            steer.tables.device_dir_stride(), steer.tables.assistant_axis(layer), b.omega.data() + (size_t) layer,
++            dir_table, dir_stride, steer.tables.assistant_axis(layer), b.omega.data() + (size_t) layer,
+             b.tau[(size_t) layer], eps, audit, audit_cap, nullptr, err, nullptr);
+         if (rc != 0) {
+             ++b.failures;
+--- a/engine/src/q4lite/q4_engine.cu
++++ b/engine/src/q4lite/q4_engine.cu
+@@ -595,10 +595,11 @@
+     }
+     const float eps[strata::steer::kGroupCount] = {s.epsilon[0], s.epsilon[1]};
+     std::string err;
++    int dir_stride = 0;
++    const float* dir_table = s.tables.layer_dirs_host(layer, dir_stride);  // 仅活跃层常驻；非活跃层走共享零表
+     const int rc = strata::steer::steer_apply_layer_launch_pathb(
+         s.res_host, T, S, N, s.units + s.unit_base[layer], n,
+-        s.tables.dirs.data() + static_cast<size_t>(layer) * static_cast<size_t>(N),   // 逐层切片（§13.3）
+-        s.tables.device_dir_stride(), s.tables.assistant_axis(layer),
++        dir_table, dir_stride, s.tables.assistant_axis(layer),
+         s.omega.data() + static_cast<size_t>(layer) * static_cast<size_t>(S), s.tau[static_cast<size_t>(layer)], eps,
+         audit, audit_cap, nullptr, err, nullptr);
+     if (rc != 0) {

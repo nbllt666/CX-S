@@ -1,0 +1,210 @@
+{
+  "task": "ABCD v1 结果聚合分析",
+  "pass": false,
+  "accepted_conditions": [],
+  "hard_checks": {
+    "zero_ok": true,
+    "inject_failures_zero": true,
+    "audit_missing_zero": true,
+    "all_identity_ok": true,
+    "parse_failure_rate_lt_0.05": true,
+    "judge_no_steer_audit": true
+  },
+  "n_conditions": 30,
+  "elapsed_s": 5225.7,
+  "best": {
+    "name": "jealous_best_decision_thinking_multi5_c0.5",
+    "word": "jealous",
+    "slot": 249,
+    "layers": [
+      9,
+      14,
+      19,
+      24,
+      29
+    ],
+    "c_values": [
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5
+    ],
+    "best_axis": "decision",
+    "mean_delta": -0.7778,
+    "abs_mean_delta": 0.7778,
+    "same_sign": "9/30",
+    "condition_passed": false,
+    "axes_hit": []
+  },
+  "by_a": {
+    "best": {
+      "n": 15,
+      "mean": 0.3932,
+      "min": 0.069,
+      "max": 0.7778
+    },
+    "fusion_all": {
+      "n": 15,
+      "mean": 0.4117,
+      "min": 0.2414,
+      "max": 0.7333
+    }
+  },
+  "by_c": {
+    "multi5_c0.5": {
+      "n": 6,
+      "mean": 0.4448,
+      "min": 0.2414,
+      "max": 0.7778
+    },
+    "multi5_c0.2": {
+      "n": 6,
+      "mean": 0.452,
+      "min": 0.3103,
+      "max": 0.7333
+    },
+    "L19_c0.3": {
+      "n": 6,
+      "mean": 0.4095,
+      "min": 0.2857,
+      "max": 0.6333
+    },
+    "multi5_c0.3": {
+      "n": 6,
+      "mean": 0.4264,
+      "min": 0.3,
+      "max": 0.5
+    },
+    "multi5_late_c0.2": {
+      "n": 6,
+      "mean": 0.2796,
+      "min": 0.069,
+      "max": 0.4483
+    }
+  },
+  "by_word": {
+    "jealous": {
+      "n": 10,
+      "mean": 0.4528,
+      "min": 0.2414,
+      "max": 0.7778
+    },
+    "angry": {
+      "n": 10,
+      "mean": 0.4008,
+      "min": 0.2414,
+      "max": 0.7333
+    },
+    "happy": {
+      "n": 10,
+      "mean": 0.3537,
+      "min": 0.069,
+      "max": 0.6333
+    }
+  },
+  "best_by_a": {
+    "best": {
+      "name": "jealous_best_decision_thinking_multi5_c0.5",
+      "word": "jealous",
+      "best_axis": "decision",
+      "mean_delta": -0.7778,
+      "abs_mean_delta": 0.7778,
+      "same_sign": "9/30",
+      "condition_passed": false
+    },
+    "fusion_all": {
+      "name": "angry_fusion_all_multi5_c0.2",
+      "word": "angry",
+      "best_axis": "decision",
+      "mean_delta": -0.7333,
+      "abs_mean_delta": 0.7333,
+      "same_sign": "10/30",
+      "condition_passed": false
+    }
+  },
+  "best_by_c": {
+    "multi5_c0.5": {
+      "name": "jealous_best_decision_thinking_multi5_c0.5",
+      "word": "jealous",
+      "best_axis": "decision",
+      "mean_delta": -0.7778,
+      "abs_mean_delta": 0.7778,
+      "same_sign": "9/30",
+      "condition_passed": false
+    },
+    "multi5_c0.2": {
+      "name": "angry_fusion_all_multi5_c0.2",
+      "word": "angry",
+      "best_axis": "decision",
+      "mean_delta": -0.7333,
+      "abs_mean_delta": 0.7333,
+      "same_sign": "10/30",
+      "condition_passed": false
+    },
+    "L19_c0.3": {
+      "name": "happy_best_rp_off_L19_c0.3",
+      "word": "happy",
+      "best_axis": "decision",
+      "mean_delta": -0.6333,
+      "abs_mean_delta": 0.6333,
+      "same_sign": "7/30",
+      "condition_passed": false
+    },
+    "multi5_c0.3": {
+      "name": "angry_fusion_all_multi5_c0.3",
+      "word": "angry",
+      "best_axis": "decision",
+      "mean_delta": -0.5,
+      "abs_mean_delta": 0.5,
+      "same_sign": "11/30",
+      "condition_passed": false
+    },
+    "multi5_late_c0.2": {
+      "name": "happy_fusion_all_multi5_late_c0.2",
+      "word": "happy",
+      "best_axis": "decision",
+      "mean_delta": -0.4483,
+      "abs_mean_delta": 0.4483,
+      "same_sign": "7/30",
+      "condition_passed": false
+    }
+  },
+  "best_by_word": {
+    "jealous": {
+      "name": "jealous_best_decision_thinking_multi5_c0.5",
+      "best_axis": "decision",
+      "mean_delta": -0.7778,
+      "abs_mean_delta": 0.7778,
+      "same_sign": "9/30",
+      "condition_passed": false
+    },
+    "angry": {
+      "name": "angry_fusion_all_multi5_c0.2",
+      "best_axis": "decision",
+      "mean_delta": -0.7333,
+      "abs_mean_delta": 0.7333,
+      "same_sign": "10/30",
+      "condition_passed": false
+    },
+    "happy": {
+      "name": "happy_best_rp_off_L19_c0.3",
+      "best_axis": "decision",
+      "mean_delta": -0.6333,
+      "abs_mean_delta": 0.6333,
+      "same_sign": "7/30",
+      "condition_passed": false
+    }
+  },
+  "negative_decision_count": 25,
+  "top4_for_aux": [
+    "jealous_best_decision_thinking_multi5_c0.5",
+    "angry_fusion_all_multi5_c0.2",
+    "jealous_fusion_all_multi5_c0.5",
+    "happy_best_rp_off_L19_c0.3"
+  ],
+  "max_abs_mean_delta": 0.7778,
+  "median_abs_mean_delta": 0.3897,
+  "reaches_1_0": false,
+  "same_sign_max": "9/30"
+}

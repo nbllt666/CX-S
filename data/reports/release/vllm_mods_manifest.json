@@ -1,0 +1,298 @@
+{
+  "schema_version": 1,
+  "task": "T9 vLLM 魔改盘点 (/opt/vv 快照)",
+  "generated_at_utc": "2026-12-20T02:35:16Z",
+  "host": {
+    "path": "/opt/vv",
+    "pyvenv_cfg": "home = /usr/bin\ninclude-system-site-packages = false\nversion = 3.12.3\nexecutable = /usr/bin/python3.12\ncommand = /usr/bin/python3 -m venv /opt/vv",
+    "python": "3.12.3 (WSL Ubuntu-24.04)"
+  },
+  "read_only": true,
+  "optvv_modified_by_t9": false,
+  "summary": {
+    "project_modifications_in_optvv": [
+      "cxs-residual-hook 0.0.1 (plugin source + manual dist-info)",
+      "cxs_repo_plugins.pth"
+    ],
+    "vllm_body_modified": false,
+    "humming_modified": false,
+    "vllm_gguf_plugin_attribution": "third-party upstream (vllm-project/vllm-gguf-plugin 0.0.5, pip wheel, Apache-2.0); NOT a CX-S modification",
+    "in_place_edits_to_installed_packages": "none detected (RECORD sha256 verification: vllm 6192/6192, humming-kernels 161/161, vllm-gguf-plugin 125/125, gguf 28/28 all match; 0 missing, 0 changed)",
+    "recent_entries_after_2026_12_18": [
+      {
+        "name": "cxs_repo_plugins.pth",
+        "type": "file",
+        "mtime": "2026-12-19 18:33"
+      },
+      {
+        "name": "cxs_residual_hook-0.0.1.dist-info",
+        "type": "dir",
+        "mtime": "2026-12-19 18:33"
+      },
+      {
+        "name": "gguf",
+        "type": "dir",
+        "mtime": "2026-12-19 08:55"
+      },
+      {
+        "name": "gguf-0.19.0.dist-info",
+        "type": "dir",
+        "mtime": "2026-12-19 08:55"
+      },
+      {
+        "name": "vllm_gguf_plugin",
+        "type": "dir",
+        "mtime": "2026-12-19 08:55"
+      },
+      {
+        "name": "vllm_gguf_plugin-0.0.5.dist-info",
+        "type": "dir",
+        "mtime": "2026-12-19 08:55"
+      }
+    ],
+    "bin_entries_after_2026_12_18": [
+      {
+        "name": "gguf-convert-endian",
+        "mtime": "2026-12-19 08:55"
+      },
+      {
+        "name": "gguf-dump",
+        "mtime": "2026-12-19 08:55"
+      },
+      {
+        "name": "gguf-editor-gui",
+        "mtime": "2026-12-19 08:55"
+      },
+      {
+        "name": "gguf-new-metadata",
+        "mtime": "2026-12-19 08:55"
+      },
+      {
+        "name": "gguf-set-metadata",
+        "mtime": "2026-12-19 08:55"
+      }
+    ],
+    "verdict": "the only CX-S modification in /opt/vv is the cxs_residual_hook general plugin injection; everything else is unmodified upstream wheels"
+  },
+  "items": [
+    {
+      "id": "vllm",
+      "path": "/opt/vv/lib/python3.12/site-packages/vllm",
+      "dist_info": "/opt/vv/lib/python3.12/site-packages//opt/vv/lib/python3.12/site-packages/vllm-0.34.0.dist-info",
+      "version": "0.34.0",
+      "sha256": {
+        "dist_info/METADATA": "e49898cce18b89b041bb28b90154c9737d9ae0856a0edca8ef96c27c2963d581",
+        "dist_info/WHEEL": "3195b844c385a39b126f4c647a4bee9c534d9bc9d95a3025edc887ed33933941"
+      },
+      "install": {
+        "method": "pip wheel",
+        "installer": "pip",
+        "direct_url": null,
+        "source_checkout": false
+      },
+      "record_integrity": {
+        "hashed_entries": 6192,
+        "missing": 0,
+        "changed": 0,
+        "changed_files": []
+      },
+      "owner": "third_party_upstream",
+      "upstream": {
+        "repo": "https://github.com/vllm-project/vllm",
+        "tag": "v0.34.0",
+        "commit": "62d4bc3c7e33b1b6c906e233e6af2d3506c482ca",
+        "license": "Apache-2.0"
+      },
+      "is_project_modification": false,
+      "in_place_modified": false,
+      "needs_publish": false,
+      "published_as": {
+        "role": "base of vllm-s fork (upstream source at tag v0.34.0, not the wheel)",
+        "repo": "git@github.com:nbllt666/vllm-s.git",
+        "branch": "cxs-vllm-0.34.0",
+        "commit": "a796cef5d56f8c72559db6355a202bc897182962",
+        "note": "vllm-s branch cxs-vllm-0.34.0 is upstream vLLM at tag v0.34.0 (62d4bc3c...) plus CX-S additions; no upstream file modified"
+      }
+    },
+    {
+      "id": "humming-kernels",
+      "path": "/opt/vv/lib/python3.12/site-packages/humming",
+      "dist_info": "/opt/vv/lib/python3.12/site-packages//opt/vv/lib/python3.12/site-packages/humming_kernels-0.1.19.dist-info",
+      "version": "0.1.19",
+      "sha256": {
+        "dist_info/METADATA": "fc970538b065b28526d07ca79a2d4a31e1cd57d1ad879e68b9d3a571af978e69",
+        "dist_info/WHEEL": "813a094d3960dfcf55b399644563f5a4c84d418ed26eb286622c9c9418b5f872"
+      },
+      "install": {
+        "method": "pip wheel",
+        "installer": "pip",
+        "direct_url": null
+      },
+      "record_integrity": {
+        "hashed_entries": 161,
+        "missing": 0,
+        "changed": 0,
+        "changed_files": []
+      },
+      "owner": "third_party_upstream",
+      "upstream": {
+        "repo": "https://github.com/vllm-project/humming",
+        "license": "Apache-2.0"
+      },
+      "is_project_modification": false,
+      "in_place_modified": false,
+      "needs_publish": false,
+      "published_as": {
+        "role": "third-party dependency used read-only by T8 Humming evaluation (same version 0.1.19 in isolated /root/quant/venv)",
+        "documented_in": "vllm-s INSTALL.md section 1 & 3; tools/cxs_weight_quant/README_pipeline.md"
+      }
+    },
+    {
+      "id": "vllm-gguf-plugin",
+      "path": "/opt/vv/lib/python3.12/site-packages/vllm_gguf_plugin",
+      "dist_info": "/opt/vv/lib/python3.12/site-packages//opt/vv/lib/python3.12/site-packages/vllm_gguf_plugin-0.0.5.dist-info",
+      "version": "0.0.5",
+      "sha256": {
+        "dist_info/METADATA": "70ed443ff2795bb475f9e5a5f01cc4ce16f20b8b66d505dd176e99de7b9ac1ad",
+        "dist_info/WHEEL": "8d17e14fc8eea55f2ece2bbe836f0b9311d6d648ebda01ac877866706d3a5c65"
+      },
+      "install": {
+        "method": "pip wheel",
+        "installer": "pip",
+        "direct_url": null
+      },
+      "record_integrity": {
+        "hashed_entries": 125,
+        "missing": 0,
+        "changed": 0,
+        "changed_files": []
+      },
+      "entry_point": "[vllm.general_plugins]\ngguf = vllm_gguf_plugin:register",
+      "owner": "third_party_upstream",
+      "upstream": {
+        "repo": "https://github.com/vllm-project/vllm-gguf-plugin",
+        "license": "Apache-2.0",
+        "pypi_name": "vllm-gguf-plugin",
+        "summary": "Out-of-tree GGUF quantization plugin for vLLM"
+      },
+      "attribution_evidence": [
+        "METADATA: Name vllm-gguf-plugin / Version 0.0.5 / License-Expression Apache-2.0 / README links github.com/vllm-project/vllm-gguf-plugin",
+        "INSTALLER=pip; no direct_url.json (installed from package index, not a local editable checkout)",
+        "RECORD entries 125/125 sha256 match (unmodified since install)"
+      ],
+      "is_project_modification": false,
+      "in_place_modified": false,
+      "needs_publish": false,
+      "published_as": {
+        "role": "third-party upstream out-of-tree GGUF plugin (NOT project code); not vendored into vllm-s",
+        "documented_in": "vllm-s INSTALL.md section 1; NOTICE-DERIVATION.md third-party table"
+      }
+    },
+    {
+      "id": "gguf",
+      "path": "/opt/vv/lib/python3.12/site-packages/gguf",
+      "dist_info": "/opt/vv/lib/python3.12/site-packages//opt/vv/lib/python3.12/site-packages/gguf-0.19.0.dist-info",
+      "version": "0.19.0",
+      "sha256": {
+        "dist_info/METADATA": "c6ed6e4d4dbb4b46f32855b4189599c568d5617a012345aa9249b3acf7204a03"
+      },
+      "install": {
+        "method": "pip wheel",
+        "installer": "pip"
+      },
+      "record_integrity": {
+        "hashed_entries": 28,
+        "missing": 0,
+        "changed": 0,
+        "changed_files": []
+      },
+      "owner": "third_party_upstream",
+      "is_project_modification": false,
+      "in_place_modified": false,
+      "needs_publish": false,
+      "published_as": {
+        "role": "dependency of vllm-gguf-plugin (installed 2026-12-19 08:55 together)"
+      }
+    },
+    {
+      "id": "cxs-residual-hook",
+      "path": "/mnt/c/CX-S/build/motivation_v2/emotion171/vllm_residual_hook.py (imported via cxs_repo_plugins.pth)",
+      "dist_info": "/opt/vv/lib/python3.12/site-packages//opt/vv/lib/python3.12/site-packages/cxs_residual_hook-0.0.1.dist-info",
+      "version": "0.0.1",
+      "sha256": {
+        "source": "3d8636b1dc1e81a4e136f6d5a2f5e0d4b489646653e5685405fee1de60cda3b0",
+        "dist_info/METADATA": "9d5ca4105a0403441db8ab63796fb1e6e4caba1ae979631fa048af2535a0f2a9",
+        "dist_info/entry_points.txt": "92986cb8ae589441f28ce6f11289a6fa6ae80ce552124cbf2debe4592e8020be"
+      },
+      "install": {
+        "method": "hand-injected into /opt/vv site-packages on 2026-12-19 18:33: dist-info with METADATA+entry_points.txt only (no RECORD) + cxs_repo_plugins.pth on sys.path",
+        "installer": null,
+        "direct_url": null
+      },
+      "record_integrity": {
+        "hashed_entries": null,
+        "missing": null,
+        "changed": null,
+        "note": "no RECORD file (manual dist-info)"
+      },
+      "entry_point": "[vllm.general_plugins]\ncxs_residual_hook = vllm_residual_hook:register",
+      "owner": "project_cxs",
+      "license": "Apache-2.0",
+      "is_project_modification": true,
+      "in_place_modified": true,
+      "in_place_scope": "plugin injection only (pth + dist-info); no file of vllm/humming/vllm_gguf_plugin was edited",
+      "needs_publish": true,
+      "published_as": {
+        "repo": "git@github.com:nbllt666/vllm-s.git",
+        "branch": "cxs-vllm-0.34.0",
+        "commit": "a796cef5d56f8c72559db6355a202bc897182962",
+        "paths": [
+          "cxs_plugins/vllm_residual_hook/vllm_residual_hook.py",
+          "cxs_plugins/vllm_residual_hook/pyproject.toml",
+          "cxs_plugins/vllm_residual_hook/install_wsl.sh",
+          "cxs_plugins/vllm_residual_hook/README.md"
+        ],
+        "source_sha256": "3d8636b1dc1e81a4e136f6d5a2f5e0d4b489646653e5685405fee1de60cda3b0",
+        "published_copy_sha256": "3d8636b1dc1e81a4e136f6d5a2f5e0d4b489646653e5685405fee1de60cda3b0",
+        "content_identical": true
+      },
+      "env_vars": {
+        "CXS_SPOOL_DIR": "output dir; plugin inert when unset",
+        "CXS_LAYER_IDX": "decoder layer index (default 19)",
+        "CXS_TOKEN_START": "skip positions < value when averaging (default 50)"
+      }
+    },
+    {
+      "id": "cxs_repo_plugins.pth",
+      "path": "/opt/vv/lib/python3.12/site-packages/cxs_repo_plugins.pth",
+      "sha256": "f3cfe4250078001b1d2a6e6278b4c5672c4745ff2e527d0fb8204afdb825b298",
+      "size": 43,
+      "content": "/mnt/c/CX-S/build/motivation_v2/emotion171",
+      "owner": "project_cxs",
+      "is_project_modification": true,
+      "in_place_modified": true,
+      "needs_publish": true,
+      "published_as": {
+        "role": "recreated by cxs_plugins/vllm_residual_hook/install_wsl.sh (writes <site-packages>/cxs_repo_plugins.pth -> plugin dir)",
+        "repo": "git@github.com:nbllt666/vllm-s.git",
+        "branch": "cxs-vllm-0.34.0",
+        "commit": "a796cef5d56f8c72559db6355a202bc897182962"
+      }
+    }
+  ],
+  "non_project_adaptations_this_round": {
+    "gsq_humming": "GSQ 4-bit quantization ran in isolated venv /root/quant/venv (GSQ commit 03fc16484c369e3127225615d5e03e8d3a6043e3, RCO 9a1e09c07d468109cbe60a1b87d5036034a79d10); no vLLM source or /opt/vv package was changed for GSQ/Humming. Tools published under vllm-s tools/cxs_weight_quant/.",
+    "seal4": "seal4 KV compression is a Strata engine change (repo Strata-turbo-steel, branch turbo-steel), not vLLM."
+  },
+  "artifacts": {
+    "raw_inventory_log": "data/reports/release/vllm_mods_inventory_raw.log",
+    "raw_inventory_log_2": "data/reports/release/vllm_mods_inventory_raw2.log",
+    "snapshot_script": "build/release/gen_optvv_snapshot.py",
+    "snapshot_raw_json": "build/release/tmp/optvv_snapshot_part.json",
+    "inventory_scripts": [
+      "build/release/inventory_optvv.sh",
+      "build/release/inventory_optvv2.sh"
+    ]
+  },
+  "secrets": "no secret/private key content read or included"
+}

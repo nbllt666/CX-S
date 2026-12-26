@@ -1,0 +1,200 @@
+{
+  "task": "T9 补证：AC-2 旧 16 产物逐字节不变对拍 + AC-3 同 seed 故事复现",
+  "generated_at": "2026-12-19",
+  "scope": "只读核查并新建本报告与同名 JSON；未修改任何既有文件；未写临时文件",
+  "git_baseline": {
+    "commit_count": 1,
+    "head": "7d64fa1 chore: initial snapshot (contracts frozen, emotion171 WIP, models/data ignored)",
+    "tracked_files": 887,
+    "data_generated_ignored": true,
+    "build_steer_ignored": true,
+    "note": "data/generated 与 build/steer 被 .gitignore 忽略，且仓库仅一次初始快照提交，git HEAD 无旧 16 产物基线；改用产物目录自带 manifest.json（生成于 2026-12-05/06，早于 2026-12-13 T1 改动）作为基线"
+  },
+  "ac2": {
+    "conclusion": "partial",
+    "old_artifacts": [
+      {
+        "path": "data/generated/calib_qwen36/steer_vectors.json",
+        "max_dirs": 16,
+        "bytes": 27759699,
+        "current_sha256": "fe168247cdd999dbb36f51b703b8b0864a4870276b21b31efdb785251d1f8c41",
+        "baseline_sha256": "fe168247cdd999dbb36f51b703b8b0864a4870276b21b31efdb785251d1f8c41",
+        "baseline_source": "data/generated/calib_qwen36/manifest.json::files[].sha256",
+        "consistent": true,
+        "verdict": "pass",
+        "note": "manifest 列出的全部 8 个文件（axes/calib/pairs/mapping_GA/compat/presets/steer_vectors/report）当前 sha256 8/8 一致"
+      },
+      {
+        "path": "data/generated/directions/manifest_20261206105245/steer_vectors.json",
+        "max_dirs": 16,
+        "bytes": 7450160,
+        "current_sha256": "2c6b0cfb5c508795ce291281fc5f1c90e8e85645793e72c514f18dcd840c0216",
+        "baseline_sha256": "2c6b0cfb5c508795ce291281fc5f1c90e8e85645793e72c514f18dcd840c0216",
+        "baseline_source": "data/generated/directions/manifest_20261206105245/manifest.json::files[].sha256",
+        "consistent": true,
+        "verdict": "pass"
+      },
+      {
+        "path": "data/generated/directions/serene_20261205193635/steer_vectors.json",
+        "max_dirs": 16,
+        "bytes": 7439566,
+        "current_sha256": "078ad3f80e6cf4df289fc324ae83e8984759e7920cad4f8d9eb24152c108f6b4",
+        "baseline_sha256": "078ad3f80e6cf4df289fc324ae83e8984759e7920cad4f8d9eb24152c108f6b4",
+        "baseline_source": "data/generated/directions/serene_20261205193635/manifest.json::files[].sha256",
+        "consistent": true,
+        "verdict": "pass"
+      },
+      {
+        "path": "data/generated/demo/steer_vectors.json",
+        "max_dirs": 16,
+        "bytes": 30314533,
+        "current_sha256": "12a6644bc6c14369953f2e8070b00ad2a15ad008deba9bc92d75f8242c4fb78a",
+        "baseline_sha256": null,
+        "baseline_source": null,
+        "consistent": null,
+        "verdict": "current_undeterminable",
+        "missing_reason": "demo/manifest.json 的 files[]（10 项）未列出 steer_vectors.json；data/generated 未入 git 且仅 1 次初始快照，无历史基线；文件 mtime 2026-12-05 早于 T1(2026-12-13) 仅能作旁证，不构成 sha 基线",
+        "unblock_condition": "人类确认该 demo 产物不属 AC-2 必要范围并登记豁免；或找回生成时 sha256 记录并落盘对拍；或人类授权按原 seed=7 重建并登记为重建件（非逐字节对拍）"
+      },
+      {
+        "path": "data/generated/demo_qwen36/steer_vectors.json",
+        "max_dirs": 16,
+        "bytes": 30314535,
+        "current_sha256": "c0ab6c8193066e3e7684c65ba7992e641f5d2a9ff7bc584c56193032210df5e3",
+        "baseline_sha256": null,
+        "baseline_source": null,
+        "consistent": null,
+        "verdict": "current_undeterminable",
+        "missing_reason": "demo_qwen36/manifest.json 的 files[]（10 项）未列出 steer_vectors.json；data/generated 未入 git 且仅 1 次初始快照，无历史基线；文件 mtime 2026-12-05 早于 T1(2026-12-13) 仅能作旁证，不构成 sha 基线",
+        "unblock_condition": "人类确认该 demo 产物不属 AC-2 必要范围并登记豁免；或找回生成时 sha256 记录并落盘对拍；或人类授权按原 seed=7 重建并登记为重建件（非逐字节对拍）"
+      }
+    ],
+    "excluded_non_baseline": [
+      "build/steer/steer_vectors_slot16.json",
+      "build/steer/steer_vectors_q36.json",
+      "build/steer/steer_vectors_q4lite.json"
+    ],
+    "excluded_reason": "上述为测试运行期生成夹具（mtime 2026-12-19），非 16→256 改动前的旧产物",
+    "legacy16_fallback_tests": {
+      "command": "CX_STEER_SKIP_BUILD=1 python -m pytest -q tests/test_steer_slots_256.py -k \"not dry_run and not engine_steer_with_slot_105 and not engine_still_loads_legacy_16_artifact\"",
+      "result": "10 passed, 1 skipped, 4 deselected in 0.31s",
+      "passed_legacy_cases": [
+        "test_protocol_header_raises_max_dirs_to_256",
+        "test_dir_slot_range_uses_kMaxDirs",
+        "test_q36_falls_back_to_legacy_16_artifact",
+        "test_q4lite_keeps_legacy_fallback",
+        "test_q36_slot_check_uses_loaded_table_width",
+        "test_legacy_16_declaration_only_tightens",
+        "test_106_directions_fit_in_256_slots",
+        "test_dir_slot_105_is_compilable",
+        "test_slot_256_and_beyond_is_rejected",
+        "test_compiler_rejects_registry_beyond_protocol_ceiling"
+      ],
+      "skipped": [
+        "test_build_engine_qwen36_slot256 (CX_STEER_SKIP_BUILD=1)"
+      ],
+      "deselected_reason": "4 项未跑：2 个 dry-run 用例会重写 build/steer/steer_vectors_slot{16,256}.json 与 probe 源文件；2 个引擎 E2E 用例需模型/GPU 且会重写夹具。按只读约束不执行，改引既有日志。",
+      "historical_logs": {
+        "t1_slot256_e2e_legacy16.log": "4 passed, 11 deselected in 357.78s (0:05:57)",
+        "t1_slot256_e2e_105.log": "2 passed, 13 deselected in 352.24s (0:05:52)"
+      },
+      "verdict": "pass"
+    },
+    "open_items": [
+      "demo / demo_qwen36 旧 16 产物无 sha 基线（current_undeterminable）",
+      "AC-2「真机 106 方向注入一次成功」不在本次补证范围（见 B2/B9）"
+    ]
+  },
+  "ac3": {
+    "conclusion": "partial",
+    "subitems": [
+      {
+        "item": "数量/泄漏/元数据齐全",
+        "verdict": "pass",
+        "evidence": {
+          "stories_files": 106,
+          "stories_records": 127200,
+          "bad_json_lines": 0,
+          "missing_required_fields": {},
+          "required_fields_checked": ["word", "story_id", "topic", "model_revision", "prompt_version", "length", "seed"],
+          "leak_check_full": "data/reports/motivation_v2/leak_check_full.json",
+          "leak_totals": {"stories": 127200, "leaks": 255, "leak_rate": 0.002, "format_issues": 0, "length_outliers": 9},
+          "chat_template_sha256": "1b8361565cc35d47551d342214cff341c0f1a9685ce529c7ce31de0ed3616248",
+          "gen_stories_vllm_py_sha256": "b4ebd3468933221dc35177dcda698c80bb130b0e854e8a8671c6a35f46059934",
+          "gen_stories_py_sha256": "80d25390b44dcf05fdc3dbfa10aeae196092be43746bc2f127be3b7105e717cc"
+        }
+      },
+      {
+        "item": "同 seed / 同 prompt 故事集合复现",
+        "verdict": "current_undeterminable",
+        "evidence": {
+          "rerun_performed": false,
+          "vllm_endpoint_8001_reachable": false,
+          "gpu": {"gpu0_used_mib": 1337, "gpu0_total_mib": 20480, "gpu1_used_mib": 0, "gpu1_total_mib": 20480},
+          "sampling_params": {
+            "temperature": 0.9,
+            "top_k": 40,
+            "top_p": null,
+            "top_p_note": "请求 payload 未显式设置 top_p，依赖 vLLM 默认值",
+            "max_tokens": 400,
+            "stop": ["<|im_end|>", "<|endoftext|>"],
+            "seed_recorded": "task seed = sha256('word|ti|k')[:8] hex % (2^31-1)",
+            "seed_actual_request": "task seed + attempt（attempt 同时含 HTTP 重试与长度重试）",
+            "length_retries_gt0": 780,
+            "chat_template": "apply_chat_template(add_generation_prompt=True, enable_thinking=False)",
+            "kv_cache_dtype_default": "nvfp4",
+            "model_revision": "Qwen3.6-35B-A3B-W4A16-88plug",
+            "generator": "vllm-0.34.0",
+            "client_concurrency_full_run": 192
+          },
+          "server_config_from_run_script": {
+            "script": "build/motivation_v2/emotion171/_run_vllm.py",
+            "tensor_parallel_size": 2,
+            "enforce_eager": true,
+            "max_num_seqs": 256,
+            "max_num_batched_tokens": 8192,
+            "kv_cache_dtype": "nvfp4",
+            "env": "VLLM_USE_FLASHINFER_SAMPLER=0"
+          },
+          "story_distribution": {
+            "temperature": {"0.9": 127200},
+            "top_k": {"40": 127200},
+            "generator": {"vllm-0.34.0": 125832, "None": 1368},
+            "model_revision": {"Qwen3.6-35B-A3B-W4A16-88plug": 125832, "Qwen3.6-35B-A3B-UD-Q4_K_XL": 1368},
+            "prompt_version": {"t2a_abstract_v2": 126720, "t2a_abstract_v1": 480},
+            "kv_cache_dtype": {"nvfp4": 117621, "None": 9579},
+            "length_retries_gt0": 780
+          },
+          "gen_vllm_state": "status=done, pending_total=114461, produced=114461, failed=0, concurrency=192, elapsed_s=16695.7, model_revision=Qwen3.6-35B-A3B-W4A16-88plug, kv_cache_dtype=nvfp4"
+        },
+        "missing_reason": [
+          "无「同 seed/同 prompt」重跑对比实体产物（未执行重跑）",
+          "temperature=0.9 > 0、top_k=40、top_p 未显式固化 → 采样随机，固定 seed 不保证跨运行逐字一致",
+          "vLLM 192 并发/连续批处理 + TP=2 + nvfp4 → 批组成与量化数值路径非确定性，seed 不保证逐字一致",
+          "780 条 length_retries>0 记录中，记录 seed 为 task seed 而实际成功请求 seed 为 task seed+attempt，记录与实际不一致",
+          "全量来自多次/多实例运行且混有 1368 条 GGUF Q4 路径（model_revision=Qwen3.6-35B-A3B-UD-Q4_K_XL），复现需按来源分层",
+          "vLLM 服务当前未运行；启动 35B W4A16 TP=2 模型加载预计超过任务规定的 5 分钟上限，且禁止改 vLLM 服务"
+        ],
+        "unblock_condition": [
+          "方案1（严格逐字复现）：固定同模型/KV dtype/模板哈希，temperature=0（并显式固定 top_p），按记录的实际请求 seed（优先选 length_retries=0 样本，如 happy_t000_s02）以 concurrency=1 单条顺序重跑 1–3 篇，与原始文本做逐篇 sha256 对比并落盘一致率；需获模型加载时段授权（可 >5 分钟）；仅覆盖 vLLM 子集，Q4 子集需 GGUF 引擎另行复现",
+          "方案2（口径接受）：人类明确接受「元数据齐全（含 word/story_id/topic/model_revision/prompt_version/length/seed/temperature/top_k/模板哈希）+ seed 派生可复算 + 采样配置与版本落盘」作为 AC-3 可复现口径，并在 spec/checklist 登记重试 seed 偏差说明；后续生成脚本补记 request_seed/attempts（属代码改动，不在本次只读范围）"
+        ]
+      }
+    ]
+  },
+  "handoff": {
+    "process": "读规则/spec/checklist/acceptance B9/测试/日志/生成脚本/泄漏报告 → 只读 git 查询 → 扫描旧 max_dirs=16 产物并用自带 manifest sha256 对拍 → 只读运行 pytest 不写盘子集 → 核查采样/模板/服务端参数与 vLLM 进程/GPU → 扫描 127,200 条故事元数据 → 评估重跑不可行并给出 Unblock Condition → 新建 md+json",
+    "status": {
+      "ac2_byte_compare": "未闭合（partial：3 项一致 pass，2 项 current_undeterminable）",
+      "ac2_legacy16_fallback_tests": "已闭合（pass）",
+      "ac3_metadata_leak": "已闭合（pass）",
+      "ac3_reproducibility": "当前不可判定（current_undeterminable）",
+      "gn004_review": "未闭合（本 subagent 无法拉起，需主线程执行或人工替代审查）"
+    },
+    "artifacts": [
+      "C:\\CX-S\\data\\reports\\motivation_v2\\t9_acc2_acc3_recheck.md",
+      "C:\\CX-S\\data\\reports\\motivation_v2\\t9_acc2_acc3_recheck.json"
+    ],
+    "gn004_notice": "请主线程对本产出执行 GN-004 审查或人工替代审查"
+  }
+}

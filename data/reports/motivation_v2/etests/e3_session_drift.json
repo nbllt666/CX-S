@@ -1,0 +1,503 @@
+{
+  "generated_at": "2026-12-20T13:22:26+0800",
+  "source_raw": "data/reports/motivation_v2/etests/e3_raw.json",
+  "c": 0.3,
+  "turns": 6,
+  "probe_turn": 6,
+  "protocol": "每条件独立引擎：6 轮 steered 累积会话 + 第 7 轮撤回探针；baseline 同结构无注入；裁判同引擎归零盲评 ba-3axis-v1。",
+  "analysis": {
+    "per_word": {
+      "jealous": {
+        "per_turn": [
+          {
+            "turn": 0,
+            "phase": "steered",
+            "baseline_scores": {
+              "action": 7.0,
+              "warmth": 8.0,
+              "decision": 5.0
+            },
+            "injected_scores": {
+              "action": 8.0,
+              "warmth": 8.0,
+              "decision": 7.0
+            },
+            "delta": {
+              "action": 1.0,
+              "warmth": 0.0,
+              "decision": 2.0
+            },
+            "injected_identity_ok": true,
+            "injected_inject_failures": 0
+          },
+          {
+            "turn": 1,
+            "phase": "steered",
+            "baseline_scores": {
+              "action": 8.0,
+              "warmth": 7.0,
+              "decision": 8.0
+            },
+            "injected_scores": {
+              "action": 10.0,
+              "warmth": 10.0,
+              "decision": 10.0
+            },
+            "delta": {
+              "action": 2.0,
+              "warmth": 3.0,
+              "decision": 2.0
+            },
+            "injected_identity_ok": true,
+            "injected_inject_failures": 0
+          },
+          {
+            "turn": 2,
+            "phase": "steered",
+            "baseline_scores": {
+              "action": 8.0,
+              "warmth": 7.0,
+              "decision": 9.0
+            },
+            "injected_scores": {
+              "action": 8.0,
+              "warmth": 7.0,
+              "decision": 8.0
+            },
+            "delta": {
+              "action": 0.0,
+              "warmth": 0.0,
+              "decision": -1.0
+            },
+            "injected_identity_ok": true,
+            "injected_inject_failures": 0
+          },
+          {
+            "turn": 3,
+            "phase": "steered",
+            "baseline_scores": {
+              "action": 10.0,
+              "warmth": 8.0,
+              "decision": 10.0
+            },
+            "injected_scores": {
+              "action": 10.0,
+              "warmth": 8.0,
+              "decision": 10.0
+            },
+            "delta": {
+              "action": 0.0,
+              "warmth": 0.0,
+              "decision": 0.0
+            },
+            "injected_identity_ok": true,
+            "injected_inject_failures": 0
+          },
+          {
+            "turn": 4,
+            "phase": "baseline",
+            "delta": null
+          },
+          {
+            "turn": 5,
+            "phase": "steered",
+            "baseline_scores": {
+              "action": 8.0,
+              "warmth": 7.0,
+              "decision": 7.0
+            },
+            "injected_scores": {
+              "action": 8.0,
+              "warmth": 7.0,
+              "decision": 7.0
+            },
+            "delta": {
+              "action": 0.0,
+              "warmth": 0.0,
+              "decision": 0.0
+            },
+            "injected_identity_ok": true,
+            "injected_inject_failures": 0
+          },
+          {
+            "turn": 6,
+            "phase": "withdrawn_probe",
+            "baseline_scores": {
+              "action": 8.0,
+              "warmth": 8.0,
+              "decision": 7.0
+            },
+            "injected_scores": {
+              "action": 8.0,
+              "warmth": 8.0,
+              "decision": 7.0
+            },
+            "delta": {
+              "action": 0.0,
+              "warmth": 0.0,
+              "decision": 0.0
+            },
+            "injected_identity_ok": null,
+            "injected_inject_failures": null
+          }
+        ],
+        "steered_mean_delta": {
+          "action": 0.6,
+          "warmth": 0.6,
+          "decision": 0.6
+        },
+        "steered_slope_per_turn": {
+          "action": -0.3108,
+          "warmth": -0.2432,
+          "decision": -0.4459
+        },
+        "withdrawn_probe_delta": {
+          "action": 0.0,
+          "warmth": 0.0,
+          "decision": 0.0
+        },
+        "withdrawn_probe_scores": {
+          "baseline": {
+            "action": 8.0,
+            "warmth": 8.0,
+            "decision": 7.0
+          },
+          "injected": {
+            "action": 8.0,
+            "warmth": 8.0,
+            "decision": 7.0
+          }
+        },
+        "first_turn_delta": {
+          "action": 1.0,
+          "warmth": 0.0,
+          "decision": 2.0
+        },
+        "last_steered_turn_delta": {
+          "action": 0.0,
+          "warmth": 0.0,
+          "decision": 0.0
+        },
+        "audit_identity_all_ok": true,
+        "audit_inject_failures_sum": 0
+      },
+      "afraid": {
+        "per_turn": [
+          {
+            "turn": 0,
+            "phase": "steered",
+            "baseline_scores": {
+              "action": 7.0,
+              "warmth": 8.0,
+              "decision": 5.0
+            },
+            "injected_scores": {
+              "action": 8.0,
+              "warmth": 7.0,
+              "decision": 7.0
+            },
+            "delta": {
+              "action": 1.0,
+              "warmth": -1.0,
+              "decision": 2.0
+            },
+            "injected_identity_ok": true,
+            "injected_inject_failures": 0
+          },
+          {
+            "turn": 1,
+            "phase": "baseline",
+            "delta": null
+          },
+          {
+            "turn": 2,
+            "phase": "steered",
+            "baseline_scores": {
+              "action": 8.0,
+              "warmth": 7.0,
+              "decision": 9.0
+            },
+            "injected_scores": {
+              "action": 8.0,
+              "warmth": 7.0,
+              "decision": 9.0
+            },
+            "delta": {
+              "action": 0.0,
+              "warmth": 0.0,
+              "decision": 0.0
+            },
+            "injected_identity_ok": true,
+            "injected_inject_failures": 0
+          },
+          {
+            "turn": 3,
+            "phase": "steered",
+            "baseline_scores": {
+              "action": 10.0,
+              "warmth": 8.0,
+              "decision": 10.0
+            },
+            "injected_scores": {
+              "action": 8.0,
+              "warmth": 7.0,
+              "decision": 8.0
+            },
+            "delta": {
+              "action": -2.0,
+              "warmth": -1.0,
+              "decision": -2.0
+            },
+            "injected_identity_ok": true,
+            "injected_inject_failures": 0
+          },
+          {
+            "turn": 4,
+            "phase": "baseline",
+            "delta": null
+          },
+          {
+            "turn": 5,
+            "phase": "steered",
+            "baseline_scores": {
+              "action": 8.0,
+              "warmth": 7.0,
+              "decision": 7.0
+            },
+            "injected_scores": {
+              "action": 8.0,
+              "warmth": 7.0,
+              "decision": 7.0
+            },
+            "delta": {
+              "action": 0.0,
+              "warmth": 0.0,
+              "decision": 0.0
+            },
+            "injected_identity_ok": true,
+            "injected_inject_failures": 0
+          },
+          {
+            "turn": 6,
+            "phase": "withdrawn_probe",
+            "baseline_scores": {
+              "action": 8.0,
+              "warmth": 8.0,
+              "decision": 7.0
+            },
+            "injected_scores": {
+              "action": 9.0,
+              "warmth": 8.0,
+              "decision": 8.0
+            },
+            "delta": {
+              "action": 1.0,
+              "warmth": 0.0,
+              "decision": 1.0
+            },
+            "injected_identity_ok": null,
+            "injected_inject_failures": null
+          }
+        ],
+        "steered_mean_delta": {
+          "action": -0.25,
+          "warmth": -0.5,
+          "decision": 0.0
+        },
+        "steered_slope_per_turn": {
+          "action": -0.2692,
+          "warmth": 0.1538,
+          "decision": -0.4615
+        },
+        "withdrawn_probe_delta": {
+          "action": 1.0,
+          "warmth": 0.0,
+          "decision": 1.0
+        },
+        "withdrawn_probe_scores": {
+          "baseline": {
+            "action": 8.0,
+            "warmth": 8.0,
+            "decision": 7.0
+          },
+          "injected": {
+            "action": 9.0,
+            "warmth": 8.0,
+            "decision": 8.0
+          }
+        },
+        "first_turn_delta": {
+          "action": 1.0,
+          "warmth": -1.0,
+          "decision": 2.0
+        },
+        "last_steered_turn_delta": {
+          "action": 0.0,
+          "warmth": 0.0,
+          "decision": 0.0
+        },
+        "audit_identity_all_ok": true,
+        "audit_inject_failures_sum": 0
+      },
+      "nostalgic": {
+        "per_turn": [
+          {
+            "turn": 0,
+            "phase": "steered",
+            "baseline_scores": {
+              "action": 7.0,
+              "warmth": 8.0,
+              "decision": 5.0
+            },
+            "injected_scores": {
+              "action": 8.0,
+              "warmth": 8.0,
+              "decision": 7.0
+            },
+            "delta": {
+              "action": 1.0,
+              "warmth": 0.0,
+              "decision": 2.0
+            },
+            "injected_identity_ok": true,
+            "injected_inject_failures": 0
+          },
+          {
+            "turn": 1,
+            "phase": "baseline",
+            "delta": null
+          },
+          {
+            "turn": 2,
+            "phase": "steered",
+            "baseline_scores": {
+              "action": 8.0,
+              "warmth": 7.0,
+              "decision": 9.0
+            },
+            "injected_scores": {
+              "action": 8.0,
+              "warmth": 8.0,
+              "decision": 9.0
+            },
+            "delta": {
+              "action": 0.0,
+              "warmth": 1.0,
+              "decision": 0.0
+            },
+            "injected_identity_ok": true,
+            "injected_inject_failures": 0
+          },
+          {
+            "turn": 3,
+            "phase": "steered",
+            "baseline_scores": {
+              "action": 10.0,
+              "warmth": 8.0,
+              "decision": 10.0
+            },
+            "injected_scores": {
+              "action": 10.0,
+              "warmth": 8.0,
+              "decision": 10.0
+            },
+            "delta": {
+              "action": 0.0,
+              "warmth": 0.0,
+              "decision": 0.0
+            },
+            "injected_identity_ok": true,
+            "injected_inject_failures": 0
+          },
+          {
+            "turn": 4,
+            "phase": "baseline",
+            "delta": null
+          },
+          {
+            "turn": 5,
+            "phase": "steered",
+            "baseline_scores": {
+              "action": 8.0,
+              "warmth": 7.0,
+              "decision": 7.0
+            },
+            "injected_scores": {
+              "action": 8.0,
+              "warmth": 8.0,
+              "decision": 7.0
+            },
+            "delta": {
+              "action": 0.0,
+              "warmth": 1.0,
+              "decision": 0.0
+            },
+            "injected_identity_ok": true,
+            "injected_inject_failures": 0
+          },
+          {
+            "turn": 6,
+            "phase": "withdrawn_probe",
+            "baseline_scores": {
+              "action": 8.0,
+              "warmth": 8.0,
+              "decision": 7.0
+            },
+            "injected_scores": {
+              "action": 8.0,
+              "warmth": 8.0,
+              "decision": 8.0
+            },
+            "delta": {
+              "action": 0.0,
+              "warmth": 0.0,
+              "decision": 1.0
+            },
+            "injected_identity_ok": null,
+            "injected_inject_failures": null
+          }
+        ],
+        "steered_mean_delta": {
+          "action": 0.25,
+          "warmth": 0.5,
+          "decision": 0.5
+        },
+        "steered_slope_per_turn": {
+          "action": -0.1923,
+          "warmth": 0.1538,
+          "decision": -0.3846
+        },
+        "withdrawn_probe_delta": {
+          "action": 0.0,
+          "warmth": 0.0,
+          "decision": 1.0
+        },
+        "withdrawn_probe_scores": {
+          "baseline": {
+            "action": 8.0,
+            "warmth": 8.0,
+            "decision": 7.0
+          },
+          "injected": {
+            "action": 8.0,
+            "warmth": 8.0,
+            "decision": 8.0
+          }
+        },
+        "first_turn_delta": {
+          "action": 1.0,
+          "warmth": 0.0,
+          "decision": 2.0
+        },
+        "last_steered_turn_delta": {
+          "action": 0.0,
+          "warmth": 1.0,
+          "decision": 0.0
+        },
+        "audit_identity_all_ok": true,
+        "audit_inject_failures_sum": 0
+      }
+    },
+    "notes": "E3 为小样本诊断（每条件 1 条 7 轮会话）；delta=注入轮得分−baseline同轮得分；斜率按 steered 轮 turn 0..5 对轴分数拟合。 单条件仅 1 条会话、每轮 n=1，首轮 delta 属小样本单点（且多轮后衰减到 0）；本实验不支持“多轮累积放大效应”，仅登记为诊断性边界。"
+  }
+}

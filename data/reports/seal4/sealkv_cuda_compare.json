@@ -1,0 +1,346 @@
+{
+  "schema": "seal4.sealkv_cuda_compare/1",
+  "task": "T3 SealKV K4V4 CUDA/C++ 独立实现 vs Python 参考交叉校验",
+  "tolerance": {
+    "codes_exact_byte_rate_min": 0.999,
+    "scale_exact_rate_min": 0.999,
+    "mean_exact_rate_min": 0.999,
+    "decoded_fp16_exact_rate_min": 0.999,
+    "decoded_vs_ref_f32_max_abs_diff_max": 0.05,
+    "decoded_vs_ref_fp16_max_abs_diff_max": 0.002,
+    "recon_cosine_delta_max": 0.002,
+    "recon_mse_rel_delta_max": 0.05
+  },
+  "tolerance_note": "CUDA standalone test is compiled with --fmad=false and float32 operation order mirroring sealkv_ref.py; CUDA decode writes FP16 scratch while Python decode returns float32, so decoded_fp16 is compared against float16(python decoded). codes/scale/mean byte-exactness is reported separately; tolerances bound the residual float32 rounding / tie-breaking differences (and FP16 output rounding).",
+  "environment": {
+    "host_python": "3.14.4",
+    "host_numpy": "2.4.3",
+    "host_platform": "Windows-11-10.0.26200-SP0",
+    "script": "build/seal4/sealkv_cuda_compare.py",
+    "script_sha256": "cfce3272138a3c9ab21eef229d7a1e050d93fd4fca852da97d86f99f46389505",
+    "reference_script": "build/seal4/sealkv_ref.py",
+    "reference_sha256": "a0388b4606fcccc306622f34fa8510a6012c32b9332978628c63a7c89dd31061",
+    "codebook_file": "build/seal4/cptc_L10_b4_table.bin",
+    "codebook_sha256": "faba490a3485d35904aa4c4cbe463ccf569a54333f7a7f380ed686d1ad094720",
+    "cuda_source": "vendor/strata/engine/src/qwen35/q36_seal4_trellis.cu",
+    "cuda_header": "vendor/strata/engine/include/strata/kernels/kv_seal4_trellis.hpp"
+  },
+  "run": {
+    "command": "wsl.exe -d Ubuntu-24.04 -- bash -lc \"cd /mnt/c/CX-S && bash build/seal4/run_sealkv_cuda.sh all\"",
+    "returncode": 0,
+    "elapsed_s": 21.87,
+    "stdout_tail": "[INFO] case=synth_rand_f16 n_tokens=128 n_kv_heads=2 st_enc=0 st_dec=0 deterministic=1 enc_ms=8.140 dec_ms=0.159 codes_fnv=0xf0320e59edf8ac2b scale_fnv=0x52c2059b8ea856d8 mean_fnv=0xe7214c6c07d28278 dec_fnv=0x86be798b92040240 dec_range=[-1.10938,1.06445] nonfinite=0\n[INFO] case=small_n3_f16 n_tokens=3 n_kv_heads=2 st_enc=0 st_dec=0 deterministic=1 enc_ms=5.505 dec_ms=0.082 codes_fnv=0x1fd0d880049202bf scale_fnv=0x832b77a4d9375374 mean_fnv=0x9558e6d16b919386 dec_fnv=0xd1a0bc25f9cc08a9 dec_range=[-1.75391,1.78125] nonfinite=0\n[INFO] error_path encode_overflow status=4 (expect 4)\n[INFO] error_path decode_inf_scale status=4 (expect 4)\n[INFO] SUMMARY checks=97 fails=0 cases_ok=6 cases_fail=0 all_pass=1\n[08:42:04] [INFO] test exit=0\n[08:42:04] [INFO] GPU status after test:\nindex, name, memory.used [MiB], memory.total [MiB], utilization.gpu [%]\n0, NVIDIA GeForce RTX 3080, 1158 MiB, 20480 MiB, 1 %\n1, NVIDIA GeForce RTX 3080, 17 MiB, 20480 MiB, 0 %\n[08:42:04] [INFO] compute apps after test:\npid, process_name, used_gpu_memory [MiB]",
+    "stderr_tail": "w\u0000s\u0000l\u0000:\u0000 \u0000�hKm0R \u0000l\u0000o\u0000c\u0000a\u0000l\u0000h\u0000o\u0000s\u0000t\u0000 \u0000�N\u0006tM�n\n�FO*g\\��P0R \u0000W\u0000S\u0000L\u0000\u00020N\u0000A\u0000T\u0000 \u0000!j\u000f_\nN�v \u0000W\u0000S\u0000L\u0000 \u0000\nN/e\u0001c \u0000l\u0000o\u0000c\u0000a\u0000l\u0000h\u0000o\u0000s\u0000t\u0000 \u0000�N\u0006t\u00020\n\u0000\n\u0000",
+    "build_log": "data/reports/seal4/sealkv_cuda_build.log",
+    "build_log_sha256": "09121d45875b3556fcf1881bf81ef01275bbe314435ead26575241857227cae8",
+    "test_log": "data/reports/seal4/sealkv_cuda_test.log",
+    "test_log_sha256": "3d28000478ce0fd65b0329e9ddbf12a6f6c55369a2666b6d872f551b16fdf7ea"
+  },
+  "cases": [
+    {
+      "name": "real_p05_l3_k",
+      "n_tokens": 128,
+      "n_kv_heads": 2,
+      "weights": {
+        "n_values": 65536,
+        "input_sha256": "cb62505f48c7974c4dc1e9d907ca6111526e3748ddc3269d481e108f163755eb"
+      },
+      "codes": {
+        "bytes": 32768,
+        "exact_byte_match_rate": 1.0,
+        "exact_branch_match_rate": 1.0,
+        "mismatched_bytes": 0,
+        "exact_all": true
+      },
+      "scale_fp16": {
+        "n": 256,
+        "exact_bits_match_rate": 1.0,
+        "mismatched": 0
+      },
+      "mean_fp16": {
+        "n": 512,
+        "exact_bits_match_rate": 1.0,
+        "mismatched": 0
+      },
+      "decoded": {
+        "fp16_bits_exact_match_rate": 1.0,
+        "mismatched_fp16_values": 0,
+        "vs_ref_f32_max_abs_diff": 0.0038251876831054688,
+        "vs_ref_f32_mean_abs_diff": 0.00017989211403346417,
+        "vs_ref_fp16_max_abs_diff": 0.0,
+        "vs_ref_fp16_mean_abs_diff": 0.0,
+        "cuda_finite": true,
+        "dec_fnv_print": null
+      },
+      "recon": {
+        "python_ref": {
+          "mse": 0.005611755080267192,
+          "cosine": 0.998499489299069
+        },
+        "cuda": {
+          "mse": 0.005612015576400696,
+          "cosine": 0.9984994200685346
+        },
+        "mse_rel_delta": 4.641972605330794e-05,
+        "cosine_delta": 6.923053430529791e-08
+      },
+      "pass": true
+    },
+    {
+      "name": "real_p06_l15_v",
+      "n_tokens": 128,
+      "n_kv_heads": 2,
+      "weights": {
+        "n_values": 65536,
+        "input_sha256": "4e76f1f62775b5647a6ceee45f8197672d3dc54c3e8627f6aab6a46170e48527"
+      },
+      "codes": {
+        "bytes": 32768,
+        "exact_byte_match_rate": 1.0,
+        "exact_branch_match_rate": 1.0,
+        "mismatched_bytes": 0,
+        "exact_all": true
+      },
+      "scale_fp16": {
+        "n": 256,
+        "exact_bits_match_rate": 1.0,
+        "mismatched": 0
+      },
+      "mean_fp16": {
+        "n": 512,
+        "exact_bits_match_rate": 1.0,
+        "mismatched": 0
+      },
+      "decoded": {
+        "fp16_bits_exact_match_rate": 1.0,
+        "mismatched_fp16_values": 0,
+        "vs_ref_f32_max_abs_diff": 0.0009708404541015625,
+        "vs_ref_f32_mean_abs_diff": 5.312011148816964e-05,
+        "vs_ref_fp16_max_abs_diff": 0.0,
+        "vs_ref_fp16_mean_abs_diff": 0.0,
+        "cuda_finite": true,
+        "dec_fnv_print": null
+      },
+      "recon": {
+        "python_ref": {
+          "mse": 0.0006172301407490957,
+          "cosine": 0.9980561027025503
+        },
+        "cuda": {
+          "mse": 0.0006172412375521294,
+          "cosine": 0.9980560698631274
+        },
+        "mse_rel_delta": 1.797838812631016e-05,
+        "cosine_delta": 3.283942284770802e-08
+      },
+      "pass": true
+    },
+    {
+      "name": "gauss_L0_k_f16",
+      "n_tokens": 128,
+      "n_kv_heads": 2,
+      "weights": {
+        "n_values": 65536,
+        "input_sha256": "f997434174b650d75efda4e073bd5e921acaff3d2ab5cb889a0b9753ade4a8a3"
+      },
+      "codes": {
+        "bytes": 32768,
+        "exact_byte_match_rate": 1.0,
+        "exact_branch_match_rate": 1.0,
+        "mismatched_bytes": 0,
+        "exact_all": true
+      },
+      "scale_fp16": {
+        "n": 256,
+        "exact_bits_match_rate": 1.0,
+        "mismatched": 0
+      },
+      "mean_fp16": {
+        "n": 512,
+        "exact_bits_match_rate": 1.0,
+        "mismatched": 0
+      },
+      "decoded": {
+        "fp16_bits_exact_match_rate": 1.0,
+        "mismatched_fp16_values": 0,
+        "vs_ref_f32_max_abs_diff": 0.0016412734985351562,
+        "vs_ref_f32_mean_abs_diff": 0.00014058394640414917,
+        "vs_ref_fp16_max_abs_diff": 0.0,
+        "vs_ref_fp16_mean_abs_diff": 0.0,
+        "cuda_finite": true,
+        "dec_fnv_print": null
+      },
+      "recon": {
+        "python_ref": {
+          "mse": 0.005578920541942605,
+          "cosine": 0.9972120396450728
+        },
+        "cuda": {
+          "mse": 0.005578826392909333,
+          "cosine": 0.9972120879014744
+        },
+        "mse_rel_delta": 1.687585126261964e-05,
+        "cosine_delta": 4.82564016524023e-08
+      },
+      "pass": true
+    },
+    {
+      "name": "gauss_L1_v_f16",
+      "n_tokens": 128,
+      "n_kv_heads": 2,
+      "weights": {
+        "n_values": 65536,
+        "input_sha256": "7eb30402b9294afc0fff5f395446615fe5fd0408bca1efd6b2749d87791df09b"
+      },
+      "codes": {
+        "bytes": 32768,
+        "exact_byte_match_rate": 1.0,
+        "exact_branch_match_rate": 1.0,
+        "mismatched_bytes": 0,
+        "exact_all": true
+      },
+      "scale_fp16": {
+        "n": 256,
+        "exact_bits_match_rate": 1.0,
+        "mismatched": 0
+      },
+      "mean_fp16": {
+        "n": 512,
+        "exact_bits_match_rate": 1.0,
+        "mismatched": 0
+      },
+      "decoded": {
+        "fp16_bits_exact_match_rate": 1.0,
+        "mismatched_fp16_values": 0,
+        "vs_ref_f32_max_abs_diff": 0.0009756088256835938,
+        "vs_ref_f32_mean_abs_diff": 0.0001392344972259707,
+        "vs_ref_fp16_max_abs_diff": 0.0,
+        "vs_ref_fp16_mean_abs_diff": 0.0,
+        "cuda_finite": true,
+        "dec_fnv_print": null
+      },
+      "recon": {
+        "python_ref": {
+          "mse": 0.0055993915524616515,
+          "cosine": 0.9971900292901945
+        },
+        "cuda": {
+          "mse": 0.005599432844018037,
+          "cosine": 0.9971900093021195
+        },
+        "mse_rel_delta": 7.374293438678258e-06,
+        "cosine_delta": 1.9988074972943082e-08
+      },
+      "pass": true
+    },
+    {
+      "name": "synth_rand_f16",
+      "n_tokens": 128,
+      "n_kv_heads": 2,
+      "weights": {
+        "n_values": 65536,
+        "input_sha256": "72c330816e322670aebac813e39ec56bce7a05f9cf5901f3842f448bbb3bdd89"
+      },
+      "codes": {
+        "bytes": 32768,
+        "exact_byte_match_rate": 1.0,
+        "exact_branch_match_rate": 1.0,
+        "mismatched_bytes": 0,
+        "exact_all": true
+      },
+      "scale_fp16": {
+        "n": 256,
+        "exact_bits_match_rate": 1.0,
+        "mismatched": 0
+      },
+      "mean_fp16": {
+        "n": 512,
+        "exact_bits_match_rate": 1.0,
+        "mismatched": 0
+      },
+      "decoded": {
+        "fp16_bits_exact_match_rate": 1.0,
+        "mismatched_fp16_values": 0,
+        "vs_ref_f32_max_abs_diff": 0.00041031837463378906,
+        "vs_ref_f32_mean_abs_diff": 3.514598910214772e-05,
+        "vs_ref_fp16_max_abs_diff": 0.0,
+        "vs_ref_fp16_mean_abs_diff": 0.0,
+        "cuda_finite": true,
+        "dec_fnv_print": null
+      },
+      "recon": {
+        "python_ref": {
+          "mse": 0.00034868253384224526,
+          "cosine": 0.9972120396453069
+        },
+        "cuda": {
+          "mse": 0.0003486766495155025,
+          "cosine": 0.9972120879018062
+        },
+        "mse_rel_delta": 1.68758861475816e-05,
+        "cosine_delta": 4.825649924100617e-08
+      },
+      "pass": true
+    },
+    {
+      "name": "small_n3_f16",
+      "n_tokens": 3,
+      "n_kv_heads": 2,
+      "weights": {
+        "n_values": 1536,
+        "input_sha256": "fa5116c73a80edd68b108e4868f00082225ccada6f5b857890036d5271ff4ef7"
+      },
+      "codes": {
+        "bytes": 768,
+        "exact_byte_match_rate": 1.0,
+        "exact_branch_match_rate": 1.0,
+        "mismatched_bytes": 0,
+        "exact_all": true
+      },
+      "scale_fp16": {
+        "n": 6,
+        "exact_bits_match_rate": 1.0,
+        "mismatched": 0
+      },
+      "mean_fp16": {
+        "n": 512,
+        "exact_bits_match_rate": 1.0,
+        "mismatched": 0
+      },
+      "decoded": {
+        "fp16_bits_exact_match_rate": 1.0,
+        "mismatched_fp16_values": 0,
+        "vs_ref_f32_max_abs_diff": 0.0004858970642089844,
+        "vs_ref_f32_mean_abs_diff": 7.106161986788113e-05,
+        "vs_ref_fp16_max_abs_diff": 0.0,
+        "vs_ref_fp16_mean_abs_diff": 0.0,
+        "cuda_finite": true,
+        "dec_fnv_print": null
+      },
+      "recon": {
+        "python_ref": {
+          "mse": 0.0009264629784447665,
+          "cosine": 0.9981206917985717
+        },
+        "cuda": {
+          "mse": 0.0009268308169777898,
+          "cosine": 0.9981199364976501
+        },
+        "mse_rel_delta": 0.00039703532853606924,
+        "cosine_delta": 7.553009215843787e-07
+      },
+      "pass": true
+    }
+  ],
+  "summary": {
+    "n_cases": 6,
+    "n_compare_cases": 6,
+    "n_pass": 6,
+    "all_pass": true,
+    "build_and_gpu_test_rc": 0,
+    "compare_error": null,
+    "min_codes_exact_byte_rate": 1.0,
+    "min_decoded_fp16_exact_rate": 1.0,
+    "max_decoded_vs_ref_f32_abs_diff": 0.0038251876831054688
+  }
+}

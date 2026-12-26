@@ -144,16 +144,24 @@
     },
     "jevResult": {
       "type": "object",
+      "description": "契约版本 1.1.0-free（2026-12-19 人类裁决：类 JEV 受限判定 → 自由判定）。`type` 新增 free：模型不再从固定候选里选，而是自由产出情绪词 + 自评坐标；free 为自由判定，`probabilities` 仅作参考分布，不要求归一（无 minProperties 约束、无 Σp≈1 校验）。choice / score / noul 三条受限路径的必填口径不变，`probabilities` 由顶层 required 下移到各自分支内要求，故旧载荷逐字段仍通过校验。",
       "additionalProperties": false,
-      "required": ["question_id", "type", "probabilities", "model_revision", "prompt_version", "elapsed_ms"],
+      "required": ["question_id", "type", "model_revision", "prompt_version", "elapsed_ms"],
       "properties": {
         "question_id": {"$ref": "#/definitions/nonEmptyId"},
-        "type": {"enum": ["choice", "score", "noul"]},
+        "type": {"enum": ["choice", "score", "noul", "free"]},
         "choice": {"type": "string"},
-        "probabilities": {"type": "object", "minProperties": 2, "additionalProperties": {"type": "number", "minimum": 0, "maximum": 1}},
+        "probabilities": {"type": "object", "minProperties": 2, "additionalProperties": {"type": "number", "minimum": 0, "maximum": 1}, "description": "受限判定（choice / score / noul）下必填且为实际分布；free 下可选，仅作参考分布，不要求归一（Σp 不校验）。"},
         "score_expected": {"type": "number"},
         "temperature": {"type": "number", "exclusiveMinimum": 0},
         "confidence": {"$ref": "#/definitions/unitInterval"},
+        "emotion_word": {"type": "string", "minLength": 1, "maxLength": 24, "description": "free 专用：模型自由产出的情绪词（1–24 字符，不做候选集约束）。"},
+        "valence": {"type": "number", "minimum": -1, "maximum": 1, "description": "free 专用：模型自评效价，取值域 [-1, 1]。"},
+        "arousal": {"type": "number", "minimum": 0, "maximum": 1, "description": "free 专用：模型自评唤醒度，取值域 [0, 1]。"},
+        "confidence_source": {"enum": ["self_report", "heuristic"], "description": "free 专用：confidence 的来源。self_report=模型自评；heuristic=外部规则推算（不得冒充自评）。"},
+        "catalog_id": {"type": ["string", "null"], "description": "可选：自由词落回情绪目录时的 dir_id。null 表示未命中目录（此时不可注入方向）。"},
+        "rationale": {"type": "string", "maxLength": 200, "description": "可选：模型给出的判级理由（≤200 字符，超长截断）。"},
+        "injectable": {"type": "boolean", "description": "可选：该自由判定是否可落回可注入对象。目录外词或未标定方向一律 false。"},
         "model_revision": {"type": "string", "minLength": 1},
         "head_version": {"type": "string", "minLength": 1},
         "prompt_version": {"type": "string", "minLength": 1},
@@ -170,17 +178,24 @@
         },
         {
           "if": {"properties": {"type": {"const": "choice"}}},
-          "then": {"required": ["choice", "confidence", "model_revision", "head_version", "prompt_version"]}
+          "then": {"required": ["probabilities", "choice", "confidence", "model_revision", "head_version", "prompt_version"]}
         },
         {
           "if": {"properties": {"type": {"const": "score"}}},
-          "then": {"required": ["score_expected", "confidence", "model_revision", "head_version", "prompt_version"]}
+          "then": {"required": ["probabilities", "score_expected", "confidence", "model_revision", "head_version", "prompt_version"]}
         },
         {
           "if": {"properties": {"type": {"const": "noul"}}},
           "then": {
             "required": ["probabilities", "confidence", "model_revision", "head_version", "prompt_version"],
             "properties": {"probabilities": {"required": ["yes", "no"]}}
+          }
+        },
+        {
+          "if": {"properties": {"type": {"const": "free"}}, "required": ["type"]},
+          "then": {
+            "required": ["emotion_word", "valence", "arousal", "confidence", "confidence_source"],
+            "description": "free 分支：自由判定只需词 + 自评坐标 + 置信度及其来源；probabilities 仅作参考分布，不要求归一；catalog_id / rationale / injectable 可选。"
           }
         }
       ]

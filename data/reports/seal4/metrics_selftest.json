@@ -1,0 +1,229 @@
+{
+  "schema": "seal4.metrics_selftest/1",
+  "task": "T1 metrics.py 合成已知误差自测",
+  "formulas": {
+    "compression_ratio": "bytes_ref_per_token / bytes_impl_per_token",
+    "bytes_ref_per_token": "HKV * HD * 2(K,V) * 2(bytes/16bit) = 2048 (q36: HKV=2, HD=256)",
+    "mse": "mean((x - x_hat)^2)",
+    "cosine": "<x, x_hat> / (||x||_2 * ||x_hat||_2); 0/0 -> 1.0, one side 0 -> 0.0",
+    "b_eff": "-0.5 * log2(MSE)  (仅标准正态单位方差源；MSE==0 -> 'inf')",
+    "attention_rel_err": "||O - O_hat||_2 / max(||O||_2, 1e-12), O = causal softmax(Q K^T/sqrt(D)) V (fp32, kvh = h // (H/HKV))",
+    "aggregate": "mean / p95 (numpy linear) / max"
+  },
+  "cases": [
+    {
+      "name": "zero_error",
+      "input": "ref=[[1,-2,3],[0.5,0.25,-1.5]] f32; recon=ref; Q=1, K=0, V=linspace",
+      "metrics": {
+        "k_recon": {
+          "mse": 0.0,
+          "cosine": 1.0,
+          "max_abs_err": 0.0,
+          "rel_l2": 0.0,
+          "n": 6
+        },
+        "b_eff": "inf",
+        "attention": {
+          "mean": 0.0,
+          "p95": 0.0,
+          "max": 0.0,
+          "n_rows": 8,
+          "per_head": {
+            "mean": [
+              0.0,
+              0.0
+            ],
+            "p95": [
+              0.0,
+              0.0
+            ],
+            "max": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "checks": {
+        "mse_zero": true,
+        "cosine_one": true,
+        "b_eff_inf": true,
+        "attention_rel_err_zero": true
+      },
+      "pass": true
+    },
+    {
+      "name": "known_gaussian_noise_sigma_0.125",
+      "input": "K ref standard_normal(64, 2, 256); recon = ref + noise (sigma=0.125)",
+      "expected": {
+        "mse_theory": 0.015625,
+        "b_eff_theory": 3.0,
+        "mse_from_noise": 0.01558744274293754
+      },
+      "metrics": {
+        "k_recon": {
+          "mse": 0.015587442720739985,
+          "cosine": 0.9921622838692227,
+          "max_abs_err": 0.5235181804746389,
+          "rel_l2": 0.12600237087003963,
+          "n": 32768
+        },
+        "b_eff": 3.0017359655946514
+      },
+      "checks": {
+        "mse_matches_noise_mean_sq": true,
+        "mse_near_sigma_sq": true,
+        "b_eff_near_3": true,
+        "cosine_between_0_and_1": true
+      },
+      "pass": true
+    },
+    {
+      "name": "attention_closed_form_perturbation",
+      "input": "Q=0 f32 [T=4,H=4,D=8], K=0 [T,2,D], V=arange/10+0.5, V_hat=V+0.25*e0",
+      "expected": {
+        "rel_err_formula": "|delta| / ||O[t,h]||_2",
+        "max_abs_diff": 3.425610715229732e-08
+      },
+      "metrics": {
+        "attention": {
+          "mean": 0.0443011662579654,
+          "p95": 0.10040241485800823,
+          "max": 0.10040241485800823,
+          "n_rows": 16,
+          "per_head": {
+            "mean": [
+              0.054127783460595505,
+              0.054127783460595505,
+              0.034474549055335306,
+              0.034474549055335306
+            ],
+            "p95": [
+              0.09330098427632398,
+              0.09330098427632398,
+              0.05048863350800427,
+              0.05048863350800427
+            ],
+            "max": [
+              0.10040241485800823,
+              0.10040241485800823,
+              0.053059545253677745,
+              0.053059545253677745
+            ]
+          }
+        }
+      },
+      "checks": {
+        "matches_closed_form": true,
+        "mean_positive": true,
+        "max_ge_p95_ge_mean": true,
+        "n_rows": true,
+        "per_head_len": true
+      },
+      "pass": true
+    },
+    {
+      "name": "gqa_random_shapes_and_perturbation",
+      "input": "Q(16, 8, 256) f32, K/V(16, 2, 256) f32 (G=4); K_hat = K + 0.05*noise",
+      "metrics": {
+        "attention": {
+          "mean": 0.03475667706436112,
+          "p95": 0.07072805787661793,
+          "max": 0.0829705459039554,
+          "n_rows": 128,
+          "per_head": {
+            "mean": [
+              0.034539412503183604,
+              0.03995461347388579,
+              0.031579125033298336,
+              0.03296704992469309,
+              0.031570054301572364,
+              0.038372323435523645,
+              0.03545889277030291,
+              0.03361194507242925
+            ],
+            "p95": [
+              0.07563033023433344,
+              0.07395406241773801,
+              0.052354899651031864,
+              0.058685801656710494,
+              0.06297833181399,
+              0.07002164696791885,
+              0.07045764894407576,
+              0.05646381839959569
+            ],
+            "max": [
+              0.08073613185716692,
+              0.07555571379493337,
+              0.05353495604671673,
+              0.0829705459039554,
+              0.06383845212339015,
+              0.07134616742172965,
+              0.07861876613053431,
+              0.06671967776340781
+            ]
+          }
+        },
+        "mean_abs_err_k_plus_noise": 0.039785973727703094
+      },
+      "checks": {
+        "same_kv_zero_err": true,
+        "perturbed_finite_nonneg": true,
+        "perturbed_t_gt_0_positive": true,
+        "stats_ordered": true
+      },
+      "pass": true
+    },
+    {
+      "name": "compression_and_frame_bytes",
+      "input": "bytes_ref=2048 B/token/layer; seal4_q4 defaults P=16,W=256,B=128,delta=192",
+      "metrics": {
+        "compression_ratio_ref_over_half": 2.0,
+        "q4_bytes_per_token_T150": 2048.0,
+        "q4_bytes_per_token_T337": 1473.8041543026707,
+        "q4_compression_T337": 1.3896011854906256,
+        "q4_bytes_per_token_T355": 1502.918309859155,
+        "q4_compression_T355": 1.3626821807713068
+      },
+      "checks": {
+        "ratio_half_bytes_is_2": true,
+        "short_prompt_raw_only": true,
+        "long337_one_block_ratio_gt_1": true,
+        "long355_one_block_ratio_gt_1": true
+      },
+      "pass": true
+    },
+    {
+      "name": "fwht256_and_q4_sim",
+      "input": "x standard_normal(32,256) f32",
+      "metrics": {
+        "fwht_inverse_max_abs_err": 4.76837158203125e-07,
+        "q4_sim_recon": {
+          "mse": 0.009537960567172257,
+          "cosine": 0.995277797523733,
+          "max_abs_err": 0.4336938261985779,
+          "rel_l2": 0.09782899084483286,
+          "n": 8192
+        },
+        "q4_sim_b_eff": 3.3560517332286235
+      },
+      "checks": {
+        "fwht_self_inverse": true,
+        "q4_sim_finite": true,
+        "q4_sim_cosine_high": true,
+        "q4_sim_b_eff": true
+      },
+      "pass": true
+    }
+  ],
+  "summary": {
+    "n_cases": 6,
+    "n_pass": 6,
+    "all_pass": true
+  },
+  "determinism": {
+    "repeat_equal": true,
+    "bytes": 6548,
+    "sha256": "22e84596f9f802bdac84f5d606a1fc25cfe56d983da3b246cd42359c1a445e31"
+  }
+}

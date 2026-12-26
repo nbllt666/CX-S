@@ -1,0 +1,127 @@
+{
+  "gpu": "1",
+  "runs": [
+    {
+      "label": "A_no_steer",
+      "table": null,
+      "argv": "cd /mnt/c/CX-S && CUDA_VISIBLE_DEVICES=1 exec ./build/engine/strata-q36 --native /opt/models/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf --max-context 2048 --prefill 256 --mtp 0 --kv fp16 --expert-vram 8 --serve",
+      "smi_before_mib": 17,
+      "ready": "READY 2048 stop",
+      "ready_elapsed_s": 53.7,
+      "smi_ready_samples_mib": [
+        14451,
+        14451,
+        14451,
+        14451,
+        14451,
+        14451
+      ],
+      "smi_ready_median_mib": 14451.0,
+      "smi_after_mib": 17,
+      "steer_lines": [
+        "strata-q36: --steer-vectors not given: `STEER` lines are refused and the engine runs identically"
+      ],
+      "vram_free_lines": [
+        "strata-q36: /opt/models/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf: 753 tensors (layout checked), 4.40 GiB on the GPU in 4.4 s (the routed experts are placed after the engine's buffers)",
+        "strata-q36: prompt experts on the fused int8 kernels",
+        "strata-q36: context 2048 cells, prompt chunk 256, MTP block loaded, K / V cache --kv fp16 (2.00 KiB per token, per attention layer), 13.02 GiB of VRAM free",
+        "strata-q36: hybrid experts: 94 of 256 per layer in VRAM (6.88 GiB), all 18.75 GiB in pinned host memory, the rest of a batch of <= 128 rows on 16 CPU threads, bigger prompt chunks streamed (1.10 GiB staging); 30.7 s",
+        "strata-q36: hybrid experts: 0 of 0 batch entries on the GPU (0.0%), 0 on the CPU pool in 0 ms, 0 slot replacements"
+      ],
+      "stderr_tail": [
+        "wsl: 检测到 localhost 代理配置，但未镜像到 WSL。NAT 模式下的 WSL 不支持 localhost 代理。\r�",
+        "strata-q36: /opt/models/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf: 753 tensors (layout checked), 4.40 GiB on the GPU in 4.4 s (the routed experts are placed after the engine's buffers)",
+        "strata-q36: prompt experts on the fused int8 kernels",
+        "strata-q36: GDN checkpoints: 4 per session x 62.82 MiB pinned host (251.28 MiB in all for 1) every 4096 tokens; 30 GDN layers, conv 98304 B + S 2097152 B + hlast 8192 B each",
+        "strata-q36: context 2048 cells, prompt chunk 256, MTP block loaded, K / V cache --kv fp16 (2.00 KiB per token, per attention layer), 13.02 GiB of VRAM free",
+        "strata-q36: hybrid experts: 94 of 256 per layer in VRAM (6.88 GiB), all 18.75 GiB in pinned host memory, the rest of a batch of <= 128 rows on 16 CPU threads, bigger prompt chunks streamed (1.10 GiB staging); 30.7 s",
+        "strata-q36: --steer-vectors not given: `STEER` lines are refused and the engine runs identically",
+        "strata-q36: warmed up in 1.8 s (one prompt chunk, a decode step)",
+        "strata-q36: hybrid experts: 0 of 0 batch entries on the GPU (0.0%), 0 on the CPU pool in 0 ms, 0 slot replacements"
+      ],
+      "exit": 0
+    },
+    {
+      "label": "B_legacy16",
+      "table": "C:\\CX-S\\data\\generated\\calib_qwen36\\steer_vectors.json",
+      "argv": "cd /mnt/c/CX-S && CUDA_VISIBLE_DEVICES=1 exec ./build/engine/strata-q36 --native /opt/models/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf --steer-vectors /mnt/c/CX-S/data/generated/calib_qwen36/steer_vectors.json --max-context 2048 --prefill 256 --mtp 0 --kv fp16 --expert-vram 8 --serve",
+      "smi_before_mib": 17,
+      "ready": "READY 2048 stop",
+      "ready_elapsed_s": 51.1,
+      "smi_ready_samples_mib": [
+        14461,
+        14461,
+        14461,
+        14461,
+        14461,
+        14461
+      ],
+      "smi_ready_median_mib": 14461.0,
+      "smi_after_mib": 17,
+      "steer_lines": [
+        "strata-q36: steer tables /mnt/c/CX-S/data/generated/calib_qwen36/steer_vectors.json (json): 16 dirs x 40 layers x 2048 hidden; audit 8192 x 64 slots"
+      ],
+      "vram_free_lines": [
+        "strata-q36: /opt/models/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf: 753 tensors (layout checked), 4.40 GiB on the GPU in 4.3 s (the routed experts are placed after the engine's buffers)",
+        "strata-q36: prompt experts on the fused int8 kernels",
+        "strata-q36: context 2048 cells, prompt chunk 256, MTP block loaded, K / V cache --kv fp16 (2.00 KiB per token, per attention layer), 13.02 GiB of VRAM free",
+        "strata-q36: hybrid experts: 94 of 256 per layer in VRAM (6.88 GiB), all 18.75 GiB in pinned host memory, the rest of a batch of <= 128 rows on 16 CPU threads, bigger prompt chunks streamed (1.10 GiB staging); 27.0 s",
+        "strata-q36: hybrid experts: 0 of 0 batch entries on the GPU (0.0%), 0 on the CPU pool in 0 ms, 0 slot replacements"
+      ],
+      "stderr_tail": [
+        "wsl: 检测到 localhost 代理配置，但未镜像到 WSL。NAT 模式下的 WSL 不支持 localhost 代理。\r�",
+        "strata-q36: /opt/models/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf: 753 tensors (layout checked), 4.40 GiB on the GPU in 4.3 s (the routed experts are placed after the engine's buffers)",
+        "strata-q36: prompt experts on the fused int8 kernels",
+        "strata-q36: GDN checkpoints: 4 per session x 62.82 MiB pinned host (251.28 MiB in all for 1) every 4096 tokens; 30 GDN layers, conv 98304 B + S 2097152 B + hlast 8192 B each",
+        "strata-q36: context 2048 cells, prompt chunk 256, MTP block loaded, K / V cache --kv fp16 (2.00 KiB per token, per attention layer), 13.02 GiB of VRAM free",
+        "strata-q36: hybrid experts: 94 of 256 per layer in VRAM (6.88 GiB), all 18.75 GiB in pinned host memory, the rest of a batch of <= 128 rows on 16 CPU threads, bigger prompt chunks streamed (1.10 GiB staging); 27.0 s",
+        "strata-q36: steer tables /mnt/c/CX-S/data/generated/calib_qwen36/steer_vectors.json (json): 16 dirs x 40 layers x 2048 hidden; audit 8192 x 64 slots",
+        "strata-q36: warmed up in 1.8 s (one prompt chunk, a decode step)",
+        "strata-q36: hybrid experts: 0 of 0 batch entries on the GPU (0.0%), 0 on the CPU pool in 0 ms, 0 slot replacements"
+      ],
+      "exit": 0
+    },
+    {
+      "label": "C_emotion256",
+      "table": "C:\\CX-S\\data\\generated\\emotion171\\steer_vectors_loadable.json",
+      "argv": "cd /mnt/c/CX-S && CUDA_VISIBLE_DEVICES=1 exec ./build/engine/strata-q36 --native /opt/models/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf --steer-vectors /mnt/c/CX-S/data/generated/emotion171/steer_vectors_loadable.json --max-context 2048 --prefill 256 --mtp 0 --kv fp16 --expert-vram 8 --serve",
+      "smi_before_mib": 17,
+      "ready": "READY 2048 stop",
+      "ready_elapsed_s": 50.4,
+      "smi_ready_samples_mib": [
+        14457,
+        14457,
+        14457,
+        14457,
+        14457,
+        14457
+      ],
+      "smi_ready_median_mib": 14457.0,
+      "smi_after_mib": 17,
+      "steer_lines": [
+        "strata-q36: steer tables /mnt/c/CX-S/data/generated/emotion171/steer_vectors_loadable.json (json): 256 dirs x 40 layers x 2048 hidden; audit 8192 x 64 slots"
+      ],
+      "vram_free_lines": [
+        "strata-q36: /opt/models/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf: 753 tensors (layout checked), 4.40 GiB on the GPU in 4.6 s (the routed experts are placed after the engine's buffers)",
+        "strata-q36: prompt experts on the fused int8 kernels",
+        "strata-q36: context 2048 cells, prompt chunk 256, MTP block loaded, K / V cache --kv fp16 (2.00 KiB per token, per attention layer), 13.02 GiB of VRAM free",
+        "strata-q36: hybrid experts: 94 of 256 per layer in VRAM (6.88 GiB), all 18.75 GiB in pinned host memory, the rest of a batch of <= 128 rows on 16 CPU threads, bigger prompt chunks streamed (1.10 GiB staging); 26.2 s",
+        "strata-q36: hybrid experts: 0 of 0 batch entries on the GPU (0.0%), 0 on the CPU pool in 0 ms, 0 slot replacements"
+      ],
+      "stderr_tail": [
+        "wsl: 检测到 localhost 代理配置，但未镜像到 WSL。NAT 模式下的 WSL 不支持 localhost 代理。\r�",
+        "strata-q36: /opt/models/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf: 753 tensors (layout checked), 4.40 GiB on the GPU in 4.6 s (the routed experts are placed after the engine's buffers)",
+        "strata-q36: prompt experts on the fused int8 kernels",
+        "strata-q36: GDN checkpoints: 4 per session x 62.82 MiB pinned host (251.28 MiB in all for 1) every 4096 tokens; 30 GDN layers, conv 98304 B + S 2097152 B + hlast 8192 B each",
+        "strata-q36: context 2048 cells, prompt chunk 256, MTP block loaded, K / V cache --kv fp16 (2.00 KiB per token, per attention layer), 13.02 GiB of VRAM free",
+        "strata-q36: hybrid experts: 94 of 256 per layer in VRAM (6.88 GiB), all 18.75 GiB in pinned host memory, the rest of a batch of <= 128 rows on 16 CPU threads, bigger prompt chunks streamed (1.10 GiB staging); 26.2 s",
+        "strata-q36: steer tables /mnt/c/CX-S/data/generated/emotion171/steer_vectors_loadable.json (json): 256 dirs x 40 layers x 2048 hidden; audit 8192 x 64 slots",
+        "strata-q36: warmed up in 2.0 s (one prompt chunk, a decode step)",
+        "strata-q36: hybrid experts: 0 of 0 batch entries on the GPU (0.0%), 0 on the CPU pool in 0 ms, 0 slot replacements"
+      ],
+      "exit": 0
+    }
+  ],
+  "delta_no_steer_to_256_mib": 6.0,
+  "delta_legacy16_to_256_mib": -4.0
+}

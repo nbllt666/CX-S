@@ -1,0 +1,20 @@
+{
+  "task": "ABCD v4 random-direction null calibration",
+  "seeds": [
+    2026122601,
+    2026122602,
+    2026122603,
+    2026122604,
+    2026122605
+  ],
+  "slots": {
+    "2026122601": 150,
+    "2026122602": 151,
+    "2026122603": 152,
+    "2026122604": 153,
+    "2026122605": 154
+  },
+  "table_sha256": "ea2fcf48bf90d0acfb01a9f43ab78b24c20912e7a350e391b1e45781518668c4",
+  "table": "data/generated/emotion171/option4/steer_vectors_loadable_abcd4.json",
+  "n_conditions": 10
+}

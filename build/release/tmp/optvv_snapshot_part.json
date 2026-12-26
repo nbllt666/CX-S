@@ -1,0 +1,306 @@
+{
+  "generated_at_utc": "2026-12-20T02:34:47Z",
+  "host": {
+    "path": "/opt/vv",
+    "pyvenv_cfg": "home = /usr/bin\ninclude-system-site-packages = false\nversion = 3.12.3\nexecutable = /usr/bin/python3.12\ncommand = /usr/bin/python3 -m venv /opt/vv",
+    "python": "3.12.3 (WSL Ubuntu-24.04)"
+  },
+  "packages": {
+    "vllm": {
+      "dist_info": "/opt/vv/lib/python3.12/site-packages/vllm-0.34.0.dist-info",
+      "present": true,
+      "METADATA": {
+        "sha256": "e49898cce18b89b041bb28b90154c9737d9ae0856a0edca8ef96c27c2963d581",
+        "size": 11705
+      },
+      "metadata_fields": {
+        "Name": [
+          "vllm"
+        ],
+        "Version": [
+          "0.34.0"
+        ],
+        "Summary": [
+          "A high-throughput and memory-efficient inference and serving engine for LLMs"
+        ],
+        "License-Expression": [
+          "Apache-2.0"
+        ],
+        "License-File": [
+          "LICENSE"
+        ],
+        "Project-URL": [
+          "Homepage, https://github.com/vllm-project/vllm",
+          "Documentation, https://docs.vllm.ai/en/latest/"
+        ]
+      },
+      "WHEEL": {
+        "sha256": "3195b844c385a39b126f4c647a4bee9c534d9bc9d95a3025edc887ed33933941",
+        "size": 103
+      },
+      "INSTALLER": {
+        "sha256": "ceebae7b8927a3227e5303cf5e0f1f7b34bb542ad7250ac03fbcde36ec2f1508",
+        "size": 4,
+        "content": "pip"
+      },
+      "entry_points.txt": {
+        "sha256": "37761e1ffd913d6e1859b7450911af4e6275a92ccbb319657c28e951fe5ee140",
+        "size": 276,
+        "content": "[console_scripts]\nvllm = vllm.entrypoints.cli.main:main\n\n[vllm.general_plugins]\nlora_filesystem_resolver = vllm.plugins.lora_resolvers.filesystem_resolver:register_filesystem_resolver\nlora_hf_hub_resolver = vllm.plugins.lora_resolvers.hf_hub_resolver:register_hf_hub_resolver"
+      },
+      "record_check": {
+        "record": "/opt/vv/lib/python3.12/site-packages/vllm-0.34.0.dist-info/RECORD",
+        "hashed": 6192,
+        "missing": 0,
+        "changed": 0,
+        "changed_files": [],
+        "unhashed_entries": 3605
+      }
+    },
+    "humming-kernels": {
+      "dist_info": "/opt/vv/lib/python3.12/site-packages/humming_kernels-0.1.19.dist-info",
+      "present": true,
+      "METADATA": {
+        "sha256": "fc970538b065b28526d07ca79a2d4a31e1cd57d1ad879e68b9d3a571af978e69",
+        "size": 5107
+      },
+      "metadata_fields": {
+        "Name": [
+          "humming-kernels"
+        ],
+        "Version": [
+          "0.1.19"
+        ],
+        "Summary": [
+          "JIT-compiled GPU GEMM kernels for quantized inference"
+        ],
+        "License-Expression": [
+          "Apache-2.0"
+        ],
+        "License-File": [
+          "LICENSE"
+        ],
+        "Project-URL": [
+          "Homepage, https://github.com/vllm-project/humming",
+          "Source, https://github.com/vllm-project/humming"
+        ]
+      },
+      "WHEEL": {
+        "sha256": "813a094d3960dfcf55b399644563f5a4c84d418ed26eb286622c9c9418b5f872",
+        "size": 111
+      },
+      "INSTALLER": {
+        "sha256": "ceebae7b8927a3227e5303cf5e0f1f7b34bb542ad7250ac03fbcde36ec2f1508",
+        "size": 4,
+        "content": "pip"
+      },
+      "record_check": {
+        "record": "/opt/vv/lib/python3.12/site-packages/humming_kernels-0.1.19.dist-info/RECORD",
+        "hashed": 161,
+        "missing": 0,
+        "changed": 0,
+        "changed_files": [],
+        "unhashed_entries": 78
+      }
+    },
+    "vllm-gguf-plugin": {
+      "dist_info": "/opt/vv/lib/python3.12/site-packages/vllm_gguf_plugin-0.0.5.dist-info",
+      "present": true,
+      "METADATA": {
+        "sha256": "70ed443ff2795bb475f9e5a5f01cc4ce16f20b8b66d505dd176e99de7b9ac1ad",
+        "size": 2829
+      },
+      "metadata_fields": {
+        "Name": [
+          "vllm-gguf-plugin"
+        ],
+        "Version": [
+          "0.0.5"
+        ],
+        "Summary": [
+          "Out-of-tree GGUF quantization plugin for vLLM"
+        ],
+        "License-Expression": [
+          "Apache-2.0"
+        ],
+        "License-File": [
+          "LICENSE"
+        ]
+      },
+      "WHEEL": {
+        "sha256": "8d17e14fc8eea55f2ece2bbe836f0b9311d6d648ebda01ac877866706d3a5c65",
+        "size": 113
+      },
+      "INSTALLER": {
+        "sha256": "ceebae7b8927a3227e5303cf5e0f1f7b34bb542ad7250ac03fbcde36ec2f1508",
+        "size": 4,
+        "content": "pip"
+      },
+      "entry_points.txt": {
+        "sha256": "6087369aa91ab6f5c0bdc80a76daed8a92175bb0a1db7a03aa89a24cd89ff241",
+        "size": 56,
+        "content": "[vllm.general_plugins]\ngguf = vllm_gguf_plugin:register"
+      },
+      "record_check": {
+        "record": "/opt/vv/lib/python3.12/site-packages/vllm_gguf_plugin-0.0.5.dist-info/RECORD",
+        "hashed": 125,
+        "missing": 0,
+        "changed": 0,
+        "changed_files": [],
+        "unhashed_entries": 107
+      }
+    },
+    "gguf": {
+      "dist_info": "/opt/vv/lib/python3.12/site-packages/gguf-0.19.0.dist-info",
+      "present": true,
+      "METADATA": {
+        "sha256": "c6ed6e4d4dbb4b46f32855b4189599c568d5617a012345aa9249b3acf7204a03",
+        "size": 4100
+      },
+      "metadata_fields": {
+        "Name": [
+          "gguf"
+        ],
+        "Version": [
+          "0.19.0"
+        ],
+        "Summary": [
+          "Read and write ML models in GGUF for GGML"
+        ],
+        "License-File": [
+          "LICENSE"
+        ],
+        "Project-URL": [
+          "Homepage, https://ggml.ai",
+          "Repository, https://github.com/ggml-org/llama.cpp"
+        ]
+      },
+      "WHEEL": {
+        "sha256": "10612f4a984562a5cab36dfe91005ec8da093f59eb4fc649290a22e69e4360bf",
+        "size": 88
+      },
+      "INSTALLER": {
+        "sha256": "ceebae7b8927a3227e5303cf5e0f1f7b34bb542ad7250ac03fbcde36ec2f1508",
+        "size": 4,
+        "content": "pip"
+      },
+      "entry_points.txt": {
+        "sha256": "4e8cd848598cc6939a284ddbae7f675a9f9092033fb19ddafee1433975026228",
+        "size": 273,
+        "content": "[console_scripts]\ngguf-convert-endian=gguf.scripts.gguf_convert_endian:main\ngguf-dump=gguf.scripts.gguf_dump:main\ngguf-editor-gui=gguf.scripts.gguf_editor_gui:main\ngguf-new-metadata=gguf.scripts.gguf_new_metadata:main\ngguf-set-metadata=gguf.scripts.gguf_set_metadata:main"
+      },
+      "record_check": {
+        "record": "/opt/vv/lib/python3.12/site-packages/gguf-0.19.0.dist-info/RECORD",
+        "hashed": 28,
+        "missing": 0,
+        "changed": 0,
+        "changed_files": [],
+        "unhashed_entries": 18
+      }
+    },
+    "cxs-residual-hook": {
+      "dist_info": "/opt/vv/lib/python3.12/site-packages/cxs_residual_hook-0.0.1.dist-info",
+      "present": true,
+      "METADATA": {
+        "sha256": "9d5ca4105a0403441db8ab63796fb1e6e4caba1ae979631fa048af2535a0f2a9",
+        "size": 61
+      },
+      "metadata_fields": {
+        "Name": [
+          "cxs-residual-hook"
+        ],
+        "Version": [
+          "0.0.1"
+        ]
+      },
+      "entry_points.txt": {
+        "sha256": "92986cb8ae589441f28ce6f11289a6fa6ae80ce552124cbf2debe4592e8020be",
+        "size": 71,
+        "content": "[vllm.general_plugins]\ncxs_residual_hook = vllm_residual_hook:register"
+      },
+      "record_check": {
+        "record": null,
+        "reason": "no RECORD file"
+      }
+    }
+  },
+  "hand_injected_files": [
+    {
+      "path": "/opt/vv/lib/python3.12/site-packages/cxs_repo_plugins.pth",
+      "sha256": "f3cfe4250078001b1d2a6e6278b4c5672c4745ff2e527d0fb8204afdb825b298",
+      "size": 43,
+      "content": "/mnt/c/CX-S/build/motivation_v2/emotion171"
+    }
+  ],
+  "recent_top_level_entries_after_2026_12_18": [
+    {
+      "name": "cxs_repo_plugins.pth",
+      "type": "file",
+      "mtime": "2026-12-19 18:33"
+    },
+    {
+      "name": "cxs_residual_hook-0.0.1.dist-info",
+      "type": "dir",
+      "mtime": "2026-12-19 18:33"
+    },
+    {
+      "name": "gguf",
+      "type": "dir",
+      "mtime": "2026-12-19 08:55"
+    },
+    {
+      "name": "gguf-0.19.0.dist-info",
+      "type": "dir",
+      "mtime": "2026-12-19 08:55"
+    },
+    {
+      "name": "vllm_gguf_plugin",
+      "type": "dir",
+      "mtime": "2026-12-19 08:55"
+    },
+    {
+      "name": "vllm_gguf_plugin-0.0.5.dist-info",
+      "type": "dir",
+      "mtime": "2026-12-19 08:55"
+    }
+  ],
+  "plugin_source": {
+    "path": "/mnt/c/CX-S/build/motivation_v2/emotion171/vllm_residual_hook.py",
+    "present": true,
+    "sha256": "3d8636b1dc1e81a4e136f6d5a2f5e0d4b489646653e5685405fee1de60cda3b0",
+    "size": 8123,
+    "published_copy": "/c/CX-S/build/release/tmp/vllm-0.34.0/cxs_plugins/vllm_residual_hook/vllm_residual_hook.py",
+    "published_copy_sha256": "3d8636b1dc1e81a4e136f6d5a2f5e0d4b489646653e5685405fee1de60cda3b0"
+  },
+  "bin_entries_after_2026_12_18": [
+    {
+      "name": "gguf-convert-endian",
+      "mtime": "2026-12-19 08:55"
+    },
+    {
+      "name": "gguf-dump",
+      "mtime": "2026-12-19 08:55"
+    },
+    {
+      "name": "gguf-editor-gui",
+      "mtime": "2026-12-19 08:55"
+    },
+    {
+      "name": "gguf-new-metadata",
+      "mtime": "2026-12-19 08:55"
+    },
+    {
+      "name": "gguf-set-metadata",
+      "mtime": "2026-12-19 08:55"
+    }
+  ],
+  "optvv_root_listing": [
+    "bin",
+    "external",
+    "include",
+    "lib",
+    "lib64",
+    "pyvenv.cfg",
+    "share"
+  ]
+}

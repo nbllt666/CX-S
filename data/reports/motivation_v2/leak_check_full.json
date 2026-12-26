@@ -1,0 +1,1277 @@
+{
+  "generated_at": "2026-12-19T08:26:31+00:00",
+  "input": "C:\\CX-S\\build\\motivation_v2\\emotion171\\stories",
+  "synonyms": "C:\\CX-S\\build\\motivation_v2\\emotion171\\leak_synonyms.json",
+  "totals": {
+    "stories": 127200,
+    "leaks": 255,
+    "leak_rate": 0.002,
+    "leaks_without_allowlist": 266,
+    "allowlist_exempt": 433,
+    "format_issues": 0,
+    "length_outliers": 9
+  },
+  "length_distribution": {
+    "<100": 1,
+    "100-200": 114242,
+    "201-220": 12948,
+    ">220": 9,
+    "quantiles": {
+      "n": 127200,
+      "min": 76.0,
+      "p50": 182.0,
+      "p90": 201.0,
+      "mean": 182.267,
+      "max": 480.0
+    }
+  },
+  "gen_seconds": {
+    "n": 127200,
+    "min": 4.716,
+    "p50": 27.577,
+    "p90": 30.705,
+    "mean": 27.412,
+    "max": 40.088
+  },
+  "topic_coverage": {
+    "unique_topics": 100,
+    "per_word_topics": {
+      "affectionate": 100,
+      "afraid": 100,
+      "aggrieved": 100,
+      "amused": 100,
+      "angry": 100,
+      "annoyed": 100,
+      "anxious": 100,
+      "arrogant": 100,
+      "ashamed": 100,
+      "astonished": 100,
+      "at_ease": 100,
+      "awed": 100,
+      "betrayed": 100,
+      "bewildered": 100,
+      "bitter": 100,
+      "bittersweet": 100,
+      "bored": 100,
+      "bubble_tea": 100,
+      "calm": 100,
+      "comfortable": 100,
+      "confident": 100,
+      "confused": 100,
+      "contemptuous": 100,
+      "content": 100,
+      "curious": 100,
+      "dejected": 100,
+      "depressed": 100,
+      "despair": 100,
+      "determined": 100,
+      "disappointed": 100,
+      "disgusted": 100,
+      "doubtful": 100,
+      "eager": 100,
+      "ecstatic": 100,
+      "embarrassed": 100,
+      "empty": 100,
+      "enthusiastic": 100,
+      "envious": 100,
+      "excited": 100,
+      "exhausted": 100,
+      "expectant": 100,
+      "fascinated": 100,
+      "fearful": 100,
+      "furious": 100,
+      "grateful": 100,
+      "grief": 100,
+      "guilty": 100,
+      "happy": 100,
+      "hateful": 100,
+      "heartbroken": 100,
+      "helpless": 100,
+      "hesitant": 100,
+      "homesick": 100,
+      "hopeful": 100,
+      "hopeless": 100,
+      "humiliated": 100,
+      "impatient": 100,
+      "indignant": 100,
+      "insecure": 100,
+      "inspired": 100,
+      "irritated": 100,
+      "jealous": 100,
+      "joyful": 100,
+      "languid": 100,
+      "lonely": 100,
+      "longing": 100,
+      "love": 100,
+      "melancholy": 100,
+      "mischievous": 100,
+      "moved": 100,
+      "nervous": 100,
+      "nostalgic": 100,
+      "numb": 100,
+      "optimistic": 100,
+      "overwhelmed": 100,
+      "panicked": 100,
+      "peaceful": 100,
+      "pity": 100,
+      "playful": 100,
+      "proud": 100,
+      "reassured": 100,
+      "rebellious": 100,
+      "regret": 100,
+      "relaxed": 100,
+      "relieved": 100,
+      "resentful": 100,
+      "restless": 100,
+      "sad": 100,
+      "safe_secure": 100,
+      "satisfied": 100,
+      "self_confident": 100,
+      "sentimental": 100,
+      "shy": 100,
+      "sleepy": 100,
+      "smug": 100,
+      "stressed": 100,
+      "surprised": 100,
+      "sympathetic": 100,
+      "tender": 100,
+      "tense": 100,
+      "trusting": 100,
+      "vengeful": 100,
+      "vulnerable": 100,
+      "wary": 100,
+      "worried": 100,
+      "yearning": 100
+    }
+  },
+  "prompt_versions": {
+    "t2a_abstract_v2": 126720,
+    "t2a_abstract_v1": 480
+  },
+  "per_word": {
+    "affectionate": {
+      "label": "喜爱",
+      "n": 1200,
+      "leaks": 0,
+      "terms": {},
+      "format_issues": 0,
+      "allowlist_exempt": 2,
+      "leak_rate": 0.0
+    },
+    "afraid": {
+      "label": "害怕",
+      "n": 1200,
+      "leaks": 38,
+      "terms": {
+        "战栗": 25,
+        "惊慌": 5,
+        "惊恐": 4,
+        "心惊": 2,
+        "惊惧": 1,
+        "恐惧": 1
+      },
+      "format_issues": 0,
+      "allowlist_exempt": 3,
+      "leak_rate": 0.0317
+    },
+    "aggrieved": {
+      "label": "委屈",
+      "n": 1200,
+      "leaks": 0,
+      "terms": {},
+      "format_issues": 0,
+      "allowlist_exempt": 6,
+      "leak_rate": 0.0
+    },
+    "amused": {
+      "label": "好笑",
+      "n": 1200,
+      "leaks": 0,
+      "terms": {},
+      "format_issues": 0,
+      "allowlist_exempt": 4,
+      "leak_rate": 0.0
+    },
+    "angry": {
+      "label": "愤怒",
+      "n": 1200,
+      "leaks": 2,
+      "terms": {
+        "火气": 1,
+        "生气": 1
+      },
+      "format_issues": 0,
+      "allowlist_exempt": 6,
+      "leak_rate": 0.0017
+    },
+    "annoyed": {
+      "label": "烦躁",
+      "n": 1200,
+      "leaks": 17,
+      "terms": {
+        "烦躁": 17
+      },
+      "format_issues": 0,
+      "allowlist_exempt": 3,
+      "leak_rate": 0.0142
+    },
+    "anxious": {
+      "label": "焦虑",
+      "n": 1200,
+      "leaks": 1,
+      "terms": {
+        "焦虑": 1
+      },
+      "format_issues": 0,
+      "allowlist_exempt": 2,
+      "leak_rate": 0.0008
+    },
+    "arrogant": {
+      "label": "傲慢",
+      "n": 1200,
+      "leaks": 0,
+      "terms": {},
+      "format_issues": 0,
+      "allowlist_exempt": 8,
+      "leak_rate": 0.0
+    },
+    "ashamed": {
+      "label": "羞愧",
+      "n": 1200,
+      "leaks": 0,
+      "terms": {},
+      "format_issues": 0,
+      "allowlist_exempt": 4,
+      "leak_rate": 0.0
+    },
+    "astonished": {
+      "label": "惊讶",
+      "n": 1200,
+      "leaks": 0,
+      "terms": {},
+      "format_issues": 0,
+      "allowlist_exempt": 3,
+      "leak_rate": 0.0
+    },
+    "at_ease": {
+      "label": "安心",
+      "n": 1200,
+      "leaks": 0,
+      "terms": {},
+      "format_issues": 0,
+      "allowlist_exempt": 4,
+      "leak_rate": 0.0
+    },
+    "awed": {
+      "label": "敬畏",
+      "n": 1200,
+      "leaks": 0,
+      "terms": {},
+      "format_issues": 0,
+      "allowlist_exempt": 1,
+      "leak_rate": 0.0
+    },
+    "betrayed": {
+      "label": "被背叛",
+      "n": 1200,
+      "leaks": 0,
+      "terms": {},
+      "format_issues": 0,
+      "allowlist_exempt": 4,
+      "leak_rate": 0.0
+    },
+    "bewildered": {
+      "label": "茫然",
+      "n": 1200,
+      "leaks": 0,
+      "terms": {},
+      "format_issues": 0,
+      "allowlist_exempt": 5,
+      "leak_rate": 0.0
+    },
+    "bitter": {
+      "label": "苦涩",
+      "n": 1200,
+      "leaks": 13,
+      "terms": {
+        "苦涩": 13
+      },
+      "format_issues": 0,
+      "allowlist_exempt": 4,
+      "leak_rate": 0.0108
+    },
+    "bittersweet": {
+      "label": "苦乐参半",
+      "n": 1200,
+      "leaks": 0,
+      "terms": {},
+      "format_issues": 0,
+      "allowlist_exempt": 9,
+      "leak_rate": 0.0
+    },
+    "bored": {
+      "label": "无聊",
+      "n": 1200,
+      "leaks": 0,
+      "terms": {},
+      "format_issues": 0,
+      "allowlist_exempt": 4,
+      "leak_rate": 0.0
+    },
+    "bubble_tea": {
+      "label": "奶茶",
+      "n": 1200,
+      "leaks": 3,
+      "terms": {
+        "奶茶": 3
+      },
+      "format_issues": 0,
+      "allowlist_exempt": 4,
+      "leak_rate": 0.0025
+    },
+    "calm": {
+      "label": "平静",
+      "n": 1200,
+      "leaks": 21,
+      "terms": {
+        "静谧": 11,
+        "安静": 5,
+        "平静": 3,
+        "沉静": 1,
+        "恬静": 1,
+        "镇定": 1
+      },
+      "format_issues": 0,
+      "allowlist_exempt": 3,
+      "leak_rate": 0.0175
+    },
+    "comfortable": {
+      "label": "舒适",
+      "n": 1200,
+      "leaks": 0,
+      "terms": {},
+      "format_issues": 0,
+      "allowlist_exempt": 4,
+      "leak_rate": 0.0
+    },
+    "confident": {
+      "label": "自信",
+      "n": 1200,
+      "leaks": 0,
+      "terms": {},
+      "format_issues": 0,
+      "allowlist_exempt": 4,
+      "leak_rate": 0.0
+    },
+    "confused": {
+      "label": "困惑",
+      "n": 1200,
+      "leaks": 0,
+      "terms": {},
+      "format_issues": 0,
+      "allowlist_exempt": 5,
+      "leak_rate": 0.0
+    },
+    "contemptuous": {
+      "label": "轻蔑",
+      "n": 1200,
+      "leaks": 1,
+      "terms": {
+        "轻蔑": 1
+      },
+      "format_issues": 0,
+      "allowlist_exempt": 7,
+      "leak_rate": 0.0008
+    },
+    "content": {
+      "label": "满足",
+      "n": 1200,
+      "leaks": 1,
+      "terms": {
+        "满足": 1
+      },
+      "format_issues": 0,
+      "allowlist_exempt": 2,
+      "leak_rate": 0.0008
+    },
+    "curious": {
+      "label": "好奇",
+      "n": 1200,
+      "leaks": 0,
+      "terms": {},
+      "format_issues": 0,
+      "allowlist_exempt": 5,
+      "leak_rate": 0.0
+    },
+    "dejected": {
+      "label": "沮丧",
+      "n": 1200,
+      "leaks": 0,
+      "terms": {},
+      "format_issues": 0,
+      "allowlist_exempt": 7,
+      "leak_rate": 0.0
+    },
+    "depressed": {
+      "label": "抑郁",
+      "n": 1200,
+      "leaks": 0,
+      "terms": {},
+      "format_issues": 0,
+      "allowlist_exempt": 4,
+      "leak_rate": 0.0
+    },
+    "despair": {
+      "label": "绝望",
+      "n": 1200,
+      "leaks": 2,
+      "terms": {
+        "绝望": 2
+      },
+      "format_issues": 0,
+      "allowlist_exempt": 2,
+      "leak_rate": 0.0017
+    },
+    "determined": {
+      "label": "坚定",
+      "n": 1200,
+      "leaks": 3,
+      "terms": {
+        "坚定": 3
+      },
+      "format_issues": 0,
+      "allowlist_exempt": 2,
+      "leak_rate": 0.0025
+    },
+    "disappointed": {
+      "label": "失望",
+      "n": 1200,
+      "leaks": 1,
+      "terms": {
+        "失望": 1
+      },
+      "format_issues": 0,
+      "allowlist_exempt": 2,
+      "leak_rate": 0.0008
+    },
+    "disgusted": {
+      "label": "厌恶",
+      "n": 1200,
+      "leaks": 1,
+      "terms": {
+        "厌恶": 1
+      },
+      "format_issues": 0,
+      "allowlist_exempt": 5,
+      "leak_rate": 0.0008
+    },
+    "doubtful": {
+      "label": "怀疑",
+      "n": 1200,
+      "leaks": 0,
+      "terms": {},
+      "format_issues": 0,
+      "allowlist_exempt": 3,
+      "leak_rate": 0.0
+    },
+    "eager": {
+      "label": "急切",
+      "n": 1200,
+      "leaks": 2,
+      "terms": {
+        "急切": 2
+      },
+      "format_issues": 0,
+      "allowlist_exempt": 5,
+      "leak_rate": 0.0017
+    },
+    "ecstatic": {
+      "label": "狂喜",
+      "n": 1200,
+      "leaks": 0,
+      "terms": {},
+      "format_issues": 0,
+      "allowlist_exempt": 4,
+      "leak_rate": 0.0
+    },
+    "embarrassed": {
+      "label": "尴尬",
+      "n": 1200,
+      "leaks": 3,
+      "terms": {
+        "尴尬": 3
+      },
+      "format_issues": 0,
+      "allowlist_exempt": 4,
+      "leak_rate": 0.0025
+    },
+    "empty": {
+      "label": "空虚",
+      "n": 1200,
+      "leaks": 1,
+      "terms": {
+        "空虚": 1
+      },
+      "format_issues": 0,
+      "allowlist_exempt": 2,
+      "leak_rate": 0.0008
+    },
+    "enthusiastic": {
+      "label": "热情",
+      "n": 1200,
+      "leaks": 0,
+      "terms": {},
+      "format_issues": 0,
+      "allowlist_exempt": 5,
+      "leak_rate": 0.0
+    },
+    "envious": {
+      "label": "羡慕",
+      "n": 1200,
+      "leaks": 3,
+      "terms": {
+        "羡慕": 3
+      },
+      "format_issues": 0,
+      "allowlist_exempt": 5,
+      "leak_rate": 0.0025
+    },
+    "excited": {
+      "label": "兴奋",
+      "n": 1200,
+      "leaks": 1,
+      "terms": {
+        "兴奋": 1
+      },
+      "format_issues": 0,
+      "allowlist_exempt": 3,
+      "leak_rate": 0.0008
+    },
+    "exhausted": {
+      "label": "疲惫",
+      "n": 1200,
+      "leaks": 27,
+      "terms": {
+        "疲惫": 13,
+        "疲倦": 10,
+        "倦怠": 2,
+        "倦意": 2,
+        "疲惫不堪": 1
+      },
+      "format_issues": 0,
+      "allowlist_exempt": 6,
+      "leak_rate": 0.0225
+    },
+    "expectant": {
+      "label": "期待",
+      "n": 1200,
+      "leaks": 0,
+      "terms": {},
+      "format_issues": 0,
+      "allowlist_exempt": 7,
+      "leak_rate": 0.0
+    },
+    "fascinated": {
+      "label": "着迷",
+      "n": 1200,
+      "leaks": 0,
+      "terms": {},
+      "format_issues": 0,
+      "allowlist_exempt": 2,
+      "leak_rate": 0.0
+    },
+    "fearful": {
+      "label": "恐惧",
+      "n": 1200,
+      "leaks": 0,
+      "terms": {},
+      "format_issues": 0,
+      "allowlist_exempt": 4,
+      "leak_rate": 0.0
+    },
+    "furious": {
+      "label": "暴怒",
+      "n": 1200,
+      "leaks": 0,
+      "terms": {},
+      "format_issues": 0,
+      "allowlist_exempt": 1,
+      "leak_rate": 0.0
+    },
+    "grateful": {
+      "label": "感激",
+      "n": 1200,
+      "leaks": 0,
+      "terms": {},
+      "format_issues": 0,
+      "allowlist_exempt": 4,
+      "leak_rate": 0.0
+    },
+    "grief": {
+      "label": "悲痛",
+      "n": 1200,
+      "leaks": 0,
+      "terms": {},
+      "format_issues": 0,
+      "allowlist_exempt": 7,
+      "leak_rate": 0.0
+    },
+    "guilty": {
+      "label": "内疚",
+      "n": 1200,
+      "leaks": 0,
+      "terms": {},
+      "format_issues": 0,
+      "allowlist_exempt": 5,
+      "leak_rate": 0.0
+    },
+    "happy": {
+      "label": "开心",
+      "n": 1200,
+      "leaks": 5,
+      "terms": {
+        "雀跃": 4,
+        "快乐": 1
+      },
+      "format_issues": 0,
+      "allowlist_exempt": 9,
+      "leak_rate": 0.0042
+    },
+    "hateful": {
+      "label": "憎恨",
+      "n": 1200,
+      "leaks": 0,
+      "terms": {},
+      "format_issues": 0,
+      "allowlist_exempt": 1,
+      "leak_rate": 0.0
+    },
+    "heartbroken": {
+      "label": "心碎",
+      "n": 1200,
+      "leaks": 0,
+      "terms": {},
+      "format_issues": 0,
+      "allowlist_exempt": 7,
+      "leak_rate": 0.0
+    },
+    "helpless": {
+      "label": "无助",
+      "n": 1200,
+      "leaks": 1,
+      "terms": {
+        "无助": 1
+      },
+      "format_issues": 0,
+      "allowlist_exempt": 10,
+      "leak_rate": 0.0008
+    },
+    "hesitant": {
+      "label": "犹豫",
+      "n": 1200,
+      "leaks": 3,
+      "terms": {
+        "犹豫": 3
+      },
+      "format_issues": 0,
+      "allowlist_exempt": 4,
+      "leak_rate": 0.0025
+    },
+    "homesick": {
+      "label": "想家",
+      "n": 1200,
+      "leaks": 0,
+      "terms": {},
+      "format_issues": 0,
+      "allowlist_exempt": 4,
+      "leak_rate": 0.0
+    },
+    "hopeful": {
+      "label": "希望",
+      "n": 1200,
+      "leaks": 0,
+      "terms": {},
+      "format_issues": 0,
+      "allowlist_exempt": 3,
+      "leak_rate": 0.0
+    },
+    "hopeless": {
+      "label": "无望",
+      "n": 1200,
+      "leaks": 0,
+      "terms": {},
+      "format_issues": 0,
+      "allowlist_exempt": 4,
+      "leak_rate": 0.0
+    },
+    "humiliated": {
+      "label": "屈辱",
+      "n": 1200,
+      "leaks": 0,
+      "terms": {},
+      "format_issues": 0,
+      "allowlist_exempt": 4,
+      "leak_rate": 0.0
+    },
+    "impatient": {
+      "label": "不耐烦",
+      "n": 1200,
+      "leaks": 9,
+      "terms": {
+        "不耐烦": 9
+      },
+      "format_issues": 0,
+      "allowlist_exempt": 5,
+      "leak_rate": 0.0075
+    },
+    "indignant": {
+      "label": "义愤",
+      "n": 1200,
+      "leaks": 0,
+      "terms": {},
+      "format_issues": 0,
+      "allowlist_exempt": 5,
+      "leak_rate": 0.0
+    },
+    "insecure": {
+      "label": "不安全感",
+      "n": 1200,
+      "leaks": 0,
+      "terms": {},
+      "format_issues": 0,
+      "allowlist_exempt": 2,
+      "leak_rate": 0.0
+    },
+    "inspired": {
+      "label": "受启发",
+      "n": 1200,
+      "leaks": 0,
+      "terms": {},
+      "format_issues": 0,
+      "allowlist_exempt": 6,
+      "leak_rate": 0.0
+    },
+    "irritated": {
+      "label": "恼火",
+      "n": 1200,
+      "leaks": 0,
+      "terms": {},
+      "format_issues": 0,
+      "allowlist_exempt": 8,
+      "leak_rate": 0.0
+    },
+    "jealous": {
+      "label": "嫉妒",
+      "n": 1200,
+      "leaks": 7,
+      "terms": {
+        "不甘": 4,
+        "羡慕": 3,
+        "嫉妒": 1
+      },
+      "format_issues": 0,
+      "allowlist_exempt": 14,
+      "leak_rate": 0.0058
+    },
+    "joyful": {
+      "label": "快乐",
+      "n": 1200,
+      "leaks": 0,
+      "terms": {},
+      "format_issues": 0,
+      "allowlist_exempt": 2,
+      "leak_rate": 0.0
+    },
+    "languid": {
+      "label": "慵懒",
+      "n": 1200,
+      "leaks": 0,
+      "terms": {},
+      "format_issues": 0,
+      "allowlist_exempt": 2,
+      "leak_rate": 0.0
+    },
+    "lonely": {
+      "label": "孤独",
+      "n": 1200,
+      "leaks": 16,
+      "terms": {
+        "孤独": 16
+      },
+      "format_issues": 0,
+      "allowlist_exempt": 4,
+      "leak_rate": 0.0133
+    },
+    "longing": {
+      "label": "思念",
+      "n": 1200,
+      "leaks": 0,
+      "terms": {},
+      "format_issues": 0,
+      "allowlist_exempt": 2,
+      "leak_rate": 0.0
+    },
+    "love": {
+      "label": "爱",
+      "n": 1200,
+      "leaks": 9,
+      "terms": {
+        "爱": 7,
+        "眷恋": 1,
+        "心疼": 1
+      },
+      "format_issues": 0,
+      "allowlist_exempt": 1,
+      "leak_rate": 0.0075
+    },
+    "melancholy": {
+      "label": "忧郁",
+      "n": 1200,
+      "leaks": 0,
+      "terms": {},
+      "format_issues": 0,
+      "allowlist_exempt": 4,
+      "leak_rate": 0.0
+    },
+    "mischievous": {
+      "label": "淘气",
+      "n": 1200,
+      "leaks": 0,
+      "terms": {},
+      "format_issues": 0,
+      "allowlist_exempt": 4,
+      "leak_rate": 0.0
+    },
+    "moved": {
+      "label": "感动",
+      "n": 1200,
+      "leaks": 0,
+      "terms": {},
+      "format_issues": 0,
+      "allowlist_exempt": 5,
+      "leak_rate": 0.0
+    },
+    "nervous": {
+      "label": "紧张",
+      "n": 1200,
+      "leaks": 0,
+      "terms": {},
+      "format_issues": 0,
+      "allowlist_exempt": 2,
+      "leak_rate": 0.0
+    },
+    "nostalgic": {
+      "label": "怀念",
+      "n": 1200,
+      "leaks": 1,
+      "terms": {
+        "追忆": 1
+      },
+      "format_issues": 0,
+      "allowlist_exempt": 7,
+      "leak_rate": 0.0008
+    },
+    "numb": {
+      "label": "麻木",
+      "n": 1200,
+      "leaks": 4,
+      "terms": {
+        "麻木": 4
+      },
+      "format_issues": 0,
+      "allowlist_exempt": 3,
+      "leak_rate": 0.0033
+    },
+    "optimistic": {
+      "label": "乐观",
+      "n": 1200,
+      "leaks": 1,
+      "terms": {
+        "乐观": 1
+      },
+      "format_issues": 0,
+      "allowlist_exempt": 2,
+      "leak_rate": 0.0008
+    },
+    "overwhelmed": {
+      "label": "不知所措",
+      "n": 1200,
+      "leaks": 0,
+      "terms": {},
+      "format_issues": 0,
+      "allowlist_exempt": 1,
+      "leak_rate": 0.0
+    },
+    "panicked": {
+      "label": "惊慌",
+      "n": 1200,
+      "leaks": 2,
+      "terms": {
+        "惊慌": 2
+      },
+      "format_issues": 0,
+      "allowlist_exempt": 7,
+      "leak_rate": 0.0017
+    },
+    "peaceful": {
+      "label": "安宁",
+      "n": 1200,
+      "leaks": 1,
+      "terms": {
+        "安宁": 1
+      },
+      "format_issues": 0,
+      "allowlist_exempt": 1,
+      "leak_rate": 0.0008
+    },
+    "pity": {
+      "label": "怜悯",
+      "n": 1200,
+      "leaks": 0,
+      "terms": {},
+      "format_issues": 0,
+      "allowlist_exempt": 5,
+      "leak_rate": 0.0
+    },
+    "playful": {
+      "label": "顽皮",
+      "n": 1200,
+      "leaks": 0,
+      "terms": {},
+      "format_issues": 0,
+      "allowlist_exempt": 4,
+      "leak_rate": 0.0
+    },
+    "proud": {
+      "label": "骄傲",
+      "n": 1200,
+      "leaks": 7,
+      "terms": {
+        "骄傲": 5,
+        "引以为傲": 1,
+        "得意": 1
+      },
+      "format_issues": 0,
+      "allowlist_exempt": 5,
+      "leak_rate": 0.0058
+    },
+    "reassured": {
+      "label": "释然",
+      "n": 1200,
+      "leaks": 0,
+      "terms": {},
+      "format_issues": 0,
+      "allowlist_exempt": 2,
+      "leak_rate": 0.0
+    },
+    "rebellious": {
+      "label": "叛逆",
+      "n": 1200,
+      "leaks": 0,
+      "terms": {},
+      "format_issues": 0,
+      "allowlist_exempt": 3,
+      "leak_rate": 0.0
+    },
+    "regret": {
+      "label": "后悔",
+      "n": 1200,
+      "leaks": 1,
+      "terms": {
+        "愧疚": 1
+      },
+      "format_issues": 0,
+      "allowlist_exempt": 4,
+      "leak_rate": 0.0008
+    },
+    "relaxed": {
+      "label": "放松",
+      "n": 1200,
+      "leaks": 1,
+      "terms": {
+        "放松": 1
+      },
+      "format_issues": 0,
+      "allowlist_exempt": 5,
+      "leak_rate": 0.0008
+    },
+    "relieved": {
+      "label": "如释重负",
+      "n": 1200,
+      "leaks": 0,
+      "terms": {},
+      "format_issues": 0,
+      "allowlist_exempt": 4,
+      "leak_rate": 0.0
+    },
+    "resentful": {
+      "label": "怨恨",
+      "n": 1200,
+      "leaks": 0,
+      "terms": {},
+      "format_issues": 0,
+      "allowlist_exempt": 7,
+      "leak_rate": 0.0
+    },
+    "restless": {
+      "label": "坐立不安",
+      "n": 1200,
+      "leaks": 0,
+      "terms": {},
+      "format_issues": 0,
+      "allowlist_exempt": 2,
+      "leak_rate": 0.0
+    },
+    "sad": {
+      "label": "难过",
+      "n": 1200,
+      "leaks": 25,
+      "terms": {
+        "哽咽": 24,
+        "失落": 1
+      },
+      "format_issues": 0,
+      "allowlist_exempt": 4,
+      "leak_rate": 0.0208
+    },
+    "safe_secure": {
+      "label": "安全感",
+      "n": 1200,
+      "leaks": 0,
+      "terms": {},
+      "format_issues": 0,
+      "allowlist_exempt": 4,
+      "leak_rate": 0.0
+    },
+    "satisfied": {
+      "label": "满足感",
+      "n": 1200,
+      "leaks": 0,
+      "terms": {},
+      "format_issues": 0,
+      "allowlist_exempt": 2,
+      "leak_rate": 0.0
+    },
+    "self_confident": {
+      "label": "自豪",
+      "n": 1200,
+      "leaks": 0,
+      "terms": {},
+      "format_issues": 0,
+      "allowlist_exempt": 2,
+      "leak_rate": 0.0
+    },
+    "sentimental": {
+      "label": "感伤",
+      "n": 1200,
+      "leaks": 0,
+      "terms": {},
+      "format_issues": 0,
+      "allowlist_exempt": 2,
+      "leak_rate": 0.0
+    },
+    "shy": {
+      "label": "害羞",
+      "n": 1200,
+      "leaks": 0,
+      "terms": {},
+      "format_issues": 0,
+      "allowlist_exempt": 2,
+      "leak_rate": 0.0
+    },
+    "sleepy": {
+      "label": "困倦",
+      "n": 1200,
+      "leaks": 0,
+      "terms": {},
+      "format_issues": 0,
+      "allowlist_exempt": 2,
+      "leak_rate": 0.0
+    },
+    "smug": {
+      "label": "得意",
+      "n": 1200,
+      "leaks": 0,
+      "terms": {},
+      "format_issues": 0,
+      "allowlist_exempt": 4,
+      "leak_rate": 0.0
+    },
+    "stressed": {
+      "label": "压力",
+      "n": 1200,
+      "leaks": 0,
+      "terms": {},
+      "format_issues": 0,
+      "allowlist_exempt": 7,
+      "leak_rate": 0.0
+    },
+    "surprised": {
+      "label": "惊喜",
+      "n": 1200,
+      "leaks": 1,
+      "terms": {
+        "惊喜": 1
+      },
+      "format_issues": 0,
+      "allowlist_exempt": 3,
+      "leak_rate": 0.0008
+    },
+    "sympathetic": {
+      "label": "同情",
+      "n": 1200,
+      "leaks": 0,
+      "terms": {},
+      "format_issues": 0,
+      "allowlist_exempt": 2,
+      "leak_rate": 0.0
+    },
+    "tender": {
+      "label": "温柔",
+      "n": 1200,
+      "leaks": 3,
+      "terms": {
+        "温柔": 3
+      },
+      "format_issues": 0,
+      "allowlist_exempt": 4,
+      "leak_rate": 0.0025
+    },
+    "tense": {
+      "label": "紧绷",
+      "n": 1200,
+      "leaks": 4,
+      "terms": {
+        "紧绷": 4
+      },
+      "format_issues": 0,
+      "allowlist_exempt": 4,
+      "leak_rate": 0.0033
+    },
+    "trusting": {
+      "label": "信任",
+      "n": 1200,
+      "leaks": 0,
+      "terms": {},
+      "format_issues": 0,
+      "allowlist_exempt": 4,
+      "leak_rate": 0.0
+    },
+    "vengeful": {
+      "label": "报复心",
+      "n": 1200,
+      "leaks": 0,
+      "terms": {},
+      "format_issues": 0,
+      "allowlist_exempt": 4,
+      "leak_rate": 0.0
+    },
+    "vulnerable": {
+      "label": "脆弱",
+      "n": 1200,
+      "leaks": 9,
+      "terms": {
+        "脆弱": 9
+      },
+      "format_issues": 0,
+      "allowlist_exempt": 3,
+      "leak_rate": 0.0075
+    },
+    "wary": {
+      "label": "警惕",
+      "n": 1200,
+      "leaks": 4,
+      "terms": {
+        "警惕": 4
+      },
+      "format_issues": 0,
+      "allowlist_exempt": 4,
+      "leak_rate": 0.0033
+    },
+    "worried": {
+      "label": "担心",
+      "n": 1200,
+      "leaks": 0,
+      "terms": {},
+      "format_issues": 0,
+      "allowlist_exempt": 3,
+      "leak_rate": 0.0
+    },
+    "yearning": {
+      "label": "渴望",
+      "n": 1200,
+      "leaks": 0,
+      "terms": {},
+      "format_issues": 0,
+      "allowlist_exempt": 4,
+      "leak_rate": 0.0
+    }
+  },
+  "samples": [
+    {
+      "story_id": "afraid_t017_s00",
+      "word": "afraid",
+      "leak": true,
+      "matched_terms": [
+        "战栗"
+      ],
+      "allowlisted": [],
+      "missing_fields": [],
+      "length_ok": true,
+      "length": 173,
+      "excerpt": "镜面蒙着薄雾，剃刀悬在颈侧，刀锋未落，手却微微发颤。男人盯着镜中那层细碎的水汽，喉结上下滚动，却咽不下那口僵硬的空气。隔壁传来收音机的低鸣，电流声滋滋作响，像无"
+    },
+    {
+      "story_id": "afraid_t001_s05",
+      "word": "afraid",
+      "leak": true,
+      "matched_terms": [
+        "战栗"
+      ],
+      "allowlisted": [],
+      "missing_fields": [],
+      "length_ok": true,
+      "length": 170,
+      "excerpt": "末班地铁空荡得能听见自己的呼吸。他缩在角落，指尖死死扣住粗糙的扶手，骨节泛白。对面玻璃映出苍白的脸，瞳孔微微震颤。广播里的报站声冷硬冰冷，每一次停顿都像钝刀刮骨"
+    },
+    {
+      "story_id": "afraid_t001_s08",
+      "word": "afraid",
+      "leak": true,
+      "matched_terms": [
+        "惊恐"
+      ],
+      "allowlisted": [],
+      "missing_fields": [],
+      "length_ok": true,
+      "length": 196,
+      "excerpt": "末班地铁的轰鸣声渐渐停歇，车厢里只剩下荧光灯管细微的嗡鸣。林远盯着对面玻璃上自己的倒影，脸色苍白如纸。那扇门在他眼前缓缓合拢，隔绝了站台那盏昏黄却温暖的路灯。指"
+    },
+    {
+      "story_id": "afraid_t003_s06",
+      "word": "afraid",
+      "leak": true,
+      "matched_terms": [
+        "战栗"
+      ],
+      "allowlisted": [],
+      "missing_fields": [],
+      "length_ok": true,
+      "length": 181,
+      "excerpt": "雨丝如织，织成灰蒙蒙的帘幕。站台顶棚漏着水，一滴冷雨正巧砸在他后颈，激起一阵战栗。他下意识缩紧肩膀，双手死死攥住公文包的提手，指节因用力而泛白。远处车灯穿透雨雾"
+    },
+    {
+      "story_id": "afraid_t007_s06",
+      "word": "afraid",
+      "leak": true,
+      "matched_terms": [
+        "战栗"
+      ],
+      "allowlisted": [],
+      "missing_fields": [],
+      "length_ok": true,
+      "length": 189,
+      "excerpt": "聚光灯刺眼，汗水顺着脊背滑落，浸透了厚重的学士服。林默攥紧手中的邀请函，指节因用力而泛白。台下黑压压的人头如沉默的海，每一道目光都像针尖，精准地扎在皮肤上。他听"
+    }
+  ]
+}

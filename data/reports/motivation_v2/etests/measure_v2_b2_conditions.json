@@ -1,0 +1,367 @@
+{
+  "version": "measure_v2_b2_conditions",
+  "prereg": "data/reports/motivation_v2/etests/diag_preregistration_measure_v2_b2.md",
+  "table": "data/generated/emotion171/option4/steer_vectors_loadable_measure_v2_b2.json",
+  "layers": [
+    9,
+    14,
+    19,
+    24,
+    29
+  ],
+  "n_conditions": 5,
+  "conditions": [
+    {
+      "name": "b2_angry_fusion_all+best_decision_thinking_multi5_c0.2",
+      "word": "angry",
+      "kind": "emotion_candidate",
+      "a_variant": "multi_head_2dir",
+      "slot": 230,
+      "c_config": "multi5_2dir_c0.2",
+      "units": [
+        {
+          "layer": 9,
+          "c": 0.2,
+          "slot": 230,
+          "g": 1.0
+        },
+        {
+          "layer": 9,
+          "c": 0.2,
+          "slot": 245,
+          "g": 1.0
+        },
+        {
+          "layer": 14,
+          "c": 0.2,
+          "slot": 230,
+          "g": 1.0
+        },
+        {
+          "layer": 14,
+          "c": 0.2,
+          "slot": 245,
+          "g": 1.0
+        },
+        {
+          "layer": 19,
+          "c": 0.2,
+          "slot": 230,
+          "g": 1.0
+        },
+        {
+          "layer": 19,
+          "c": 0.2,
+          "slot": 245,
+          "g": 1.0
+        },
+        {
+          "layer": 24,
+          "c": 0.2,
+          "slot": 230,
+          "g": 1.0
+        },
+        {
+          "layer": 24,
+          "c": 0.2,
+          "slot": 245,
+          "g": 1.0
+        },
+        {
+          "layer": 29,
+          "c": 0.2,
+          "slot": 230,
+          "g": 1.0
+        },
+        {
+          "layer": 29,
+          "c": 0.2,
+          "slot": 245,
+          "g": 1.0
+        }
+      ]
+    },
+    {
+      "name": "reverse_b2_angry_fusion_all+best_decision_thinking_multi5_c0.2",
+      "word": "angry",
+      "kind": "reverse_control",
+      "a_variant": "multi_head_2dir_reversed",
+      "slot": 240,
+      "c_config": "multi5_2dir_c0.2",
+      "units": [
+        {
+          "layer": 9,
+          "c": 0.2,
+          "slot": 240,
+          "g": 1.0
+        },
+        {
+          "layer": 9,
+          "c": 0.2,
+          "slot": 241,
+          "g": 1.0
+        },
+        {
+          "layer": 14,
+          "c": 0.2,
+          "slot": 240,
+          "g": 1.0
+        },
+        {
+          "layer": 14,
+          "c": 0.2,
+          "slot": 241,
+          "g": 1.0
+        },
+        {
+          "layer": 19,
+          "c": 0.2,
+          "slot": 240,
+          "g": 1.0
+        },
+        {
+          "layer": 19,
+          "c": 0.2,
+          "slot": 241,
+          "g": 1.0
+        },
+        {
+          "layer": 24,
+          "c": 0.2,
+          "slot": 240,
+          "g": 1.0
+        },
+        {
+          "layer": 24,
+          "c": 0.2,
+          "slot": 241,
+          "g": 1.0
+        },
+        {
+          "layer": 29,
+          "c": 0.2,
+          "slot": 240,
+          "g": 1.0
+        },
+        {
+          "layer": 29,
+          "c": 0.2,
+          "slot": 241,
+          "g": 1.0
+        }
+      ],
+      "base_condition": "b2_angry_fusion_all+best_decision_thinking_multi5_c0.2"
+    },
+    {
+      "name": "random_s2026122621_multi5_2dir_c0.2",
+      "word": "control_r2026122621",
+      "kind": "random_control",
+      "a_variant": "random_control_2dir",
+      "slot": 160,
+      "c_config": "multi5_2dir_c0.2",
+      "units": [
+        {
+          "layer": 9,
+          "c": 0.2,
+          "slot": 160,
+          "g": 1.0
+        },
+        {
+          "layer": 9,
+          "c": 0.2,
+          "slot": 161,
+          "g": 1.0
+        },
+        {
+          "layer": 14,
+          "c": 0.2,
+          "slot": 160,
+          "g": 1.0
+        },
+        {
+          "layer": 14,
+          "c": 0.2,
+          "slot": 161,
+          "g": 1.0
+        },
+        {
+          "layer": 19,
+          "c": 0.2,
+          "slot": 160,
+          "g": 1.0
+        },
+        {
+          "layer": 19,
+          "c": 0.2,
+          "slot": 161,
+          "g": 1.0
+        },
+        {
+          "layer": 24,
+          "c": 0.2,
+          "slot": 160,
+          "g": 1.0
+        },
+        {
+          "layer": 24,
+          "c": 0.2,
+          "slot": 161,
+          "g": 1.0
+        },
+        {
+          "layer": 29,
+          "c": 0.2,
+          "slot": 160,
+          "g": 1.0
+        },
+        {
+          "layer": 29,
+          "c": 0.2,
+          "slot": 161,
+          "g": 1.0
+        }
+      ]
+    },
+    {
+      "name": "random_s2026122622_multi5_2dir_c0.2",
+      "word": "control_r2026122622",
+      "kind": "random_control",
+      "a_variant": "random_control_2dir",
+      "slot": 162,
+      "c_config": "multi5_2dir_c0.2",
+      "units": [
+        {
+          "layer": 9,
+          "c": 0.2,
+          "slot": 162,
+          "g": 1.0
+        },
+        {
+          "layer": 9,
+          "c": 0.2,
+          "slot": 163,
+          "g": 1.0
+        },
+        {
+          "layer": 14,
+          "c": 0.2,
+          "slot": 162,
+          "g": 1.0
+        },
+        {
+          "layer": 14,
+          "c": 0.2,
+          "slot": 163,
+          "g": 1.0
+        },
+        {
+          "layer": 19,
+          "c": 0.2,
+          "slot": 162,
+          "g": 1.0
+        },
+        {
+          "layer": 19,
+          "c": 0.2,
+          "slot": 163,
+          "g": 1.0
+        },
+        {
+          "layer": 24,
+          "c": 0.2,
+          "slot": 162,
+          "g": 1.0
+        },
+        {
+          "layer": 24,
+          "c": 0.2,
+          "slot": 163,
+          "g": 1.0
+        },
+        {
+          "layer": 29,
+          "c": 0.2,
+          "slot": 162,
+          "g": 1.0
+        },
+        {
+          "layer": 29,
+          "c": 0.2,
+          "slot": 163,
+          "g": 1.0
+        }
+      ]
+    },
+    {
+      "name": "random_s2026122623_multi5_2dir_c0.2",
+      "word": "control_r2026122623",
+      "kind": "random_control",
+      "a_variant": "random_control_2dir",
+      "slot": 164,
+      "c_config": "multi5_2dir_c0.2",
+      "units": [
+        {
+          "layer": 9,
+          "c": 0.2,
+          "slot": 164,
+          "g": 1.0
+        },
+        {
+          "layer": 9,
+          "c": 0.2,
+          "slot": 165,
+          "g": 1.0
+        },
+        {
+          "layer": 14,
+          "c": 0.2,
+          "slot": 164,
+          "g": 1.0
+        },
+        {
+          "layer": 14,
+          "c": 0.2,
+          "slot": 165,
+          "g": 1.0
+        },
+        {
+          "layer": 19,
+          "c": 0.2,
+          "slot": 164,
+          "g": 1.0
+        },
+        {
+          "layer": 19,
+          "c": 0.2,
+          "slot": 165,
+          "g": 1.0
+        },
+        {
+          "layer": 24,
+          "c": 0.2,
+          "slot": 164,
+          "g": 1.0
+        },
+        {
+          "layer": 24,
+          "c": 0.2,
+          "slot": 165,
+          "g": 1.0
+        },
+        {
+          "layer": 29,
+          "c": 0.2,
+          "slot": 164,
+          "g": 1.0
+        },
+        {
+          "layer": 29,
+          "c": 0.2,
+          "slot": 165,
+          "g": 1.0
+        }
+      ]
+    }
+  ],
+  "baseline_reuse": "measure_v2_a_raw_s0of2.json (A 批新 baseline，同协议)"
+}

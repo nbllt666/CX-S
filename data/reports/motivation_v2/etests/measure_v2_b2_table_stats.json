@@ -1,0 +1,125 @@
+{
+  "task": "measure_v2 B2 merged table",
+  "table_sha256": "e2efc735022484bda55c52f1c034069fb70962f81a05b4dd4eb0977e097c9fb7",
+  "table": "data/generated/emotion171/option4/steer_vectors_loadable_measure_v2_b2.json",
+  "abcd_table_sha256": "9c50a3aa0827c52f252cb1231ee598fa1a610c4b667ded20de519f42fbcc0be0",
+  "n_conditions": 5,
+  "slot_stats": {
+    "230": {
+      "nonzero_layers": [
+        9,
+        14,
+        19,
+        24,
+        29,
+        34,
+        36,
+        39
+      ]
+    },
+    "245": {
+      "nonzero_layers": [
+        9,
+        14,
+        19,
+        24,
+        29,
+        34,
+        36,
+        39
+      ]
+    },
+    "240": {
+      "nonzero_layers": [
+        9,
+        14,
+        19,
+        24,
+        29,
+        34,
+        36,
+        39
+      ]
+    },
+    "241": {
+      "nonzero_layers": [
+        9,
+        14,
+        19,
+        24,
+        29,
+        34,
+        36,
+        39
+      ]
+    },
+    "160": {
+      "nonzero_layers": [
+        9,
+        14,
+        19,
+        24,
+        29
+      ]
+    },
+    "161": {
+      "nonzero_layers": [
+        9,
+        14,
+        19,
+        24,
+        29
+      ]
+    },
+    "162": {
+      "nonzero_layers": [
+        9,
+        14,
+        19,
+        24,
+        29
+      ]
+    },
+    "163": {
+      "nonzero_layers": [
+        9,
+        14,
+        19,
+        24,
+        29
+      ]
+    },
+    "164": {
+      "nonzero_layers": [
+        9,
+        14,
+        19,
+        24,
+        29
+      ]
+    },
+    "165": {
+      "nonzero_layers": [
+        9,
+        14,
+        19,
+        24,
+        29
+      ]
+    },
+    "reverse_check_240": {
+      "max_abs_sum": 0.0,
+      "cos": -1.0
+    },
+    "reverse_check_241": {
+      "max_abs_sum": 0.0,
+      "cos": -1.0
+    }
+  },
+  "seeds": [
+    2026122621,
+    2026122622,
+    2026122623
+  ],
+  "elapsed_s": 2.2
+}

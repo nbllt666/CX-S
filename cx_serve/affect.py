@@ -38,7 +38,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Callable, Mapping
 
-from cx_serve import affect_decision
+from cx_serve import affect_config, affect_decision, jev
 from cx_steer._atomic import replace_with_retry
 from cx_steer.affect import (
     Candidate,
@@ -163,6 +163,9 @@ RETRY_BY_CODE: dict[str, str] = {
     "privacy_authorization_required": "no",
     "deletion_in_progress": "poll",
     "deletion_failed": "poll",
+    "jev_unavailable": "same_request_limited",
+    "jev_invalid_output": "no",
+    "visual_tap_unsupported": "no",
 }
 
 #: 只有这两处允许出现 `parent_code`（`errors.md` §3）
@@ -183,6 +186,7 @@ INTERNAL_REASONS: frozenset[str] = frozenset(
         "polarity_conflict",
         "direction_not_in_affect_allowlist",
         "trimmed_by_dirs_cap",
+        "direction_degenerate",
     }
 )
 
@@ -1672,6 +1676,10 @@ class PrecheckService:
     def _compile(self, candidate: Candidate) -> ExecutionArtifact:
         try:
             artifact = self.compiler(candidate)
+        except ServiceError:
+            # 合同错误码逐码状态优先：ServiceError 是 ContractError 子类，
+            # 不得被下方改写成 422 motivation_event_invalid（如 a10_unavailable 保持 409）
+            raise
         except ContractError as exc:
             raise _contract_to_service_error(exc) from exc
         if not isinstance(artifact, ExecutionArtifact):
@@ -2312,7 +2320,7 @@ def capabilities(
 # 端点服务装配（E1–E6 + 判定）
 # --------------------------------------------------------------------------
 class AffectServices:
-    """六个 affect 端点的服务装配（HTTP 层只做鉴权 / 协议转换 / 错误信封）。
+    """affect 端点的服务装配（E1–E6 + 判定 + 类 JEV/appraisal；HTTP 层只做鉴权/协议转换/错误信封）。
 
     判定权全部留在下层：`precheck` / `bindings` / `deletions` / `affect_decision`。
     本类只把"端点语义"收敛为可单测的方法，不读 HTTP、不读写全局状态。
@@ -2329,6 +2337,9 @@ class AffectServices:
         capabilities_config: Mapping[str, Any] | None = None,
         decision_config: Mapping[str, Any] | None = None,
         catalog_path: str | Path | None = None,
+        jev_judge: Any = None,
+        jev_bank_path: str | Path | None = None,
+        jev_tolerance: float | None = None,
     ) -> None:
         self.precheck = precheck
         self.bindings = bindings
@@ -2338,9 +2349,85 @@ class AffectServices:
         self.capabilities_config = dict(capabilities_config or {})
         self.decision_config = dict(decision_config or {})
         self.catalog_path = catalog_path
+        self.jev_bank_path = jev_bank_path
+        self.jev_judge = (
+            jev_judge if jev_judge is not None else jev.RuleJevJudge(tolerance=jev_tolerance)
+        )
         #: 目录惰性装载（首次判定才读盘；失败原因只留在本进程内存）
         self._catalog: affect_decision.EmotionCatalog | None = None
         self._catalog_error = ""
+        self._jev_bank: jev.QuestionBank | None = None
+
+    # ------------------------------------------------- E7 类 JEV / appraisal
+    def _load_jev_bank(self) -> jev.QuestionBank:
+        if self._jev_bank is None:
+            self._jev_bank = jev.load_question_bank(self.jev_bank_path)
+        return self._jev_bank
+
+    @staticmethod
+    def _raise_jev(exc: jev.JevError) -> None:
+        raise ServiceError(
+            exc.code, exc.message, status=exc.status, details=exc.details
+        ) from exc
+
+    async def jev(
+        self,
+        question: Mapping[str, Any],
+        observation_text: str,
+        *,
+        vision_handle: str | None = None,
+    ) -> dict[str, Any]:
+        """类 JEV 单题判定：`jevQuestion` + 观测文本 → `jevResult`（不读 vision 内容）。"""
+        if not isinstance(observation_text, str) or not observation_text.strip():
+            raise ServiceError(
+                "motivation_event_invalid",
+                "observation_text 必须为非空字符串",
+                status=422,
+                details={"field": "observation_text"},
+            )
+        try:
+            bank = self._load_jev_bank()
+            built = jev.build_jev_question(
+                question, observation_text, prompt_contracts=bank.prompt_contracts
+            )
+            return await self.jev_judge.decide(built, vision_handle=vision_handle)
+        except jev.JevError as exc:
+            self._raise_jev(exc)
+
+    async def appraise(
+        self,
+        observation_text: str,
+        *,
+        include_decision: bool = False,
+        state: Mapping[str, Any] | None = None,
+        knob: float | int | Mapping[str, Any] | None = None,
+        context: Mapping[str, Any] | None = None,
+        config: Mapping[str, Any] | None = None,
+    ) -> dict[str, Any]:
+        """24 题库类 JEV 编排 → 受限 appraisal + projection +（可选）decision。"""
+        if not isinstance(observation_text, str) or not observation_text.strip():
+            raise ServiceError(
+                "motivation_event_invalid",
+                "observation_text 必须为非空字符串",
+                status=422,
+                details={"field": "observation_text"},
+            )
+        try:
+            bank = self._load_jev_bank()
+            result = jev.appraise(
+                observation_text,
+                judge=self.jev_judge,
+                bank=bank,
+                tolerance=self.jev_judge.tolerance,
+            )
+        except jev.JevError as exc:
+            self._raise_jev(exc)
+        if include_decision and result.get("appraisal") is not None:
+            episode = jev.appraisal_to_episode(result["appraisal"])
+            result["decision"] = self.decide(
+                state, episode, knob, context=context, config=config
+            )
+        return result
 
     # ------------------------------------------------------------ E1 precheck
     def prepare(
@@ -2580,6 +2667,8 @@ def build_services(
     n_streams: int = 1,
     weights_sha256: str | None = None,
     bind_ack: bool = False,
+    jev_bank_path: str | Path | None = None,
+    jev_tolerance: float | None = None,
     clock: Callable[[], float] | None = None,
 ) -> AffectServices:
     """按配置装配六个端点的服务（缺编译器 / A10 报告时预检 fail-closed）。
@@ -2641,6 +2730,8 @@ def build_services(
         capabilities_config=capability_config,
         decision_config=cfg.get("decision_config") or {},
         catalog_path=cfg.get("catalog_path"),
+        jev_bank_path=cfg.get("jev_bank_path", jev_bank_path),
+        jev_tolerance=jev_tolerance,
     )
 
 

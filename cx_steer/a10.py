@@ -35,6 +35,10 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from cx_steer.opposition import (  # noqa: E402
+    apply_opposition_table,
+    normalize_opposition_config,
+)
 from cx_steer.profiles import get_profile  # noqa: E402
 
 DEFAULT_DUMP = "data/generated/calib_dump_qwen36"
@@ -89,6 +93,8 @@ def check(
     eps_qsa: float = 0.07,
     probe: str | None = None,
     out_path: str | Path = DEFAULT_OUT,
+    opposition: Mapping[str, Any] | None = None,
+    slot_by_dir: Mapping[str, int] | None = None,
 ) -> dict[str, Any]:
     profile = get_profile(model)
     calib = _load(Path(calib_dir) / "calib.json")
@@ -97,6 +103,30 @@ def check(
     units_all = list(steer.get("units") or [])
     if not units_all:
         raise ValueError("steer-json 里没有 units")
+
+    opposition_report: dict[str, Any] | None = None
+    if opposition is not None:
+        cfg = normalize_opposition_config(opposition)
+        if cfg["enabled"]:
+            if not slot_by_dir:
+                raise ValueError("启用 opposition 时必须提供 slot_by_dir（dir_id → dir_slot）")
+            effective_table, audit_rows = apply_opposition_table(
+                vectors.get("directions") or {}, slot_by_dir, cfg
+            )
+            vectors = dict(vectors, directions=effective_table)
+            opposition_report = {
+                "enabled": True,
+                "version": cfg["version"],
+                "source": cfg["source"],
+                "directions": audit_rows,
+            }
+        else:
+            opposition_report = {
+                "enabled": False,
+                "version": cfg["version"],
+                "source": cfg["source"],
+                "directions": [],
+            }
 
     by_layer: dict[int, list[Mapping[str, Any]]] = {}
     for unit in units_all:
@@ -165,6 +195,8 @@ def check(
             "verdict": "PASS" if all(r["pass"] for r in rows) else "FAIL",
         },
     }
+    if opposition_report is not None:
+        report["opposition"] = opposition_report
     out = Path(out_path)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -181,12 +213,33 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--eps-qsa", type=float, default=0.07)
     parser.add_argument("--probe", default=None, help="只算指定 probe（默认全部）")
     parser.add_argument("--out", default=DEFAULT_OUT)
+    parser.add_argument(
+        "--opposition-pairs",
+        default=None,
+        help="可选：对立对配置 JSON（显式启用 AC-18 单卡线对立抑制）",
+    )
+    parser.add_argument(
+        "--pairs-json",
+        default=None,
+        help="可选：pairs.json（提供 dir_id → dir_slot；启用对立抑制时需要）",
+    )
     return parser
 
 
 def main(argv: Sequence[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     try:
+        opposition = None
+        slot_by_dir = None
+        if args.opposition_pairs:
+            from cx_steer.opposition import load_opposition_config
+
+            opposition = load_opposition_config(args.opposition_pairs)
+        if args.pairs_json:
+            from cx_steer.ids import load_pairs
+
+            doc = json.loads(Path(args.pairs_json).read_text(encoding="utf-8"))
+            slot_by_dir = {str(k): int(v) for k, v in load_pairs(doc).slots.items()}
         summary = check(
             args.dump_dir,
             args.calib_dir,
@@ -196,6 +249,8 @@ def main(argv: Sequence[str] | None = None) -> int:
             eps_qsa=args.eps_qsa,
             probe=args.probe,
             out_path=args.out,
+            opposition=opposition,
+            slot_by_dir=slot_by_dir,
         )
     except Exception as exc:  # noqa: BLE001 - CLI 兜底
         print(f"check_norm_bound 失败: {exc}", file=sys.stderr)

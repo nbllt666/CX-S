@@ -1,0 +1,225 @@
+{
+  "version": "abcd_conditions_v4",
+  "prereg": "data/reports/motivation_v2/etests/diag_preregistration_abcd_v4.md",
+  "table": "data/generated/emotion171/option4/steer_vectors_loadable_abcd4.json",
+  "layers": [
+    9,
+    14,
+    19,
+    24,
+    29
+  ],
+  "n_conditions": 10,
+  "conditions": [
+    {
+      "name": "random_s2026122601_L19_c0.3",
+      "word": "control_r2026122601",
+      "a_variant": "random_control",
+      "slot": 150,
+      "c_config": "L19_c0.3",
+      "units": [
+        {
+          "layer": 19,
+          "c": 0.3
+        }
+      ]
+    },
+    {
+      "name": "random_s2026122601_multi5_c0.5",
+      "word": "control_r2026122601",
+      "a_variant": "random_control",
+      "slot": 150,
+      "c_config": "multi5_c0.5",
+      "units": [
+        {
+          "layer": 9,
+          "c": 0.5
+        },
+        {
+          "layer": 14,
+          "c": 0.5
+        },
+        {
+          "layer": 19,
+          "c": 0.5
+        },
+        {
+          "layer": 24,
+          "c": 0.5
+        },
+        {
+          "layer": 29,
+          "c": 0.5
+        }
+      ]
+    },
+    {
+      "name": "random_s2026122602_L19_c0.3",
+      "word": "control_r2026122602",
+      "a_variant": "random_control",
+      "slot": 151,
+      "c_config": "L19_c0.3",
+      "units": [
+        {
+          "layer": 19,
+          "c": 0.3
+        }
+      ]
+    },
+    {
+      "name": "random_s2026122602_multi5_c0.5",
+      "word": "control_r2026122602",
+      "a_variant": "random_control",
+      "slot": 151,
+      "c_config": "multi5_c0.5",
+      "units": [
+        {
+          "layer": 9,
+          "c": 0.5
+        },
+        {
+          "layer": 14,
+          "c": 0.5
+        },
+        {
+          "layer": 19,
+          "c": 0.5
+        },
+        {
+          "layer": 24,
+          "c": 0.5
+        },
+        {
+          "layer": 29,
+          "c": 0.5
+        }
+      ]
+    },
+    {
+      "name": "random_s2026122603_L19_c0.3",
+      "word": "control_r2026122603",
+      "a_variant": "random_control",
+      "slot": 152,
+      "c_config": "L19_c0.3",
+      "units": [
+        {
+          "layer": 19,
+          "c": 0.3
+        }
+      ]
+    },
+    {
+      "name": "random_s2026122603_multi5_c0.5",
+      "word": "control_r2026122603",
+      "a_variant": "random_control",
+      "slot": 152,
+      "c_config": "multi5_c0.5",
+      "units": [
+        {
+          "layer": 9,
+          "c": 0.5
+        },
+        {
+          "layer": 14,
+          "c": 0.5
+        },
+        {
+          "layer": 19,
+          "c": 0.5
+        },
+        {
+          "layer": 24,
+          "c": 0.5
+        },
+        {
+          "layer": 29,
+          "c": 0.5
+        }
+      ]
+    },
+    {
+      "name": "random_s2026122604_L19_c0.3",
+      "word": "control_r2026122604",
+      "a_variant": "random_control",
+      "slot": 153,
+      "c_config": "L19_c0.3",
+      "units": [
+        {
+          "layer": 19,
+          "c": 0.3
+        }
+      ]
+    },
+    {
+      "name": "random_s2026122604_multi5_c0.5",
+      "word": "control_r2026122604",
+      "a_variant": "random_control",
+      "slot": 153,
+      "c_config": "multi5_c0.5",
+      "units": [
+        {
+          "layer": 9,
+          "c": 0.5
+        },
+        {
+          "layer": 14,
+          "c": 0.5
+        },
+        {
+          "layer": 19,
+          "c": 0.5
+        },
+        {
+          "layer": 24,
+          "c": 0.5
+        },
+        {
+          "layer": 29,
+          "c": 0.5
+        }
+      ]
+    },
+    {
+      "name": "random_s2026122605_L19_c0.3",
+      "word": "control_r2026122605",
+      "a_variant": "random_control",
+      "slot": 154,
+      "c_config": "L19_c0.3",
+      "units": [
+        {
+          "layer": 19,
+          "c": 0.3
+        }
+      ]
+    },
+    {
+      "name": "random_s2026122605_multi5_c0.5",
+      "word": "control_r2026122605",
+      "a_variant": "random_control",
+      "slot": 154,
+      "c_config": "multi5_c0.5",
+      "units": [
+        {
+          "layer": 9,
+          "c": 0.5
+        },
+        {
+          "layer": 14,
+          "c": 0.5
+        },
+        {
+          "layer": 19,
+          "c": 0.5
+        },
+        {
+          "layer": 24,
+          "c": 0.5
+        },
+        {
+          "layer": 29,
+          "c": 0.5
+        }
+      ]
+    }
+  ]
+}

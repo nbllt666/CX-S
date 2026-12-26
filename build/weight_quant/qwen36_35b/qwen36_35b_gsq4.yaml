@@ -1,0 +1,61 @@
+# T7 35B 脚本就绪配置 — Qwen3.6-35B-A3B 的 GSQ 4-bit 自动量化（本地不执行：not_run_local_hw_limit）
+# 依据：GSQ 仓库 commit 03fc1648 自带 configs/qwen35/qwen35_35B_A3B.yaml（生产配置）
+#       + configs/local/verify_qwen35_35b.yaml（verify 配置）
+# 改动：gsq_bits 2 -> 4；gptq.wbits 2 -> 4；model.name 改为环境变量 GSQ_MODEL_NAME
+#       （默认 Qwen/Qwen3.6-35B-A3B；若目标机使用本地权重或不同仓库 id，请显式设置）
+#       checkpoint/log/act_cache 使用 ${GSQ_RUNTIME} 占位符（由 scripts/_common.sh 或运行脚本设置）
+# 资源需求：GSQ README 标注 Qwen3.5-35B-A3B 约需 4×H200 级（4 GPU ~12h / 8 GPU ~6h / 16 GPU ~3h）；本机 2×RTX 3080 20GB 不可执行。
+# RCO 说明：RCO 与 GSQ 无自动集成（RCO 输出 projected_gumbel_*_target*.txt/.json，非 rco-allocation.txt）；
+#          本配置默认执行 GSQ 统一 4-bit。如需 RCO 位宽分配，见同目录 rco_commands.sh（需额外适配后才可用于 GSQ）。
+
+model:
+  name: "${GSQ_MODEL_NAME}"
+  device: "cuda"
+  dtype: "bfloat16"
+
+data:
+  dataset_name: "open_thoughts"
+  batch_size: 64
+  num_samples: 4096
+  val_samples: 128
+  max_length: 4096
+  num_workers: 8
+
+quantization:
+  gsq_bits: 4
+  init_method: "gptq"
+  gsq_enabled: true
+  start_layer: 0
+  self_attn: false
+  std: 0.01
+  temperature: [2, 0.05]
+  scale: [100, 500]
+  groupsize: 128
+  strength: 6
+  logits_dtype: "bfloat16"
+
+training:
+  num_epochs: 10
+  device_microbatch_size: 4
+  lr1: 0.0002
+  lr2: 0.0001
+  weight_decay: 1.0
+  checkpoint_dir: "${GSQ_RUNTIME}/checkpoints/qwen36-35b-gsq4"
+  log_dir: "${GSQ_RUNTIME}/logs/qwen36-35b-gsq4"
+  act_cache_dir: "${GSQ_RUNTIME}/cache/act_cache_qwen36_35b"
+  eval_baseline: true
+  ppl_eval_every_n_layers: 6
+
+gptq:
+  nsamples: 512
+  wbits: 4
+  sym: true
+  trits: false
+  percdamp: 0.1
+  blocksize: 128
+  groupsize: 128
+  static_groups: false
+  prunen: 0
+  prunem: 0
+
+wandb: false

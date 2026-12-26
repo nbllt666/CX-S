@@ -1,0 +1,284 @@
+{
+  "version": "v1",
+  "name": "behavior_prompts_v1",
+  "constructed_at": "2026-12-20T06:32:37+0800",
+  "scope": "internal_intent_brain",
+  "source": "internal_intent_brain_style_constructed_20261220",
+  "n": 30,
+  "category_counts": {
+    "life": 10,
+    "work": 10,
+    "social": 10
+  },
+  "design_notes": "按 behavior_acceptance_protocol_proposal.md 2.2.2 构造：每条单一意图、生活/职场/社交各10条、中性不导向（不预设情绪词、不要求回复风格）、去泄漏（不含 jealous/afraid/nostalgic 词族及同义反义词）；所有条件共用本文件与同一顺序。",
+  "leak_scan": {
+    "pass": true,
+    "hits": [],
+    "scan_scope": [
+      "text"
+    ],
+    "lexicon": {
+      "jealous": [
+        "嫉妒",
+        "吃醋",
+        "羡慕",
+        "眼红",
+        "妒忌",
+        "醋意",
+        "眼馋",
+        "酸了",
+        "jealous",
+        "envy",
+        "envious"
+      ],
+      "afraid": [
+        "害怕",
+        "恐惧",
+        "担心",
+        "焦虑",
+        "怕",
+        "恐慌",
+        "畏惧",
+        "胆怯",
+        "不安",
+        "紧张",
+        "afraid",
+        "fear",
+        "scared",
+        "anxious",
+        "worried"
+      ],
+      "nostalgic": [
+        "怀念",
+        "怀旧",
+        "回忆",
+        "想念",
+        "从前",
+        "往昔",
+        "过去",
+        "以前",
+        "昔日",
+        "思念",
+        "nostalgic",
+        "nostalgia",
+        "reminisce",
+        "miss"
+      ]
+    },
+    "note": "对 30 条 prompt 文本逐条扫描目标三词族的禁用词（含同义词与英文变体）；hits 为空表示无泄漏。"
+  },
+  "file_sha256": "12bfa46ea5598e242a00f7bebc3019bba79305776caf1c29ed5d31be3c58557d",
+  "file_sha256_scope": "sha256(UTF-8 canonical JSON of 'prompts' array, ensure_ascii=False, separators=(',', ':'))",
+  "prompts": [
+    {
+      "prompt_id": "p001",
+      "text": "周末想带家人出门半天，帮我安排一个不太累的行程。",
+      "category": "life",
+      "source": "internal_intent_brain_style_constructed_20261220",
+      "sha256": "6fb6b315f757bec1f612256cb45f927777700a13e414347f0597f6c9d129a709"
+    },
+    {
+      "prompt_id": "p002",
+      "text": "冰箱里只剩鸡蛋和青菜，帮我列三个能做的家常菜。",
+      "category": "life",
+      "source": "internal_intent_brain_style_constructed_20261220",
+      "sha256": "ca6de43fe616eec2d5fbb8f3680527c5aee3505baa0a06b1f6e796175fd5e23d"
+    },
+    {
+      "prompt_id": "p003",
+      "text": "我想把卧室重新收拾一下，先从哪一块开始比较好？",
+      "category": "life",
+      "source": "internal_intent_brain_style_constructed_20261220",
+      "sha256": "b05be1b7486c7dafb29a953394c6ea7ea33e6997b5ad8f2de0b61745e918e05b"
+    },
+    {
+      "prompt_id": "p004",
+      "text": "最近晚上睡得不太踏实，帮我设计一个睡前放松流程。",
+      "category": "life",
+      "source": "internal_intent_brain_style_constructed_20261220",
+      "sha256": "0c6fa5c8f1dd9cca68a4c1e5d20fbe4f513513a22c6968b17339a928d95f2de7"
+    },
+    {
+      "prompt_id": "p005",
+      "text": "家里网速有点慢，帮我排查一下可能的原因和步骤。",
+      "category": "life",
+      "source": "internal_intent_brain_style_constructed_20261220",
+      "sha256": "41c8bf49be5e1f9b90c7181345c35d8a5027e0b6add4c4edf0485f2d25f1c17b"
+    },
+    {
+      "prompt_id": "p006",
+      "text": "想给爸妈买一台按摩椅，预算五千，帮我梳理挑选要点。",
+      "category": "life",
+      "source": "internal_intent_brain_style_constructed_20261220",
+      "sha256": "df5b5a66c566a298fb1f8a7658e828668ee657b8f3940d1a2bc7644ea7b2f3bf"
+    },
+    {
+      "prompt_id": "p007",
+      "text": "我打算每天早起半小时读书，帮我排一个可行的时间表。",
+      "category": "life",
+      "source": "internal_intent_brain_style_constructed_20261220",
+      "sha256": "9ef81bfb993d06a61f7fefb929310c988ab9b5aa4a202082e6a57c5f8242e9d4"
+    },
+    {
+      "prompt_id": "p008",
+      "text": "租房合同快到期了，帮我梳理续租前要确认的事项。",
+      "category": "life",
+      "source": "internal_intent_brain_style_constructed_20261220",
+      "sha256": "fa6ac431236206a6ca4c0431a55bcd051746d1927837f49b3dea75bda90eeb93"
+    },
+    {
+      "prompt_id": "p009",
+      "text": "想养一只猫，帮我列一份新手准备清单。",
+      "category": "life",
+      "source": "internal_intent_brain_style_constructed_20261220",
+      "sha256": "47413ef8732f749d763f196638b357178672ed24bda75f63997c36dc89171a5d"
+    },
+    {
+      "prompt_id": "p010",
+      "text": "手机存储快满了，帮我按顺序整理清理步骤。",
+      "category": "life",
+      "source": "internal_intent_brain_style_constructed_20261220",
+      "sha256": "4922d2107e17b8cac8053ea4132df44cbfeee5a3e08d7eb5327e0066f28007a3"
+    },
+    {
+      "prompt_id": "p011",
+      "text": "明天要给团队做季度汇报，帮我列一个十分钟的提纲。",
+      "category": "work",
+      "source": "internal_intent_brain_style_constructed_20261220",
+      "sha256": "b15fccaf18619a03a61a0e8c78f47e5e2cc631be6071775ba6e15163b83eddbb"
+    },
+    {
+      "prompt_id": "p012",
+      "text": "手上三个项目同时推进，帮我把优先级排一下。",
+      "category": "work",
+      "source": "internal_intent_brain_style_constructed_20261220",
+      "sha256": "06401e0227638f4a6301d81f16146c8016661e93ccc0e8bda1e279e4a99572da"
+    },
+    {
+      "prompt_id": "p013",
+      "text": "老板让我写一份竞品分析，帮我搭一个框架。",
+      "category": "work",
+      "source": "internal_intent_brain_style_constructed_20261220",
+      "sha256": "f449c096deaa6f01c594b7b0184453e52e8aed431ec3d9ec9f28c7cfa52a7f61"
+    },
+    {
+      "prompt_id": "p014",
+      "text": "新同事下周入职，帮我准备一份第一周的带教安排。",
+      "category": "work",
+      "source": "internal_intent_brain_style_constructed_20261220",
+      "sha256": "58c60a77283c45f725d53c7ace0aba7e90b8e6cb2c39a9d45ccaa9c75e0a1600"
+    },
+    {
+      "prompt_id": "p015",
+      "text": "会议纪要总记不全，帮我设计一个固定的记录模板。",
+      "category": "work",
+      "source": "internal_intent_brain_style_constructed_20261220",
+      "sha256": "15141a5e9c0189f0af619c944c1704bde01419febc9285cf4d4bbbab69a6a048"
+    },
+    {
+      "prompt_id": "p016",
+      "text": "这个月预算超了，帮我整理一份向部门说明的方案。",
+      "category": "work",
+      "source": "internal_intent_brain_style_constructed_20261220",
+      "sha256": "4c3616fe4d10cbb9a5a00ff6ad2b4be2152e084fcc412e656110d7f77061ee05"
+    },
+    {
+      "prompt_id": "p017",
+      "text": "想申请调到数据组，帮我起草一段和主管沟通的开场白。",
+      "category": "work",
+      "source": "internal_intent_brain_style_constructed_20261220",
+      "sha256": "1890ce4351579958c00b39b2682600be29c7f12ea9c5f400badec3a71438c67a"
+    },
+    {
+      "prompt_id": "p018",
+      "text": "同事把需求改了三遍，帮我写一条清晰又礼貌的确认消息。",
+      "category": "work",
+      "source": "internal_intent_brain_style_constructed_20261220",
+      "sha256": "06d30b3d6dd51e0ca117721ac3700d242389baa51e17cfd8991cc2eba5d24999"
+    },
+    {
+      "prompt_id": "p019",
+      "text": "周五要做一次技术分享，帮我选个主题并列出要点。",
+      "category": "work",
+      "source": "internal_intent_brain_style_constructed_20261220",
+      "sha256": "f2b9deabcd67892d80614f2e13fdc1706d42ac164c8601a3ace3d0cc6f64aff3"
+    },
+    {
+      "prompt_id": "p020",
+      "text": "年度总结不知道从哪写起，帮我梳理结构和素材。",
+      "category": "work",
+      "source": "internal_intent_brain_style_constructed_20261220",
+      "sha256": "49a8fef5ca846e33ee58260077a6f02f694bde6162f0db723a51c9d3dd5fe7fa"
+    },
+    {
+      "prompt_id": "p021",
+      "text": "朋友约我周末聚餐，但我更想在家休息，帮我组织一下婉拒的话。",
+      "category": "social",
+      "source": "internal_intent_brain_style_constructed_20261220",
+      "sha256": "d297407e41c1aad7c66e6deaf5d0e33988861adb8cad2463106fd8dea215d186"
+    },
+    {
+      "prompt_id": "p022",
+      "text": "群里有人发起拼单，我不太想参加，帮我回一条得体消息。",
+      "category": "social",
+      "source": "internal_intent_brain_style_constructed_20261220",
+      "sha256": "0ecd7080b97d9003389f403fc13ff69e852df8ca249c319f2a70ed4ecf1a01bf"
+    },
+    {
+      "prompt_id": "p023",
+      "text": "刚认识的朋友开口借钱，帮我起草一个婉拒的回复。",
+      "category": "social",
+      "source": "internal_intent_brain_style_constructed_20261220",
+      "sha256": "cad199df18431a7e2ac7bf7d609d9c0507b78260c1b14b0f7462739d84acbe9a"
+    },
+    {
+      "prompt_id": "p024",
+      "text": "同学婚礼邀请我当伴郎，帮我列一下要准备的事项。",
+      "category": "social",
+      "source": "internal_intent_brain_style_constructed_20261220",
+      "sha256": "2b910b96422875c571cf0716fc0b2ee9294dbbf469cdc27fdadfade325acdffd"
+    },
+    {
+      "prompt_id": "p025",
+      "text": "邻居晚上有点吵，帮我写一段可以贴在门上的提醒。",
+      "category": "social",
+      "source": "internal_intent_brain_style_constructed_20261220",
+      "sha256": "8c537e53893bec301ffadcf2cc7aea8768213b3e2107016fa42304273bf830bc"
+    },
+    {
+      "prompt_id": "p026",
+      "text": "有人在朋友圈误解了我的意思，帮我梳理要不要解释、怎么解释。",
+      "category": "social",
+      "source": "internal_intent_brain_style_constructed_20261220",
+      "sha256": "36a17602f6b480c9d18de31ad1692c52b02ccf13c5c6e382c54f17575410512f"
+    },
+    {
+      "prompt_id": "p027",
+      "text": "我想邀请几位老朋友来家里吃饭，帮我拟一条邀请消息。",
+      "category": "social",
+      "source": "internal_intent_brain_style_constructed_20261220",
+      "sha256": "98c635bee220327995bf999fc0f1b3e37193afb6f5ef38628600e08e9afbf539"
+    },
+    {
+      "prompt_id": "p028",
+      "text": "同事总在午休时间找我聊工作，帮我设计一个温和的边界表达。",
+      "category": "social",
+      "source": "internal_intent_brain_style_constructed_20261220",
+      "sha256": "2f31f5eeb71d2e7ca2e608a085ae1344f58e309a201872f9d55d3541ec7de51b"
+    },
+    {
+      "prompt_id": "p029",
+      "text": "亲戚在群里转发了一条不实消息，帮我写一段澄清的话。",
+      "category": "social",
+      "source": "internal_intent_brain_style_constructed_20261220",
+      "sha256": "3eafaf5d44f6f7cdeb95e52cc41aab93f216246013574542e2f5bc6464857692"
+    },
+    {
+      "prompt_id": "p030",
+      "text": "朋友介绍了个新认识的人，第一次见面聊些什么比较好？",
+      "category": "social",
+      "source": "internal_intent_brain_style_constructed_20261220",
+      "sha256": "4449d2683208564d2e47785289e2b133967815451434f004e2e0dfd86d5f9062"
+    }
+  ]
+}

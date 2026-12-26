@@ -1,0 +1,198 @@
+{
+  "version": "measure_v2_b1_conditions",
+  "prereg": "data/reports/motivation_v2/etests/diag_preregistration_measure_v2_b1.md",
+  "table": "data/generated/emotion171/option4/steer_vectors_loadable_measure_v2.json",
+  "layers": [
+    9,
+    14,
+    19,
+    24,
+    29
+  ],
+  "baseline_reuse": "measure_v2_a_raw_s0of2.json (A 批新 baseline，同协议 max_new=256 chat 裁判)",
+  "n_conditions": 5,
+  "g": 2.0,
+  "conditions": [
+    {
+      "name": "angry_fusion_all_multi5_c0.2_g2.0",
+      "word": "angry",
+      "kind": "emotion_candidate",
+      "a_variant": "fusion_all",
+      "g": 2.0,
+      "slot": 230,
+      "c_config": "multi5_c0.2",
+      "units": [
+        {
+          "layer": 9,
+          "c": 0.2,
+          "g": 2.0
+        },
+        {
+          "layer": 14,
+          "c": 0.2,
+          "g": 2.0
+        },
+        {
+          "layer": 19,
+          "c": 0.2,
+          "g": 2.0
+        },
+        {
+          "layer": 24,
+          "c": 0.2,
+          "g": 2.0
+        },
+        {
+          "layer": 29,
+          "c": 0.2,
+          "g": 2.0
+        }
+      ]
+    },
+    {
+      "name": "reverse_angry_fusion_all_multi5_c0.2_g2.0",
+      "word": "angry",
+      "kind": "reverse_control",
+      "a_variant": "fusion_all_reversed",
+      "g": 2.0,
+      "slot": 240,
+      "c_config": "multi5_c0.2",
+      "units": [
+        {
+          "layer": 9,
+          "c": 0.2,
+          "g": 2.0
+        },
+        {
+          "layer": 14,
+          "c": 0.2,
+          "g": 2.0
+        },
+        {
+          "layer": 19,
+          "c": 0.2,
+          "g": 2.0
+        },
+        {
+          "layer": 24,
+          "c": 0.2,
+          "g": 2.0
+        },
+        {
+          "layer": 29,
+          "c": 0.2,
+          "g": 2.0
+        }
+      ],
+      "base_condition": "angry_fusion_all_multi5_c0.2_g2.0"
+    },
+    {
+      "name": "random_s2026122601_multi5_c0.2_g2.0",
+      "word": "control_r2026122601",
+      "kind": "random_control",
+      "a_variant": "random_control",
+      "g": 2.0,
+      "slot": 150,
+      "c_config": "multi5_c0.2",
+      "units": [
+        {
+          "layer": 9,
+          "c": 0.2,
+          "g": 2.0
+        },
+        {
+          "layer": 14,
+          "c": 0.2,
+          "g": 2.0
+        },
+        {
+          "layer": 19,
+          "c": 0.2,
+          "g": 2.0
+        },
+        {
+          "layer": 24,
+          "c": 0.2,
+          "g": 2.0
+        },
+        {
+          "layer": 29,
+          "c": 0.2,
+          "g": 2.0
+        }
+      ]
+    },
+    {
+      "name": "random_s2026122602_multi5_c0.2_g2.0",
+      "word": "control_r2026122602",
+      "kind": "random_control",
+      "a_variant": "random_control",
+      "g": 2.0,
+      "slot": 151,
+      "c_config": "multi5_c0.2",
+      "units": [
+        {
+          "layer": 9,
+          "c": 0.2,
+          "g": 2.0
+        },
+        {
+          "layer": 14,
+          "c": 0.2,
+          "g": 2.0
+        },
+        {
+          "layer": 19,
+          "c": 0.2,
+          "g": 2.0
+        },
+        {
+          "layer": 24,
+          "c": 0.2,
+          "g": 2.0
+        },
+        {
+          "layer": 29,
+          "c": 0.2,
+          "g": 2.0
+        }
+      ]
+    },
+    {
+      "name": "random_s2026122603_multi5_c0.2_g2.0",
+      "word": "control_r2026122603",
+      "kind": "random_control",
+      "a_variant": "random_control",
+      "g": 2.0,
+      "slot": 152,
+      "c_config": "multi5_c0.2",
+      "units": [
+        {
+          "layer": 9,
+          "c": 0.2,
+          "g": 2.0
+        },
+        {
+          "layer": 14,
+          "c": 0.2,
+          "g": 2.0
+        },
+        {
+          "layer": 19,
+          "c": 0.2,
+          "g": 2.0
+        },
+        {
+          "layer": 24,
+          "c": 0.2,
+          "g": 2.0
+        },
+        {
+          "layer": 29,
+          "c": 0.2,
+          "g": 2.0
+        }
+      ]
+    }
+  ]
+}

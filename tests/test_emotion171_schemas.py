@@ -1,8 +1,8 @@
 """171 情绪方向体系 T0 契约草案的可执行校验：目录 schema + 动力学 schema。
 
-被测契约（草案，位于 spec 目录，**不在 `public/`**）：
-- `.trae/specs/expand-emotion-directions-171/drafts/emotion_direction_catalog.schema.json`
-- `.trae/specs/expand-emotion-directions-171/drafts/motivation_dynamics.schema.json`
+被测契约（唯一真相源，位于 `public/schema/`，v1.1.0 起由 drafts 提升）：
+- `public/schema/emotion_direction_catalog.schema.json`
+- `public/schema/motivation_dynamics.schema.json`
 
 口径（写死）：
 1. **目录**：`data/generated/emotion171/catalog.json` 必须 106 项、slot 0..105 唯一连续、
@@ -34,10 +34,10 @@ from jsonschema.exceptions import ValidationError
 from cx_serve import affect_decision
 
 ROOT = Path(__file__).resolve().parents[1]
-DRAFTS = ROOT / ".trae" / "specs" / "expand-emotion-directions-171" / "drafts"
+PUBLIC_SCHEMA_DIR = ROOT / "public" / "schema"
 
-CATALOG_SCHEMA_PATH = DRAFTS / "emotion_direction_catalog.schema.json"
-DYNAMICS_SCHEMA_PATH = DRAFTS / "motivation_dynamics.schema.json"
+CATALOG_SCHEMA_PATH = PUBLIC_SCHEMA_DIR / "emotion_direction_catalog.schema.json"
+DYNAMICS_SCHEMA_PATH = PUBLIC_SCHEMA_DIR / "motivation_dynamics.schema.json"
 CATALOG_PATH = ROOT / "data" / "generated" / "emotion171" / "catalog.json"
 FROZEN_NEEDS_PATH = (
     ROOT / "public" / "pre_generated_mock" / "motivation_v2" / "ext" / "needsCatalog.default.json"

@@ -1,0 +1,261 @@
+{
+  "schema_version": 1,
+  "task": "T7 GSQ 4-bit small model dequantized compute path evaluation vs BF16 baseline",
+  "generated_at_utc": "2026-12-20T01:32:57Z",
+  "args": {
+    "ct_dir": "/root/quant/checkpoints/qwen3_06b_gsq4",
+    "base_model": "/root/quant/models/Qwen3-0.6B",
+    "prompts": "/mnt/c/CX-S/build/weight_quant/eval_prompts_v1.json",
+    "out": "/mnt/c/CX-S/data/reports/weight_quant/gsq_small_dequant_eval.json",
+    "dtype": "bfloat16",
+    "device": "cuda",
+    "ppl_ids": "/root/quant/data/processed/wikitext2_test_ids_8192.json",
+    "ppl_tokens": 8192,
+    "ppl_stride": 512,
+    "c4_val": "/root/quant/data/processed/c4_val_8x512.json",
+    "skip_ppl": false,
+    "skip_c4_ppl": false
+  },
+  "environment": {
+    "torch": "2.11.0+cu130",
+    "transformers": "5.8.1",
+    "compressed_tensors": "0.15.0.1",
+    "cuda_device_name": "NVIDIA GeForce RTX 3080",
+    "cuda_visible_devices": "0"
+  },
+  "baseline": {
+    "model_path": "/root/quant/models/Qwen3-0.6B",
+    "compute_dtype": "bfloat16",
+    "load_time_s": 4.931,
+    "eval_time_s": 4.272,
+    "memory": {
+      "max_memory_allocated_mib": 1896.17,
+      "max_memory_reserved_mib": 2010.0
+    },
+    "logits_finite": {
+      "finite": true,
+      "nan_or_inf_count": 0,
+      "numel": 19751680
+    },
+    "ppl": {
+      "wikitext2": {
+        "mean_nll": 3.5333786374002334,
+        "ppl": 34.239455113313575,
+        "ppl_overflow_guard": false,
+        "tokens": 8191,
+        "windows": 16
+      },
+      "c4_validation_8x512": {
+        "mean_nll": 3.3896857035836594,
+        "ppl": 29.65662983296402,
+        "ppl_overflow_guard": false,
+        "tokens": 4088,
+        "chunks": 8
+      }
+    }
+  },
+  "dequant_path": {
+    "ct_dir": "/root/quant/checkpoints/qwen3_06b_gsq4",
+    "compute_dtype": "bfloat16",
+    "checkpoint_info": {
+      "shard_count": 29,
+      "quantized_linear_count": 84,
+      "quantized_linear_examples": [
+        "model.layers.0.mlp.down_proj",
+        "model.layers.0.mlp.gate_proj",
+        "model.layers.0.mlp.up_proj"
+      ],
+      "quantization_config_group_0": {
+        "input_activations": null,
+        "output_activations": null,
+        "targets": [
+          "Linear"
+        ],
+        "weights": {
+          "num_bits": 4,
+          "strategy": "group",
+          "group_size": 128,
+          "symmetric": true,
+          "type": "int"
+        }
+      },
+      "ignore": [
+        "lm_head",
+        "re:.*embed_tokens.*",
+        "re:.*self_attn.*",
+        "re:.*input_layernorm.*",
+        "re:.*post_attention_layernorm.*",
+        "re:.*\\.norm$"
+      ],
+      "skipped_checkpoint_keys": [],
+      "skipped_checkpoint_key_count": 0,
+      "dequant_method": "compressed_tensors.PackedQuantizationCompressor.decompress (dense dequantize -> matmul)"
+    },
+    "load_time_s": 1.544,
+    "eval_time_s": 3.392,
+    "memory": {
+      "max_memory_allocated_mib": 2221.47,
+      "max_memory_reserved_mib": 2452.0
+    },
+    "logits_finite": {
+      "finite": true,
+      "nan_or_inf_count": 0,
+      "numel": 19751680
+    },
+    "ppl": {
+      "wikitext2": {
+        "mean_nll": 3.681103923966663,
+        "ppl": 39.690184843574755,
+        "ppl_overflow_guard": false,
+        "tokens": 8191,
+        "windows": 16
+      },
+      "c4_validation_8x512": {
+        "mean_nll": 3.509108541529706,
+        "ppl": 33.41846332900295,
+        "ppl_overflow_guard": false,
+        "tokens": 4088,
+        "chunks": 8
+      }
+    }
+  },
+  "comparison": {
+    "prompts_file": "/mnt/c/CX-S/build/weight_quant/eval_prompts_v1.json",
+    "prompt_count": 8,
+    "total_positions": 130,
+    "vocab_size": 151936,
+    "logits_mse": 1.41055306744874,
+    "logits_rmse": 1.187667069278567,
+    "logits_mean_abs": 0.9080999700506822,
+    "logits_max_abs": 12.70703125,
+    "logits_cosine_per_position": {
+      "mean": 0.9376116587565495,
+      "min": 0.5144666433334351,
+      "median": 0.9665863811969757,
+      "max": 0.9887548685073853,
+      "positions": 130
+    },
+    "top1_agreement": 0.7769230769230769,
+    "top1_same_positions": 101,
+    "ppl": {
+      "c4_validation_8x512": {
+        "baseline": {
+          "mean_nll": 3.3896857035836594,
+          "ppl": 29.65662983296402,
+          "ppl_overflow_guard": false,
+          "tokens": 4088,
+          "chunks": 8
+        },
+        "dequant": {
+          "mean_nll": 3.509108541529706,
+          "ppl": 33.41846332900295,
+          "ppl_overflow_guard": false,
+          "tokens": 4088,
+          "chunks": 8
+        },
+        "abs_delta": 3.7618334960389284,
+        "rel_delta": 0.1268462909382092
+      },
+      "wikitext2": {
+        "baseline": {
+          "mean_nll": 3.5333786374002334,
+          "ppl": 34.239455113313575,
+          "ppl_overflow_guard": false,
+          "tokens": 8191,
+          "windows": 16
+        },
+        "dequant": {
+          "mean_nll": 3.681103923966663,
+          "ppl": 39.690184843574755,
+          "ppl_overflow_guard": false,
+          "tokens": 8191,
+          "windows": 16
+        },
+        "abs_delta": 5.45072973026118,
+        "rel_delta": 0.1591944063426913
+      }
+    },
+    "per_prompt": [
+      {
+        "id": "p01",
+        "tokens": 19,
+        "mse": 1.4924423812203371,
+        "cosine_mean": 0.9343582987785339,
+        "cosine_min": 0.5362187027931213,
+        "max_abs": 11.78125,
+        "top1_agreement": 0.8947368421052632
+      },
+      {
+        "id": "p02",
+        "tokens": 19,
+        "mse": 1.0413564157724917,
+        "cosine_mean": 0.9452363848686218,
+        "cosine_min": 0.5944094657897949,
+        "max_abs": 9.404296875,
+        "top1_agreement": 0.7368421052631579
+      },
+      {
+        "id": "p03",
+        "tokens": 26,
+        "mse": 1.6213134970010743,
+        "cosine_mean": 0.9446772933006287,
+        "cosine_min": 0.5482171177864075,
+        "max_abs": 12.70703125,
+        "top1_agreement": 0.7692307692307693
+      },
+      {
+        "id": "p04",
+        "tokens": 18,
+        "mse": 1.1810687158689361,
+        "cosine_mean": 0.9383007884025574,
+        "cosine_min": 0.5744450092315674,
+        "max_abs": 10.83984375,
+        "top1_agreement": 0.8888888888888888
+      },
+      {
+        "id": "p05",
+        "tokens": 11,
+        "mse": 1.1451191352657157,
+        "cosine_mean": 0.939995527267456,
+        "cosine_min": 0.5144666433334351,
+        "max_abs": 10.6953125,
+        "top1_agreement": 0.6363636363636364
+      },
+      {
+        "id": "p06",
+        "tokens": 8,
+        "mse": 1.5622683959306718,
+        "cosine_mean": 0.9292215704917908,
+        "cosine_min": 0.6324390172958374,
+        "max_abs": 9.1826171875,
+        "top1_agreement": 0.625
+      },
+      {
+        "id": "p07",
+        "tokens": 13,
+        "mse": 0.9160473154433335,
+        "cosine_mean": 0.9483216404914856,
+        "cosine_min": 0.6014394164085388,
+        "max_abs": 9.5693359375,
+        "top1_agreement": 0.6153846153846154
+      },
+      {
+        "id": "p08",
+        "tokens": 16,
+        "mse": 2.175828816354505,
+        "cosine_mean": 0.9140179753303528,
+        "cosine_min": 0.5345658659934998,
+        "max_abs": 11.99609375,
+        "top1_agreement": 0.875
+      }
+    ],
+    "finite_all": true
+  },
+  "total_script_time_s": 22.576,
+  "notes": [
+    "反量化路径为 4-bit 权重解包为 dense dtype 后做常规 matmul，属有损量化路径，不是无损。",
+    "logits MSE/cosine 基于固定 8 条 prompt；PPL 基于 T6 wikitext-2(8192 tokens, stride 512) 与 c4 validation(8x512) 切片；不代表基准复现。",
+    "显存/耗时为单卡单次运行诊断值，不作效果结论。",
+    "GSQ 配置 self_attn=false：仅 MLP(gate/up/down) 被量化，attention/embedding/norm/lm_head 保持 BF16。"
+  ]
+}

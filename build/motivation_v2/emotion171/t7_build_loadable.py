@@ -1,16 +1,23 @@
 """T7-a：把 T5 的 draft 方向表补成引擎可加载的整表（layers 1..39）。
 
-背景：T5 的 `steer_vectors.json` 只带 layer 20（`engine_loadable=false`）。引擎的 JSON 方向表加载器
+背景：T5 的 `steer_vectors.json` 已统一为 **engine layer 19** 行（源 HF hidden_states[20]，
+`engine_loadable=false`）。引擎的 JSON 方向表加载器
 （`vendor/strata/engine/src/steer/steer_tables.cpp`）要求：
   * 每个出现的 slot 必须带满 layer 1..num_layers-1；
   * `assistant_axis` 必须带满 layer 1..num_layers-1，且每行单位化（|‖â‖-1| ≤ 1e-4）；
   * layer 0 若出现必须是零行。
 
+层约定（T4e 2026-12-18 实测 + 人类裁决）：
+  * T3 方向来自 HF `hidden_states[20]`；跨精度探针实测它与引擎 dump **layer 19** 严格对齐
+    （方向余弦 0.9986），引擎 layer 20 与它只有 0.964（差 1 层）；
+  * T5 已把源行映射为 engine layer 19；本表直接把 T5 的 layer 19 行写入引擎整表（其余层零向量），
+    T7 注入也改为请求引擎 layer 19（QSA 组，见 t7_inject.py）。
+
 本脚本按上述形状补表：
-  * 方向：layer 20 用 T3 真实提取行；其余层填零向量（该层注入量为 0，等于不注入）；
+  * 方向：引擎 layer 19 写 T3 真实提取行（源 HF hidden_states[20]）；其余层填零向量；
   * assistant_axis：逐层沿用 `data/generated/calib_qwen36/steer_vectors.json` 的真实标定轴
     （同一模型 qwen3.6:35a3b 的真实残差标定，layer 1..39 单位化）；**不是本 12 词的方向证据**；
-  * 不调用编译器：`--keep` 之外不触碰 T5 原产物。
+  * 不调用编译器：不触碰 T5 原产物。
 
 输出：`data/generated/emotion171/steer_vectors_loadable.json`
 
@@ -37,7 +44,9 @@ OUT = GEN / "steer_vectors_loadable.json"
 HIDDEN = 2048
 NUM_LAYERS = 40
 MAX_DIRS = 256
-ACTIVE_LAYER = 20
+ACTIVE_LAYER = 19            # 引擎层号：HF hidden_states[20] == 引擎 dump layer 19（T4e 实测）
+T5_ROW_LAYER = 19            # T5 steer_vectors.json 已统一为 engine layer 19 行
+SOURCE_DIRECTION_LAYER = 20  # 源证据层号（HF hidden_states[20]）
 AXIS_NORM_TOL = 1e-4
 
 T0 = time.time()
@@ -92,17 +101,18 @@ def main() -> None:
     """构造并落盘可加载方向表。"""
     t5 = json.loads(T5_TABLE.read_text(encoding="utf-8"))
     calib = json.loads(CALIB_TABLE.read_text(encoding="utf-8"))
-    log(f"T5 slot={len(t5['directions'])} active_layer={ACTIVE_LAYER}；calib axis 层数={len(calib['assistant_axis'])}")
+    log(f"T5 slot={len(t5['directions'])} t5_row_layer={T5_ROW_LAYER} -> engine_layer={ACTIVE_LAYER}；"
+        f"source_direction_layer={SOURCE_DIRECTION_LAYER}；calib axis 层数={len(calib['assistant_axis'])}")
 
     directions: dict[str, dict[str, list[float]]] = {}
     for slot_key, layers_obj in t5["directions"].items():
-        if str(ACTIVE_LAYER) not in layers_obj:
-            fail(f"slot {slot_key} 在 T5 表里没有 layer {ACTIVE_LAYER}")
-        real = np.asarray(layers_obj[str(ACTIVE_LAYER)], dtype=np.float32)
+        if str(T5_ROW_LAYER) not in layers_obj:
+            fail(f"slot {slot_key} 在 T5 表里没有 layer {T5_ROW_LAYER}")
+        real = np.asarray(layers_obj[str(T5_ROW_LAYER)], dtype=np.float32)
         if real.shape != (HIDDEN,):
-            fail(f"slot {slot_key} layer {ACTIVE_LAYER} 形状 {real.shape}")
+            fail(f"slot {slot_key} layer {T5_ROW_LAYER} 形状 {real.shape}")
         if abs(float(np.linalg.norm(real)) - 1.0) > 1e-4:
-            fail(f"slot {slot_key} layer {ACTIVE_LAYER} 非单位向量")
+            fail(f"slot {slot_key} layer {T5_ROW_LAYER} 非单位向量")
         zero = [0.0] * HIDDEN
         row_map: dict[str, list[float]] = {}
         for layer in range(1, NUM_LAYERS):
@@ -120,16 +130,22 @@ def main() -> None:
         "max_dirs": MAX_DIRS,
         "model": "qwen3.6:35a3b",
         "source": (
-            "T5 steer_vectors.json (real extracted row at layer 20) + zero rows elsewhere; "
-            "assistant_axis borrowed from the real calib_qwen36 calibration"
+            "T5 steer_vectors.json (engine layer 19 row, source HF hidden_states[20] per T4e) "
+            "+ zero rows elsewhere; assistant_axis borrowed from the real calib_qwen36 calibration"
         ),
         "layer": ACTIVE_LAYER,
+        "source_direction_layer": SOURCE_DIRECTION_LAYER,
+        "layer_mapping_note": (
+            "T4e 2026-12-18: HF hidden_states[20] aligns with engine residual dump layer 19 "
+            "(direction cosine 0.9986); engine layer 20 is one block later (0.964). "
+            "T5 already stores the mapped engine layer 19 row."
+        ),
         "calibrated_layers": [ACTIVE_LAYER],
         "zero_filled_layers": [l for l in range(1, NUM_LAYERS) if l != ACTIVE_LAYER],
         "engine_loadable": True,
         "engine_loadable_note": (
             "Shape follows steer_tables.cpp JSON loader (every slot carries layers 1..39, assistant_axis is unit "
-            "length per layer). Rows outside layer 20 are all zeros, so those layers inject nothing and are never "
+            "length per layer). Rows outside layer 19 are all zeros, so those layers inject nothing and are never "
             "requested. NOTE: the engine's minimal JSON reader supports no unicode escapes, so this file is "
             "written as raw UTF-8 (never escape sequences); only the `warning` metadata field carries non-ASCII "
             "text."
@@ -138,7 +154,7 @@ def main() -> None:
         "test_only": True,
         "warning": "仅 T7 链路验证，不得用于生产注入",
         "residual_norm_typical": t5.get("residual_norm_typical", 3.7017),
-        "injection_scale": "h_t += c * h_norm(layer20) * v_hat (c = injection strength, h_norm from calib.json layer 20)",
+        "injection_scale": "h_t += c * h_norm(layer19) * v_hat (c = injection strength, h_norm from calib.json layer 19)",
         "directions": directions,
         "assistant_axis": axis,
     }

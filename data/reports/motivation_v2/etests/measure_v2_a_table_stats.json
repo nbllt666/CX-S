@@ -1,0 +1,170 @@
+{
+  "task": "measure_v2 A batch merged table",
+  "table_sha256": "f912da677ba8d8b120a676aebf9f4c48d5bc1e595c377d19255384a9f509325b",
+  "table": "data/generated/emotion171/option4/steer_vectors_loadable_measure_v2.json",
+  "abcc_table_sha256": "9c50a3aa0827c52f252cb1231ee598fa1a610c4b667ded20de519f42fbcc0be0",
+  "abcd4_table_sha256": "ea2fcf48bf90d0acfb01a9f43ab78b24c20912e7a350e391b1e45781518668c4",
+  "n_conditions": 10,
+  "slot_stats": {
+    "reverse_240_from_230": [
+      {
+        "layer": 9,
+        "norm": 1.0,
+        "cos_vs_source": -1.0
+      },
+      {
+        "layer": 14,
+        "norm": 1.0,
+        "cos_vs_source": -1.0
+      },
+      {
+        "layer": 19,
+        "norm": 1.0,
+        "cos_vs_source": -1.0
+      },
+      {
+        "layer": 24,
+        "norm": 1.0,
+        "cos_vs_source": -1.0
+      },
+      {
+        "layer": 29,
+        "norm": 1.0,
+        "cos_vs_source": -1.0
+      },
+      {
+        "layer": 34,
+        "norm": 1.0,
+        "cos_vs_source": -1.0
+      },
+      {
+        "layer": 36,
+        "norm": 1.0,
+        "cos_vs_source": -1.0
+      },
+      {
+        "layer": 39,
+        "norm": 1.0,
+        "cos_vs_source": -1.0
+      }
+    ],
+    "reverse_241_from_249": [
+      {
+        "layer": 9,
+        "norm": 1.0,
+        "cos_vs_source": -1.0
+      },
+      {
+        "layer": 14,
+        "norm": 1.0,
+        "cos_vs_source": -1.0
+      },
+      {
+        "layer": 19,
+        "norm": 1.0,
+        "cos_vs_source": -1.0
+      },
+      {
+        "layer": 24,
+        "norm": 1.0,
+        "cos_vs_source": -1.0
+      },
+      {
+        "layer": 29,
+        "norm": 1.0,
+        "cos_vs_source": -1.0
+      },
+      {
+        "layer": 34,
+        "norm": 1.0,
+        "cos_vs_source": -1.0
+      },
+      {
+        "layer": 36,
+        "norm": 1.0,
+        "cos_vs_source": -1.0
+      },
+      {
+        "layer": 39,
+        "norm": 1.0,
+        "cos_vs_source": -1.0
+      }
+    ],
+    "230": {
+      "nonzero_layers": [
+        9,
+        14,
+        19,
+        24,
+        29,
+        34,
+        36,
+        39
+      ]
+    },
+    "249": {
+      "nonzero_layers": [
+        9,
+        14,
+        19,
+        24,
+        29,
+        34,
+        36,
+        39
+      ]
+    },
+    "240": {
+      "nonzero_layers": [
+        9,
+        14,
+        19,
+        24,
+        29,
+        34,
+        36,
+        39
+      ]
+    },
+    "241": {
+      "nonzero_layers": [
+        9,
+        14,
+        19,
+        24,
+        29,
+        34,
+        36,
+        39
+      ]
+    },
+    "150": {
+      "nonzero_layers": [
+        9,
+        14,
+        19,
+        24,
+        29
+      ]
+    },
+    "151": {
+      "nonzero_layers": [
+        9,
+        14,
+        19,
+        24,
+        29
+      ]
+    },
+    "152": {
+      "nonzero_layers": [
+        9,
+        14,
+        19,
+        24,
+        29
+      ]
+    }
+  },
+  "elapsed_s": 2.6
+}
