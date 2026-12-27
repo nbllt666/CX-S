@@ -99,8 +99,9 @@ data/vision_cache/
 build/                  全部构建产物（engine / cuda / steer / engine_patch / smoke / motivation_v2）
 dist/*.zip              交付包
 vendor/strata/          嵌套仓库
-__pycache__/ *.py[cod] .pytest_cache/ .mypy_cache/ .ruff_cache/
+__pycache__/ *.py[cod] .pytest_cache/ .mypy_cache/ .ruff_cache/ .coverage htmlcov/ .tox/ .nox/ .ipynb_checkpoints/ node_modules/
 *.log *.tmp *.temp .screenshots/
+.idea/ .vscode/ .DS_Store Thumbs.db desktop.ini *.swp *.swo *~ *.pid   （2026-12-27 补全）
 config.json *.env *.key *.pem secrets*    （模板例外：config.example.json、public/config_template/）
 engine_patch/backup_*/  （保留 *.patch 与 *.md）
 ```

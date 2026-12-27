@@ -79,3 +79,23 @@ vendor/strata/
 
 # ---------- 备份目录（保留 engine_patch/*.patch 与 *.md） ----------
 engine_patch/backup_*/
+
+# ---------- 编辑器 / 工具缓存与 OS 杂项（2026-12-27 补全） ----------
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+.ipynb_checkpoints/
+node_modules/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+*~
+*.pid
