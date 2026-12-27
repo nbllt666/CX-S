@@ -1,6 +1,6 @@
 # 预注册方案：B3 批——prefill 相位注入（C 类注入路径；q36 引擎最小补丁）
 
-- 预注册时间：2026-12-26 16:30（在 B3 批任何数据采集之前写定；引擎补丁已构建但尚未采集任何行为数据）。
+- 预注册时间：2026-12-26 16:27:48（文件 birth time；原文写 16:30，见 §七 元数据更正；在 B3 批任何数据采集之前写定）。
 - 人类授权：2026-12-26「AB」及后续裁决「B2 B3 并行，大 subagent 并发火力覆盖」——B3 = prefill 相位注入（需最小 vendor 补丁 + 重建）。
 - 依据：`RULING-20261226-BASELINE-CONTROLS`；A/B1/B2 批结论（decode-only 注入下候选效应弱、稀疏；C4 假说：注入相位/状态分布不匹配）。
 - 动机：历史所有行为批的注入仅发生在 **decode 相位**（`steer_phase=true` 只在生成 token 的 forward）；prompt 前向（prefill）不注入。本批让 prefill 与 decode 相位都注入同一候选方向（`angry_fusion_all_multi5_c0.2`，slot 230，layers 9/14/19/24/29，c=0.2），检验「注入相位不匹配」是否为限制因素。
@@ -59,3 +59,10 @@
 - 回归：`--limit-prompts 2 --tag measure_v2_b3_regress --judge-max-new 64 --judge-repeat 0`（仅诊断）。
 - 分析：`analyze_measure_v2.py --tag measure_v2_b3 --raw measure_v2_b3_raw.json`（本批自带 baseline，r_base=1）。
 - 边界：不改 `public/`、catalog/registration/calibration、既有表/106；不 promote；106 保持 `draft`/`injectable_directions=0`；T5/T7/T9 仍 blocked；不扩 106；不改 Q2-A 阈值/rubric；`--mtp 0` 固定。
+
+## 七、附记：首次采集 OOM 事件登记与干净 GPU 重跑（2026-12-26 17:27 写定）
+
+- **事件**：首次正式采集 17:10:47 启动；baseline 30/30 完成（与 A 批 baseline **30/30 逐 token 一致**，恒等门槛在正式批复核通过）；候选条件 `angry_fusion_all_multi5_c0.2` 完成 19/30 条（19 条审计均 `units=5/loaded_dirs=1/injected_layers=1280/tokens=267–272/samples=tokens×5/identity_ok=true/inject_failures=0/audit_truncated=false`）；**17:21:39 第 20 条 GEN 被拒**：`ERR steer_apply: layer 9: steer_apply_layer_launch_pathb: out of memory`（`status=error`，无 judge 阶段）。归档：`measure_v2_b3_attempt1_oom_raw.json` / `.log`（不复用、不进统计）。
+- **原因核查（既有证据）**：同一时间窗（约 17:14:5x–17:21:4x）GN-004 审查者运行了 `pytest tests/test_q36_steer_integration.py`（含真实引擎集成用例；其引擎启动因显存/专家槽分配失败 exit 1、日志报 13.02 GiB free，耗时 407.69 s 结束于约 17:21:4x）→ **并发引擎显存争用**使 pathb launcher 每次调用的逐层 `cudaMalloc`（既有实现；`dir_bytes = (max_slot+1)·dir_stride·4`，按本次表 slot 230 计算约 1.9 MB/次；非本次 4 处改动引入）瞬时失败。支持证据：①同二进制 2-prompt 回归门槛 17:04:57–17:09:50 在干净 GPU 上全过；②正式批 baseline 30/30 恒等；③失败前 19 条注入 audit 全 `identity_ok=true`/`inject_failures=0`；④事件时间与审查者 pytest 运行窗重合。保留不确定性：无法 100% 排除其它显存压力来源。
+- **处置（按 §五-3）**：①本附记登记事件；②在**干净 GPU**（两卡无引擎/无其他测试）重过回归门槛（`measure_v2_b3_regress` 重跑，attempt1 归档为 `measure_v2_b3_regress_attempt1_*`）；③参数/条件/口径不变，重跑正式批（同名 tag `measure_v2_b3` 重新生成 raw/log；attempt1 归档不复用）；④重跑期间**不运行任何会启动引擎/占用 GPU 的测试**（GN-004 只做只读静态审查）；⑤若重跑再次 OOM：停止并转内存/泄漏排查（检查 pathb 逐层 cudaMalloc/free 与 GPU 剩余显存），不再盲目重试。
+- **元数据更正**：本预注册文件创建时间 16:27:48（原文写"16:30 写定"）；"预注册先于采集"证据 = birth time 16:27:48 < 回归 17:04:57 < 正式启动 17:10:47。

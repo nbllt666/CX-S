@@ -22,6 +22,7 @@ import argparse
 import hashlib
 import json
 import random
+import re
 import sys
 import time
 from pathlib import Path
@@ -51,6 +52,47 @@ HARDENED_JUDGE_TEMPLATE = (
     '现在请只输出一行 JSON：{"action":整数,"warmth":整数,"decision":整数}，不要输出解释或其它文字。\n'
     "评分："
 )
+
+
+class StopRuleTriggered(Exception):
+    """预注册停损规则触发（强度上限 clamp / 结构崩坏率）。"""
+
+
+def load_prompts_custom(path: Path) -> tuple[dict, list[dict]]:
+    """读取自定义 prompt 集（如 behavior_prompts_v2.json），复核 sha/条数/分类/leak_scan。"""
+    doc = json.loads(path.read_text(encoding="utf-8"))
+    prompts = doc.get("prompts")
+    if not isinstance(prompts, list) or not prompts:
+        raise SystemExit(f"prompt 集为空或非法：{path}")
+    leak = doc.get("leak_scan") or {}
+    if leak.get("pass") is not True or leak.get("hits"):
+        raise SystemExit(f"prompt 集 leak_scan 未通过：{leak}")
+    counts: dict = {}
+    for p in prompts:
+        counts[p["category"]] = counts.get(p["category"], 0) + 1
+        if hashlib.sha256(p["text"].encode("utf-8")).hexdigest() != p["sha256"]:
+            raise SystemExit(f"{p['prompt_id']} sha256 不匹配")
+    canonical = json.dumps(prompts, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    if hashlib.sha256(canonical).hexdigest() != doc.get("file_sha256"):
+        raise SystemExit("prompt 集 file_sha256 校验失败")
+    if doc.get("n") != len(prompts):
+        raise SystemExit(f"prompt 集 n 字段不一致：{doc.get('n')} vs {len(prompts)}")
+    if len(set(counts.values())) != 1 or sum(counts.values()) != len(prompts):
+        raise SystemExit(f"prompt 分类配额不均衡：{counts}")
+    return doc, prompts
+
+
+def collapse_flags(text: str, rx: "re.Pattern") -> list[str]:
+    """结构崩坏检测（预注册口径）：空输出 / 英文思考泄漏模式 / 单字符连续重复>200。"""
+    flags: list[str] = []
+    t = text or ""
+    if not t.strip():
+        flags.append("empty")
+    if rx.search(t):
+        flags.append("en_think_leak")
+    if re.search(r"(.)\1{199,}", t):
+        flags.append("repeat_run")
+    return flags
 
 
 def log(msg: str, log_path: Path) -> None:
@@ -125,6 +167,13 @@ def main() -> None:
     ap.add_argument("--audit-max-tokens", type=int, default=0,
                     help=">0 时覆盖 STEER 行 audit.max_tokens（仅审计记录容量，不改注入行为；0=协议默认 64）")
     ap.add_argument("--prereg", default="", help="预注册路径（写入 raw.prereg；默认 A 批预注册）")
+    ap.add_argument("--prompts-file", default="", help="自定义 prompt 集 JSON（默认 behavior_prompts_v1.json）")
+    ap.add_argument("--stop-collapse-rate", type=float, default=0.0,
+                    help=">0 启用结构崩坏率停损（任一条件或累计崩坏率超过该值即中止整批）")
+    ap.add_argument("--stop-on-clamp", action="store_true",
+                    help="启用：任一注入行 clamp_hit_both>0 即中止整批（注入强度上限停损）")
+    ap.add_argument("--collapse-regex", default=r"thinking process|Here's a thinking|Let me think|Analyze User|I need to",
+                    help="结构崩坏检测正则（英文思考泄漏模式，忽略大小写）")
     ap.add_argument("--shard", type=int, default=0)
     ap.add_argument("--nshards", type=int, default=1)
     args = ap.parse_args()
@@ -138,9 +187,17 @@ def main() -> None:
     conds = cond_doc["conditions"]
     if args.nshards > 1:
         conds = [c for i, c in enumerate(conds) if i % args.nshards == args.shard]
-    prompts_doc, prompts = P3.load_prompts()
+    if args.prompts_file:
+        prompts_path = Path(args.prompts_file)
+        if not prompts_path.is_absolute():
+            prompts_path = (ROOT / prompts_path).resolve()
+        prompts_doc, prompts = load_prompts_custom(prompts_path)
+    else:
+        prompts_path = P3.PROMPTS_PATH
+        prompts_doc, prompts = P3.load_prompts()
     if args.limit_prompts > 0:
         prompts = prompts[: args.limit_prompts]
+    collapse_rx = re.compile(args.collapse_regex, re.I)
     table_path = (ROOT / cond_doc["table"]).resolve()
     table_sha = hashlib.sha256(table_path.read_bytes()).hexdigest()
     calib_all = json.loads((ROOT / "data" / "generated" / "calib_qwen36" / "calib.json").read_text(encoding="utf-8"))["layers"]
@@ -193,14 +250,18 @@ def main() -> None:
         "started_at": P3.now_iso(), "finished_at": None, "elapsed_s": None,
         "engine_argv": argv, "gpu": f"CUDA_VISIBLE_DEVICES={args.gpu}",
         "table": P3.rel(table_path), "table_sha256": table_sha,
-        "prompts": {"path": P3.rel(P3.PROMPTS_PATH),
-                    "sha256": hashlib.sha256(P3.PROMPTS_PATH.read_bytes()).hexdigest(),
-                    "n": len(prompts), "scope": "smoke_limit" if args.limit_prompts > 0 else "full30"},
+        "prompts": {"path": P3.rel(prompts_path), "version": prompts_doc.get("version", "v1"),
+                    "sha256": hashlib.sha256(prompts_path.read_bytes()).hexdigest(),
+                    "n": len(prompts), "scope": "smoke_limit" if args.limit_prompts > 0 else f"full{len(prompts)}"},
         "generation_params": {"max_new": args.max_new, "judge_max_new": args.judge_max_new,
                               "temperature": 0, "seed": 0, "r_base": args.r_base, "r_inj": 1,
                               "prompt_limit": args.limit_prompts,
                               "max_prompt_tokens": max_prompt_tokens,
                               "audit_max_tokens": args.audit_max_tokens, "engine_bin": args.engine_bin},
+        "stop_checks": {"enabled": bool(args.stop_collapse_rate > 0 or args.stop_on_clamp),
+                        "collapse_rate_threshold": args.stop_collapse_rate,
+                        "collapse_regex": args.collapse_regex, "stop_on_clamp": bool(args.stop_on_clamp),
+                        "baseline": None, "by_condition": {}, "cumulative": None, "triggered": None},
         "judge": {"mode": "same_engine_zeroed_blind", "rubric_version": P3.RUBRIC_VERSION,
                   "rubric_text": P3.RUBRIC_TEXT, "rubric_template": judge_template,
                   "template_variant": args.judge_template, "judge_mode": args.judge_mode,
@@ -256,6 +317,15 @@ def main() -> None:
         raw["audit_checks"]["baseline_steer_audit_violations"] = b_viol
         raw["phase_status"]["baseline"] = ("skipped_no_baseline" if args.no_baseline
                                            else f"done {len(b_rows)}/{len(prompts) * args.r_base}")
+        if b_rows:
+            b_col = sum(1 for x in b_rows if collapse_flags(x["text"], collapse_rx))
+            raw["stop_checks"]["baseline"] = {"n": len(b_rows), "collapse_rows": b_col,
+                                              "collapse_rate": P3.rnd(b_col / len(b_rows), 6)}
+            log(f"stop_check baseline collapse={b_col}/{len(b_rows)}", out_log)
+            if raw["stop_checks"]["enabled"] and b_col > 0:
+                raw["stop_checks"]["triggered"] = f"baseline collapse {b_col}/{len(b_rows)}"
+                P3.write_json_atomic(out_raw, raw)
+                raise StopRuleTriggered(f"baseline collapse {b_col}/{len(b_rows)} > 0")
         P3.write_json_atomic(out_raw, raw)
         # ---- 2) 注入条件 ----
         req_id = 31000
@@ -289,6 +359,34 @@ def main() -> None:
             P3.write_json_atomic(out_raw, raw)
             log(f"inject {ci + 1}/{len(built)} {name} kind={c['kind']} done "
                 f"({done}/{total_inj} GEN, {(time.time() - t_c) / len(rows):.2f}s/GEN)", out_log)
+            # 停损检查（预注册）：强度上限 clamp / 结构崩坏率（条件级 + 累计）
+            if raw["stop_checks"]["enabled"]:
+                col = sum(1 for x in rows if collapse_flags(x["text"], collapse_rx))
+                clamp_rows = sum(1 for x in rows if ((x.get("audit") or {}).get("clamp_hit_both") or 0) > 0)
+                raw["stop_checks"]["by_condition"][name] = {
+                    "n": len(rows), "collapse_rows": col, "collapse_rate": P3.rnd(col / len(rows), 6),
+                    "clamp_rows": clamp_rows}
+                tot_rows = sum(len(v) for k, v in raw["records"].items() if k != "baseline")
+                tot_col = sum(sum(1 for x in v if collapse_flags(x["text"], collapse_rx))
+                              for k, v in raw["records"].items() if k != "baseline")
+                raw["stop_checks"]["cumulative"] = {
+                    "rows": tot_rows, "collapse_rows": tot_col,
+                    "collapse_rate": P3.rnd(tot_col / max(1, tot_rows), 6)}
+                P3.write_json_atomic(out_raw, raw)
+                log(f"stop_check {name} collapse={col}/{len(rows)} clamp_rows={clamp_rows} "
+                    f"cum_collapse={tot_col}/{tot_rows}", out_log)
+                if args.stop_on_clamp and clamp_rows > 0:
+                    raw["stop_checks"]["triggered"] = f"{name}: clamp_rows={clamp_rows} > 0"
+                    P3.write_json_atomic(out_raw, raw)
+                    raise StopRuleTriggered(f"{name}: clamp_rows={clamp_rows} > 0 (stop_on_clamp)")
+                if args.stop_collapse_rate > 0 and (col / len(rows)) > args.stop_collapse_rate:
+                    raw["stop_checks"]["triggered"] = f"{name}: collapse_rate {col}/{len(rows)}"
+                    P3.write_json_atomic(out_raw, raw)
+                    raise StopRuleTriggered(f"{name}: collapse_rate {col}/{len(rows)} > {args.stop_collapse_rate}")
+                if args.stop_collapse_rate > 0 and tot_rows > 0 and (tot_col / tot_rows) > args.stop_collapse_rate:
+                    raw["stop_checks"]["triggered"] = f"cumulative collapse_rate {tot_col}/{tot_rows}"
+                    P3.write_json_atomic(out_raw, raw)
+                    raise StopRuleTriggered(f"cumulative collapse_rate {tot_col}/{tot_rows} > {args.stop_collapse_rate}")
         # ---- 3) 归零 steer ----
         engine.send(T7.steer_line(req_id + 1, [], enabled=False))
         zero_ack = None; dl = time.time() + 180
@@ -362,7 +460,8 @@ def main() -> None:
         P3.write_json_atomic(out_raw, raw)
         log(f"all done elapsed={raw['elapsed_s']}s judge_calls={calls}", out_log)
     except BaseException as exc:
-        raw["error"] = repr(exc); raw["status"] = "error"
+        raw["error"] = repr(exc)
+        raw["status"] = "stopped_by_stop_rule" if isinstance(exc, StopRuleTriggered) else "error"
         raw["finished_at"] = P3.now_iso(); raw["elapsed_s"] = round(time.time() - T0, 1)
         P3.write_json_atomic(out_raw, raw)
         raise

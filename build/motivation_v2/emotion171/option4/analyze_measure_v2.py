@@ -63,6 +63,8 @@ def main() -> None:
     ap.add_argument("--raw", default="", help="主 raw 文件名（默认 <tag>_raw.json）")
     ap.add_argument("--baseline-raw", default="", help="分片时提供 baseline 的 raw（shard0 文件名）")
     ap.add_argument("--extra-raw", action="append", default=[], help="分片时其它 shard 的 raw 文件名（可多次）")
+    ap.add_argument("--same-sign-ratio", type=float, default=None,
+                    help="预注册按 n 比例的同向阈值（如 0.6667 = 2/3；提供时额外计算 confirm_passed 并按它计 accepted/pass）")
     args = ap.parse_args()
     raw_name = args.raw or f"{args.tag}_raw.json"
     raw = json.loads((OUT_DIR / raw_name).read_text(encoding="utf-8"))
@@ -96,13 +98,29 @@ def main() -> None:
         sd = b.get("sd_delta"); n = b.get("n") or 0
         sem = (sd / math.sqrt(n)) if (sd is not None and n > 0) else None
         gv = c.get("g_values")
+        confirm_passed = None
+        need_same = None
+        if args.same_sign_ratio is not None:
+            need_same = math.ceil(args.same_sign_ratio * n_prompts - 1e-3)
+            c_hits = []
+            for a in P3.AXES:
+                x = st["axes"][a]
+                md = x["mean_delta"]
+                if (st["condition_valid"] and md is not None and abs(md) >= 1.0
+                        and x["n_same_sign"] >= need_same
+                        and abs(md) > noise_floor_max + 0.5
+                        and (st["missing_prompt_count"] / n_prompts) <= 0.05
+                        and (st["missing_score_rate"] or 0) <= 0.05):
+                    c_hits.append(a)
+            confirm_passed = bool(c_hits)
         ranked.append({"name": name, "kind": c.get("kind"), "word": c.get("word"), "slot": c.get("slot"),
                        "c_config": c.get("c_config"), "layers": c.get("layers"), "c_values": c.get("c_values"),
                        "g": (([float(x) for x in gv] or [1.0])[0] if gv else 1.0),
                        "best_axis": best_axis, "mean_delta": b["mean_delta"], "abs_mean_delta": b["abs_mean_delta"],
                        "same_sign": b["same_sign_ratio"], "n_pos": b["n_pos"], "n_neg": b["n_neg"], "n_zero": b["n_zero"],
                        "paired_sem_best_axis": P3.rnd(sem), "condition_passed": st["condition_passed"],
-                       "condition_valid": st["condition_valid"], "axes_hit": st["axes_hit"]})
+                       "condition_valid": st["condition_valid"], "axes_hit": st["axes_hit"],
+                       "confirm_same_sign_needed": need_same, "confirm_passed": confirm_passed})
     ranked.sort(key=lambda r: -(r["abs_mean_delta"] or 0))
 
     # ---- 跨分片合并审计/裁判计数（同批 raw；baseline-raw 为他批时不并入计数）----
@@ -126,8 +144,9 @@ def main() -> None:
         "parse_failure_rate_lt_0.05": (parse_rate or 0) < 0.05,
         "judge_no_steer_audit": violations == 0,
     }
-    accepted = [r["name"] for r in ranked if r["kind"] == "emotion_candidate" and r["condition_passed"]]
-    diag_hits = [r["name"] for r in ranked if r["kind"] != "emotion_candidate" and r["condition_passed"]]
+    pass_key = "confirm_passed" if args.same_sign_ratio is not None else "condition_passed"
+    accepted = [r["name"] for r in ranked if r["kind"] == "emotion_candidate" and r.get(pass_key) is True]
+    diag_hits = [r["name"] for r in ranked if r["kind"] != "emotion_candidate" and r.get(pass_key) is True]
 
     rnd_zero = {}
     rnd_keys = sorted({(r["c_config"], r.get("g")) for r in ranked if r["kind"] == "random_control"},

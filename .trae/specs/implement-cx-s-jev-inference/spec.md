@@ -1,6 +1,6 @@
 # CX-S 类 JEV 推理层 + 契约缺口修复 Spec（变更号：implement-cx-s-jev-inference）
 
-> 状态：**未闭合（2026-12-26，GN-004 初审 `5fa22991-1e11-4635-9505-724f100a3b4d` 阻断 B1–B4/W1–W10 → 修订后完整复审 `bf24f1e8-b10e-419a-86da-aa9e271cbb75` 警示放行（无 SOFT_BLOCK）；W11–W21 已处置，待实现与交付前终审）**
+> 状态：**已闭合（2026-12-26；GN-004 初审 `5fa22991-1e11-4635-9505-724f100a3b4d` 阻断 B1–B4/W1–W10 → 复审 `bf24f1e8-b10e-419a-86da-aa9e271cbb75` 警示放行 → 实现完成，交付前终审 `f81c3685-0da5-49c0-a864-c3427971ead7` 警示放行、无 SOFT_BLOCK，W1–W7 已处置；待人类最终验收）**
 > 触发：用户 2026-12-26 指令「检查契约有但实际上未实现的特性」→「实际上连类jev推理都没有，继续查，然后修复，spec，本次任务允许agent并发上限为5」。
 > 上游契约（只读，均不改动）：
 > - `public/schema/motivation_v2.schema.json#/definitions/{jevQuestion,jevResult}`（`additionalProperties:false`、三型 `allOf` 必填差异、noul `probabilities{yes,no}`、`instructions.maxLength=4000`）
@@ -134,18 +134,20 @@ POST /v1/affect/appraise
 ### (1) 工程过程
 
 1. 2026-12-26 契约缺口审计（5 个并发调查 subagent，见 tasks.md 台账）：确认 `JevJudge` 协议无实现、`affect` 配置恒空、`_compile` 错误码改写等缺口。
-2. 落盘本 spec 三件套 → GN-004 初审 `5fa22991-1e11-4635-9505-724f100a3b4d` 阻断（B1–B4 / W1–W10）→ 逐项修订三件套并落盘分析文档 → GN-004 完整复审 `bf24f1e8-b10e-419a-86da-aa9e271cbb75` **警示放行（无 SOFT_BLOCK）**，残留 W11–W21 已在本轮修订中处置。
-3. （待执行）T1/T3/T2 实现 → GN-004 阶段检查点 → T4 测试/校验/锚点 → GN-004 终审。
+2. 落盘本 spec 三件套 → GN-004 初审 `5fa22991-1e11-4635-9505-724f100a3b4d` 阻断（B1–B4 / W1–W10）→ 逐项修订三件套并落盘分析文档 → GN-004 完整复审 `bf24f1e8-b10e-419a-86da-aa9e271cbb75` **警示放行（无 SOFT_BLOCK）**，残留 W11–W21 已处置。
+3. 实现 T3a（`cx_serve/affect_config.py`）→ T1（`cx_serve/jev.py`）→ T2（`AffectServices.jev/appraise` + `app.py` 两路由）→ T3b（`_compile` 透传 + `RETRY_BY_CODE` + 配置合并）→ T4（3 新测试 38 passed、相关回归通过、`check_public_contracts.py` PASS、public 树 sha 一致、documents/note 更新）。
+4. GN-004 交付前终审 `f81c3685-0da5-49c0-a864-c3427971ead7` 警示放行（无阻断、无 SOFT_BLOCK）→ 处置 W1–W7 → 复跑 38 passed。
 
 ### (2) 交接状态
 
 | 项 | 状态 |
 |---|---|
-| 调查 | 已闭合 |
-| spec 三件套（复审后） | 已闭合（GN-004 警示放行 `bf24f1e8…`，W11–W21 已处置；待终审覆盖） |
-| 分析文档（B2 前置） | 已闭合（`.trae/documents/20261226_模块0_类JEV推理与契约缺口修复.md`） |
-| T1 / T2 / T3 / T4 | 未闭合（未开始） |
+| 调查 / spec 三件套 / 分析文档 | 已闭合 |
+| T3a / T1 / T2 / T3b / T4 | 已闭合 |
+| GN-004 阶段检查点 / 交付前终审 | 已闭合（`f81c3685-0da5-49c0-a864-c3427971ead7` 警示放行，W1–W7 已处置） |
+| 人类最终验收 | 当前不可判定（待人类验收） |
 
 ### (3) 最终结果
 
-- 待 T4 完成后回填（产出物、测试输出、GN-004 结论）。
+- 产出：`cx_serve/jev.py`、`cx_serve/affect_config.py`、3 个新测试文件（19/11/8=38 passed）；修改 `cx_serve/affect.py`、`cx_serve/app.py`；变更文档 `.trae/documents/20261226_模块0_类JEV推理与契约缺口修复.md`（status=已完成）。
+- 验证（主线程 17:05 复跑确认）：3 新测试 **38 passed**；相关回归（`tests/test_cx_serve_affect*.py`、`tests/test_affect_*.py`、`tests/test_cx_steer_affect.py`）**207 passed**（10 文件；加新 3 文件 19+11 后 12 文件合计 237）；`python tools/check_public_contracts.py` **PASS（27 文件）**；`public/` 树 sha256 = `eda4abc2d94db5256fdaccf8b9452d5c5b41f2245f726004d504523b5711885d`（66 文件，与起点一致）；GN-004 终审警示放行。

@@ -81,4 +81,4 @@
 - 并行与合并：2 分片并行（shard0 = gpu1：baseline + 5 条件 `angry_fusion_all_multi5_c0.2 / reverse_angry… / random_s*2026122601–03_multi5_c0.2`；shard1 = gpu0：5 条件 `jealous_best_decision_thinking_multi5_c0.5 / reverse_jealous… / random_s*2026122601–03_multi5_c0.5`）；分析用 `analyze_measure_v2.py --tag measure_v2_a_s0of2 --extra-raw measure_v2_a_s1of2_raw.json` 合并（baseline/复评取 shard0，硬约束与裁判计数跨分片合并）。
 - 判据/阈值/rubric/边界：与 §三/§四/§五 相同，均未改。
 
-**（5）元数据更正备注**：本文件在 14:27 因统一时间戳表述被再次写入（ctime 12:06:08 为初建）；§六(4) 所列 raw 文件名（`measure_v2_a_s0of2_raw.json` 等）为运行前拟名，实际落盘为 `measure_v2_a_raw_s0of2.json` / `measure_v2_a_raw_s1of2.json`（runner 规则 `<tag>_raw_s{n}of{m}.json`），分析以实际文件为准；"预注册先于采集"的证据口径 = ctime（12:06:08）+ 诊断 raw mtime（12:14–12:27）+ raw `started_at`（12:28:28）。
+**（5）元数据更正备注**：本文件在采集后（15:59）因统一时间戳表述被再次写入（ctime 12:06:08 为初建）；§六(4) 所列 raw 文件名（`measure_v2_a_s0of2_raw.json` 等）为运行前拟名，实际落盘为 `measure_v2_a_raw_s0of2.json` / `measure_v2_a_raw_s1of2.json`（runner 规则 `<tag>_raw_s{n}of{m}.json`），分析以实际文件为准；"预注册先于采集"的证据口径 = ctime（12:06:08）+ 诊断 raw mtime（12:14–12:27）+ raw `started_at`（12:28:28）。

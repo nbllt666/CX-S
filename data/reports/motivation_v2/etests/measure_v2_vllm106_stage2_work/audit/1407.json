@@ -1,0 +1,1 @@
+{"request_id": "1407-be64ab7c", "enabled": true, "units": 5, "loaded_dirs": 1, "injected_layers": 310, "tokens": 98, "samples": 490, "clamp_hit_neg": 0, "clamp_hit_pos": 0, "clamp_hit_both": 0, "clamp_hit_sat": 0, "clamp_hit_pos_upper": 0, "audit_truncated": false, "audit_overflow_tokens": 0, "identity_ok": true, "message": "", "inject_failures": 0}

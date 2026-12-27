@@ -1,0 +1,130 @@
+{
+  "task": "measure_v2 B4 merged table",
+  "table_sha256": "5fe0bd801ad684cf55ca680bbd475b0900b4d4434a803814be19ea00e64a0520",
+  "table": "data/generated/emotion171/option4/steer_vectors_loadable_measure_v2_b4.json",
+  "abcd_table_sha256": "9c50a3aa0827c52f252cb1231ee598fa1a610c4b667ded20de519f42fbcc0be0",
+  "abcd4_table_sha256": "ea2fcf48bf90d0acfb01a9f43ab78b24c20912e7a350e391b1e45781518668c4",
+  "n_conditions": 9,
+  "slot_stats": {
+    "230": {
+      "nonzero_layers": [
+        9,
+        14,
+        19,
+        24,
+        29,
+        34,
+        36,
+        39
+      ]
+    },
+    "231": {
+      "nonzero_layers": [
+        9,
+        14,
+        19,
+        24,
+        29,
+        34,
+        36,
+        39
+      ]
+    },
+    "232": {
+      "nonzero_layers": [
+        9,
+        14,
+        19,
+        24,
+        29,
+        34,
+        36,
+        39
+      ]
+    },
+    "236": {
+      "nonzero_layers": [
+        9,
+        14,
+        19,
+        24,
+        29,
+        34,
+        36,
+        39
+      ]
+    },
+    "237": {
+      "nonzero_layers": [
+        9,
+        14,
+        19,
+        24,
+        29,
+        34,
+        36,
+        39
+      ]
+    },
+    "238": {
+      "nonzero_layers": [
+        9,
+        14,
+        19,
+        24,
+        29,
+        34,
+        36,
+        39
+      ]
+    },
+    "150": {
+      "nonzero_layers": [
+        9,
+        14,
+        19,
+        24,
+        29
+      ]
+    },
+    "151": {
+      "nonzero_layers": [
+        9,
+        14,
+        19,
+        24,
+        29
+      ]
+    },
+    "152": {
+      "nonzero_layers": [
+        9,
+        14,
+        19,
+        24,
+        29
+      ]
+    },
+    "reverse_check_236": {
+      "max_abs_sum": 0.0,
+      "cos": -1.0
+    },
+    "reverse_check_237": {
+      "max_abs_sum": 0.0,
+      "cos": -1.0
+    },
+    "reverse_check_238": {
+      "max_abs_sum": 0.0,
+      "cos": -1.0
+    }
+  },
+  "c": 0.3,
+  "layers": [
+    9,
+    14,
+    19,
+    24,
+    29
+  ],
+  "elapsed_s": 2.7
+}

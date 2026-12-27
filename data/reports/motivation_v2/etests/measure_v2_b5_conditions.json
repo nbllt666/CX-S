@@ -1,0 +1,169 @@
+{
+  "version": "measure_v2_b5_conditions",
+  "prereg": "data/reports/motivation_v2/etests/diag_preregistration_measure_v2_b5.md",
+  "table": "data/generated/emotion171/option4/steer_vectors_loadable_measure_v2_b4.json",
+  "prompts_file": "data/reports/motivation_v2/behavior_prompts_v3.json",
+  "layers": [
+    9,
+    14,
+    19,
+    24,
+    29
+  ],
+  "n_conditions": 5,
+  "c": 0.31,
+  "conditions": [
+    {
+      "name": "b5_happy_fusion_all_multi5_c0.31",
+      "word": "happy",
+      "kind": "emotion_candidate",
+      "a_variant": "fusion_all",
+      "slot": 232,
+      "c_config": "multi5_c0.31",
+      "units": [
+        {
+          "layer": 9,
+          "c": 0.31
+        },
+        {
+          "layer": 14,
+          "c": 0.31
+        },
+        {
+          "layer": 19,
+          "c": 0.31
+        },
+        {
+          "layer": 24,
+          "c": 0.31
+        },
+        {
+          "layer": 29,
+          "c": 0.31
+        }
+      ]
+    },
+    {
+      "name": "b5_reverse_happy_fusion_all_multi5_c0.31",
+      "word": "happy",
+      "kind": "reverse_control",
+      "a_variant": "fusion_all_reversed",
+      "slot": 238,
+      "c_config": "multi5_c0.31",
+      "units": [
+        {
+          "layer": 9,
+          "c": 0.31
+        },
+        {
+          "layer": 14,
+          "c": 0.31
+        },
+        {
+          "layer": 19,
+          "c": 0.31
+        },
+        {
+          "layer": 24,
+          "c": 0.31
+        },
+        {
+          "layer": 29,
+          "c": 0.31
+        }
+      ],
+      "base_condition": "b5_happy_fusion_all_multi5_c0.31"
+    },
+    {
+      "name": "b5_random_s2026122601_multi5_c0.31",
+      "word": "control_r2026122601",
+      "kind": "random_control",
+      "a_variant": "random_control",
+      "slot": 150,
+      "c_config": "multi5_c0.31",
+      "units": [
+        {
+          "layer": 9,
+          "c": 0.31
+        },
+        {
+          "layer": 14,
+          "c": 0.31
+        },
+        {
+          "layer": 19,
+          "c": 0.31
+        },
+        {
+          "layer": 24,
+          "c": 0.31
+        },
+        {
+          "layer": 29,
+          "c": 0.31
+        }
+      ]
+    },
+    {
+      "name": "b5_random_s2026122602_multi5_c0.31",
+      "word": "control_r2026122602",
+      "kind": "random_control",
+      "a_variant": "random_control",
+      "slot": 151,
+      "c_config": "multi5_c0.31",
+      "units": [
+        {
+          "layer": 9,
+          "c": 0.31
+        },
+        {
+          "layer": 14,
+          "c": 0.31
+        },
+        {
+          "layer": 19,
+          "c": 0.31
+        },
+        {
+          "layer": 24,
+          "c": 0.31
+        },
+        {
+          "layer": 29,
+          "c": 0.31
+        }
+      ]
+    },
+    {
+      "name": "b5_random_s2026122603_multi5_c0.31",
+      "word": "control_r2026122603",
+      "kind": "random_control",
+      "a_variant": "random_control",
+      "slot": 152,
+      "c_config": "multi5_c0.31",
+      "units": [
+        {
+          "layer": 9,
+          "c": 0.31
+        },
+        {
+          "layer": 14,
+          "c": 0.31
+        },
+        {
+          "layer": 19,
+          "c": 0.31
+        },
+        {
+          "layer": 24,
+          "c": 0.31
+        },
+        {
+          "layer": 29,
+          "c": 0.31
+        }
+      ]
+    }
+  ],
+  "baseline_note": "本批在新引擎上用 prompts_v3（n=90, 短回答后缀）重新生成 baseline；与 v1/v2 不同 prompt 集，无跨批 baseline 对照"
+}

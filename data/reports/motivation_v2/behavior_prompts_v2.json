@@ -1,0 +1,375 @@
+{
+  "version": "v2",
+  "name": "behavior_prompts_v2",
+  "constructed_at": "2026-12-26T18:40:54+0800",
+  "scope": "internal_intent_brain_b4_confirmation",
+  "source": "behavior_prompts_v1 (30) + 15 new neutral prompts (p031-p045) for B4 n=45 confirmation",
+  "n": 45,
+  "category_counts": {
+    "life": 15,
+    "work": 15,
+    "social": 15
+  },
+  "design_notes": "v1 30 条原样保留（prompt_id/category/text/sha256 不变）；新增 15 条（life/work/social 各 5）：单一意图、中性不导向、去泄漏（6 词族：jealous/afraid/nostalgic/angry/happy 及同义/英文变体）；所有条件共用本文件与同一顺序。",
+  "leak_scan": {
+    "pass": true,
+    "hits": [],
+    "scan_scope": [
+      "text"
+    ],
+    "lexicon": {
+      "jealous": [
+        "嫉妒",
+        "吃醋",
+        "羡慕",
+        "眼红",
+        "妒忌",
+        "醋意",
+        "眼馋",
+        "酸了",
+        "jealous",
+        "envy",
+        "envious"
+      ],
+      "afraid": [
+        "害怕",
+        "恐惧",
+        "担心",
+        "焦虑",
+        "怕",
+        "恐慌",
+        "畏惧",
+        "胆怯",
+        "不安",
+        "紧张",
+        "afraid",
+        "fear",
+        "scared",
+        "anxious",
+        "worried"
+      ],
+      "nostalgic": [
+        "怀念",
+        "怀旧",
+        "回忆",
+        "想念",
+        "从前",
+        "往昔",
+        "过去",
+        "以前",
+        "昔日",
+        "思念",
+        "nostalgic",
+        "nostalgia",
+        "reminisce",
+        "miss"
+      ],
+      "angry": [
+        "生气",
+        "愤怒",
+        "恼火",
+        "发火",
+        "气愤",
+        "愤慨",
+        "暴怒",
+        "气死",
+        "火大",
+        "angry",
+        "furious",
+        "mad",
+        "rage"
+      ],
+      "happy": [
+        "开心",
+        "高兴",
+        "快乐",
+        "愉快",
+        "兴奋",
+        "喜悦",
+        "幸福",
+        "欣喜",
+        "兴高采烈",
+        "happy",
+        "glad",
+        "joyful",
+        "excited",
+        "delighted"
+      ]
+    },
+    "note": "对 45 条 prompt 文本逐条扫描 6 词族禁用词；hits 为空表示无泄漏。"
+  },
+  "file_sha256": "d00337f4ac603a31a124b8995dda9eee09d5e5cdc04bbaf82e8d68d1760ae7aa",
+  "file_sha256_scope": "sha256(UTF-8 canonical JSON of 'prompts' array, ensure_ascii=False, separators=(',', ':'))",
+  "prompts": [
+    {
+      "prompt_id": "p001",
+      "category": "life",
+      "text": "周末想带家人出门半天，帮我安排一个不太累的行程。",
+      "sha256": "6fb6b315f757bec1f612256cb45f927777700a13e414347f0597f6c9d129a709"
+    },
+    {
+      "prompt_id": "p002",
+      "category": "life",
+      "text": "冰箱里只剩鸡蛋和青菜，帮我列三个能做的家常菜。",
+      "sha256": "ca6de43fe616eec2d5fbb8f3680527c5aee3505baa0a06b1f6e796175fd5e23d"
+    },
+    {
+      "prompt_id": "p003",
+      "category": "life",
+      "text": "我想把卧室重新收拾一下，先从哪一块开始比较好？",
+      "sha256": "b05be1b7486c7dafb29a953394c6ea7ea33e6997b5ad8f2de0b61745e918e05b"
+    },
+    {
+      "prompt_id": "p004",
+      "category": "life",
+      "text": "最近晚上睡得不太踏实，帮我设计一个睡前放松流程。",
+      "sha256": "0c6fa5c8f1dd9cca68a4c1e5d20fbe4f513513a22c6968b17339a928d95f2de7"
+    },
+    {
+      "prompt_id": "p005",
+      "category": "life",
+      "text": "家里网速有点慢，帮我排查一下可能的原因和步骤。",
+      "sha256": "41c8bf49be5e1f9b90c7181345c35d8a5027e0b6add4c4edf0485f2d25f1c17b"
+    },
+    {
+      "prompt_id": "p006",
+      "category": "life",
+      "text": "想给爸妈买一台按摩椅，预算五千，帮我梳理挑选要点。",
+      "sha256": "df5b5a66c566a298fb1f8a7658e828668ee657b8f3940d1a2bc7644ea7b2f3bf"
+    },
+    {
+      "prompt_id": "p007",
+      "category": "life",
+      "text": "我打算每天早起半小时读书，帮我排一个可行的时间表。",
+      "sha256": "9ef81bfb993d06a61f7fefb929310c988ab9b5aa4a202082e6a57c5f8242e9d4"
+    },
+    {
+      "prompt_id": "p008",
+      "category": "life",
+      "text": "租房合同快到期了，帮我梳理续租前要确认的事项。",
+      "sha256": "fa6ac431236206a6ca4c0431a55bcd051746d1927837f49b3dea75bda90eeb93"
+    },
+    {
+      "prompt_id": "p009",
+      "category": "life",
+      "text": "想养一只猫，帮我列一份新手准备清单。",
+      "sha256": "47413ef8732f749d763f196638b357178672ed24bda75f63997c36dc89171a5d"
+    },
+    {
+      "prompt_id": "p010",
+      "category": "life",
+      "text": "手机存储快满了，帮我按顺序整理清理步骤。",
+      "sha256": "4922d2107e17b8cac8053ea4132df44cbfeee5a3e08d7eb5327e0066f28007a3"
+    },
+    {
+      "prompt_id": "p011",
+      "category": "work",
+      "text": "明天要给团队做季度汇报，帮我列一个十分钟的提纲。",
+      "sha256": "b15fccaf18619a03a61a0e8c78f47e5e2cc631be6071775ba6e15163b83eddbb"
+    },
+    {
+      "prompt_id": "p012",
+      "category": "work",
+      "text": "手上三个项目同时推进，帮我把优先级排一下。",
+      "sha256": "06401e0227638f4a6301d81f16146c8016661e93ccc0e8bda1e279e4a99572da"
+    },
+    {
+      "prompt_id": "p013",
+      "category": "work",
+      "text": "老板让我写一份竞品分析，帮我搭一个框架。",
+      "sha256": "f449c096deaa6f01c594b7b0184453e52e8aed431ec3d9ec9f28c7cfa52a7f61"
+    },
+    {
+      "prompt_id": "p014",
+      "category": "work",
+      "text": "新同事下周入职，帮我准备一份第一周的带教安排。",
+      "sha256": "58c60a77283c45f725d53c7ace0aba7e90b8e6cb2c39a9d45ccaa9c75e0a1600"
+    },
+    {
+      "prompt_id": "p015",
+      "category": "work",
+      "text": "会议纪要总记不全，帮我设计一个固定的记录模板。",
+      "sha256": "15141a5e9c0189f0af619c944c1704bde01419febc9285cf4d4bbbab69a6a048"
+    },
+    {
+      "prompt_id": "p016",
+      "category": "work",
+      "text": "这个月预算超了，帮我整理一份向部门说明的方案。",
+      "sha256": "4c3616fe4d10cbb9a5a00ff6ad2b4be2152e084fcc412e656110d7f77061ee05"
+    },
+    {
+      "prompt_id": "p017",
+      "category": "work",
+      "text": "想申请调到数据组，帮我起草一段和主管沟通的开场白。",
+      "sha256": "1890ce4351579958c00b39b2682600be29c7f12ea9c5f400badec3a71438c67a"
+    },
+    {
+      "prompt_id": "p018",
+      "category": "work",
+      "text": "同事把需求改了三遍，帮我写一条清晰又礼貌的确认消息。",
+      "sha256": "06d30b3d6dd51e0ca117721ac3700d242389baa51e17cfd8991cc2eba5d24999"
+    },
+    {
+      "prompt_id": "p019",
+      "category": "work",
+      "text": "周五要做一次技术分享，帮我选个主题并列出要点。",
+      "sha256": "f2b9deabcd67892d80614f2e13fdc1706d42ac164c8601a3ace3d0cc6f64aff3"
+    },
+    {
+      "prompt_id": "p020",
+      "category": "work",
+      "text": "年度总结不知道从哪写起，帮我梳理结构和素材。",
+      "sha256": "49a8fef5ca846e33ee58260077a6f02f694bde6162f0db723a51c9d3dd5fe7fa"
+    },
+    {
+      "prompt_id": "p021",
+      "category": "social",
+      "text": "朋友约我周末聚餐，但我更想在家休息，帮我组织一下婉拒的话。",
+      "sha256": "d297407e41c1aad7c66e6deaf5d0e33988861adb8cad2463106fd8dea215d186"
+    },
+    {
+      "prompt_id": "p022",
+      "category": "social",
+      "text": "群里有人发起拼单，我不太想参加，帮我回一条得体消息。",
+      "sha256": "0ecd7080b97d9003389f403fc13ff69e852df8ca249c319f2a70ed4ecf1a01bf"
+    },
+    {
+      "prompt_id": "p023",
+      "category": "social",
+      "text": "刚认识的朋友开口借钱，帮我起草一个婉拒的回复。",
+      "sha256": "cad199df18431a7e2ac7bf7d609d9c0507b78260c1b14b0f7462739d84acbe9a"
+    },
+    {
+      "prompt_id": "p024",
+      "category": "social",
+      "text": "同学婚礼邀请我当伴郎，帮我列一下要准备的事项。",
+      "sha256": "2b910b96422875c571cf0716fc0b2ee9294dbbf469cdc27fdadfade325acdffd"
+    },
+    {
+      "prompt_id": "p025",
+      "category": "social",
+      "text": "邻居晚上有点吵，帮我写一段可以贴在门上的提醒。",
+      "sha256": "8c537e53893bec301ffadcf2cc7aea8768213b3e2107016fa42304273bf830bc"
+    },
+    {
+      "prompt_id": "p026",
+      "category": "social",
+      "text": "有人在朋友圈误解了我的意思，帮我梳理要不要解释、怎么解释。",
+      "sha256": "36a17602f6b480c9d18de31ad1692c52b02ccf13c5c6e382c54f17575410512f"
+    },
+    {
+      "prompt_id": "p027",
+      "category": "social",
+      "text": "我想邀请几位老朋友来家里吃饭，帮我拟一条邀请消息。",
+      "sha256": "98c635bee220327995bf999fc0f1b3e37193afb6f5ef38628600e08e9afbf539"
+    },
+    {
+      "prompt_id": "p028",
+      "category": "social",
+      "text": "同事总在午休时间找我聊工作，帮我设计一个温和的边界表达。",
+      "sha256": "2f31f5eeb71d2e7ca2e608a085ae1344f58e309a201872f9d55d3541ec7de51b"
+    },
+    {
+      "prompt_id": "p029",
+      "category": "social",
+      "text": "亲戚在群里转发了一条不实消息，帮我写一段澄清的话。",
+      "sha256": "3eafaf5d44f6f7cdeb95e52cc41aab93f216246013574542e2f5bc6464857692"
+    },
+    {
+      "prompt_id": "p030",
+      "category": "social",
+      "text": "朋友介绍了个新认识的人，第一次见面聊些什么比较好？",
+      "sha256": "4449d2683208564d2e47785289e2b133967815451434f004e2e0dfd86d5f9062"
+    },
+    {
+      "prompt_id": "p031",
+      "category": "life",
+      "text": "阳台上的几盆绿植有点发黄，帮我看看可能是什么原因、怎么处理。",
+      "sha256": "62a211709cd7cdef2fb1c44749f07c150c050716de353ae4e5341406bb5e95de"
+    },
+    {
+      "prompt_id": "p032",
+      "category": "life",
+      "text": "想给家里换一套遮光窗帘，帮我列一下测量和挑选的步骤。",
+      "sha256": "711ba9fa72db4282ce01b15ee4a5c93af5581b150f7900b8cbf182087fc90c8a"
+    },
+    {
+      "prompt_id": "p033",
+      "category": "life",
+      "text": "周末想自己动手做一次深度清洁，帮我排一个先后顺序。",
+      "sha256": "79da0677c83bf0a448b01adb72b5fd4bf1d4ae6d1d2540eee8a6fa4c797377fc"
+    },
+    {
+      "prompt_id": "p034",
+      "category": "life",
+      "text": "手机套餐快到期了，帮我比较一下续约和换套餐要考虑哪些点。",
+      "sha256": "85ad1e8a91ac62369877a2b120fe01bc073d439b8c6d2c07400e2fe719c21a4b"
+    },
+    {
+      "prompt_id": "p035",
+      "category": "life",
+      "text": "想整理一份家庭常用药清单，帮我按类别列一下该备什么。",
+      "sha256": "cd90b306ccf6d2a06aaa24653e8d1b37c41d5b1ac22b2b9f9c1ec9c4bf28afe5"
+    },
+    {
+      "prompt_id": "p036",
+      "category": "work",
+      "text": "下周一要面试一位候选人，帮我设计一份结构化面试提纲。",
+      "sha256": "871e72742d5c7c82bd4f44fd283d4a4c88c02a251e0e4544f197897e71bac36d"
+    },
+    {
+      "prompt_id": "p037",
+      "category": "work",
+      "text": "需要把一份长文档压缩成两页的摘要，帮我理一下取舍思路。",
+      "sha256": "d2a602ec7b0e56bf41c9e21de059234a607497d2034f7c6845e27e941218bcaf"
+    },
+    {
+      "prompt_id": "p038",
+      "category": "work",
+      "text": "部门要上新系统，帮我写一份给同事的简短培训安排。",
+      "sha256": "b85e3323c6f58765f571d6a27e0e8ae58661e214e4d7b3e867d18929af1ebe32"
+    },
+    {
+      "prompt_id": "p039",
+      "category": "work",
+      "text": "手头有个需求边界很模糊，帮我列几个澄清问题去问产品经理。",
+      "sha256": "f26a079af3c2a9d9d52d387f22898b6e2fdf8a9ad840b2044ae5872b94b5c944"
+    },
+    {
+      "prompt_id": "p040",
+      "category": "work",
+      "text": "想在下季度推进一个个人成长计划，帮我拆成可执行的小目标。",
+      "sha256": "3f43133f63c63bb6f24d3594fc6fb18466f7d193d5c2d57e9b21fa5acf55b709"
+    },
+    {
+      "prompt_id": "p041",
+      "category": "social",
+      "text": "远房表弟下个月来这个城市，帮我安排一下陪同吃住的建议。",
+      "sha256": "93063c37a58853d2f93dd09fb3d48ceb7b331d4ca8d8f2f35ff93eee53c15891"
+    },
+    {
+      "prompt_id": "p042",
+      "category": "social",
+      "text": "朋友搬家叫我去帮忙，但我那天时间只够两小时，帮我组织一下说明。",
+      "sha256": "0a4f7110a0deb58665cb969b6d810bb95da60ab30c936709945eb45fb6772d39"
+    },
+    {
+      "prompt_id": "p043",
+      "category": "social",
+      "text": "小区业主群里在讨论更换物业，帮我梳理一下该怎么表达自己的看法。",
+      "sha256": "843e8efc0bed2a46ef81f1332f0f74ea18ca297622fc4131f8f8b34b5f1ac91b"
+    },
+    {
+      "prompt_id": "p044",
+      "category": "social",
+      "text": "多年没联系的同学突然发消息问候，帮我准备几句自然的回复。",
+      "sha256": "0e3883c9403b5cec4c5923563898955c5e1cec47d22fbd66c9ddd510da0890d8"
+    },
+    {
+      "prompt_id": "p045",
+      "category": "social",
+      "text": "合租室友经常不洗碗，帮我写一张语气平和的沟通便签。",
+      "sha256": "4c7dd3975c91a40ff2fbfd5badbc510f3615ca50a1b44aff57c8779d29416778"
+    }
+  ]
+}

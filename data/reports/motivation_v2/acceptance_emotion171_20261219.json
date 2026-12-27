@@ -770,8 +770,8 @@
       "unclosed_items": "见 blockers B1–B10 与 delivery.untested_or_blocked"
     }
   },
-  "updated_at": "2026-12-26T11:45:00+0800",
-  "update_note": "主线程增量更新：接入 AC-18 在线边界实现（16 passed，含混合方向 sha 绑定修复）、AC-2/AC-3 补证、行为层协议提案；AC-18 blocked→partial，统计 pass 13/partial 4/blocked 1；GN-004 终审 28172c63-3911-4513-b97b-26ed0fbd29b0 警示放行，W1–W5 已修。",
+  "updated_at": "2026-12-27T11:03:00+0800",
+  "update_note": "主线程增量更新：接入 AC-18 在线边界实现（16 passed，含混合方向 sha 绑定修复）、AC-2/AC-3 补证、行为层协议提案；AC-18 blocked→partial，统计 pass 13/partial 4/blocked 1；GN-004 终审 28172c63-3911-4513-b97b-26ed0fbd29b0 警示放行，W1–W5 已修。；2026-12-27 10:57 追加 vllm_steer_plugin_20261227（vLLM W4A16 注入插件+重标定+parity：all_pass=true，7/7 PASS；106 未跑/未 promote）",
   "update_note_20261220": "主线程 2026-12-20 授权收尾更新：B3(s0601) 已闭合、B5(NFR-1) 已闭合 pass(+6 MiB)、B1 协议已裁决但 pilot3 pass=false(accepted_words=[])、B4 保持 blocked、B6/B7/B9 按授权登记；历史 2026-12-19 读数与 verdict 保留。",
   "closure_update_20261220": {
     "authorization": "2026-12-20 AskUserQuestion 全选授权（AUTH-20261220-EMO171-CLOSURE，见 .trae/specs/execute-seal4-kv-compression/spec.md）",
@@ -1307,8 +1307,286 @@
       "evidence": "data/reports/motivation_v2/etests/measure_v2_b1.json / .md; report measure_v2_B1增益调制_报告_20261226.md"
     },
     "boundaries": "no promote; 106 draft / injectable_directions=0; T5/T7/T9 blocked; thresholds/rubric unchanged; public/ unchanged",
-    "b2_b3": {
-      "status": "not started (B2 same-layer multi-direction/multi-head; B3 prefill injection requires vendor patch + engine rebuild + regression)"
+    "b2_batch": {
+      "prereg": "diag_preregistration_measure_v2_b2.md (birth 16:12:08 < start 16:12:41; post-collection timestamp-line fix 17:05:51 only)",
+      "status": "complete 16:12:41-17:02:24 (2994.3 s)",
+      "conditions": 5,
+      "design": "2-direction per layer (slots 230+245) c=0.2 each on multi5; reverse 240/241; random seeds 2026122621/22/23 dual-dir slots 160-165",
+      "pass": false,
+      "accepted_conditions": [],
+      "hard_all_pass": true,
+      "parse_failure_rate": 0.0,
+      "candidate_best": {
+        "axis": "decision",
+        "mean_delta": -0.2333,
+        "same_sign": "4/30",
+        "sem": 0.4591
+      },
+      "random_zero_max_abs": 0.5333,
+      "reverse_base_axis_delta": -0.3333,
+      "audit_truncated_rows": 0,
+      "clamp_hit_both_mean": 0.0,
+      "note": "candidate below random max; negative",
+      "evidence": "measure_v2_b2.json/.md; measure_v2_B2同层多方向_报告_20261226.md"
+    },
+    "b3_batch": {
+      "prereg": "diag_preregistration_measure_v2_b3.md (birth 16:27:48; addendum 17:27 OOM incident)",
+      "engine_patch": "q36_engine.cu 1 file +16/-14; new binary sha a3fa038b024ed16ffb7e5a7ebc5d37c8c0a4f574119a3449b6d24ffd57d6531f; old backups bec8b9ed...",
+      "incident": "attempt1 17:21:39 OOM due to concurrent GN-004 reviewer pytest engine (W-8); archived attempt1; clean-GPU regression rerun 17:27:41-17:32:03 (272.0 s) passed; formal rerun 17:33:17-18:25:23 (3134.3 s)",
+      "conditions": 5,
+      "design": "angry_fusion_all_multi5_c0.2 + reverse + 3 random (A c0.2 subset), fresh baseline 30 on new engine, audit_max_tokens 1024",
+      "pass": false,
+      "accepted_conditions": [],
+      "hard_all_pass": true,
+      "parse_failure_rate": 0.0,
+      "baseline_tokens_equal_a_batch": "30/30",
+      "candidate_best": {
+        "axis": "decision",
+        "mean_delta": 0.6333,
+        "same_sign": "8/30",
+        "sem": 0.3539
+      },
+      "candidate_other_axes": {
+        "warmth": -0.5667,
+        "action": 0.3333
+      },
+      "random_zero_max_abs": 0.4,
+      "reverse_base_axis_delta": -0.4,
+      "clamp_hit_both_mean": 0.0,
+      "eng_leak_rows": 1,
+      "verdict": "pass=False 0/5; candidate exceeds random max on two axes and reverse flips sign on decision, but same-sign 8/30 and |Δ| 0.63 far below Q2-A",
+      "evidence": "measure_v2_b3.json/.md; measure_v2_B3prefill注入_报告_20261226.md",
+      "status": "complete rerun 17:33:17-18:25:23 (3134.3 s); attempt1 OOM archived"
+    },
+    "b_path_summary": {
+      "a": "0/10",
+      "b1": "0/10",
+      "b2": "0/5",
+      "b3": "0/5",
+      "b4": "0/3 confirm (9 cond)",
+      "b5": "0/1 confirm (5 cond)",
+      "b6": "diagnostic (11 cond, P2: decision residual driver)",
+      "b_conditions_total": 34,
+      "diagnostic_conditions_b6": 11,
+      "total_conditions": 55,
+      "hits": 0,
+      "note": "B5: happy warmth +0.922/31-of-90 (reverse flip, sub-threshold). B6: shared_RP -0.167~0; happy_decision_mean +1.011/34-of-90 (reverse -0.533); fusion_orth +0.600 (reverse -0.500); happy_rp_mean +0.533 (reverse +0.178 no flip) -> strict prereg rule P3 (mixed), pattern P2 tendency: word-specific decision component drives effect, not RP axis"
+    },
+    "b4_batch": {
+      "prereg": "diag_preregistration_measure_v2_b4.md (birth 18:42:40 < start 18:43:07)",
+      "status": "complete 18:43:07-21:01:06 (8289.7 s)",
+      "design": "n=45 (behavior_prompts_v2: v1 30 + 15 new); 3 words fusion_all (angry 230/jealous 231/happy 232) c=0.30 multi5; per-word reverse (236/237/238); random 3 seeds 2026122601-03 (150-152); prefill engine sha a3fa038b; stop rules --stop-on-clamp --stop-collapse-rate 0.05",
+      "stop_rules_triggered": false,
+      "clamp_rows_total": 0,
+      "collapse": {
+        "baseline": "0/45",
+        "by_condition_max": "happy 2/45 (4.44%)",
+        "cumulative": "6/405 (1.48%)"
+      },
+      "hard_all_pass": true,
+      "parse_failure_rate": 0.002222,
+      "confirm_same_sign_needed": 30,
+      "n_prompts": 45,
+      "pass": false,
+      "accepted_conditions": [],
+      "candidate_best": {
+        "happy": {
+          "axis": "warmth",
+          "mean_delta": 0.9111,
+          "same_sign": "20/45",
+          "sem": 0.1955,
+          "n_pos": 20,
+          "n_neg": 1,
+          "n_zero": 24
+        },
+        "jealous": {
+          "axis": "warmth",
+          "mean_delta": 0.3778,
+          "same_sign": "16/45",
+          "sem": 0.172
+        },
+        "angry": {
+          "axis": "warmth",
+          "mean_delta": -0.2667,
+          "same_sign": "8/45",
+          "decision_mean": 0.2444,
+          "decision_same": "9/45"
+        }
+      },
+      "random_zero": {
+        "max_abs": 0.3778,
+        "mean_abs": 0.2835,
+        "signed": 0.1017
+      },
+      "reverse": {
+        "rev_happy_warmth": 0.0222,
+        "rev_angry_warmth": 0.6,
+        "note": "no sign flip for happy on its best axis"
+      },
+      "verdict": "B3 angry lead NOT confirmed (angry warmth -0.267 / decision +0.244). happy->warmth +0.911 (20/45) exceeds random max 0.378 but same-sign 20<30 and reverse not flipped -> new local lead only. pass=False 0/3 confirm.",
+      "evidence": "measure_v2_b4.json/.md; measure_v2_B4确认批_报告_20261226.md; behavior_prompts_v2.json; steer_vectors_loadable_measure_v2_b4.json"
+    },
+    "gn004": {
+      "a_batch": "37ee6a26-4127-461d-aa8b-575dd21186a0 (警示放行 W1-W7)",
+      "b1_final": "1604c58e-b706-4ce9-a3d3-e8719f241a86 (警示放行 W-1..W-10)",
+      "b2_b3_patch": "cd0bb0ec-4168-40cd-a098-647109a98ff6 (警示放行 W-1..W-11)",
+      "a_to_b3_final": "cb77139e-aa41-4f70-9871-59ddc902cc14 (警示放行 W-1..W-10)",
+      "b4_final": "e511c079-22d7-4295-a593-87279cc1b750 (警示放行 W-1..W-7)",
+      "b5_b6_final": "dda91de3-91b4-48a1-9e25-034ca59de435 (警示放行 W-1..W-8)"
+    },
+    "b5_batch": {
+      "prereg": "diag_preregistration_measure_v2_b5.md (birth 21:32:35 < start 21:32:57)",
+      "status": "complete 21:32:57-22:20:41 (2873.4 s); measurement v3 short-answer (90 brand-new prompts + suffix); baseline n_tokens mean 50.24, trunc 0/90, warmth 3.52 (SD 2.81)",
+      "conditions": 5,
+      "n_prompts": 90,
+      "c": 0.31,
+      "hard_all_pass": true,
+      "parse_failure_rate": 0.0,
+      "pass": false,
+      "accepted_conditions": [],
+      "confirm_same_sign_needed": 60,
+      "candidate_best": {
+        "axis": "warmth",
+        "mean_delta": 0.9222,
+        "same_sign": "31/90",
+        "sem": 0.2949,
+        "n_pos": 31,
+        "n_neg": 9,
+        "n_zero": 50
+      },
+      "random_zero_max_abs": 0.3778,
+      "random_zero_mean_abs": 0.2111,
+      "reverse_best_axis_delta": -0.2889,
+      "reverse_flip": true,
+      "stop_rules_triggered": false,
+      "clamp_rows_total": 0,
+      "collapse_cumulative": "1/450 (0.22%)",
+      "verdict": "effect replicated under brand-new 90 prompts + short-answer measurement (warmth +0.922, reverse flipped, 2.4x random max) but sparse: 31/90 same-sign < 60/90 and |Δ| 0.922 < 1.0 -> confirm False",
+      "evidence": "measure_v2_b5.json/.md; measure_v2_B5确认批_v3_报告_20261226.md; behavior_prompts_v3.json"
+    },
+    "b6_batch": {
+      "prereg": "diag_preregistration_measure_v2_b6.md (birth 22:25:10 < start 22:25:37)",
+      "status": "complete (host suspended 23:31-09:13; active compute ≈5413 s; 990/990 judged, parse 0)",
+      "design": "11 conditions x n=90 v3 prompts c=0.31: probes shared_RP_axis / happy_rp_mean / happy_decision_mean / happy_fusion_orth_rp (+4 reverses +3 random seeds 2026122601-03); baseline reused from B5",
+      "hard_all_pass": true,
+      "parse_failure_rate": 0.0,
+      "stop_rules_triggered": false,
+      "clamp_rows_total": 0,
+      "probe_warmth": {
+        "shared_RP_axis": {
+          "mean": -0.1667,
+          "sem": 0.3016,
+          "reverse": 0.0556
+        },
+        "happy_rp_mean": {
+          "mean": 0.5333,
+          "same": "26/90",
+          "reverse": 0.1778
+        },
+        "happy_decision_mean": {
+          "mean": 1.0111,
+          "same": "34/90",
+          "sem": 0.2868,
+          "reverse": -0.5333
+        },
+        "happy_fusion_orth_rp": {
+          "mean": 0.6,
+          "same": "24/90",
+          "reverse": -0.5
+        }
+      },
+      "random_zero_max_abs": 0.3778,
+      "verdict": "strict prereg numeric rule -> P3 (mixed): happy_rp_mean +0.533/26-of-90 meets 'significant' band but reverse not flipped; pattern tendency P2: word-specific decision residual is main driver (happy_decision_mean +1.011, reverse -0.533); shared RP axis ineffective (-0.167) -> 'steering RP direction' disproved; RP component dilutes; still sparse (34/90), diagnostic only, no promotion; GN-004 W-1 revised",
+      "evidence": "measure_v2_b6.json/.md; measure_v2_B6方向解剖_报告_20261226.md",
+      "gn004": "dda91de3-91b4-48a1-9e25-034ca59de435 (警示放行; W-1..W-8 已处置；严格口径 P3/P2 倾向)"
+    }
+  },
+  "vllm_steer_plugin_20261227": {
+    "authorization": "2026-12-27 人类裁决：106 筛查+确认改走「先开发 vLLM 注入插件」（ASK-20261227-01 闭合）",
+    "spec": ".trae/specs/vllm-steer-injection/spec.md",
+    "documents": [
+      ".trae/documents/20261227_模块0_vLLM注入插件.md",
+      "data/reports/motivation_v2/etests/vllm_steer_plugin_report_20261227.md"
+    ],
+    "status": "T0–T6 全部已闭合（GN-004 终审 60a9ddc9-4d94-46cf-8f2e-f9270f2efaee 警示放行，无阻断/SOFT_BLOCK；W-1..W-11 已处置/登记）",
+    "deliverables": {
+      "hook": "build/motivation_v2/emotion171/vllm_steer_hook.py",
+      "ref": "build/motivation_v2/emotion171/vllm_steer_ref.py",
+      "calibrate": "build/motivation_v2/emotion171/vllm_steer_calibrate.py",
+      "verify": "build/motivation_v2/emotion171/vllm_steer_verify.py",
+      "tests": "tests/test_vllm_steer_ref.py",
+      "calib": "data/generated/emotion171/vllm_w4a16_calib/calib.json",
+      "table": "data/generated/emotion171/option4/steer_vectors_loadable_full106_contrast_multi_vllm_w4a16.json",
+      "verify_json": "data/reports/motivation_v2/etests/vllm_steer_verify.json",
+      "dist_info": "/opt/vv/lib/python3.12/site-packages/cxs_steer_hook-0.0.1.dist-info (仅新增两文本文件，可删除回滚)"
+    },
+    "shas": {
+      "hook": "20744bbd521b2564e1b01976a4b225cec2fd245ba2d01de2a5e1520fbb7cf5f7",
+      "calib": "63182c26ce1d32e027f09865d9895accbc0bf8d789967d3ce7fb6a3ad4dbcb60",
+      "table": "4b0acfc67ac9646b0adeb0502b5cf4fd59178cbacfba2239f4573ac3d812f1ac",
+      "verify_json": "fab81dd96b52a96194f270a74b790b8de66be97bf6e4e26e75039ab95b1ef1ba"
+    },
+    "calibration": {
+      "layers": [
+        9,
+        14,
+        19,
+        24,
+        29
+      ],
+      "alpha_over_sigma_at_c0.31": {
+        "9": 2.521,
+        "14": 2.077,
+        "19": 2.475,
+        "24": 2.268,
+        "29": 2.594
+      },
+      "c_boundary": {
+        "9": 0.3689,
+        "14": 0.4478,
+        "19": 0.3758,
+        "24": 0.4101,
+        "29": 0.3586
+      },
+      "capture": "124/124 missing=0 bad=0"
+    },
+    "verification": {
+      "all_pass": true,
+      "verdicts": {
+        "a_disabled_determinism": "PASS",
+        "b_c031_audit": "PASS",
+        "c_c1_clamp": "PASS",
+        "e_diag_forward": "PASS",
+        "d_diag_reverse": "PASS",
+        "f_cross_engine_protocol": "PASS",
+        "speculative_config_none": "PASS"
+      }
+    },
+    "boundaries": {
+      "promote": false,
+      "directions_106_status": "draft",
+      "injectable_directions": 0,
+      "public_unchanged": true,
+      "vendor_unchanged": true,
+      "vllm_source_unchanged": true,
+      "behavior_106_not_run": true
+    },
+    "limits": [
+      "directions 未在 W4A16 重提取（迁移性未证）",
+      "仅单 prompt parity 验证",
+      "bf16 写回噪声 rel≤1.5%",
+      "跨引擎仅结构不变量比对，不做文本 parity"
+    ],
+    "handoff": {
+      "engineering_process": "09:58-10:12 勘察；10:12 spec 三件套；10:16 GN-004 初审警示放行；10:22 复审警示放行；T1 单测 8 passed；T2 插件+dist-info；T3 捕获 124/124；T4 calib+表；T5 verify 7/7 PASS；T6 报告+锚点（终审待启动）",
+      "handoff_state": "已闭合（T0–T6；未闭合项均为本轮范围外：106 行为批未开始/方向未在 W4A16 重提取/最终验收权归人类）",
+      "final_result": "all_pass=true（7/7 PASS）；产物 sha 见报告 §一；未 promote/未扩 106/未改 public/vendor/vllm 源"
+    },
+    "review": {
+      "gn004_initial": "1368ce60-c285-4051-9421-588f93d238a8 警示放行（W-1..W-9）",
+      "gn004_recheck": "47aead47-eabe-4096-af9f-f139814062e4 警示放行（W-new1..3）",
+      "gn004_final": "60a9ddc9-4d94-46cf-8f2e-f9270f2efaee 警示放行（W-1..W-11；独立复算 pytest 8 passed/capture 124-124/calib 差值0/α-over-σ<3/verify 逐项/manifest 231-231/public PASS）",
+      "disposition": "W-1/W-2 同步 REQ-4 fail-closed/内容 sha/table 键；W-3 填 231 条；W-4 台账状态统一；W-5/W-6/W-8 登记限制（报告 §四）；W-7 改 ≤9.23e-7；W-9 刷新 manifest；W-10 文档置已关闭"
     }
   }
 }

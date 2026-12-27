@@ -1,0 +1,1 @@
+{"v":1,"nonce":1798353182030634153,"enabled":false,"table":"/mnt/c/CX-S/data/generated/emotion171/option4/steer_vectors_loadable_full106_random3_vllm_w4a16.json","epsilon":[0.05,0.07],"tau":0.0,"omega":1.0,"audit":{"enabled":true,"max_units":64,"max_tokens":1024},"units":[]}

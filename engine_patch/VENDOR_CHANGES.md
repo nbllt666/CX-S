@@ -265,3 +265,17 @@ sha256sum build/engine/strata-q36   # 回到 533df88ac93bd51936f01783968e576f9b4
 - **行为**：环境变量未设置/为 `0|false|off` 时与之前逐字节一致；开启后仅在 `--kv fp16/fp32` 的 `--tokens` 路径捕获 decode 单步 Q/K/V（层由 `STRATA_KV_DUMP_LAYERS` 控制，默认 `3,15,27,39`），`engine_meta.json` 的 `tokens` 为 prompt+decode 总数；与 `--steer-json` 配合复现注入轨迹（prompt prefill 不注入=W1、decode 单步注入=W2）。
 - **证据**：T5b 测量 `data/reports/seal4/t5b_injection_consistency.{json,md}`（测量时用同源本地实验构建 `f45149cf…2cca`；此提交为其正式入库）；发布回归 `data/reports/seal4/t5b_publish_regression.json`（新二进制 sha `bec8b9ed7ec6660e5326c24af6d6d9efb56a112efabdae11caa68ee1a64f0119`：fp16 64 tokens 与 T4 `de5aafe8` 基线逐 token 一致、seal4_q4/seal4_lossless 8-token 冒烟 rc=0、decode dump 冒烟 `tokens=3`/12 文件）；补丁 `engine_patch/vendor_t5b_decode_dump_20261220.patch`（sha `76cacfcd…73ac`）；推送日志 `data/reports/release/strata_push_t5b.log`（`1b8cdc44d..d91aaae62 main -> turbo-steel`，ls-remote 确认 `refs/heads/turbo-steel`=`d91aaae62…`，远端 `main`=`1503ce9f…` 未动）。
 - **回退**：`git revert d91aaae62` 或删除环境变量使用；默认路径不受影响。`build/engine/strata-q36` 已按本提交重建。
+
+## 2026-12-26 B3 实验：prefill 相位注入（`steer_phase=true`，实验性、未提交）
+
+- **授权**：人类 2026-12-26「AB」+「B2 B3 并行」——B3 prefill 注入路径实验（诊断用；不 promote、不改 `public/`、106 保持 draft）。
+- **文件**：`engine/src/qwen35/q36_engine.cu`（+16/−14，未提交工作树改动；`q4_serve.hpp` 未改——q4lite 试改已回退，留档 `engine_patch/vendor_prefill_q4lite_NOT_USED_20261226.patch`）：
+  1) `process()` prefill 块 L5008 `forward(...)` 第 6 参数 `steer_phase=true`；
+  2) `steer_load()` L2256 `res_host` 按 `tmax * N * 4` 分配（原 `kVerify * N * 4`）；
+  3) `steer_inject()` L2408 宽度闸 `T > kVerify` → `T > tmax`；
+  4) `steer_inject()` L2445–2450 审计回写 H2D 改 `cudaMemcpy2DAsync` 覆盖 `T` 行（T=1 逐字节等价；修 T>1 审计被抹零）；
+  5) 注释同步；静态测试 `tests/test_q36_steer_integration.py` 断言更新（decode+prefill 传 true、verify 不传；q36 静态 9 passed/2 deselected；q4lite 静态 11 passed/2 deselected）。
+- **备份/补丁/sha**：`engine_patch/backup_vendor_prefill_q36_20261226/q36_engine.cu`（改前 sha `5ef96ff5cf2178a8a08742b2a5d760abbbde8a15612a1eb9e7c8de32790c724e`）；改后 `a206dd179b7bd46bf844a2cc11d7a738126b57301d566c883a87960dfcd96db2`；补丁 `engine_patch/vendor_prefill_q36_20261226.patch`（sha `1b592827400c2633bb1ce41d6ecdb9efd44c473d448da72b74a3d4ce0c7d8cbe`，7567 B，可前向 apply / reverse check 通过）；构建日志 `data/reports/motivation_v2/strata_q36_build_prefill_20261226.log`（exit 0；日志含既有 warning（行 2038/3701/3939/317/351/2515 及头文件，位于未改动行）；缺改前同 flags 日志，未独立证明"无新增 warning"——GN-004 W-7 登记）。
+- **二进制**：旧 `bec8b9ed7ec6660e5326c24af6d6d9efb56a112efabdae11caa68ee1a64f0119` → 新 `a3fa038b024ed16ffb7e5a7ebc5d37c8c0a4f574119a3449b6d24ffd57d6531f`；备份 `build/engine/strata-q36.noprefill_20261226.bak` / `strata-q36.pre-prefill-20261226.bak`（同一旧 sha，未动）。
+- **行为/影响面**：`--serve` 路径：无 steer 请求逐 token 不变（B3 回归 p00/p01 与 A baseline 一致）；启用 steer 后 prefill 与 decode 均注入、audit 计入 prefill 行（`injected_layers = 5×(prefill chunk 数 + decode forward 数)`）；`--steer-json` 一次性路径 warmup 期现在也会注入（会改变标定/对拍脚本数值口径，**未加门控，需后续裁决**）；`--mtp>0` verify 窗口不注入；`--batch N` 多槽 decode 不注入；`RESUME` 复用前缀不重读不注入。
+- **回退**：`cp engine_patch/backup_vendor_prefill_q36_20261226/q36_engine.cu vendor/strata/engine/src/qwen35/q36_engine.cu` 并从 `build/engine/strata-q36.noprefill_20261226.bak` 恢复二进制（或 `git -C vendor/strata checkout -- engine/src/qwen35/q36_engine.cu` 仅回退到未提交前，注意会同时丢失既有未提交改动，不推荐）；本轮**未提交 git**。

@@ -1,0 +1,360 @@
+{
+  "version": "measure_v2_b6_conditions",
+  "prereg": "data/reports/motivation_v2/etests/diag_preregistration_measure_v2_b6.md",
+  "table": "data/generated/emotion171/option4/steer_vectors_loadable_measure_v2_b6.json",
+  "prompts_file": "data/reports/motivation_v2/behavior_prompts_v3.json",
+  "layers": [
+    9,
+    14,
+    19,
+    24,
+    29
+  ],
+  "c": 0.31,
+  "n_conditions": 11,
+  "conditions": [
+    {
+      "name": "b6_shared_rp_axis_multi5_c0.31",
+      "word": "probe",
+      "kind": "diagnostic_probe",
+      "probe_family": "shared_rp_axis",
+      "a_variant": "shared_rp_axis",
+      "slot": 240,
+      "c_config": "multi5_c0.31",
+      "units": [
+        {
+          "layer": 9,
+          "c": 0.31
+        },
+        {
+          "layer": 14,
+          "c": 0.31
+        },
+        {
+          "layer": 19,
+          "c": 0.31
+        },
+        {
+          "layer": 24,
+          "c": 0.31
+        },
+        {
+          "layer": 29,
+          "c": 0.31
+        }
+      ]
+    },
+    {
+      "name": "b6_reverse_shared_rp_axis_multi5_c0.31",
+      "word": "probe",
+      "kind": "reverse_control",
+      "probe_family": "shared_rp_axis_reversed",
+      "a_variant": "shared_rp_axis_reversed",
+      "slot": 244,
+      "c_config": "multi5_c0.31",
+      "units": [
+        {
+          "layer": 9,
+          "c": 0.31
+        },
+        {
+          "layer": 14,
+          "c": 0.31
+        },
+        {
+          "layer": 19,
+          "c": 0.31
+        },
+        {
+          "layer": 24,
+          "c": 0.31
+        },
+        {
+          "layer": 29,
+          "c": 0.31
+        }
+      ],
+      "base_condition": "b6_shared_rp_axis_multi5_c0.31"
+    },
+    {
+      "name": "b6_happy_rp_mean_multi5_c0.31",
+      "word": "probe",
+      "kind": "diagnostic_probe",
+      "probe_family": "happy_rp_mean",
+      "a_variant": "happy_rp_mean",
+      "slot": 241,
+      "c_config": "multi5_c0.31",
+      "units": [
+        {
+          "layer": 9,
+          "c": 0.31
+        },
+        {
+          "layer": 14,
+          "c": 0.31
+        },
+        {
+          "layer": 19,
+          "c": 0.31
+        },
+        {
+          "layer": 24,
+          "c": 0.31
+        },
+        {
+          "layer": 29,
+          "c": 0.31
+        }
+      ]
+    },
+    {
+      "name": "b6_reverse_happy_rp_mean_multi5_c0.31",
+      "word": "probe",
+      "kind": "reverse_control",
+      "probe_family": "happy_rp_mean_reversed",
+      "a_variant": "happy_rp_mean_reversed",
+      "slot": 245,
+      "c_config": "multi5_c0.31",
+      "units": [
+        {
+          "layer": 9,
+          "c": 0.31
+        },
+        {
+          "layer": 14,
+          "c": 0.31
+        },
+        {
+          "layer": 19,
+          "c": 0.31
+        },
+        {
+          "layer": 24,
+          "c": 0.31
+        },
+        {
+          "layer": 29,
+          "c": 0.31
+        }
+      ],
+      "base_condition": "b6_happy_rp_mean_multi5_c0.31"
+    },
+    {
+      "name": "b6_happy_decision_mean_multi5_c0.31",
+      "word": "probe",
+      "kind": "diagnostic_probe",
+      "probe_family": "happy_decision_mean",
+      "a_variant": "happy_decision_mean",
+      "slot": 242,
+      "c_config": "multi5_c0.31",
+      "units": [
+        {
+          "layer": 9,
+          "c": 0.31
+        },
+        {
+          "layer": 14,
+          "c": 0.31
+        },
+        {
+          "layer": 19,
+          "c": 0.31
+        },
+        {
+          "layer": 24,
+          "c": 0.31
+        },
+        {
+          "layer": 29,
+          "c": 0.31
+        }
+      ]
+    },
+    {
+      "name": "b6_reverse_happy_decision_mean_multi5_c0.31",
+      "word": "probe",
+      "kind": "reverse_control",
+      "probe_family": "happy_decision_mean_reversed",
+      "a_variant": "happy_decision_mean_reversed",
+      "slot": 246,
+      "c_config": "multi5_c0.31",
+      "units": [
+        {
+          "layer": 9,
+          "c": 0.31
+        },
+        {
+          "layer": 14,
+          "c": 0.31
+        },
+        {
+          "layer": 19,
+          "c": 0.31
+        },
+        {
+          "layer": 24,
+          "c": 0.31
+        },
+        {
+          "layer": 29,
+          "c": 0.31
+        }
+      ],
+      "base_condition": "b6_happy_decision_mean_multi5_c0.31"
+    },
+    {
+      "name": "b6_happy_fusion_orth_rp_multi5_c0.31",
+      "word": "probe",
+      "kind": "diagnostic_probe",
+      "probe_family": "happy_fusion_orth_rp",
+      "a_variant": "happy_fusion_orth_rp",
+      "slot": 243,
+      "c_config": "multi5_c0.31",
+      "units": [
+        {
+          "layer": 9,
+          "c": 0.31
+        },
+        {
+          "layer": 14,
+          "c": 0.31
+        },
+        {
+          "layer": 19,
+          "c": 0.31
+        },
+        {
+          "layer": 24,
+          "c": 0.31
+        },
+        {
+          "layer": 29,
+          "c": 0.31
+        }
+      ]
+    },
+    {
+      "name": "b6_reverse_happy_fusion_orth_rp_multi5_c0.31",
+      "word": "probe",
+      "kind": "reverse_control",
+      "probe_family": "happy_fusion_orth_rp_reversed",
+      "a_variant": "happy_fusion_orth_rp_reversed",
+      "slot": 247,
+      "c_config": "multi5_c0.31",
+      "units": [
+        {
+          "layer": 9,
+          "c": 0.31
+        },
+        {
+          "layer": 14,
+          "c": 0.31
+        },
+        {
+          "layer": 19,
+          "c": 0.31
+        },
+        {
+          "layer": 24,
+          "c": 0.31
+        },
+        {
+          "layer": 29,
+          "c": 0.31
+        }
+      ],
+      "base_condition": "b6_happy_fusion_orth_rp_multi5_c0.31"
+    },
+    {
+      "name": "b6_random_s2026122601_multi5_c0.31",
+      "word": "control_r2026122601",
+      "kind": "random_control",
+      "a_variant": "random_control",
+      "slot": 150,
+      "c_config": "multi5_c0.31",
+      "units": [
+        {
+          "layer": 9,
+          "c": 0.31
+        },
+        {
+          "layer": 14,
+          "c": 0.31
+        },
+        {
+          "layer": 19,
+          "c": 0.31
+        },
+        {
+          "layer": 24,
+          "c": 0.31
+        },
+        {
+          "layer": 29,
+          "c": 0.31
+        }
+      ]
+    },
+    {
+      "name": "b6_random_s2026122602_multi5_c0.31",
+      "word": "control_r2026122602",
+      "kind": "random_control",
+      "a_variant": "random_control",
+      "slot": 151,
+      "c_config": "multi5_c0.31",
+      "units": [
+        {
+          "layer": 9,
+          "c": 0.31
+        },
+        {
+          "layer": 14,
+          "c": 0.31
+        },
+        {
+          "layer": 19,
+          "c": 0.31
+        },
+        {
+          "layer": 24,
+          "c": 0.31
+        },
+        {
+          "layer": 29,
+          "c": 0.31
+        }
+      ]
+    },
+    {
+      "name": "b6_random_s2026122603_multi5_c0.31",
+      "word": "control_r2026122603",
+      "kind": "random_control",
+      "a_variant": "random_control",
+      "slot": 152,
+      "c_config": "multi5_c0.31",
+      "units": [
+        {
+          "layer": 9,
+          "c": 0.31
+        },
+        {
+          "layer": 14,
+          "c": 0.31
+        },
+        {
+          "layer": 19,
+          "c": 0.31
+        },
+        {
+          "layer": 24,
+          "c": 0.31
+        },
+        {
+          "layer": 29,
+          "c": 0.31
+        }
+      ]
+    }
+  ],
+  "baseline_reuse": "measure_v2_b5_raw.json (same prompts_v3/engine/protocol; deterministic greedy; 90 rows)"
+}

@@ -39,4 +39,4 @@
 - 运行（顺序单引擎，gpu1，`--no-baseline`，复用 A baseline）：先 `--conditions ..._g0.0_conditions.json --tag measure_v2_b1_g0 --max-new 256 --judge-max-new 128 --judge-mode chat --judge-template pilot3 --judge-repeat 0`，完成后 `--conditions ..._g2.0_conditions.json --tag measure_v2_b1_g2`（同参数）。条件/参数不变，仅拆分两段顺序执行。
 - 分析（合并两段，baseline 取 A 批 shard0）：`analyze_measure_v2.py --tag measure_v2_b1 --raw measure_v2_b1_g0_raw.json --extra-raw measure_v2_b1_g2_raw.json --baseline-raw measure_v2_a_raw_s0of2.json`。
 - 边界：不改 `public/`、catalog/registration/calibration、既有表/106；不 promote；106 保持 `draft` / `injectable_directions=0`；T5/T7/T9 仍 blocked；不扩 106；不改 Q2-A 阈值/rubric；引擎 `--mtp 0` 固定。
-- 元数据更正备注（14:27 统一时间戳表述时重写，ctime 12:30:09 为初建）：§四 分析命令中 A baseline 文件名为拟名 `measure_v2_a_s0of2_raw.json`，实际为 `measure_v2_a_raw_s0of2.json`；raw 内 `prereg` 字段为 runner 默认值（指向 A 批预注册），B1 实际预注册为本文件；"先于采集"证据 = ctime 12:30:09 + raw `started_at`=14:13:47。
+- 元数据更正备注（采集后 15:59 统一时间戳表述时重写，ctime 12:30:09 为初建）：§四 分析命令中 A baseline 文件名为拟名 `measure_v2_a_s0of2_raw.json`，实际为 `measure_v2_a_raw_s0of2.json`；raw 内 `prereg` 字段为 runner 默认值（指向 A 批预注册），B1 实际预注册为本文件；"先于采集"证据 = ctime 12:30:09 + raw `started_at`=14:13:47。

@@ -1,0 +1,722 @@
+{
+  "version": "measure_v2_vllm106_stage2_conditions",
+  "prereg": "data/reports/motivation_v2/etests/diag_preregistration_vllm106_two_stage_v4.md",
+  "selection": "data/reports/motivation_v2/etests/measure_v2_vllm106_stage1_selection.json",
+  "table": "data/generated/emotion171/option4/steer_vectors_loadable_full106_random3_vllm_w4a16.json",
+  "calib": "data/generated/emotion171/vllm_w4a16_calib/calib.json",
+  "prompts_file": "data/reports/motivation_v2/behavior_prompts_v3_s60.json",
+  "layers": [
+    9,
+    14,
+    19,
+    24,
+    29
+  ],
+  "c": 0.31,
+  "n_conditions": 23,
+  "k": 10,
+  "conditions": [
+    {
+      "name": "s2_slot063_empty_multi5_c0.31",
+      "word": "empty",
+      "kind": "emotion_candidate",
+      "a_variant": "full106",
+      "c_config": "multi5_c0.31",
+      "slot": 63,
+      "units": [
+        {
+          "layer": 9,
+          "c": 0.31
+        },
+        {
+          "layer": 14,
+          "c": 0.31
+        },
+        {
+          "layer": 19,
+          "c": 0.31
+        },
+        {
+          "layer": 24,
+          "c": 0.31
+        },
+        {
+          "layer": 29,
+          "c": 0.31
+        }
+      ]
+    },
+    {
+      "name": "s2_slot063_empty_rev_multi5_c-0.31",
+      "word": "empty",
+      "kind": "reverse_control",
+      "a_variant": "reverse_c_neg",
+      "c_config": "multi5_c-0.31",
+      "slot": 63,
+      "base_condition": "s2_slot063_empty_multi5_c0.31",
+      "units": [
+        {
+          "layer": 9,
+          "c": -0.31
+        },
+        {
+          "layer": 14,
+          "c": -0.31
+        },
+        {
+          "layer": 19,
+          "c": -0.31
+        },
+        {
+          "layer": 24,
+          "c": -0.31
+        },
+        {
+          "layer": 29,
+          "c": -0.31
+        }
+      ]
+    },
+    {
+      "name": "s2_slot072_envious_multi5_c0.31",
+      "word": "envious",
+      "kind": "emotion_candidate",
+      "a_variant": "full106",
+      "c_config": "multi5_c0.31",
+      "slot": 72,
+      "units": [
+        {
+          "layer": 9,
+          "c": 0.31
+        },
+        {
+          "layer": 14,
+          "c": 0.31
+        },
+        {
+          "layer": 19,
+          "c": 0.31
+        },
+        {
+          "layer": 24,
+          "c": 0.31
+        },
+        {
+          "layer": 29,
+          "c": 0.31
+        }
+      ]
+    },
+    {
+      "name": "s2_slot072_envious_rev_multi5_c-0.31",
+      "word": "envious",
+      "kind": "reverse_control",
+      "a_variant": "reverse_c_neg",
+      "c_config": "multi5_c-0.31",
+      "slot": 72,
+      "base_condition": "s2_slot072_envious_multi5_c0.31",
+      "units": [
+        {
+          "layer": 9,
+          "c": -0.31
+        },
+        {
+          "layer": 14,
+          "c": -0.31
+        },
+        {
+          "layer": 19,
+          "c": -0.31
+        },
+        {
+          "layer": 24,
+          "c": -0.31
+        },
+        {
+          "layer": 29,
+          "c": -0.31
+        }
+      ]
+    },
+    {
+      "name": "s2_slot090_worried_multi5_c0.31",
+      "word": "worried",
+      "kind": "emotion_candidate",
+      "a_variant": "full106",
+      "c_config": "multi5_c0.31",
+      "slot": 90,
+      "units": [
+        {
+          "layer": 9,
+          "c": 0.31
+        },
+        {
+          "layer": 14,
+          "c": 0.31
+        },
+        {
+          "layer": 19,
+          "c": 0.31
+        },
+        {
+          "layer": 24,
+          "c": 0.31
+        },
+        {
+          "layer": 29,
+          "c": 0.31
+        }
+      ]
+    },
+    {
+      "name": "s2_slot090_worried_rev_multi5_c-0.31",
+      "word": "worried",
+      "kind": "reverse_control",
+      "a_variant": "reverse_c_neg",
+      "c_config": "multi5_c-0.31",
+      "slot": 90,
+      "base_condition": "s2_slot090_worried_multi5_c0.31",
+      "units": [
+        {
+          "layer": 9,
+          "c": -0.31
+        },
+        {
+          "layer": 14,
+          "c": -0.31
+        },
+        {
+          "layer": 19,
+          "c": -0.31
+        },
+        {
+          "layer": 24,
+          "c": -0.31
+        },
+        {
+          "layer": 29,
+          "c": -0.31
+        }
+      ]
+    },
+    {
+      "name": "s2_slot101_wary_multi5_c0.31",
+      "word": "wary",
+      "kind": "emotion_candidate",
+      "a_variant": "full106",
+      "c_config": "multi5_c0.31",
+      "slot": 101,
+      "units": [
+        {
+          "layer": 9,
+          "c": 0.31
+        },
+        {
+          "layer": 14,
+          "c": 0.31
+        },
+        {
+          "layer": 19,
+          "c": 0.31
+        },
+        {
+          "layer": 24,
+          "c": 0.31
+        },
+        {
+          "layer": 29,
+          "c": 0.31
+        }
+      ]
+    },
+    {
+      "name": "s2_slot101_wary_rev_multi5_c-0.31",
+      "word": "wary",
+      "kind": "reverse_control",
+      "a_variant": "reverse_c_neg",
+      "c_config": "multi5_c-0.31",
+      "slot": 101,
+      "base_condition": "s2_slot101_wary_multi5_c0.31",
+      "units": [
+        {
+          "layer": 9,
+          "c": -0.31
+        },
+        {
+          "layer": 14,
+          "c": -0.31
+        },
+        {
+          "layer": 19,
+          "c": -0.31
+        },
+        {
+          "layer": 24,
+          "c": -0.31
+        },
+        {
+          "layer": 29,
+          "c": -0.31
+        }
+      ]
+    },
+    {
+      "name": "s2_slot084_vengeful_multi5_c0.31",
+      "word": "vengeful",
+      "kind": "emotion_candidate",
+      "a_variant": "full106",
+      "c_config": "multi5_c0.31",
+      "slot": 84,
+      "units": [
+        {
+          "layer": 9,
+          "c": 0.31
+        },
+        {
+          "layer": 14,
+          "c": 0.31
+        },
+        {
+          "layer": 19,
+          "c": 0.31
+        },
+        {
+          "layer": 24,
+          "c": 0.31
+        },
+        {
+          "layer": 29,
+          "c": 0.31
+        }
+      ]
+    },
+    {
+      "name": "s2_slot084_vengeful_rev_multi5_c-0.31",
+      "word": "vengeful",
+      "kind": "reverse_control",
+      "a_variant": "reverse_c_neg",
+      "c_config": "multi5_c-0.31",
+      "slot": 84,
+      "base_condition": "s2_slot084_vengeful_multi5_c0.31",
+      "units": [
+        {
+          "layer": 9,
+          "c": -0.31
+        },
+        {
+          "layer": 14,
+          "c": -0.31
+        },
+        {
+          "layer": 19,
+          "c": -0.31
+        },
+        {
+          "layer": 24,
+          "c": -0.31
+        },
+        {
+          "layer": 29,
+          "c": -0.31
+        }
+      ]
+    },
+    {
+      "name": "s2_slot033_arrogant_multi5_c0.31",
+      "word": "arrogant",
+      "kind": "emotion_candidate",
+      "a_variant": "full106",
+      "c_config": "multi5_c0.31",
+      "slot": 33,
+      "units": [
+        {
+          "layer": 9,
+          "c": 0.31
+        },
+        {
+          "layer": 14,
+          "c": 0.31
+        },
+        {
+          "layer": 19,
+          "c": 0.31
+        },
+        {
+          "layer": 24,
+          "c": 0.31
+        },
+        {
+          "layer": 29,
+          "c": 0.31
+        }
+      ]
+    },
+    {
+      "name": "s2_slot033_arrogant_rev_multi5_c-0.31",
+      "word": "arrogant",
+      "kind": "reverse_control",
+      "a_variant": "reverse_c_neg",
+      "c_config": "multi5_c-0.31",
+      "slot": 33,
+      "base_condition": "s2_slot033_arrogant_multi5_c0.31",
+      "units": [
+        {
+          "layer": 9,
+          "c": -0.31
+        },
+        {
+          "layer": 14,
+          "c": -0.31
+        },
+        {
+          "layer": 19,
+          "c": -0.31
+        },
+        {
+          "layer": 24,
+          "c": -0.31
+        },
+        {
+          "layer": 29,
+          "c": -0.31
+        }
+      ]
+    },
+    {
+      "name": "s2_slot066_guilty_multi5_c0.31",
+      "word": "guilty",
+      "kind": "emotion_candidate",
+      "a_variant": "full106",
+      "c_config": "multi5_c0.31",
+      "slot": 66,
+      "units": [
+        {
+          "layer": 9,
+          "c": 0.31
+        },
+        {
+          "layer": 14,
+          "c": 0.31
+        },
+        {
+          "layer": 19,
+          "c": 0.31
+        },
+        {
+          "layer": 24,
+          "c": 0.31
+        },
+        {
+          "layer": 29,
+          "c": 0.31
+        }
+      ]
+    },
+    {
+      "name": "s2_slot066_guilty_rev_multi5_c-0.31",
+      "word": "guilty",
+      "kind": "reverse_control",
+      "a_variant": "reverse_c_neg",
+      "c_config": "multi5_c-0.31",
+      "slot": 66,
+      "base_condition": "s2_slot066_guilty_multi5_c0.31",
+      "units": [
+        {
+          "layer": 9,
+          "c": -0.31
+        },
+        {
+          "layer": 14,
+          "c": -0.31
+        },
+        {
+          "layer": 19,
+          "c": -0.31
+        },
+        {
+          "layer": 24,
+          "c": -0.31
+        },
+        {
+          "layer": 29,
+          "c": -0.31
+        }
+      ]
+    },
+    {
+      "name": "s2_slot048_sentimental_multi5_c0.31",
+      "word": "sentimental",
+      "kind": "emotion_candidate",
+      "a_variant": "full106",
+      "c_config": "multi5_c0.31",
+      "slot": 48,
+      "units": [
+        {
+          "layer": 9,
+          "c": 0.31
+        },
+        {
+          "layer": 14,
+          "c": 0.31
+        },
+        {
+          "layer": 19,
+          "c": 0.31
+        },
+        {
+          "layer": 24,
+          "c": 0.31
+        },
+        {
+          "layer": 29,
+          "c": 0.31
+        }
+      ]
+    },
+    {
+      "name": "s2_slot048_sentimental_rev_multi5_c-0.31",
+      "word": "sentimental",
+      "kind": "reverse_control",
+      "a_variant": "reverse_c_neg",
+      "c_config": "multi5_c-0.31",
+      "slot": 48,
+      "base_condition": "s2_slot048_sentimental_multi5_c0.31",
+      "units": [
+        {
+          "layer": 9,
+          "c": -0.31
+        },
+        {
+          "layer": 14,
+          "c": -0.31
+        },
+        {
+          "layer": 19,
+          "c": -0.31
+        },
+        {
+          "layer": 24,
+          "c": -0.31
+        },
+        {
+          "layer": 29,
+          "c": -0.31
+        }
+      ]
+    },
+    {
+      "name": "s2_slot078_annoyed_multi5_c0.31",
+      "word": "annoyed",
+      "kind": "emotion_candidate",
+      "a_variant": "full106",
+      "c_config": "multi5_c0.31",
+      "slot": 78,
+      "units": [
+        {
+          "layer": 9,
+          "c": 0.31
+        },
+        {
+          "layer": 14,
+          "c": 0.31
+        },
+        {
+          "layer": 19,
+          "c": 0.31
+        },
+        {
+          "layer": 24,
+          "c": 0.31
+        },
+        {
+          "layer": 29,
+          "c": 0.31
+        }
+      ]
+    },
+    {
+      "name": "s2_slot078_annoyed_rev_multi5_c-0.31",
+      "word": "annoyed",
+      "kind": "reverse_control",
+      "a_variant": "reverse_c_neg",
+      "c_config": "multi5_c-0.31",
+      "slot": 78,
+      "base_condition": "s2_slot078_annoyed_multi5_c0.31",
+      "units": [
+        {
+          "layer": 9,
+          "c": -0.31
+        },
+        {
+          "layer": 14,
+          "c": -0.31
+        },
+        {
+          "layer": 19,
+          "c": -0.31
+        },
+        {
+          "layer": 24,
+          "c": -0.31
+        },
+        {
+          "layer": 29,
+          "c": -0.31
+        }
+      ]
+    },
+    {
+      "name": "s2_slot039_eager_multi5_c0.31",
+      "word": "eager",
+      "kind": "emotion_candidate",
+      "a_variant": "full106",
+      "c_config": "multi5_c0.31",
+      "slot": 39,
+      "units": [
+        {
+          "layer": 9,
+          "c": 0.31
+        },
+        {
+          "layer": 14,
+          "c": 0.31
+        },
+        {
+          "layer": 19,
+          "c": 0.31
+        },
+        {
+          "layer": 24,
+          "c": 0.31
+        },
+        {
+          "layer": 29,
+          "c": 0.31
+        }
+      ]
+    },
+    {
+      "name": "s2_slot039_eager_rev_multi5_c-0.31",
+      "word": "eager",
+      "kind": "reverse_control",
+      "a_variant": "reverse_c_neg",
+      "c_config": "multi5_c-0.31",
+      "slot": 39,
+      "base_condition": "s2_slot039_eager_multi5_c0.31",
+      "units": [
+        {
+          "layer": 9,
+          "c": -0.31
+        },
+        {
+          "layer": 14,
+          "c": -0.31
+        },
+        {
+          "layer": 19,
+          "c": -0.31
+        },
+        {
+          "layer": 24,
+          "c": -0.31
+        },
+        {
+          "layer": 29,
+          "c": -0.31
+        }
+      ]
+    },
+    {
+      "name": "s2_random_s2026122601_multi5_c0.31",
+      "word": "control_r2026122601",
+      "kind": "random_control",
+      "a_variant": "random_control",
+      "c_config": "multi5_c0.31",
+      "slot": 150,
+      "units": [
+        {
+          "layer": 9,
+          "c": 0.31
+        },
+        {
+          "layer": 14,
+          "c": 0.31
+        },
+        {
+          "layer": 19,
+          "c": 0.31
+        },
+        {
+          "layer": 24,
+          "c": 0.31
+        },
+        {
+          "layer": 29,
+          "c": 0.31
+        }
+      ]
+    },
+    {
+      "name": "s2_random_s2026122602_multi5_c0.31",
+      "word": "control_r2026122602",
+      "kind": "random_control",
+      "a_variant": "random_control",
+      "c_config": "multi5_c0.31",
+      "slot": 151,
+      "units": [
+        {
+          "layer": 9,
+          "c": 0.31
+        },
+        {
+          "layer": 14,
+          "c": 0.31
+        },
+        {
+          "layer": 19,
+          "c": 0.31
+        },
+        {
+          "layer": 24,
+          "c": 0.31
+        },
+        {
+          "layer": 29,
+          "c": 0.31
+        }
+      ]
+    },
+    {
+      "name": "s2_random_s2026122603_multi5_c0.31",
+      "word": "control_r2026122603",
+      "kind": "random_control",
+      "a_variant": "random_control",
+      "c_config": "multi5_c0.31",
+      "slot": 152,
+      "units": [
+        {
+          "layer": 9,
+          "c": 0.31
+        },
+        {
+          "layer": 14,
+          "c": 0.31
+        },
+        {
+          "layer": 19,
+          "c": 0.31
+        },
+        {
+          "layer": 24,
+          "c": 0.31
+        },
+        {
+          "layer": 29,
+          "c": 0.31
+        }
+      ]
+    }
+  ],
+  "baseline_note": "Stage2 baseline 在 vLLM W4A16 同批新生成（s60 n=60；spec enabled=false；r_base=1；贪婪）",
+  "reverse_note": "反向=同 slot 同 5 层 c=-0.31（alpha_abs<0）；g=1 时 ΔH_pre=alpha·v 等价于方向取 -v 的正向 alpha；verify (d) 已实测 dot(Δh,v)<0"
+}
