@@ -41,6 +41,10 @@ build/smoke/
 *.exe
 *.bak
 dist/*.zip
+# 已编译测试二进制与分享包（2026-12-27 清理：从索引移除，磁盘保留）
+build/seal4/*_test
+build/motivation_v2/vision-cpu/bin/
+.trae-html-share-packages/
 
 # ---------- 大数据 / 运行数据 ----------
 # data/generated 整体为运行产物（约 4.26 GB，含 3.4 GB *.bin 与 0.8 GB *.npz），不纳入快照。

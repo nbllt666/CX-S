@@ -98,6 +98,7 @@ data/generated/         标定 dump、方向产物、token_level 张量、logits
 data/vision_cache/
 build/                  全部构建产物（engine / cuda / steer / engine_patch / smoke / motivation_v2）
 dist/*.zip              交付包
+build/seal4/*_test、build/motivation_v2/vision-cpu/bin/、.trae-html-share-packages/   已编译测试二进制与分享包（2026-12-27 清理）
 vendor/strata/          嵌套仓库
 __pycache__/ *.py[cod] .pytest_cache/ .mypy_cache/ .ruff_cache/ .coverage htmlcov/ .tox/ .nox/ .ipynb_checkpoints/ node_modules/
 *.log *.tmp *.temp .screenshots/
